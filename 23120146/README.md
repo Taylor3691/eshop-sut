@@ -45,10 +45,10 @@
 | **Task 2 — Results & Usability Analysis Report** | [`task2-participant-results.md`](./task2-participant-results.md), [`task2-usability-report.md`](./task2-usability-report.md) | [`task2-usability-report.pdf`](./task2-usability-report.pdf) |
 | **Task 3 — Cross-Platform Report** | [`task3-cross-platform.md`](./task3-cross-platform.md) | [`task3-cross-platform.pdf`](./task3-cross-platform.pdf) |
 | **AI Audit Report (Phụ lục Bắt buộc)** | [`AI-audit-report.md`](./AI-audit-report.md) | [`AI-audit-report.pdf`](./AI-audit-report.pdf) |
-| **AI Critique (200–300 từ — 265 từ)** | [`AI-critique.md`](./AI-critique.md) | [`AI-critique.pdf`](./AI-critique.pdf) |
+| **AI Critique (200–300 từ — 279 từ)** | [`AI-critique.md`](./AI-critique.md) | [`AI-critique.pdf`](./AI-critique.pdf) |
 | **Lịch sử Git Commit** | [`git-log.txt`](./git-log.txt) | — |
 | **Thư mục Ảnh Minh chứng** | [`screenshots/`](./screenshots) (`40` ảnh Task 1), [`screenshots/task2/`](./screenshots/task2) (`4` ảnh Task 2 + `16` ảnh E2E tại [`screenshots/task2/e2e/`](./screenshots/task2/e2e)), [`screenshots/task3/`](./screenshots/task3) (`9` ảnh Task 3), [`screenshots/github-issues/`](./screenshots/github-issues) (`34` ảnh `#191`–`#224`) | — |
 
 > **Việc cần hoàn tất thủ công bởi sinh viên trước khi nén `.zip` (`23120146_HW03_AI_GUIUsability_092.zip`):**
-> 1. Điền **Họ tên, Nghề nghiệp, SĐT che 4 số giữa (`09xx-xxxx-xx`)** của 7 người tham gia thật + Pilot vào Bảng 1.1 của [`task2-usability-report.md`](./task2-usability-report.md) (và xuất lại PDF nếu chỉnh sửa).
-> 2. Quay video 3–5 phút demo chạy Agent Skill [`gui-checklist-eshop`](../.agents/skills/gui-checklist-eshop/SKILL.md) từ đầu đến cuối, đăng lên YouTube và dán link vào mục **Link Video Demo Agent Skill** ở trên.
+> 1. Rà soát lại danh sách `P1`–`P7` đã điền trong [`task2-usability-report.md`](./task2-usability-report.md) (bổ sung ghi chú phiên Pilot nếu cần).
+> 2. Đính kèm link video demo hoặc bộ 16 ảnh minh chứng E2E trong [`screenshots/task2/e2e/`](./screenshots/task2/e2e) vào mục **Link Video Demo Agent Skill** ở trên trước khi nộp Moodle.
