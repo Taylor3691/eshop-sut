@@ -21,7 +21,7 @@ Cả **7/7 phiên (100%)** đều thất bại tại bước đăng nhập. Khô
 
 Khảo sát 7 người trong cùng một gia đình, có những người là trẻ em nên không có số điện thoại, được điền cùng một số điện thoại 032xxxx393, còn những số điện thoại khác là của người lớn trong gia đình.
 
-7 Người đều không qua được phần đăng ký tài khoản do lỗi hệ thống quy định mật khẩu gây sai sót, nên video demo record rất ngắn khoảng tầm 10s<, vậy nên thay vì nộp video thì em sẽ nộp screenshot luôn. Em có thử nghiệm phần đăng nhập thành công do là em sử dụng tài khoản mặc định của hệ thống nên qua được và coi phần hồ sơ luôn, đến khi qua người dùng thì gặp lỗi này.
+7 Người đều không qua được phần đăng ký tài khoản do lỗi hệ thống quy định mật khẩu gây sai sót, nên video record rất ngắn khoảng tầm 10s<, vậy nên thay vì nộp video thì em sẽ nộp screenshot luôn cho nhẹ. Em có thử nghiệm phần đăng nhập thành công do là em sử dụng tài khoản mặc định của hệ thống nên qua được và coi phần hồ sơ luôn, đến khi qua người dùng thì gặp lỗi này.
 
 ## 2. Kết quả SUS
 
