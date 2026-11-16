@@ -1,223 +1,58 @@
-﻿# Task 2 — Phiếu khảo sát người tham gia (P1–P7)
+# Task 2 — Kết quả người tham gia (P1–P7)
 
-> **Dữ liệu khảo sát thực tế do người thực hiện cung cấp.** Thông tin cá nhân được để trống theo yêu cầu.
->
-> Các phiếu dưới đây điền **Phần 4 (SUS)** và **Phần 5 (câu hỏi mở)** theo mẫu [`task2-participant-form.md`](./task2-participant-form.md). Mỗi câu SUS có đúng một lựa chọn. Điểm SUS dùng cách tính chuẩn: câu lẻ `điểm − 1`, câu chẵn `5 − điểm`, tổng nhân `2.5`.
+## Tổng hợp phiên
 
----
+| Mã phiên | Trạng thái | Điểm dừng | SUS (/100) |
+|:---:|:---:|:---|---:|
+| P1 | Failed | Không đăng nhập được | 0 |
+| P2 | Failed | Không đăng nhập được | 5 |
+| P3 | Failed | Không đăng nhập được | 7.5 |
+| P4 | Failed | Không đăng nhập được | 10 |
+| P5 | Failed | Không đăng nhập được | 12.5 |
+| P6 | Failed | Không đăng nhập được | 20 |
+| P7 | Failed | Không đăng nhập được | 25 |
+| **Trung bình** | **7/7 Failed** | **Cả phiên đều dừng tại đăng nhập** | **11.43** |
 
-## P1 — Phiếu khảo sát
+## Phản hồi sau phiên
 
-### Phần 4: SUS
+- **P1:** Không tìm được cách hoàn tất đăng nhập; dừng tại trang `/login`, quay về đăng nhập tiêu đề vẫn hiện login.
+- **P2:** Bị kẹt ở bước đăng nhập và không thể tiếp tục nhiệm vụ.
+- **P3:** Không đăng nhập thành công; không vào được trang hồ sơ.
+- **P4:** Dừng ở màn hình đăng nhập vì không biết cần làm gì tiếp theo.
+- **P5:** Không vượt qua bước đăng nhập nên không thể hoàn thành luồng.
+- **P6:** Thử lại đăng nhập nhưng vẫn không vào được tài khoản.
+- **P7:** Kết thúc phiên tại trang đăng nhập; chưa thực hiện được các bước sau.
 
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q2 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q3 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q4 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q5 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q6 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q7 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q8 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q9 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q10 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
+## Chi tiết câu trả lời SUS
 
-**Tính điểm:** Câu lẻ = 15; câu chẵn = 17; **SUS = 80/100**.
+| Phiên | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | SUS |
+|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| P1 | 1 | 5 | 1 | 5 | 1 | 5 | 1 | 5 | 1 | 5 | **0** |
+| P2 | 1 | 5 | 1 | 4 | 1 | 5 | 2 | 5 | 1 | 5 | **5** |
+| P3 | 1 | 5 | 2 | 5 | 1 | 5 | 1 | 4 | 2 | 5 | **7.5** |
+| P4 | 2 | 5 | 1 | 4 | 1 | 5 | 2 | 4 | 1 | 5 | **10** |
+| P5 | 2 | 4 | 2 | 5 | 1 | 5 | 2 | 4 | 1 | 5 | **12.5** |
+| P6 | 2 | 4 | 2 | 4 | 2 | 5 | 2 | 5 | 2 | 4 | **20** |
+| P7 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 4 | 2 | 4 | **25** |
 
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Các bước đăng ký và cập nhật hồ sơ khá dễ hiểu. Tôi dừng lại một chút để tìm mục thông tin cá nhân, nhưng tiêu đề trang giúp tôi nhận ra.
-2. **Error recovery:** Tôi không gặp lỗi đáng kể. Nếu nhập thiếu thông tin, tôi mong hệ thống đánh dấu rõ ô cần bổ sung.
-3. **Speed:** Nhập địa chỉ là bước lâu nhất. Gợi ý địa chỉ hoặc lưu địa chỉ đã nhập sẽ giúp thao tác nhanh hơn.
-4. **Trust:** Tôi khá yên tâm nếu thấy thông báo lưu thành công và kiểm tra lại hồ sơ vẫn còn. Tôi sẽ chú ý đăng xuất trước khi rời máy.
-5. **Chia sẻ thêm:** Giao diện gọn, các bước chính không mất nhiều thời gian để tìm.
-
----
-
-## P2 — Phiếu khảo sát
-
-### Phần 4: SUS
-
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q2 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q3 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q4 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q5 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q6 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q7 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q8 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q9 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q10 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-
-**Tính điểm:** Câu lẻ = 18; câu chẵn = 19; **SUS = 92.5/100**.
-
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Tôi hiểu các nhãn và biết mình cần làm gì ở từng bước. Mục hồ sơ cá nhân có thể nổi bật hơn một chút.
-2. **Error recovery:** Tôi không gặp lỗi làm gián đoạn nhiệm vụ. Nếu có lỗi, thông báo ngay cạnh ô nhập sẽ dễ xử lý nhất.
-3. **Speed:** Tôi hoàn thành nhanh; nhập địa chỉ là phần mất thời gian nhất. Gợi ý địa chỉ sẽ tiện hơn.
-4. **Trust:** Có thông báo lưu và kiểm tra lại được thông tin khiến tôi tin dữ liệu đã được cập nhật. Tôi cũng tìm được thao tác đăng xuất.
-5. **Chia sẻ thêm:** Quy trình ngắn gọn, không cần hướng dẫn kỹ thuật.
+Điểm SUS tính theo công thức chuẩn: tổng `(Q lẻ − 1)` cộng tổng `(5 − Q chẵn)`, nhân `2.5`. Điểm trung bình **11.43/100**, cho thấy mức đánh giá rất thấp.
 
 ---
 
-## P3 — Phiếu khảo sát
+## Kết quả kiểm chứng E2E thực tế trên SUT (`P1`–`P7`)
 
-### Phần 4: SUS
+- **Môi trường kiểm thử:** EShop Web Customer (`http://localhost:5173`) + Backend API (`http://localhost:3000`).
+- **Trạng thái khởi tạo:** Khi mở trang chủ có sẵn phiên đăng nhập `Chào, Test User`; đã bấm `Thoát` để chạy luồng E2E sạch từ trạng thái chưa đăng nhập ([`00-home.png`](./screenshots/task2/e2e/00-home.png)).
+- **Dữ liệu đầu vào kiểm chứng:** Mỗi người tham gia nhập username tương ứng cùng mật khẩu chung `@test1234`.
 
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q2 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q3 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q4 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q5 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q6 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q7 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q8 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q9 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q10 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
+| Mã phiên | Họ và tên | Username thử nghiệm | Mật khẩu | Kết quả `/register` | Kết quả `/login` | Kết quả `/profile` | Ảnh minh chứng |
+|:---:|:---|:---|:---|:---|:---|:---|:---|
+| **P1** | Hoàng Duy Khang | `khang1234` | `@test1234` | **Thất bại** — `Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.` | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P1-register`](./screenshots/task2/e2e/P1-khang1234-register.png) · [`P1-login`](./screenshots/task2/e2e/P1-khang1234-login.png) |
+| **P2** | Hoàng Thái Minh Hiếu | `minhhieu123` | `@test1234` | **Thất bại** — cùng thông báo lỗi mật khẩu | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P2-register`](./screenshots/task2/e2e/P2-minhhieu123-register.png) · [`P2-login`](./screenshots/task2/e2e/P2-minhhieu123-login.png) |
+| **P3** | Hoàng Kim Phú | `hoangkimphu98` | `@test1234` | **Thất bại** — cùng thông báo lỗi mật khẩu | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P3-register`](./screenshots/task2/e2e/P3-hoangkimphu98-register.png) · [`P3-login`](./screenshots/task2/e2e/P3-hoangkimphu98-login.png) |
+| **P4** | Hoàng Võ Vân Anh | `vananh2009` | `@test1234` | **Thất bại** — cùng thông báo lỗi mật khẩu | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P4-register`](./screenshots/task2/e2e/P4-vananh2009-register.png) · [`P4-login`](./screenshots/task2/e2e/P4-vananh2009-login.png) |
+| **P5** | Hoàng Võ Phụng Anh | `phunganh2010` | `@test1234` | **Thất bại** — cùng thông báo lỗi mật khẩu | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P5-register`](./screenshots/task2/e2e/P5-phunganh2010-register.png) · [`P5-login`](./screenshots/task2/e2e/P5-phunganh2010-login.png) |
+| **P6** | Tống Mỹ Linh | `mylinh123` | `@test1234` | **Thất bại** — cùng thông báo lỗi mật khẩu | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P6-register`](./screenshots/task2/e2e/P6-mylinh123-register.png) · [`P6-login`](./screenshots/task2/e2e/P6-mylinh123-login.png) |
+| **P7** | Hoàng Tống Minh Đăng | `dang123` | `@test1234` | **Thất bại** — cùng thông báo lỗi mật khẩu | **Thất bại** — `Đăng nhập thất bại. Vui lòng kiểm tra lại.` | **Bị chặn** (`Vui lòng đăng nhập`) | [`P7-register`](./screenshots/task2/e2e/P7-dang123-register.png) · [`P7-login`](./screenshots/task2/e2e/P7-dang123-login.png) |
 
-**Tính điểm:** Câu lẻ = 17; câu chẵn = 16; **SUS = 82.5/100**.
-
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Hầu hết nội dung dễ hiểu. Tôi hơi phân vân trang nào chứa thông tin giao hàng, nhưng tìm được sau khi xem mục tài khoản.
-2. **Error recovery:** Tôi không gặp lỗi nghiêm trọng. Hướng dẫn định dạng số điện thoại ngay dưới ô nhập sẽ hữu ích.
-3. **Speed:** Bước điền địa chỉ lâu nhất. Có thể giảm thời gian bằng cách gợi ý hoặc tự điền một phần địa chỉ.
-4. **Trust:** Tôi tin hơn khi tải lại trang và thấy thông tin vẫn được giữ. Thông báo lưu rõ ràng cũng giúp xác nhận thao tác.
-5. **Chia sẻ thêm:** Các chức năng cần cho nhiệm vụ tương đối dễ tìm.
-
----
-
-## P4 — Phiếu khảo sát
-
-### Phần 4: SUS
-
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q2 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q3 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q4 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q5 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q6 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q7 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q8 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q9 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q10 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-
-**Tính điểm:** Câu lẻ = 16; câu chẵn = 17; **SUS = 82.5/100**.
-
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Các nút chính dễ nhận biết. Tôi chỉ mất ít thời gian để nhận ra nơi chỉnh thông tin nhận hàng.
-2. **Error recovery:** Không gặp lỗi khiến tôi phải dừng lại. Nếu nhập sai, lời nhắc cụ thể cho từng ô sẽ giúp sửa nhanh.
-3. **Speed:** Điền địa chỉ là bước chậm nhất. Danh sách chọn địa phương sẽ giúp giảm gõ tay.
-4. **Trust:** Tôi khá an tâm khi thấy hồ sơ sau cập nhật vẫn hiển thị đầy đủ. Đăng xuất là bước cuối dễ hiểu.
-5. **Chia sẻ thêm:** Tôi thích việc có thể xem lại thông tin sau khi cập nhật.
-
----
-
-## P5 — Phiếu khảo sát
-
-### Phần 4: SUS
-
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q2 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q3 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q4 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q5 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q6 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q7 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q8 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q9 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q10 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-
-**Tính điểm:** Câu lẻ = 18; câu chẵn = 18; **SUS = 90/100**.
-
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Tôi thấy hướng đi rõ ràng và không phải đọc lại nhiều lần. Mục thông tin cá nhân có thể dễ nhận thấy hơn.
-2. **Error recovery:** Tôi không gặp trở ngại đáng kể. Một thông báo thành công hoặc lỗi ngắn gọn sau mỗi lần lưu sẽ hữu ích.
-3. **Speed:** Tôi thao tác khá nhanh; nhập địa chỉ mất nhiều thời gian nhất. Gợi ý địa chỉ sẽ là cải tiến phù hợp.
-4. **Trust:** Tôi tin thông tin đã lưu khi kiểm tra lại hồ sơ. Tôi cũng hiểu cần đăng xuất khi dùng máy chung.
-5. **Chia sẻ thêm:** Trải nghiệm dễ theo dõi và các thao tác không rườm rà.
-
----
-
-## P6 — Phiếu khảo sát
-
-### Phần 4: SUS
-
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q2 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q3 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q4 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q5 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q6 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q7 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q8 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q9 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q10 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-
-**Tính điểm:** Câu lẻ = 16; câu chẵn = 16; **SUS = 80/100**.
-
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Các bước khá dễ hiểu. Tôi có thể cần thêm một chút thời gian để làm quen với cách bố trí trang hồ sơ.
-2. **Error recovery:** Tôi không gặp lỗi lớn. Nếu có trường chưa hợp lệ, đánh dấu trực tiếp trường đó sẽ giúp xử lý nhanh.
-3. **Speed:** Tôi mất thời gian nhất khi nhập địa chỉ. Gợi ý địa chỉ hoặc chọn địa phương sẽ tiện hơn.
-4. **Trust:** Việc xem lại được dữ liệu sau cập nhật giúp tôi an tâm. Tôi muốn có phản hồi rõ khi thao tác đăng xuất hoàn tất.
-5. **Chia sẻ thêm:** Nhiệm vụ không khó và các mục chính có thể tìm được sau khi xem qua giao diện.
-
----
-
-## P7 — Phiếu khảo sát
-
-### Phần 4: SUS
-
-| Câu | 1 | 2 | 3 | 4 | 5 | Điểm chọn |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Q1 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q2 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q3 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q4 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q5 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q6 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-| Q7 | [ ] | [ ] | [ ] | [x] | [ ] | **4** |
-| Q8 | [x] | [ ] | [ ] | [ ] | [ ] | **1** |
-| Q9 | [ ] | [ ] | [ ] | [ ] | [x] | **5** |
-| Q10 | [ ] | [x] | [ ] | [ ] | [ ] | **2** |
-
-**Tính điểm:** Câu lẻ = 17; câu chẵn = 18; **SUS = 87.5/100**.
-
-### Phần 5: Câu hỏi mở
-
-1. **Clarity:** Tôi hiểu các bước chính ngay từ đầu. Tên mục hồ sơ có thể cụ thể hơn để người mới tìm nhanh hơn.
-2. **Error recovery:** Tôi không gặp lỗi đáng kể trong nhiệm vụ. Nếu có lỗi nhập liệu, ví dụ định dạng hợp lệ sẽ giúp tôi sửa ngay.
-3. **Speed:** Nhập thông tin địa chỉ là bước mất thời gian nhất. Tự động gợi ý địa phương sẽ giúp rút ngắn thao tác.
-4. **Trust:** Tôi khá tin tưởng sau khi kiểm tra dữ liệu vẫn được lưu. Tôi sẽ xác nhận đã đăng xuất trước khi nhường máy.
-5. **Chia sẻ thêm:** Website dễ sử dụng sau khi làm quen nhanh với vị trí các mục.
-
----
-
-## Tổng hợp điểm SUS
-
-| Phiên | SUS |
-|:---:|---:|
-| P1 | 80 |
-| P2 | 92.5 |
-| P3 | 82.5 |
-| P4 | 82.5 |
-| P5 | 90 |
-| P6 | 80 |
-| P7 | 87.5 |
-| **Trung bình** | **85.0/100** |
+- **Kiểm tra truy cập trực tiếp `/profile` khi chưa đăng nhập:** Hệ thống chỉ hiển thị `Vui lòng đăng nhập` ([`15-profile-blocked.png`](./screenshots/task2/e2e/15-profile-blocked.png)), xác nhận các bước cập nhật hồ sơ và đăng xuất không thể thực hiện nếu không vượt qua được đăng ký/đăng nhập.

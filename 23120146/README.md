@@ -29,7 +29,7 @@
   - **Task 2 (Usability E2E Flow):** `Đăng ký tài khoản mới → Đăng nhập → Cập nhật hồ sơ cá nhân (Họ tên, SĐT, Địa chỉ giao hàng) → Kiểm chứng thông tin đã lưu → Đăng xuất`.
 - **Số lượng GUI Checklist Items:** **52** mục thiết kế (`44` AI + `8` Human bổ sung), **52** mục đã thực thi (`12 Passed`, `40 Failed`, `0 Pending`, tỷ lệ Pass `23.1%`) trên cả **3 nền tảng** (**Google Chrome 136 / Windows 11**, **Mozilla Firefox 160 / macOS Tahoe 26**, **Apple Safari 26 / macOS Tahoe 26**).
 - **Số lượng Bugs & GitHub Issues đã báo cáo:** **34 GitHub Issues** ([`#191`](https://github.com/Taylor3691/eshop-sut/issues/191) – [`#224`](https://github.com/Taylor3691/eshop-sut/issues/224)), gồm **31 Bugs** từ Task 1 (đã cập nhật bằng chứng đa nền tảng cho cả 31 Issues) và **3 Usability Issues** chuyên biệt từ Task 2 (`#222`–`#224`).
-- **Kết quả Usability Evaluation (Task 2):** **7 người tham gia chính thức (`P1`–`P7`)**, điểm **SUS trung bình = `85.00 / 100`** (`Min = 80.0`, `Max = 92.5`, `Median = 82.5`), xác định **4 vấn đề hệ thống** lặp lại ở `7/7` người dùng.
+- **Kết quả Usability Evaluation (Task 2):** **7 người tham gia chính thức (`P1`–`P7`)**, **7/7 phiên Failed** tại bước đăng ký/đăng nhập, điểm **SUS trung bình = `11.43 / 100`** (`Median = 10`, `Min = 0`, `Max = 25`), kèm **16 ảnh chụp E2E** tại [`screenshots/task2/e2e/`](./screenshots/task2/e2e).
 - **Link Video Demo Agent Skill (YouTube Unlisted/Public):** `[CHÈN_LINK_YOUTUBE_SAU_KHI_QUAY_VIDEO]`
 
 ---
@@ -47,7 +47,7 @@
 | **AI Audit Report (Phụ lục Bắt buộc)** | [`AI-audit-report.md`](./AI-audit-report.md) | [`AI-audit-report.pdf`](./AI-audit-report.pdf) |
 | **AI Critique (200–300 từ — 265 từ)** | [`AI-critique.md`](./AI-critique.md) | [`AI-critique.pdf`](./AI-critique.pdf) |
 | **Lịch sử Git Commit** | [`git-log.txt`](./git-log.txt) | — |
-| **Thư mục Ảnh Minh chứng** | [`screenshots/`](./screenshots) (`40` ảnh Task 1), [`screenshots/task2/`](./screenshots/task2) (`4` ảnh Task 2), [`screenshots/task3/`](./screenshots/task3) (`9` ảnh Task 3), [`screenshots/github-issues/`](./screenshots/github-issues) (`34` ảnh `#191`–`#224`) | — |
+| **Thư mục Ảnh Minh chứng** | [`screenshots/`](./screenshots) (`40` ảnh Task 1), [`screenshots/task2/`](./screenshots/task2) (`4` ảnh Task 2 + `16` ảnh E2E tại [`screenshots/task2/e2e/`](./screenshots/task2/e2e)), [`screenshots/task3/`](./screenshots/task3) (`9` ảnh Task 3), [`screenshots/github-issues/`](./screenshots/github-issues) (`34` ảnh `#191`–`#224`) | — |
 
 > **Việc cần hoàn tất thủ công bởi sinh viên trước khi nén `.zip` (`23120146_HW03_AI_GUIUsability_092.zip`):**
 > 1. Điền **Họ tên, Nghề nghiệp, SĐT che 4 số giữa (`09xx-xxxx-xx`)** của 7 người tham gia thật + Pilot vào Bảng 1.1 của [`task2-usability-report.md`](./task2-usability-report.md) (và xuất lại PDF nếu chỉnh sửa).

@@ -12,7 +12,7 @@
 | Hạng mục | Phạm vi & Phương pháp | Kết quả chính | Tài liệu chi tiết |
 | :--- | :--- | :--- | :--- |
 | **Task 1 — GUI Checklist** | 1 màn hình chính (`/profile`) + 2 màn hình phụ (`/register`, `/forgot-password`) + Shared Header/`index.html` | **52 mục** (`44` AI + `8` Human); Thực thi **52/52**: **12 Passed**, **40 Failed** (`23.1%` Pass); Tổng hợp thành **31 Bugs** (`#191`–`#221`) | [`task1-gui-checklist.md`](./task1-gui-checklist.md)<br>[`task1-gui-checklist.xlsx`](./task1-gui-checklist.xlsx)<br>[`task1-bug-report.md`](./task1-bug-report.md) |
-| **Task 2 — Usability Evaluation** | Luồng E2E: `Đăng ký → Đăng nhập → Cập nhật hồ sơ → Đăng xuất` (`7` người dùng `P1`–`P7`, thang đo **SUS** + Phỏng vấn mở 4 trụ cột) | **SUS Mean = 85.00 / 100** (`Min = 80.0`, `Max = 92.5`, Grade A); phát hiện **4 vấn đề hệ thống** (`7/7` phản ánh điểm vào Hồ sơ & tốc độ nhập địa chỉ) + log **3 Issues** (`#222`–`#224`) | [`task2-usability-plan.md`](./task2-usability-plan.md)<br>[`task2-participant-form.md`](./task2-participant-form.md)<br>[`task2-participant-results.md`](./task2-participant-results.md)<br>[`task2-usability-report.md`](./task2-usability-report.md) |
+| **Task 2 — Usability Evaluation** | Luồng E2E: `Đăng ký → Đăng nhập → Cập nhật hồ sơ → Đăng xuất` (`7` người dùng `P1`–`P7`, thang đo **SUS** + Phỏng vấn mở 4 trụ cột) | **7/7 phiên Failed** tại đăng ký/đăng nhập; **SUS Mean = 11.43 / 100** (`Median = 10`, `Min = 0`, `Max = 25`, mức Kém); kèm **16 ảnh chụp E2E** (`screenshots/task2/e2e/`) + **3 Issues** (`#222`–`#224`) | [`task2-usability-plan.md`](./task2-usability-plan.md)<br>[`task2-participant-form.md`](./task2-participant-form.md)<br>[`task2-participant-results.md`](./task2-participant-results.md)<br>[`task2-usability-report.md`](./task2-usability-report.md) |
 | **Task 3 — Cross-Platform** | Chạy lại 52 mục trên **3 trình duyệt / 3 engine / 2 OS**: Chrome 136 (Win 11), Firefox 160 & Safari 26 (macOS 26 qua Sauce Labs Live) | Cả 3 nền tảng đồng nhất **12 Pass / 40 Fail**; phát hiện **6 khác biệt kỹ thuật** (loopback proxy, HTTPS-First, URL bar Safari, `Option+Tab`, font rendering, `window.alert()`); cập nhật đủ 31 GitHub Issues | [`task3-cross-platform.md`](./task3-cross-platform.md)<br>[`screenshots/task3/`](./screenshots/task3) |
 | **Agent Skills** | 3 Agent Skills tái sử dụng cho GUI Checklist, Usability Evaluation & AI Audit | Tích hợp quy trình chuẩn hóa + **Anti-Fabrication** & **Blind-Spot Review** | [`../.agents/skills/`](../.agents/skills) |
 
@@ -39,18 +39,20 @@
 
 ### 2.1. Thiết kế Nghiên cứu & Dữ liệu Tham gia (`P1` – `P7`)
 - **Kịch bản hướng mục tiêu (*Goal-Oriented Scenario*):** Đánh giá luồng E2E quản lý tài khoản & thông tin nhận hàng trên máy tính dùng chung (*Đăng ký → Đăng nhập → Cập nhật Họ tên, SĐT Việt Nam, Địa chỉ giao hàng → Kiểm chứng đã lưu → Đăng xuất*), hoàn toàn không gợi ý bước bấm hay tên nút.
-- **Kết quả định lượng SUS (`n = 7`):**
-  - Điểm từng phiên: `P1 = 80.0`, `P2 = 92.5`, `P3 = 82.5`, `P4 = 82.5`, `P5 = 90.0`, `P6 = 80.0`, `P7 = 87.5`.
-  - **Trung bình (Mean): `85.00 / 100`** (`Median = 82.5`, `Min = 80.0`, `Max = 92.5`, `SD = 5.00` — xếp hạng **Excellent / Grade A**).
+- **Kết quả thực thi & định lượng SUS (`n = 7`):**
+  - Cả **7/7 phiên (`100%`) đều Failed** ngay tại bước đăng ký / đăng nhập (với username `khang1234`, `minhhieu123`, `hoangkimphu98`, `vananh2009`, `phunganh2010`, `mylinh123`, `dang123` và mật khẩu chung `@test1234`), không vào được `/profile`.
+  - Điểm từng phiên: `P1 = 0`, `P2 = 5`, `P3 = 7.5`, `P4 = 10`, `P5 = 12.5`, `P6 = 20`, `P7 = 25`.
+  - **Trung bình (Mean): `11.43 / 100`** (`Median = 10`, `Min = 0`, `Max = 25` — xếp hạng **Kém / Poor**).
 
 ### 2.2. Tổng hợp Định tính & Phân tách Root Cause
-Dù điểm SUS tổng thể cao nhờ bố cục ít trường nhập, **100% người tham gia (`7/7`)** phản hồi các điểm vướng lặp lại trên 4 trụ cột (*Clarity, Error recovery, Speed, Trust*), được phân tách rõ trong [`task2-usability-report.md`](./task2-usability-report.md):
-- **4 Vấn đề Thiết kế Hệ thống (*Systemic Design Issues*):**
-  1. `USAB-SYS-01` (*Clarity — 7/7*): Điểm vào Hồ sơ cá nhân ẩn dưới câu chào `Chào, <Tên>`, cộng với trang `/login` hiển thị nhầm tiêu đề `"Đăng Ký"`, nút `"Sign In"` và ô mật khẩu dạng chữ rõ `type="text"`.
-  2. `USAB-SYS-02` (*Speed — 7/7*): Nhập `Địa chỉ giao hàng` vào `<textarea>` thô là bước mất thời gian nhất; tất cả người dùng đề xuất thêm chọn Tỉnh/Huyện/Xã hoặc gợi ý địa chỉ (`autoComplete="street-address"`).
-  3. `USAB-SYS-03` (*Error recovery — 7/7*): Thiếu hướng dẫn định dạng SĐT dưới ô nhập, thiếu đánh dấu lỗi inline tại từng ô sai và lạm dụng `window.alert()`.
-  4. `USAB-SYS-04` (*Trust — 7/7*): Phải tự tải lại/kiểm chứng dữ liệu sau khi lưu; bấm `"Thoát"` từ `/profile` không tự chuyển về `/login` và thiếu xác nhận đã đăng xuất an toàn trên máy dùng chung.
-- **Log GitHub Issues chuyên biệt cho Task 2:** Đã tạo 3 Issues mới kèm ảnh chụp thực tế: [`#222`](https://github.com/Taylor3691/eshop-sut/issues/222), [`#223`](https://github.com/Taylor3691/eshop-sut/issues/223), [`#224`](https://github.com/Taylor3691/eshop-sut/issues/224).
+Chi tiết đầy đủ nằm trong [`task2-usability-report.md`](./task2-usability-report.md) và [`task2-participant-results.md`](./task2-participant-results.md):
+- **Isolated Bugs (`Register.jsx`, `Login.jsx`):**
+  1. `FIND-01` (*Blocker — 7/7*): `flawedStrongPasswordRegex` trong `Register.jsx` kiểm tra `\s` thay cho ký tự đặc biệt và từ chối `@` (đồng thời `@test1234` thiếu chữ hoa), chặn hoàn toàn quá trình đăng ký bằng thông báo `"Mật khẩu quá yếu!..."`.
+  2. `FIND-02` (*Critical — 7/7*): Trang `/login` hiển thị sai tiêu đề `"Đăng Ký"`, nhãn `"Username"`, ô mật khẩu `type="text"` lộ chữ rõ và nút `"Sign In"`.
+- **Systemic Design Issues:**
+  3. `FIND-03` (*Error recovery — 7/7*): Thông báo `"Đăng nhập thất bại. Vui lòng kiểm tra lại."` quá chung chung, không giúp người dùng nhận ra lỗi hoặc tự khắc phục.
+  4. `FIND-04` (*Clarity / Flow Blockage — 7/7*): Bị chặn ở đăng ký/đăng nhập và `/profile` chỉ hiện `"Vui lòng đăng nhập"` khiến phần còn lại của luồng E2E không thể tiếp cận.
+- **Bằng chứng thực tế:** Đã lưu **16 ảnh chụp E2E** tại [`screenshots/task2/e2e/`](./screenshots/task2/e2e) cùng 3 GitHub Issues đã ghi nhận trước đó ([`#222`](https://github.com/Taylor3691/eshop-sut/issues/222), [`#223`](https://github.com/Taylor3691/eshop-sut/issues/223), [`#224`](https://github.com/Taylor3691/eshop-sut/issues/224)).
 
 ---
 
