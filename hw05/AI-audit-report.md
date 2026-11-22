@@ -85,4 +85,15 @@
   > Tôi đã update screenshot / Bạn đăng dùm tôi 3 issue rồi capture về làm file PDF bug issue page đi / Chuyển hết tất cả thành tiếng việt cho tôi
 - **Kết quả AI tạo ra:**
   > Trích xuất thông số CPU/RAM/Disk từ 5 ảnh chụp màn hình, xây dựng Agent Skill `.agents/skills/performance-testing-eshop/` (`SKILL.md` + `scripts/analyze_jtl.py`), đăng trực tiếp 3 GitHub Issues thật (`#244`, `#245`, `#246`) kèm 4 ảnh chụp trang Issues, hoàn thiện toàn bộ báo cáo bằng tiếng Việt (`main-report`, `bug-report`, `AI-audit-report`, `AI-critique`, `README.md`), xuất toàn bộ bản PDF và tạo các Git commit theo từng bước.
-- **Rà soát & chỉnh sửa của sinh viên (Human review):** Kiểm tra chéo toàn bộ bảng số liệu với `statistics.json` và dòng log `.jtl` gốc, xác minh độ dài đoạn AI Critique (200–300 từ), rà soát 3 GitHub Issues thực tế trên repo và bổ sung link video YouTube trước khi nén nộp Moodle.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Kiểm tra chéo toàn bộ bảng số liệu với `statistics.json` và dòng log `.jtl` gốc, xác minh độ dài đoạn AI Critique (261 từ, chuẩn 200–300 từ), rà soát 3 GitHub Issues thực tế (`#244`, `#245`, `#246`) trên repo.
+
+---
+
+### Tương tác #7 — Demo tái sử dụng Agent Skill trên nhóm Endpoint mới & Đóng gói bài nộp
+- **Tên công cụ AI:** Antigravity (Gemini)
+- **Ngày và giờ:** `2026-11-23 04:32 – 04:55`
+- **Prompt của sinh viên:**
+  > bạn sử dụng `@[.agents/skills/performance-testing-eshop/SKILL.md]` làm bước 1, kết quả để ở root project / làm bước thứ 2, kết để trong folder w-step 2 / cập nhật link YouTube demo chính (`https://youtu.be/fZhmx0dh028`) và Agent Skill (`https://youtu.be/pHucbWK0dvs`)
+- **Kết quả AI tạo ra:**
+  > Nạp `SKILL.md` và áp dụng end-to-end trên nhóm endpoint mới (**User Profile & Catalog**: `POST /api/login` → `GET /api/products` → `GET/PUT /api/users/me`), sinh đầy đủ tài liệu ánh xạ, 3 tệp CSV (`w-step1/`) và 4 kịch bản JMeter `5.6.3` (`w-step 2/`). Cập nhật 2 link YouTube vào báo cáo, xuất lại 4 bản PDF, refresh `git-log.txt` và đóng gói file `.zip` nộp Moodle.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Tự quay và lồng tiếng Việt video demo chính (`https://youtu.be/fZhmx0dh028`), quay video demo Agent Skill (`https://youtu.be/pHucbWK0dvs`), kiểm tra danh sách tệp trong gói `.zip` trước khi nộp.

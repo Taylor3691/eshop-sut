@@ -3,8 +3,8 @@
 - **MSSV:** `23120146`
 - **Bài tập:** `HW05-AI` — Performance Testing (EShop Backend API)
 - **Kho lưu trữ GitHub công khai:** `https://github.com/Taylor3691/eshop-sut/tree/hw05/ngoc/hw05`
-- **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** `[INSERT_YOUTUBE_DEMO_LINK_HERE]`
-- **Video Demo Agent Skill (YouTube):** `[INSERT_AGENT_SKILL_YOUTUBE_LINK_HERE]`
+- **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** https://youtu.be/fZhmx0dh028
+- **Video Demo Agent Skill (YouTube):** https://youtu.be/pHucbWK0dvs
 
 ---
 

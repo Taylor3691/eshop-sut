@@ -6,8 +6,8 @@
 - **Hệ thống kiểm thử (SUT):** EShop Backend REST API (`http://localhost:3000` — Node.js `v24.11.1`, Express, SQLite3)
 - **Công cụ kiểm thử:** Apache JMeter `5.6.3` (OpenJDK `21.0.11`)
 - **Kho lưu trữ GitHub công khai:** `https://github.com/Taylor3691/eshop-sut` (nhánh `hw05/ngoc`)
-- **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** `[INSERT_YOUTUBE_DEMO_LINK_HERE]`
-- **Video Demo Agent Skill (YouTube):** `[INSERT_AGENT_SKILL_YOUTUBE_LINK_HERE]`
+- **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** https://youtu.be/fZhmx0dh028
+- **Video Demo Agent Skill (YouTube):** https://youtu.be/pHucbWK0dvs
 
 ---
 
