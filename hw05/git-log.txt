@@ -1,4 +1,30 @@
-﻿commit 1e0a40f643e60521d0558a004f0ad411174e29f3
+﻿commit ebfc6c06a7581aba158de1b60f8a431f20c6b81e
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-23 05:07:48 +0700
+
+    docs(hw05): add student full name (Hoang Ngoc) across all reports and regenerate PDFs
+
+ hw05/AI-audit-report.md  |   3 +++
+ hw05/AI-audit-report.pdf | Bin 304405 -> 305571 bytes
+ hw05/AI-critique.md      |   2 +-
+ hw05/AI-critique.pdf     | Bin 72440 -> 74327 bytes
+ hw05/README.md           |   1 +
+ hw05/bug-report.md       |   1 +
+ hw05/bug-report.pdf      | Bin 822105 -> 822916 bytes
+ hw05/main-report.md      |   1 +
+ hw05/main-report.pdf     | Bin 4232387 -> 4233467 bytes
+ 9 files changed, 7 insertions(+), 1 deletion(-)
+
+commit cad4cf3f1fdd1ae7cd67c82fea6410d9238ef3a0
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-23 05:04:29 +0700
+
+    docs(hw05): refresh git-log.txt after cleanup
+
+ hw05/git-log.txt | 45 ++++++++++++++++++++++-----------------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
+
+commit 1e0a40f643e60521d0558a004f0ad411174e29f3
 Author: Hoang Ngoc <hoangngoc3691@gmail.com>
 Date:   2026-11-23 05:04:27 +0700
 
@@ -720,25 +746,3 @@ Date:   2026-11-22 21:16:42 +0700
  hw05/jtl-to-html.ps1       | 39 ++++++++++++++++++++++++++++++++
  hw05/run-scenario.ps1      | 56 ++++++++++++++++++++++++++++++++++++++++++++++
  5 files changed, 134 insertions(+)
-
-commit 9eff03246b340c2f9e04f5baa0816867a306940f
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:59:35 +0700
-
-    docs(23120146): refresh git-log.txt
-
- 23120146/git-log.txt | Bin 44510 -> 46216 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
-
-commit fe04a746b4921a4b8d6f2f6a174640c547ae6a5b
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:58:58 +0700
-
-    docs(23120146): update AI-critique, task2-usability-report, and regenerated PDFs
-
- 23120146/AI-critique.md             |   2 +-
- 23120146/AI-critique.pdf            | Bin 57798 -> 54195 bytes
- 23120146/main-report.pdf            | Bin 313225 -> 313225 bytes
- 23120146/task2-usability-report.md  |   2 +-
- 23120146/task2-usability-report.pdf | Bin 334183 -> 334205 bytes
- 5 files changed, 2 insertions(+), 2 deletions(-)
