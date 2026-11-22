@@ -21,66 +21,66 @@ CPT_SVG = """
     </marker>
   </defs>
   <!-- Nodes -->
-  <rect x="280" y="10" width="300" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="430" y="35" text-anchor="middle" font-weight="600" fill="#1e3a8a">1. Developer Pushes Commit / Opens PR</text>
+  <rect x="270" y="10" width="320" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="430" y="35" text-anchor="middle" font-weight="600" fill="#1e3a8a">1. Lập trình viên đẩy Commit / Mở PR</text>
 
-  <polygon points="430,75 595,115 430,155 265,115" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="430" y="111" text-anchor="middle" font-weight="600" fill="#92400e">Change-Impact Classifier</text>
+  <polygon points="430,75 605,115 430,155 255,115" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="111" text-anchor="middle" font-weight="600" fill="#92400e">Phân loại tác động thay đổi</text>
   <text x="430" y="128" text-anchor="middle" font-size="11" fill="#92400e">(backend/, SQL, package.json?)</text>
 
-  <rect x="20" y="95" width="185" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-  <text x="112" y="114" text-anchor="middle" font-weight="600" fill="#334155">Skip Perf Gate</text>
-  <text x="112" y="130" text-anchor="middle" font-size="11" fill="#475569">(Unit &amp; Lint Only)</text>
+  <rect x="15" y="95" width="190" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="110" y="114" text-anchor="middle" font-weight="600" fill="#334155">Bỏ qua cổng hiệu năng</text>
+  <text x="110" y="130" text-anchor="middle" font-size="11" fill="#475569">(Chỉ chạy Unit Test &amp; Lint)</text>
 
-  <rect x="260" y="185" width="340" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="430" y="204" text-anchor="middle" font-weight="600" fill="#0c4a6e">2. Isolated Fixed-Spec Runner + Fresh SQLite Seed</text>
-  <text x="430" y="220" text-anchor="middle" font-size="11" fill="#0369a1">JMeter Smoke-Load (40 VUs, 3m; 30s warm-up discarded)</text>
+  <rect x="245" y="185" width="370" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="430" y="204" text-anchor="middle" font-weight="600" fill="#0c4a6e">2. Cấp phát Runner cấu hình cố định + SQLite Seed sạch</text>
+  <text x="430" y="220" text-anchor="middle" font-size="11" fill="#0369a1">Chạy JMeter Smoke-Load (40 VUs, 3 phút; bỏ 30s warm-up)</text>
 
-  <rect x="280" y="255" width="300" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="430" y="279" text-anchor="middle" font-weight="600" fill="#0c4a6e">3. Parse Raw .jtl (analyze_jtl.py) -&gt; p95 &amp; Err%</text>
+  <rect x="260" y="255" width="340" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="430" y="279" text-anchor="middle" font-weight="600" fill="#0c4a6e">3. Phân tích .jtl gốc (analyze_jtl.py) -&gt; p95 &amp; Error%</text>
 
-  <polygon points="430,315 615,355 430,395 245,355" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="430" y="351" text-anchor="middle" font-weight="600" fill="#92400e">p95 &lt;= Baseline * 1.15 (+10ms)</text>
-  <text x="430" y="368" text-anchor="middle" font-size="11" fill="#92400e">AND Error% &lt;= 0.1%?</text>
+  <polygon points="430,315 620,355 430,395 240,355" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="351" text-anchor="middle" font-weight="600" fill="#92400e">p95 &lt;= Chuẩn nền * 1.15 (+10ms)</text>
+  <text x="430" y="368" text-anchor="middle" font-size="11" fill="#92400e">VÀ Error% &lt;= 0.1%?</text>
 
-  <rect x="20" y="333" width="175" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="107" y="353" text-anchor="middle" font-weight="700" fill="#166534">PASS: Approve PR</text>
-  <text x="107" y="369" text-anchor="middle" font-size="11" fill="#15803d">Update 5-Run Baseline</text>
+  <rect x="15" y="333" width="180" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="105" y="353" text-anchor="middle" font-weight="700" fill="#166534">ĐẠT: Duyệt Merge PR</text>
+  <text x="105" y="369" text-anchor="middle" font-size="11" fill="#15803d">Cập nhật chuẩn nền 5 lần</text>
 
-  <polygon points="430,420 590,455 430,490 270,455" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="430" y="451" text-anchor="middle" font-weight="600" fill="#9a3412">Anti-Flake Retry (1x)</text>
-  <text x="430" y="468" text-anchor="middle" font-size="11" fill="#9a3412">Still &gt; +15% p95?</text>
+  <polygon points="430,420 595,455 430,490 265,455" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="430" y="451" text-anchor="middle" font-weight="600" fill="#9a3412">Chạy lại xác nhận (1 lần)</text>
+  <text x="430" y="468" text-anchor="middle" font-size="11" fill="#9a3412">Vẫn vượt +15% p95?</text>
 
-  <rect x="645" y="432" width="195" height="46" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
-  <text x="742" y="452" text-anchor="middle" font-weight="700" fill="#854d0e">WARN: Transient Noise</text>
-  <text x="742" y="468" text-anchor="middle" font-size="11" fill="#a16207">Allow Merge + Log Jitter</text>
+  <rect x="645" y="432" width="200" height="46" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="745" y="452" text-anchor="middle" font-weight="700" fill="#854d0e">CẢNH BÁO: Nhiễu tạm thời</text>
+  <text x="745" y="468" text-anchor="middle" font-size="11" fill="#a16207">Cho Merge + Ghi log nhiễu</text>
 
-  <rect x="255" y="512" width="350" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="430" y="530" text-anchor="middle" font-weight="700" fill="#991b1b">FAIL PR Gate + Post p95 Regression Diff</text>
-  <text x="430" y="545" text-anchor="middle" font-size="11" fill="#b91c1c">(Nightly Schedule: Full Stress + 15-min Soak on main)</text>
+  <rect x="240" y="512" width="380" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="430" y="530" text-anchor="middle" font-weight="700" fill="#991b1b">CHẶN PR &amp; Bình luận chênh lệch p95 Regression</text>
+  <text x="430" y="545" text-anchor="middle" font-size="11" fill="#b91c1c">(Lịch hằng đêm: Chạy Full Stress + Endurance 15 phút trên main)</text>
 
   <!-- Arrows -->
   <line x1="430" y1="50" x2="430" y2="73" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="265" y1="115" x2="207" y2="115" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="235" y="108" text-anchor="middle" font-size="10" fill="#475569">Docs/CSS</text>
+  <line x1="255" y1="115" x2="207" y2="115" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="232" y="108" text-anchor="middle" font-size="10" fill="#475569">Docs/CSS</text>
 
   <line x1="430" y1="155" x2="430" y2="183" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="488" y="173" text-anchor="middle" font-size="10" fill="#0369a1">Backend / SQL</text>
+  <text x="490" y="173" text-anchor="middle" font-size="10" fill="#0369a1">Backend / SQL</text>
 
   <line x1="430" y1="229" x2="430" y2="253" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="430" y1="293" x2="430" y2="313" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-  <line x1="245" y1="355" x2="197" y2="355" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="222" y="347" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">YES</text>
+  <line x1="240" y1="355" x2="197" y2="355" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="220" y="347" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">ĐÚNG</text>
 
   <line x1="430" y1="395" x2="430" y2="418" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="448" y="410" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">NO</text>
+  <text x="450" y="410" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">KHÔNG</text>
 
-  <line x1="590" y1="455" x2="643" y2="455" stroke="#ca8a04" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="617" y="447" text-anchor="middle" font-size="10" font-weight="600" fill="#854d0e">NO</text>
+  <line x1="595" y1="455" x2="643" y2="455" stroke="#ca8a04" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="619" y="447" text-anchor="middle" font-size="10" font-weight="600" fill="#854d0e">KHÔNG</text>
 
   <line x1="430" y1="490" x2="430" y2="510" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="450" y="503" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">YES</text>
+  <text x="450" y="503" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">CÓ</text>
 </svg>
 </div>
 """

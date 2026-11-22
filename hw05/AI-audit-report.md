@@ -1,88 +1,88 @@
-# AI Audit Report (Mandatory Appendix — HW05)
+# Báo Cáo Kiểm Toán Sử Dụng AI — AI Audit Report (Phụ Lục Bắt Buộc — HW05)
 
-**Declaration:** I use AI tools for the following tasks: understanding HW05 requirements, selecting a non-duplicated end-to-end backend workflow, generating data-driven CSV files and Apache JMeter `.jmx` test plans (Load, Stress, Spike, Endurance), troubleshooting JMeter GUI/CLI execution and HTML report generation, performing initial AI log analysis on raw `.jtl` files (followed by human misinterpretation hunting and feasibility verification), drafting the Continuous Performance Testing proposal, and building a reusable Agent Skill.
-
----
-
-## Summary of Tools Used
-
-- **Primary AI Assistant:** Antigravity (Gemini) — interactive workspace assistant for requirement analysis, JMX/CSV generation, scripting, ground-truth verification, and report structuring.
-- **Secondary AI Analyst (Task 2 Misinterpretation Hunt):** Gemini Flash-Lite subagent (`Initial AI Log Analyst`) — prompted on truncated raw `.jtl` excerpts without access to `statistics.json`, `backend/server.js`, or Task Manager screenshots to produce an unedited AI analysis for human review.
-- **Performance Testing Tool:** Apache JMeter `5.6.3` (OpenJDK `21.0.11`).
-- **Resource Monitor & Hardware Tool:** Windows 11 Task Manager (`Processes` view filtered on `node.js`), `dxdiag`, OBS Studio.
-- **Bloom-AI Levels Demonstrated:** `G9.2 (Apply)`, `G9.3 (Analyse)`, `G9.4 (Collaborate)`, `G9.6 (Disrupt)`.
+**Khai báo bắt buộc (Declaration):** I use AI tools for the following tasks: phân tích yêu cầu đề bài HW05, lựa chọn luồng nghiệp vụ backend không trùng lặp với thành viên nhóm, sinh dữ liệu CSV và các kịch bản Apache JMeter `.jmx` (Load, Stress, Spike, Endurance), hỗ trợ xử lý sự cố chạy GUI/CLI và xuất báo cáo HTML, thực hiện phân tích thô ban đầu trên log `.jtl` (để sinh viên tự rà soát lỗi AI hiểu sai và thẩm định tính khả thi tối ưu), đề xuất kiến trúc Kiểm thử Hiệu năng Liên tục (Continuous Performance Testing), và xây dựng Agent Skill tái sử dụng.
 
 ---
 
-## Interaction Log
+## Tổng Hợp Công Cụ Sử Dụng
 
-### Interaction #1 — HW05 Requirements Breakdown
-- **Name of the AI tool:** Antigravity (Gemini)
-- **Date and time:** `2026-11-22 01:55`
-- **Your prompt:**
+- **Trợ lý AI chính:** Antigravity (Gemini) — trợ lý tương tác trực tiếp trên workspace cho việc phân tích yêu cầu, sinh tệp JMX/CSV, viết script hỗ trợ, đối chiếu số liệu gốc và hoàn thiện tài liệu.
+- **Tác nhân AI phụ cho Task 2 (Săn lỗi AI hiểu sai):** Gemini Flash-Lite subagent (`Initial AI Log Analyst`) — được yêu cầu phân tích các lát cắt thô từ file `.jtl` mà không được xem `statistics.json`, `backend/server.js` hay ảnh Task Manager nhằm tạo ra kết quả phân tích AI nguyên bản để sinh viên tự kiểm chứng.
+- **Công cụ kiểm thử hiệu năng:** Apache JMeter `5.6.3` (OpenJDK `21.0.11`).
+- **Công cụ giám sát tài nguyên & quay demo:** Windows 11 Task Manager (lọc `node.js`), `dxdiag`, OBS Studio.
+- **Mức Bloom-AI thể hiện:** `G9.2 (Apply)`, `G9.3 (Analyse)`, `G9.4 (Collaborate)`, `G9.6 (Disrupt)`.
+
+---
+
+## Nhật Ký Tương Tác AI (Interaction Log)
+
+### Tương tác #1 — Phân tích tổng thể yêu cầu bài tập HW05
+- **Tên công cụ AI:** Antigravity (Gemini)
+- **Ngày và giờ:** `2026-11-22 01:55`
+- **Prompt của sinh viên:**
   > Bạn giải thích HW05 tôi cần phải làm những gì
-- **The AI output:**
-  > Read `2026.HW05.Performance Testing_En.pdf`, `README.md`, and `api_specification.md`. Produced a structured Vietnamese summary covering scope selection (3 endpoint groups), Task 1 (Load/Stress/Spike/Endurance, CSV data-driven, 3 distinct listeners, resource monitoring, dxdiag, ≥6-min video), Task 2 (AI analysis + misinterpretation hunt + optimization feasibility), Task 3 (Continuous Performance Testing + flowchart + trade-offs), Agent Skill (10 points), Anti-AI-Cheat constraints, and Moodle `.zip` checklist.
-- **Human review & refinements:** Verified all deadlines, scoring weights (30/20/20/10/10/10), and teammate workflow conflicts before choosing scope.
+- **Kết quả AI tạo ra:**
+  > Đọc toàn bộ `2026.HW05.Performance Testing_En.pdf`, `README.md` và `api_specification.md`; tổng hợp bảng yêu cầu tiếng Việt gồm chọn phạm vi 3 nhóm endpoint, Task 1 (Load/Stress/Spike/Endurance, CSV data-driven, 3 kiểu Listener không trùng, giám sát tài nguyên, `dxdiag`, video ≥ 6 phút), Task 2 (phân tích AI + săn lỗi hiểu sai + đánh giá tối ưu), Task 3 (Continuous Performance Testing + Flowchart + Trade-offs), Agent Skill (10 điểm), ràng buộc Anti-AI-Cheat và checklist đóng gói `.zip`.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Đối chiếu thang điểm chi tiết (30/20/20/10/10/10) và tổng hợp danh sách luồng của các bạn cùng nhóm để tránh trùng lặp.
 
 ---
 
-### Interaction #2 — Non-Duplicated End-to-End Workflow Selection
-- **Name of the AI tool:** Antigravity (Gemini)
-- **Date and time:** `2026-11-22 04:11`
-- **Your prompt:**
+### Tương tác #2 — Lựa chọn luồng End-to-End không trùng lặp nhóm
+- **Tên công cụ AI:** Antigravity (Gemini)
+- **Ngày và giờ:** `2026-11-22 04:11`
+- **Prompt của sinh viên:**
   > Đăng nhập → Tìm kiếm sản phẩm → Xem chi tiết sản phẩm → Thêm vào giỏ hàng → Thanh toán
   > Đăng nhập → Lịch sử đơn hàng → Chọn đơn hàng → Hủy đơn hàng → Kiểm tra status → Đăng xuất
   > Đăng nhập → Lấy danh sách sản phẩm → Thêm sản phẩm vào giỏ → Thanh toán → Kiểm tra đơn hàng
   > Đăng nhập → Xem chi tiết sản phẩm → Thêm vào giỏ → Áp mã giảm giá → Thanh toán
   > Đây là các luồng bạn tôi, bạn thiết kế cho tôi luồng nào mà đáp ứng yêu cầu nhưng dễ thực hiện, dễ làm không tốn nhiều thời gian
-- **The AI output:**
-  > Audited `backend/server.js` and `backend/database.js` and proposed 2 non-overlapping workflows: Option 1 (Admin Category CRUD: `POST /api/login` → `GET /api/categories` + `GET /api/products` → `POST/PUT/DELETE /api/categories`) and Option 2 (User Profile Update). Highlighted Option 1's self-cleaning CRUD design, absence of `UNIQUE` collisions on `categories.name`, JWT enforcement on writes, and observable backend defects (`FR-02`, `FR-12`).
-- **Human review & refinements:** Selected Option 1 with Apache JMeter (`23120146`, date `20261122`, local JMeter at `D:\Tools\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat`).
+- **Kết quả AI tạo ra:**
+  > Đọc `backend/server.js` và `backend/database.js`, đề xuất 2 phương án không trùng lặp: Phương án 1 (Admin Category CRUD: `POST /api/login` → `GET /api/categories` + `GET /api/products` → `POST/PUT/DELETE /api/categories`) và Phương án 2 (Quản lý hồ sơ cá nhân). Phân tích ưu điểm tự dọn dữ liệu, không trùng khóa `UNIQUE` và khả năng bộc lộ các lỗi thực tế (`FR-02`, `FR-12`) của Phương án 1.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Chốt chọn Phương án 1 với Apache JMeter (`23120146`, ngày `20261122`, đường dẫn cục bộ `D:\Tools\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\jmeter.bat`).
 
 ---
 
-### Interaction #3 — Step-by-Step Generation of CSV Data & 4 JMeter Test Plans
-- **Name of the AI tool:** Antigravity (Gemini)
-- **Date and time:** `2026-11-22 04:17`
-- **Your prompt:**
+### Tương tác #3 — Sinh dữ liệu CSV và 4 Test Plan JMeter theo từng bước
+- **Tên công cụ AI:** Antigravity (Gemini)
+- **Ngày và giờ:** `2026-11-22 04:17`
+- **Prompt của sinh viên:**
   > tôi chọn phương án 1, sử dụng jmeter
   > 1. mssv 23120146 và chọn ngày thật
   > 2. tui đã tải jmeter và để trong D/tools/apache-mêtr
   > 3. ổn
-- **The AI output:**
-  > Generated `hw05/data/users_load.csv`, `hw05/data/users_stress.csv` (90% valid admin + 10% invalid `test@eshop.com` lockout probe), `hw05/data/categories.csv` (25 Vietnamese entries), 4 JMeter 5.6.3 plans (`23120146_Load_20261122.jmx`, `23120146_Stress_20261122.jmx`, `23120146_Spike_20261122.jmx`, `23120146_Endurance_20261122.jmx`) with distinct Listeners (`Summary Report`, `Aggregate Report`, `View Results Tree`, `Response Time Graph`), and `hw05/run-scenario.ps1`. Verified via 8-second JMeter CLI smoke test (`16/16 passed`, `0% error`).
-- **Human review & refinements:** Discovered during GUI execution (`12:04–12:14`) that the AI had disabled Endurance's `Response Time Graph` listener (`enabled="false"`) and left Listener `Filename` empty, causing the first 10-minute GUI run to discard output. Corrected `enabled="true"`, supplied explicit `.jtl` output paths before GUI runs, fixed minor XML spacing (`<code >`), and verified all 4 scenarios on real local hardware (`MSI`).
+- **Kết quả AI tạo ra:**
+  > Tạo `hw05/data/users_load.csv`, `hw05/data/users_stress.csv` (90% admin hợp lệ + 10% `test@eshop.com` sai mật khẩu để kiểm thử lockout), `hw05/data/categories.csv` (25 dòng tiếng Việt), 4 test plan JMeter `5.6.3` (`23120146_Load_20261122.jmx`, `23120146_Stress_20261122.jmx`, `23120146_Spike_20261122.jmx`, `23120146_Endurance_20261122.jmx`) với 4 Listener riêng biệt và script `hw05/run-scenario.ps1`. Kiểm tra chạy thử 8 giây đạt `16/16` request thành công (`0%` lỗi).
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Khi chạy thử trên JMeter GUI (`12:04–12:14`), sinh viên phát hiện AI tắt nhầm Listener `Response Time Graph` (`enabled="false"`) và bỏ trống `Filename` khiến lần chạy 10 phút đầu không lưu kết quả. Sinh viên yêu cầu bật lại `enabled="true"`, cấu hình đường dẫn lưu `.jtl`, sửa lỗi khoảng trắng thẻ XML `<code >`, và tự chạy lại đủ 4 kịch bản trên máy thật `MSI`.
 
 ---
 
-### Interaction #4 — JMeter GUI Execution, HTML Report Troubleshooting & Verification
-- **Name of the AI tool:** Antigravity (Gemini)
-- **Date and time:** `2026-11-22 12:02 – 20:49`
-- **Your prompt:**
-  > [Multiple iterative troubleshooting prompts covering JMeter GUI log review, enabling live GUI results, `Tools → Generate HTML report` dialog error on Windows, Task Manager + JMeter side-by-side recording layout, screenshot timing per scenario, and validating each generated `.jtl` file for Load, Stress, Spike, and Endurance.]
-- **The AI output:**
-  > Diagnosed why GUI runs lacked saved output, created `hw05/jtl-to-html.ps1` to bypass JMeter 5.6.3 GUI's HTML-generator hang on Windows, verified exact raw `.jtl` metrics after each run (`Load`: 2,062 req / 0% err; `Stress`: 16,389 req / 1.78% lockout err; `Spike`: 11,432 req / 1.80% lockout err; `Endurance`: 30,197 req / 0% err / 50.43 RPS), normalized filenames (`23120146_Stress_20261122.jtl`, `dxdiag.png`, `spike.png`), and generated all 4 HTML report folders.
-- **Human review & refinements:** Executed all 4 scenarios live on `MSI`, restarted `node server.js` between runs to reset account lockout, captured side-by-side Task Manager + JMeter screenshots and `dxdiag`, and recorded OBS screen footage for the Vietnamese-narrated demo video.
+### Tương tác #4 — Hỗ trợ chạy JMeter GUI/CLI, xuất HTML Report và xác minh 4 file `.jtl`
+- **Tên công cụ AI:** Antigravity (Gemini)
+- **Ngày và giờ:** `2026-11-22 12:02 – 20:49`
+- **Prompt của sinh viên:**
+  > [Chuỗi prompt xử lý sự cố chạy JMeter GUI, xuất HTML khi hộp thoại `Tools → Generate HTML report` báo lỗi trên Windows, căn chỉnh khung hình quay OBS gồm Task Manager + JMeter, xác định thời điểm chụp screenshot từng kịch bản và kiểm tra số liệu từng file `.jtl` sau khi chạy xong.]
+- **Kết quả AI tạo ra:**
+  > Giải thích nguyên nhân GUI không lưu file, viết script `hw05/jtl-to-html.ps1` thay thế hộp thoại GUI lỗi, kiểm tra số liệu thật cho từng file `.jtl` (`Load`: 2,062 mẫu / 0% lỗi; `Stress`: 16,389 mẫu / 1.78% lỗi lockout; `Spike`: 11,432 mẫu / 1.80% lỗi lockout; `Endurance`: 30,197 mẫu / 0% lỗi / 50.43 RPS), chuẩn hóa tên file (`23120146_Stress_20261122.jtl`, `dxdiag.png`, `spike.png`) và xuất đủ 4 thư mục HTML Dashboard.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Trực tiếp vận hành backend EShop, restart `node server.js` reset lockout giữa Stress và Spike, chụp đủ 5 ảnh màn hình (`dxdiag`, `load`, `stress`, `spike`, `endurance`) và quay đủ tư liệu OBS.
 
 ---
 
-### Interaction #5 — Task 2 Raw AI Log Analysis (Unedited Baseline for Misinterpretation Hunt)
-- **Name of the AI tool:** Gemini Flash-Lite (`Initial AI Log Analyst` subagent)
-- **Date and time:** `2026-11-22 21:05`
-- **Your prompt:**
-  > You are acting as an AI performance-testing assistant helping a student analyze JMeter .jtl log files for an e-commerce REST API backend. Read ONLY the first 100 lines and last 50 lines of each of these three raw .jtl files (Load, Stress, Spike) and provide: (1) sample counts, throughput, error rate and root cause, mean and p95 latency, bottleneck diagnosis; (2) suggested SLA thresholds; (3) top 6 backend optimization recommendations.
-- **The AI output:**
-  > Estimated Stress at `~18,141` requests (`120.9 RPS`, `~0.5%` errors) and Spike at `~12,668` requests (`211.1 RPS`, `~0.3%` errors, `p95 ~620–650 ms`). Attributed `401/403` errors to *"database lock contention, token race conditions, and SQLite connection pool exhaustion"*. Proposed 6 optimizations: SQLite WAL + connection pooling, Redis/LRU caching, DB indexes (`email`, `category_id`), async JWT signing, batched transactions, and Node.js clustering / PM2.
-- **Human review & refinements:** Audited every claim against `analyze_jtl.py`, `statistics.json`, `backend/server.js`, `backend/database.js`, and `screenshots/stress.png`. Exposed **5 major metric/root-cause misinterpretations** (overcounting samples by ~10.8%, underestimating error rates by 3.5×–6×, missing `465–495 ms` of Spike `p95`, misdiagnosing intentional `401/403` lockout probes as concurrency crashes, and inventing a non-existent SQLite connection pool) and classified each of the 6 optimization proposals into **Feasible** vs. **Hallucinated**.
+### Tương tác #5 — Phân tích log `.jtl` thô bằng AI (Dữ liệu đầu vào cho Task 2 Misinterpretation Hunt)
+- **Tên công cụ AI:** Gemini Flash-Lite (`Initial AI Log Analyst` subagent)
+- **Ngày và giờ:** `2026-11-22 21:05`
+- **Prompt của sinh viên:**
+  > Đọc 100 dòng đầu và 50 dòng cuối của 3 file `.jtl` gốc (`Load`, `Stress`, `Spike`) để phân tích số mẫu, RPS, tỷ lệ lỗi và nguyên nhân gốc, độ trễ trung bình & `p95`, đề xuất ngưỡng SLA và 6 giải pháp tối ưu backend cụ thể.
+- **Kết quả AI tạo ra:**
+  > Ước lượng Stress đạt `~18,141` mẫu (`120.9 RPS`, `~0.5%` lỗi) và Spike đạt `~12,668` mẫu (`211.1 RPS`, `~0.3%` lỗi, `p95 ~620–650 ms`). Quy lỗi `401/403` cho *"tranh chấp khóa DB, race condition tạo token và cạn kiệt SQLite connection pool"*. Đề xuất 6 hướng tối ưu gồm SQLite WAL + connection pooling, cache Redis/LRU, DB index (`email`, `category_id`), async JWT, gom nhóm transaction và Node.js Clustering / PM2.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Dùng `analyze_jtl.py`, `statistics.json`, mã nguồn `backend/server.js`/`database.js` và ảnh `stress.png` để đối chiếu từng nhận định; phát hiện **5 lỗi hiểu sai/đọc nhầm lớn** (đếm dư >10% mẫu, đánh giá thấp tỷ lệ lỗi 3.5×–6×, hụt `465–495 ms` ở `p95` Spike, đoán sai nguyên nhân lỗi lockout `401/403`, bịa đặt SQLite connection pool) và phân loại rạch ròi 6 đề xuất thành **Khả thi** hay **Ảo giác**.
 
 ---
 
-### Interaction #6 — Agent Skill, Bug Reports, Continuous Performance Testing Proposal & Report Assembly
-- **Name of the AI tool:** Antigravity (Gemini)
-- **Date and time:** `2026-11-22 21:05 – 21:15`
-- **Your prompt:**
-  > Tôi đã update screenshot [proceeding with Task 2 audit, Task 3 proposal, Agent Skill creation, bug reports, and full HW05 documentation package].
-- **The AI output:**
-  > Extracted exact CPU/RAM/Disk readings from all 5 screenshots (`dxdiag.png`, `load.png`, `stress.png`, `spike.png`, `endurance.png`), created the reusable Agent Skill (`.agents/skills/performance-testing-eshop/SKILL.md` + `scripts/analyze_jtl.py`), drafted `hw05/bug-report.md` (3 verified bugs), `hw05/main-report.md` (including Mermaid flowchart and trade-offs for Task 3), `hw05/AI-audit-report.md`, `hw05/AI-critique.md`, and `hw05/README.md`.
-- **Human review & refinements:** Reviewed all tables against JMeter HTML `statistics.json` and raw `.jtl` line numbers, verified AI Critique word count (`200–300` words), created GitHub Issues with screenshots, linked YouTube demo videos, and verified final Moodle `.zip` completeness.
+### Tương tác #6 — Xây dựng Agent Skill, đăng GitHub Issues và tổng hợp báo cáo tiếng Việt
+- **Tên công cụ AI:** Antigravity (Gemini)
+- **Ngày và giờ:** `2026-11-22 21:05 – 21:40`
+- **Prompt của sinh viên:**
+  > Tôi đã update screenshot / Bạn đăng dùm tôi 3 issue rồi capture về làm file PDF bug issue page đi / Chuyển hết tất cả thành tiếng việt cho tôi
+- **Kết quả AI tạo ra:**
+  > Trích xuất thông số CPU/RAM/Disk từ 5 ảnh chụp màn hình, xây dựng Agent Skill `.agents/skills/performance-testing-eshop/` (`SKILL.md` + `scripts/analyze_jtl.py`), đăng trực tiếp 3 GitHub Issues thật (`#244`, `#245`, `#246`) kèm 4 ảnh chụp trang Issues, hoàn thiện toàn bộ báo cáo bằng tiếng Việt (`main-report`, `bug-report`, `AI-audit-report`, `AI-critique`, `README.md`), xuất toàn bộ bản PDF và tạo các Git commit theo từng bước.
+- **Rà soát & chỉnh sửa của sinh viên (Human review):** Kiểm tra chéo toàn bộ bảng số liệu với `statistics.json` và dòng log `.jtl` gốc, xác minh độ dài đoạn AI Critique (200–300 từ), rà soát 3 GitHub Issues thực tế trên repo và bổ sung link video YouTube trước khi nén nộp Moodle.
