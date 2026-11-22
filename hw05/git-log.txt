@@ -1,4 +1,29 @@
-﻿commit db9b0cecd4361167c7fbfa238594102be046dc47
+﻿commit a69b56db954f248b5e4d355d9f9f8044a189b46b
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-23 05:00:13 +0700
+
+    docs(hw05): add YouTube demo links (main + Agent Skill) and refresh final PDFs
+
+ hw05/AI-audit-report.md     |  13 ++++++++++++-
+ hw05/AI-audit-report.pdf    | Bin 224482 -> 243255 bytes
+ hw05/AI-critique.pdf        | Bin 73267 -> 72440 bytes
+ hw05/README.md              |   4 ++--
+ hw05/bug-report.pdf         | Bin 823291 -> 822105 bytes
+ hw05/main-report.md         |   4 ++--
+ hw05/main-report.pdf        | Bin 4234146 -> 4232387 bytes
+ hw05/package-submission.ps1 |  29 ++++++++++++++++++++++++-----
+ 8 files changed, 40 insertions(+), 10 deletions(-)
+
+commit 7cd1e3a3fb9ff09ec5c0ecab7b6f8b7318a68dbf
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-23 04:59:02 +0700
+
+    docs(hw05): final git-log.txt refresh before submission packaging
+
+ hw05/git-log.txt | 69 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
+
+commit db9b0cecd4361167c7fbfa238594102be046dc47
 Author: Hoang Ngoc <hoangngoc3691@gmail.com>
 Date:   2026-11-22 21:43:50 +0700
 
@@ -737,23 +762,4 @@ Date:   2026-11-16 09:13:21 +0700
     docs(23120146): refresh git-log.txt
 
  23120146/git-log.txt | Bin 37478 -> 38954 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
-
-commit e9ae99953087dce7ea45eb8a82a95c22f47ec935
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:13:20 +0700
-
-    docs(23120146): replace mermaid diagram with Markdown table in task2-usability-report for clean PDF export
-
- 23120146/task2-usability-report.md  |  40 +++++++++++++++++-------------------
- 23120146/task2-usability-report.pdf | Bin 1286365 -> 1327436 bytes
- 2 files changed, 19 insertions(+), 21 deletions(-)
-
-commit a98aca27be16510e5f81eb57eca8028564a3246f
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:02:20 +0700
-
-    docs(23120146): refresh git-log.txt
-
- 23120146/git-log.txt | Bin 36166 -> 37478 bytes
  1 file changed, 0 insertions(+), 0 deletions(-)
