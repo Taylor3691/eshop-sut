@@ -1,11 +1,26 @@
-﻿commit 1db97b2d6f161f51509418fcc1fcac91aa99d88d
+﻿commit 52f2625bf38f75eb7724ae71affda7282e745a9b
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-22 21:37:48 +0700
+
+    docs(hw05): add live GitHub Issues #244-#246 with screenshots and updated bug-report.pdf
+
+ hw05/README.md                                 |   2 +-
+ hw05/bug-report.md                             |  36 +++++++++++++++++--------
+ hw05/bug-report.pdf                            | Bin 258225 -> 805409 bytes
+ hw05/screenshots/github-issues/issue-244.png   | Bin 0 -> 252778 bytes
+ hw05/screenshots/github-issues/issue-245.png   | Bin 0 -> 217324 bytes
+ hw05/screenshots/github-issues/issue-246.png   | Bin 0 -> 266944 bytes
+ hw05/screenshots/github-issues/issues-list.png | Bin 0 -> 198703 bytes
+ 7 files changed, 26 insertions(+), 12 deletions(-)
+
+commit f77c9d695895fd9e1b66ea56b4d4274da3d41926
 Author: Hoang Ngoc <hoangngoc3691@gmail.com>
 Date:   2026-11-22 21:16:52 +0700
 
     docs(hw05): export step-by-step git-log.txt
 
- hw05/git-log.txt | Bin 0 -> 82404 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
+ hw05/git-log.txt | 699 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 699 insertions(+)
 
 commit c6703a28e05d06ef1222ca1e573da445ca0b12fb
 Author: Hoang Ngoc <hoangngoc3691@gmail.com>
@@ -687,13 +702,3 @@ Date:   2026-11-16 09:13:21 +0700
 
  23120146/git-log.txt | Bin 37478 -> 38954 bytes
  1 file changed, 0 insertions(+), 0 deletions(-)
-
-commit e9ae99953087dce7ea45eb8a82a95c22f47ec935
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:13:20 +0700
-
-    docs(23120146): replace mermaid diagram with Markdown table in task2-usability-report for clean PDF export
-
- 23120146/task2-usability-report.md  |  40 +++++++++++++++++-------------------
- 23120146/task2-usability-report.pdf | Bin 1286365 -> 1327436 bytes
- 2 files changed, 19 insertions(+), 21 deletions(-)
