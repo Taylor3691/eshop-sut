@@ -28,7 +28,7 @@
   - **Maximum Stable Throughput:** **`50.43 RPS`** (steady-state minutes 2–10: `50.7 – 52.5 RPS`, `0.00%` errors, `p95 = 79.0 ms`, `p99 = 180.0 ms`).
   - **Observed Backend Memory Ceiling:** **`~84.9 MB`** (`Node.js JavaScript Runtime` working set; `1.9%` CPU, `0.8 MB/s` Disk, no memory leak).
   - **Saturation Knee:** Beyond `40 VUs`, SQLite rollback-journal disk fsync (`57%` System Disk at `120 VUs`) drives `p95` past `1,000 ms`.
-- **Bugs & Performance Issues Reported:** **`3` issues** (`BUG-PERF-01`: FR-02 lockout `+2`/180s/no-reset bug; `BUG-PERF-02`: FR-12/SEC-03 missing admin role check on `/api/categories`; `BUG-PERF-03`: SQLite single-writer disk-sync bottleneck causing >35× `p95` slowdown). See [bug-report.md](bug-report.md).
+- **Bugs & Performance Issues Reported:** **`3` GitHub Issues** ([#244](https://github.com/Taylor3691/eshop-sut/issues/244) `BUG-PERF-01`: FR-02 lockout `+2`/180s/no-reset bug; [#245](https://github.com/Taylor3691/eshop-sut/issues/245) `BUG-PERF-02`: FR-12/SEC-03 missing admin role check on `/api/categories`; [#246](https://github.com/Taylor3691/eshop-sut/issues/246) `BUG-PERF-03`: SQLite single-writer disk-sync bottleneck causing >35× `p95` slowdown). See [bug-report.md](bug-report.md) & [bug-report.pdf](bug-report.pdf).
 
 ---
 

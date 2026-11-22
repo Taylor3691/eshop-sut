@@ -4,24 +4,30 @@
 - **SUT:** EShop Backend REST API (`http://localhost:3000`, Node.js + Express + SQLite)
 - **Test Oracle:** [README.md](../README.md) (`FR-02`, `FR-12`, `SEC-03`) & [api_specification.md](../api_specification.md)
 - **Workflow Tested:** Admin Category CRUD (`POST /api/login` → `GET /api/categories` → `GET /api/products` → `POST /api/categories` → `PUT /api/categories/:id` → `DELETE /api/categories/:id`)
-- **GitHub Issues URL:** `https://github.com/Taylor3691/eshop-sut/issues` *(cập nhật link issue cụ thể & screenshot sau khi đăng lên GitHub)*
+- **GitHub Issues Page:** https://github.com/Taylor3691/eshop-sut/issues
 
 ---
 
-## Summary Table
+## 1. GitHub Issues Overview
 
-| Issue ID | Title | Type | Severity | Requirement Violated | Evidence |
-| :--- | :--- | :--- | :---: | :--- | :--- |
-| **BUG-PERF-01** | `POST /api/login` increments `login_attempts` by `+2`, locks for `180s` (not `30s`), and fails to reset counter after expiry | Functional / Security | **High** | `FR-02` | `backend/server.js#L40-L64`, `23120146_Stress_20261122.jtl`, `23120146_Spike_20261122.jtl` |
-| **BUG-PERF-02** | `POST/PUT/DELETE /api/categories` lack `role === 'admin'` authorization check | Security (Broken Access Control) | **Critical** | `FR-12`, `SEC-03` | `backend/server.js#L249-L278` |
-| **BUG-PERF-03** | Severe p95 latency degradation (`> 1,000 ms`, ~35× slowdown) across read & write endpoints under 120–150 VUs due to SQLite rollback-journal disk fsync contention | Performance | **High** | NFR / Scalability | `23120146_Stress_20261122.jtl`, `23120146_Spike_20261122.jtl`, `screenshots/stress.png` (Disk `57%`, Node CPU `3.5%`) |
+All three verified defects and performance bottlenecks were logged on the repository's GitHub Issues page:
+
+| Issue ID | GitHub Issue | Title | Type | Severity | Requirement Violated |
+| :--- | :---: | :--- | :--- | :---: | :--- |
+| **BUG-PERF-01** | [#244](https://github.com/Taylor3691/eshop-sut/issues/244) | `POST /api/login` increments `login_attempts` by `+2`, locks for `180s` (not `30s`), and fails to reset counter after expiry | Functional / Security | **High** | `FR-02` |
+| **BUG-PERF-02** | [#245](https://github.com/Taylor3691/eshop-sut/issues/245) | `POST/PUT/DELETE /api/categories` lack `role === 'admin'` authorization check | Security (Broken Access Control) | **Critical** | `FR-12`, `SEC-03` |
+| **BUG-PERF-03** | [#246](https://github.com/Taylor3691/eshop-sut/issues/246) | Severe p95 latency degradation (`> 1,000 ms`, ~35×–92× slowdown) across read & write endpoints under 120–150 VUs due to SQLite rollback-journal disk fsync contention | Performance | **High** | NFR / Scalability |
+
+### GitHub Issues List Page Evidence (`#244`, `#245`, `#246`)
+![GitHub Issues List Page](screenshots/github-issues/issues-list.png)
 
 ---
 
-## Detailed Bug Reports
+## 2. Detailed Bug Reports & GitHub Screenshots
 
-### BUG-PERF-01: Account Lockout triggers early (`+2` per fail), locks for `180s` instead of `30s`, and re-locks on 1st fail after expiry
+### BUG-PERF-01 (GitHub Issue #244): Account Lockout triggers early (`+2` per fail), locks for `180s` instead of `30s`, and re-locks on 1st fail after expiry
 
+- **GitHub Issue URL:** https://github.com/Taylor3691/eshop-sut/issues/244
 - **Severity:** High | **Category:** Functional / Authentication (`FR-02`)
 - **Affected Endpoint:** `POST /api/login` (`backend/server.js`, lines 40–64)
 - **Expected Behavior (per `README.md` FR-02):**
@@ -43,10 +49,13 @@
   - `23120146_Spike_20261122.jtl`: Line 20 (`HTTP 401`) → Line 68 (`HTTP 403`) → total `205 × 403` over 59.72s.
 - **Workaround During Testing:** Restart `node server.js` between Stress and Spike runs so `database.js` reinitializes `users.login_attempts = 0` and `locked_until = NULL`.
 
+![GitHub Issue #244 Screenshot](screenshots/github-issues/issue-244.png)
+
 ---
 
-### BUG-PERF-02: Missing `role = 'admin'` Authorization Check on Category CRUD Endpoints
+### BUG-PERF-02 (GitHub Issue #245): Missing `role = 'admin'` Authorization Check on Category CRUD Endpoints
 
+- **GitHub Issue URL:** https://github.com/Taylor3691/eshop-sut/issues/245
 - **Severity:** Critical | **Category:** Security / Broken Access Control (`FR-12`, `SEC-03`)
 - **Affected Endpoints:**
   - `POST /api/categories` (`backend/server.js`, line 249)
@@ -61,10 +70,13 @@
   2. Call `POST http://localhost:3000/api/categories` with header `Authorization: Bearer <user_token>` and body `{"name":"Unauthorized Category"}`.
   3. Server responds `200 OK` with `{"message":"Category created","id":4}` instead of `403 Forbidden`.
 
+![GitHub Issue #245 Screenshot](screenshots/github-issues/issue-245.png)
+
 ---
 
-### BUG-PERF-03: Disk I/O & SQLite Write-Lock Saturation Causes >35× p95 Latency Degradation Under Stress/Spike
+### BUG-PERF-03 (GitHub Issue #246): Disk I/O & SQLite Write-Lock Saturation Causes >35× p95 Latency Degradation Under Stress/Spike
 
+- **GitHub Issue URL:** https://github.com/Taylor3691/eshop-sut/issues/246
 - **Severity:** High | **Category:** Performance Bottleneck (Scalability)
 - **Affected Endpoints:** All 6 workflow endpoints (`POST /api/login`, `GET /api/categories`, `GET /api/products`, `POST/PUT/DELETE /api/categories`)
 - **Observed Metrics (from raw `.jtl` logs on MSI i7-13620H / 16 GB RAM):**
@@ -76,3 +88,5 @@
   1. SQLite runs in default rollback journal mode (`DELETE`) with `synchronous=FULL`, forcing synchronous disk fsync on every `INSERT`/`UPDATE`/`DELETE` (including `UPDATE users SET login_attempts = 0` on every successful `POST /api/login`!).
   2. Exclusive file locks during SQLite writes block concurrent `SELECT` queries (`GET /api/categories`, `GET /api/products`), queuing requests in the single-threaded Node.js event loop and driving latency past 1 second even though CPU utilization remains low (`3.5%`).
 - **Recommended Fix (Feasible on SQLite):** Enable `PRAGMA journal_mode = WAL;`, `PRAGMA synchronous = NORMAL;`, `PRAGMA busy_timeout = 5000;`, add an index on `users(email)`, and avoid writing `UPDATE users SET login_attempts = 0` when `login_attempts` is already `0`.
+
+![GitHub Issue #246 Screenshot](screenshots/github-issues/issue-246.png)
