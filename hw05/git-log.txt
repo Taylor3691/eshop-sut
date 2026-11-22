@@ -1,4 +1,25 @@
-﻿commit 3efd22382ad1d4daab3a9ec9a0519cec2d7616a4
+﻿commit 1e0a40f643e60521d0558a004f0ad411174e29f3
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-23 05:04:27 +0700
+
+    chore(hw05): remove helper .py/.ps1 scripts to keep submission folder clean
+
+ hw05/export-pdfs.py         | 295 --------------------------------------------
+ hw05/jtl-to-html.ps1        |  39 ------
+ hw05/package-submission.ps1 |  86 -------------
+ hw05/run-scenario.ps1       |  56 ---------
+ 4 files changed, 476 deletions(-)
+
+commit 17cf7e3b2f7d58f00ec9a984899e1cb6d4766c79
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-23 05:03:02 +0700
+
+    docs(hw05): refresh git-log.txt after AI-audit-report polish
+
+ hw05/git-log.txt | 60 +++++++++++++++++++-------------------------------------
+ 1 file changed, 20 insertions(+), 40 deletions(-)
+
+commit 3efd22382ad1d4daab3a9ec9a0519cec2d7616a4
 Author: Hoang Ngoc <hoangngoc3691@gmail.com>
 Date:   2026-11-23 05:03:00 +0700
 
@@ -721,25 +742,3 @@ Date:   2026-11-16 09:58:58 +0700
  23120146/task2-usability-report.md  |   2 +-
  23120146/task2-usability-report.pdf | Bin 334183 -> 334205 bytes
  5 files changed, 2 insertions(+), 2 deletions(-)
-
-commit 68d13b98095548af78473542c06130ad2726aa27
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:57:20 +0700
-
-    docs(23120146): refresh git-log.txt
-
- 23120146/git-log.txt | Bin 38954 -> 44510 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
-
-commit b8ddc04e623acb88bffb425fc63f55e8566f2aa7
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:56:08 +0700
-
-    docs(23120146): sync AI-audit-report, AI-critique, and README with Task 2 E2E results
-
- 23120146/AI-audit-report.md  |  13 ++++++++++++-
- 23120146/AI-audit-report.pdf | Bin 271048 -> 292776 bytes
- 23120146/AI-critique.md      |   2 +-
- 23120146/AI-critique.pdf     | Bin 72462 -> 57798 bytes
- 23120146/README.md           |   6 +++---
- 5 files changed, 16 insertions(+), 5 deletions(-)
