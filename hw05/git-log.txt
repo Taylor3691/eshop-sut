@@ -1,4 +1,31 @@
-﻿commit 52f2625bf38f75eb7724ae71affda7282e745a9b
+﻿commit 18afbe93f2d305856f29a1b62aa4852d7b66508b
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-22 21:43:49 +0700
+
+    docs(hw05): translate all HW05 reports and PDFs into Vietnamese
+
+ hw05/AI-audit-report.md  | 108 ++++++++---------
+ hw05/AI-audit-report.pdf | Bin 211281 -> 224482 bytes
+ hw05/AI-critique.md      |   4 +-
+ hw05/AI-critique.pdf     | Bin 71917 -> 73267 bytes
+ hw05/README.md           |  70 +++++------
+ hw05/bug-report.md       | 150 +++++++++++------------
+ hw05/bug-report.pdf      | Bin 805409 -> 823291 bytes
+ hw05/export-pdfs.py      |  72 +++++------
+ hw05/main-report.md      | 304 +++++++++++++++++++++++------------------------
+ hw05/main-report.pdf     | Bin 4209785 -> 4234146 bytes
+ 10 files changed, 354 insertions(+), 354 deletions(-)
+
+commit 250075abaab5a19f7d7838b2ee3512029e318034
+Author: Hoang Ngoc <hoangngoc3691@gmail.com>
+Date:   2026-11-22 21:37:48 +0700
+
+    docs(hw05): refresh git-log.txt with GitHub Issues commit
+
+ hw05/git-log.txt | 31 ++++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
+
+commit 52f2625bf38f75eb7724ae71affda7282e745a9b
 Author: Hoang Ngoc <hoangngoc3691@gmail.com>
 Date:   2026-11-22 21:37:48 +0700
 
@@ -663,42 +690,3 @@ Date:   2026-11-16 09:56:08 +0700
  23120146/AI-critique.pdf     | Bin 72462 -> 57798 bytes
  23120146/README.md           |   6 +++---
  5 files changed, 16 insertions(+), 5 deletions(-)
-
-commit daf4b40be3f530ec84907adf66ab3477dfb2adb3
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:48:55 +0700
-
-    docs(23120146): update Task 2 usability report with E2E verification results and 16 screenshots
-
- 23120146/README.md                                 |   4 +-
- 23120146/main-report.md                            |  24 +-
- 23120146/main-report.pdf                           | Bin 323140 -> 313225 bytes
- 23120146/screenshots/task2/e2e/00-home.png         | Bin 0 -> 140200 bytes
- .../screenshots/task2/e2e/15-profile-blocked.png   | Bin 0 -> 43327 bytes
- .../screenshots/task2/e2e/P1-khang1234-login.png   | Bin 0 -> 66562 bytes
- .../task2/e2e/P1-khang1234-register.png            | Bin 0 -> 84759 bytes
- .../screenshots/task2/e2e/P2-minhhieu123-login.png | Bin 0 -> 66283 bytes
- .../task2/e2e/P2-minhhieu123-register.png          | Bin 0 -> 84760 bytes
- .../task2/e2e/P3-hoangkimphu98-login.png           | Bin 0 -> 67274 bytes
- .../task2/e2e/P3-hoangkimphu98-register.png        | Bin 0 -> 85139 bytes
- .../screenshots/task2/e2e/P4-vananh2009-login.png  | Bin 0 -> 66978 bytes
- .../task2/e2e/P4-vananh2009-register.png           | Bin 0 -> 85682 bytes
- .../task2/e2e/P5-phunganh2010-login.png            | Bin 0 -> 66960 bytes
- .../task2/e2e/P5-phunganh2010-register.png         | Bin 0 -> 85909 bytes
- .../screenshots/task2/e2e/P6-mylinh123-login.png   | Bin 0 -> 66102 bytes
- .../task2/e2e/P6-mylinh123-register.png            | Bin 0 -> 83836 bytes
- .../screenshots/task2/e2e/P7-dang123-login.png     | Bin 0 -> 66197 bytes
- .../screenshots/task2/e2e/P7-dang123-register.png  | Bin 0 -> 85415 bytes
- 23120146/task2-participant-results.md              | 281 +++++----------------
- 23120146/task2-usability-report.md                 | 195 +++++---------
- 23120146/task2-usability-report.pdf                | Bin 1327436 -> 334183 bytes
- 22 files changed, 135 insertions(+), 369 deletions(-)
-
-commit bfcb2d8690f1229548e73f1844854df452c453bc
-Author: Hoang Ngoc <hoangngoc3691@gmail.com>
-Date:   2026-11-16 09:13:21 +0700
-
-    docs(23120146): refresh git-log.txt
-
- 23120146/git-log.txt | Bin 37478 -> 38954 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
