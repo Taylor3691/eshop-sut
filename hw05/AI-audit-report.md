@@ -1,5 +1,8 @@
 # Báo Cáo Kiểm Toán Sử Dụng AI — AI Audit Report (Phụ Lục Bắt Buộc — HW05)
 
+- **MSSV:** `23120146`
+- **Họ và tên:** Hoàng Ngọc
+
 **Khai báo bắt buộc (Declaration):** I use AI tools for the following tasks: phân tích yêu cầu đề bài HW05, lựa chọn luồng nghiệp vụ backend không trùng lặp với thành viên nhóm, sinh dữ liệu CSV và các kịch bản Apache JMeter `.jmx` (Load, Stress, Spike, Endurance), hỗ trợ xử lý sự cố chạy GUI/CLI và xuất báo cáo HTML, thực hiện phân tích thô ban đầu trên log `.jtl` (để sinh viên tự rà soát lỗi AI hiểu sai và thẩm định tính khả thi tối ưu), đề xuất kiến trúc Kiểm thử Hiệu năng Liên tục (Continuous Performance Testing), và xây dựng Agent Skill tái sử dụng.
 
 ---

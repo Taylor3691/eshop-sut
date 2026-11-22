@@ -1,6 +1,7 @@
 # Báo Cáo Kiểm Thử Hiệu Năng HW05 — Hệ Thống EShop (Backend API)
 
 - **MSSV:** `23120146`
+- **Họ và tên:** Hoàng Ngọc
 - **Mã bài tập:** `HW05-AI` — Performance Testing (Kiểm thử hiệu năng)
 - **Mức Bloom-AI mục tiêu:** `G9.2 (Apply)`, `G9.3 (Analyse)`, `G9.4 (Collaborate)`, `G9.6 (Disrupt)`
 - **Hệ thống kiểm thử (SUT):** EShop Backend REST API (`http://localhost:3000` — Node.js `v24.11.1`, Express, SQLite3)

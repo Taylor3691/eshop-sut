@@ -1,6 +1,7 @@
 # Báo Cáo Lỗi & Vấn Đề Hiệu Năng HW05 — Hệ Thống EShop (Backend API)
 
 - **MSSV:** `23120146`
+- **Họ và tên:** Hoàng Ngọc
 - **Hệ thống kiểm thử (SUT):** EShop Backend REST API (`http://localhost:3000`, Node.js + Express + SQLite)
 - **Đặc tả tham chiếu (Test Oracle):** [README.md](../README.md) (`FR-02`, `FR-12`, `SEC-03`) & [api_specification.md](../api_specification.md)
 - **Luồng kiểm thử:** Quản trị Danh mục (`POST /api/login` → `GET /api/categories` → `GET /api/products` → `POST /api/categories` → `PUT /api/categories/:id` → `DELETE /api/categories/:id`)

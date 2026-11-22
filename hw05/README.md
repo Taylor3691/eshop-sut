@@ -1,6 +1,7 @@
 # Hồ Sơ Nộp Bài HW05 — Kiểm Thử Hiệu Năng (`23120146`)
 
 - **MSSV:** `23120146`
+- **Họ và tên:** Hoàng Ngọc
 - **Bài tập:** `HW05-AI` — Performance Testing (EShop Backend API)
 - **Kho lưu trữ GitHub công khai:** `https://github.com/Taylor3691/eshop-sut/tree/hw05/ngoc/hw05`
 - **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** https://youtu.be/fZhmx0dh028
