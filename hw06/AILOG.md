@@ -94,6 +94,25 @@ tôi đã trả lời các câu hỏi trong @hw06/pool-a/01-requirements.md bạ
 
 ---
 
+## #04 — Bổ sung dòng status `200` cho GET danh sách vào test-oracle-policy
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 22:27
+- **Prompt:**
+
+```
+hãy thêm việc này 
+Việc còn mở: `test-oracle-policy.md` vẫn chưa có dòng "GET thành công → `200` + JSON array". Ma trận đang lấy căn cứ này từ D2 và ghi chú ngay ở bảng quy ước. Bạn nên bổ sung dòng đó vào policy để hai file khớp nhau.
+```
+
+- **AI output:**
+  - Thêm dòng đầu bảng Status code của `test-oracle-policy.md`: "GET danh sách thành công, kể cả tìm kiếm không có kết quả → `200` + JSON array (có thể rỗng `[]`); không dùng `404` cho kết quả rỗng", căn cứ RFC 9110 §15.3.1 và D2. Viết chung cho "GET danh sách" để dùng lại cho Pool B/C.
+  - Cập nhật `02-matrix.md`: ký hiệu `200+[]` trỏ về dòng mới của policy; bỏ ghi chú "Việc còn mở".
+  - Quyết định giữ/sửa/loại: <người dùng điền sau khi review>
+  - File: `hw06/test-oracle-policy.md`, `hw06/pool-a/02-matrix.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 

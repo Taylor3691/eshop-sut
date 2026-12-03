@@ -5,11 +5,11 @@
 
 ## 0. Quy ước
 
-**Expected status lấy từ `test-oracle-policy.md`, cộng quyết định D2 cho ca thành công:**
+**Expected status lấy từ `test-oracle-policy.md`:**
 
 | Ký hiệu | Nghĩa | Căn cứ |
 | --- | --- | --- |
-| `200+[]` | `200` + body là JSON array (có thể rỗng) | D2 (`01-requirements.md` §6). `test-oracle-policy.md` **chưa có dòng này** — cần bổ sung để đồng bộ. |
+| `200+[]` | `200` + body là JSON array (có thể rỗng) | Policy, Status code: "GET danh sách thành công, kể cả tìm kiếm không có kết quả"; D2 |
 | `400+err` | `400` + `{"error": "<string>"}`, DB không đổi | Policy, Status code: "Input sai định dạng / giá trị không hợp lệ" |
 | `401` | Thiếu token / token không hợp lệ | Policy, Status code dòng 1; D11 |
 | `403` | Token hợp lệ, role khác admin; không 2xx, DB không đổi | Policy, Status code dòng 2; D11 |
@@ -197,5 +197,3 @@ F-07 (sản phẩm tên 255 ký tự) đã bỏ: ràng buộc độ dài tên th
 Một điều kiện có thể tách thành nhiều test case (ví dụ DP-06, SC-07 có hai đầu vào). 8 ô "cần xác minh" đều phụ thuộc cùng một điểm: D3 (substring + không phân biệt hoa-thường ASCII) — chạy DP-04 và DP-06 trước sẽ xác nhận được cả nhóm.
 
 **Ứng viên bug có căn cứ rõ** (nếu kết quả lệch): DP-07 (`search=Apple` khớp qua `description`, trái §3.1/FR-05), SC-07/SC-08 (payload injection trả toàn bộ danh sách, trái SEC-05), SV-04/SV-08 (sai kiểu field, trái D1/D8).
-
-**Việc còn mở:** bổ sung dòng "GET thành công / tìm không có kết quả → `200` + JSON array" vào `test-oracle-policy.md` để khớp D2.

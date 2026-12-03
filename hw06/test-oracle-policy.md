@@ -22,6 +22,7 @@ JSON object có field `error` (string), `Content-Type: application/json`. Phản
 
 | Tình huống | Expected | Căn cứ |
 | --- | --- | --- |
+| GET danh sách thành công, kể cả tìm kiếm không có kết quả | `200` + JSON array (có thể rỗng `[]`); không dùng `404` cho kết quả rỗng | RFC 9110 §15.3.1; quyết định D2 trong `pool-a/01-requirements.md` §6 |
 | Thiếu token / token không hợp lệ | `401` | RFC 9110 §15.5.2 |
 | Token hợp lệ nhưng không đủ quyền (role khác admin) | `403`; bắt buộc không phải 2xx và dữ liệu không bị thay đổi | RFC 9110 §15.5.4; FR-12; SEC-03 |
 | Token hợp lệ nhưng không phải chủ sở hữu tài nguyên | `403` hoặc `404` (chấp nhận cả hai); bắt buộc không phải 200 và không trả dữ liệu | OWASP API1:2023 (BOLA); FR-11 |
