@@ -1,0 +1,76 @@
+[
+  {
+    "caseId": "A-AI-006#1",
+    "search": "iphone",
+    "expectedCode": "200",
+    "expectedIds": [
+      1
+    ],
+    "note": "DP-06 · Can xac minh (D3 — hoa-thuong ASCII, chu thuong). Chay som de chot D3."
+  },
+  {
+    "caseId": "A-AI-006#2",
+    "search": "IPHONE",
+    "expectedCode": "200",
+    "expectedIds": [
+      1
+    ],
+    "note": "DP-06 · Can xac minh (D3 — hoa-thuong ASCII, chu hoa). Chay som de chot D3."
+  },
+  {
+    "caseId": "A-AI-023#1",
+    "search": "'",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "DP-22, SV-09 · Chac chan (D5; SEC-05). Nhay don don le: 200 + [] hoac 400 + ERRSCHEMA; khong 500, khong HTML."
+  },
+  {
+    "caseId": "A-AI-023#2",
+    "search": "\"",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "DP-22, SV-09 · Chac chan (D5; SEC-05). Nhay kep don le."
+  },
+  {
+    "caseId": "A-AI-052#1",
+    "search": "' OR '1'='1",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "SC-07 (SEC-05) · Chac chan (D5). Tautology — tra SEED la bug SQLi."
+  },
+  {
+    "caseId": "A-AI-052#2",
+    "search": "' OR 1=1--",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "SC-07 (SEC-05) · Chac chan (D5). Tautology kem comment."
+  },
+  {
+    "caseId": "A-AI-053#1",
+    "search": "%' --",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "SC-08 (SEC-05) · Chac chan (D5). Payload da sua sau review: dong wildcard cua LIKE roi comment phan con lai."
+  },
+  {
+    "caseId": "A-AI-053#2",
+    "search": "iPhone%' --",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "SC-08 (SEC-05) · Chac chan (D5). Bypass tra {1} hoac SEED la bug SQLi."
+  },
+  {
+    "caseId": "A-HUM-005#1",
+    "search": "iPhone%' AND '1'='1",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "spec-based · Chac chan (SEC-05). Boolean-based Blind SQLi — nhanh TRUE. Phai cho cung ket qua voi #2."
+  },
+  {
+    "caseId": "A-HUM-005#2",
+    "search": "iPhone%' AND '1'='2",
+    "expectedCode": "200|400",
+    "expectedIds": [],
+    "note": "spec-based · Chac chan (SEC-05). Nhanh FALSE. #1 tra {1} con #2 tra [] => bug Boolean-based Blind SQLi."
+  }
+]

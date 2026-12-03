@@ -4,7 +4,7 @@
 
 | AI tool | Model | Dùng cho |
 |---|---|---|
-| Grok Build | Claude Opus 5.5 | Pool A: trích xuất yêu cầu `GET /api/products`, quan sát SUT qua curl, lập ma trận kiểm thử |
+| Grok Build | Claude Opus 5.5 | Pool A: trích xuất yêu cầu `GET /api/products`, quan sát SUT qua curl, lập ma trận kiểm thử, chuyển bộ ca đã audit sang Postman collection |
 
 Mỗi mục gồm đúng 4 trường bắt buộc theo đề (mục 9): **AI tool**, **Date & time**, **Prompt**, **AI output** (kèm ghi chú quyết định giữ/sửa/loại sau khi tự review).
 
@@ -207,6 +207,44 @@ tạo sẵn khung đi
   - Tạo khung `05-audit.md` bằng script đọc file 03 và 04: 65 dòng chia 4 nhóm; điền sẵn ID, Nhóm, Nhãn AI, Review AI (loại · mức), tham chiếu G-0x và §4; để trống **Nhãn audit**, **Lý do**, **Sửa đổi**, bảng tổng hợp và mục ghi chú cho AI Critique. AI không điền nhãn VALID / INVALID / INCOMPLETE nào.
   - Quyết định giữ/sửa/loại: nhãn audit do sinh viên tự điền.
   - File: `hw06/pool-a/05-audit.md`
+
+---
+
+## #09 — Pool A — Chuyển bộ ca đã audit sang Postman collection (Prompt 5)
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 23:18
+- **Prompt:**
+
+```
+Đọc hw06/pool-a/05-testcases-final.md (bộ ca cuối đã audit, gồm A-AI đã sửa và A-HUM)
+và hw06/test-oracle-policy.md.
+
+Thêm folder "Pool-A-Products" vào postman/EShop-HW06.postman_collection.json:
+- Mỗi ca một request, tên "<ID> — <mô tả ngắn>", giữ đúng expected cuối.
+- Dùng {{baseUrl}} và token do folder 00-Setup-Auth lưu; không sửa pre-request script cấp collection.
+- Test script: status code, business assertion, JSON Schema bằng Ajv theo test-oracle-policy.
+- Ca lặp theo input: tạo postman/data/pool-a-search.json (caseId, search, expectedCode, expectedIds, note).
+Không chạy Newman, không điền Actual/Pass/Fail.
+```
+
+Tin nhắn nối tiếp trong cùng bước (trả lời câu hỏi AI nêu về biến `studentId`):
+
+```
+sstudent id của tôi là 23120175
+```
+
+- **AI output:**
+  - Phát hiện `postman/EShop-HW06.postman_collection.json` và folder `00-Setup-Auth` **chưa tồn tại** (repo chưa có thư mục `postman/`), nên tạo mới cả collection nền, pre-request script cấp collection và `00-Setup-Auth` thay vì chỉ thêm folder. Đã báo rõ sai lệch này với người dùng trước khi làm.
+  - Tạo `postman/EShop-HW06.postman_collection.json`: **115 request** — 2 ở `00-Setup-Auth` (login admin F-02, login user F-03) và 113 ở `Pool-A-Products` (**88 request kiểm thử + 25 request `[setup]` / `[teardown]`**). Bảy subfolder: `A1-Domain-Partitions-BVA`, `A2-State-Data-State`, `A3-Security`, `A4-Schema-Validation`, `A5-Human-Added`, `A0-Data-Driven-Search`, `A9-Teardown`.
+  - Pre-request script cấp collection làm 2 việc: `pm.request.headers.upsert` gắn `X-Student-Id: {{studentId}}` cho mọi request + log ra Console (đề Mục 11), và nạp thư viện assertion dùng chung vào biến `hw06Helpers`; mỗi test script bắt đầu bằng `eval(pm.collectionVariables.get("hw06Helpers"))`. Nhờ đó `SAFE`, `ERRSCHEMA`, `SENSITIVE`, `SEED_DATA` và JSON Schema `products` được định nghĩa **một chỗ duy nhất** theo `test-oracle-policy.md`.
+  - Schema Ajv: `required` đủ 6 field, `id` / `category_id` / `price` integer, `price` `minimum: 1` (D8, thay cho `exclusiveMinimum` dạng số không tương thích draft-04 đã bị loại ở audit). Ca exploratory giữ tiền tố `[EXP]` trên mọi `pm.test` (G-08); setup không 2xx thì ca phụ thuộc dùng `pm.test.skip` để ra **Blocked / N/A**, không tính Fail (G-04); hậu điều kiện so với `snapshotIds` chụp ngay trước hành động (G-02); tên fixture duy nhất sinh một lần ở pre-request, không dùng `{{$timestamp}}` trực tiếp trong body (G-01); teardown tách thành request riêng (G-05).
+  - Tạo `postman/data/pool-a-search.json`: **10 dòng** cho các ca chỉ khác nhau ở giá trị `search` — `A-AI-006#1/#2`, `A-AI-023#1/#2`, `A-AI-052#1/#2`, `A-AI-053#1/#2` (payload đã sửa thành `%' --` sau review), `A-HUM-005#1/#2`. Cột `expectedCode` chấp nhận dạng `"200|400"` để biểu diễn nhánh “200 + `[]` hoặc 400 + ERRSCHEMA” của policy.
+  - Kiểm chứng tĩnh (không chạy Newman): JSON parse hợp lệ; nạp bằng SDK `postman-collection` → 115 item, 100% URL dùng `{{baseUrl}}`; chạy thử thư viện helper + 5 test script tiêu biểu (`A-AI-059`, `001`, `013`, `008`, `054`) trong sandbox Node có `ajv@6` → schema compile và validate đúng.
+  - Cảnh báo kỹ thuật đã ghi vào `description` từng request liên quan: Postman/Newman tự mã hoá query param nên 4 ca phụ thuộc byte thô — `A-AI-014 (2)` (`+`), `A-AI-025 (1)/(2)` (`%00`, `%0A`), `A-AI-026` (`%E0%A4%A`) — có thể bị gửi thành `%2B` / `%25...`; khi chạy thật phải đối chiếu bằng `curl` trước khi kết luận.
+  - Quyết định giữ/sửa/loại: người dùng cung cấp MSSV `23120175` và AI đặt làm giá trị mặc định của biến collection `studentId`. Các quyết định còn lại (có tạo `Local.postman_environment.json` riêng hay không, cách xử lý 4 ca phụ thuộc encoding) vẫn chờ người dùng chốt.
+  - Chưa chạy Newman, chưa điền `Actual` / `Pass/Fail`. Hai bước trước đó (hoàn tất nhãn audit `04b-audit.md` và chốt bộ ca `05-testcases-final.md`) chưa có mục nhật ký tương ứng — cần bổ sung để nhật ký đủ theo đề Mục 9.
+  - File: `postman/EShop-HW06.postman_collection.json`, `postman/data/pool-a-search.json`, `hw06/AILOG.md`
 
 ---
 
