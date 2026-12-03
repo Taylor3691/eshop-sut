@@ -188,6 +188,28 @@ Lưu vào hw06/pool-a/04-review-ai.md.
 
 ---
 
+## #08 — Pool A — Tạo khung file audit (bước 2)
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 22:52
+- **Prompt:**
+
+```
+tôi gán nhãn ở đâu
+```
+
+```
+tạo sẵn khung đi
+```
+
+- **AI output:**
+  - Đề xuất gán nhãn ở file riêng `05-audit.md`, giữ nguyên `03-testcases-ai.md` làm bằng chứng output gốc của AI và không trộn nhãn vào `04-review-ai.md` (gợi ý của AI).
+  - Tạo khung `05-audit.md` bằng script đọc file 03 và 04: 65 dòng chia 4 nhóm; điền sẵn ID, Nhóm, Nhãn AI, Review AI (loại · mức), tham chiếu G-0x và §4; để trống **Nhãn audit**, **Lý do**, **Sửa đổi**, bảng tổng hợp và mục ghi chú cho AI Critique. AI không điền nhãn VALID / INVALID / INCOMPLETE nào.
+  - Quyết định giữ/sửa/loại: nhãn audit do sinh viên tự điền.
+  - File: `hw06/pool-a/05-audit.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
