@@ -113,6 +113,33 @@ Việc còn mở: `test-oracle-policy.md` vẫn chưa có dòng "GET thành côn
 
 ---
 
+## #05 — Pool A — Sinh test case GET /api/products (bước 1: Generate)
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 22:29
+- **Prompt:**
+
+```
+Đọc hw06/pool-a/02-matrix.md (tôi đã duyệt và sửa) và hw06/test-oracle-policy.md.
+
+Sinh ít nhất 35 test case khác nhau cho GET /api/products, ID A-AI-001, A-AI-002...,
+chia 4 nhóm: Domain/BVA, State Transitions/Data State, Security, Schema.
+Cột: ID | Nguồn | Nhóm | Precondition | Method/Path | Headers | Query/Body |
+Expected status | Expected JSON/schema/hậu điều kiện | Cách xác nhận.
+Gộp ca trùng mục đích; giữ nhãn "chưa quy định"/"exploratory"; để trống Actual và Pass/Fail.
+Cuối file thêm bảng traceability: hàng ma trận → các ID.
+Lưu vào hw06/pool-a/03-testcases-ai.md.
+```
+
+- **AI output:**
+  - Sinh 65 test case A-AI-001..065: Domain/BVA 39, State/Data State 9, Security 10, Schema 7; theo nhãn: 29 chắc chắn, 8 cần xác minh (D3), 28 exploratory (chưa quy định). AI ghi nhận `02-matrix.md` không thay đổi so với commit `d08677e`.
+  - Gộp ca: DP-01 + DP-32 + SC-02 → A-AI-001; DP-23 + SC-05 → A-AI-050; SV-07 gộp vào A-AI-013/047/048; 14 ca data-driven nhiều dòng cho biến thể cùng mục đích. SV-09 (schema lỗi) và "không 5xx" đưa vào kiểm tra chung cấp collection.
+  - Kèm thứ tự chạy đề xuất (chốt D3 bằng A-AI-004/006 trước; chuỗi A-AI-041→044; A-AI-055 gần cuối; A-AI-047/048 phá seed chạy cuối) và bảng traceability 72 hàng ma trận → test case (không hàng nào thiếu). Kiểm tra bằng script: 65 ID duy nhất, đủ 12 cột.
+  - Quyết định giữ/sửa/loại: <người dùng điền ở bước Audit — gắn VALID / INVALID / INCOMPLETE>
+  - File: `hw06/pool-a/03-testcases-ai.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
