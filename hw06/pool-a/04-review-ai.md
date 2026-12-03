@@ -119,4 +119,12 @@ Theo loại: `CC` — 014, 020, 026, 039, 049, 056, 057, 061, G-04, G-08; `FX` �
 
 **Ưu tiên sửa trước khi chạy:** 053 (đổi payload dòng 2), 045/046 (G-06), G-01 (041, 043, 045, 046, 064), 014 và 008 (nhãn), 063 (schema pass trên mảng rỗng).
 
-**Cần người dùng chốt:** cách xử lý A-AI-026 (lỗi `400` dạng HTML: bug theo policy hay chỉ ghi nhận); cách đếm các ca dùng chung request (G-09).
+**Cần người dùng chốt:** cách xử lý A-AI-026 (lỗi `400` dạng HTML: bug theo policy hay chỉ ghi nhận); cách đếm các ca dùng chung request (G-09). → Đã chốt ở mục 4.
+
+## 4. Quyết định của người dùng (2026-12-03 22:47)
+
+| Điểm | Quyết định | Hệ quả khi sửa test case |
+| --- | --- | --- |
+| A-AI-026 (`search=%E0%A4%A`, percent-encoding hỏng) | **Chỉ ghi nhận (Observation), không tính là bug.** | Giữ nhãn Exploratory. Assertion cứng chỉ còn "không 5xx"; nếu SUT trả 4xx dạng HTML hoặc không có `{"error": ...}` thì ghi vào Actual như quan sát, không đánh Fail, không đưa vào thống kê bug. Áp dụng tiền tố `[EXP]` theo G-08 để Newman report tách riêng. Quyết định này là ngoại lệ có chủ đích với quy tắc "phản hồi lỗi HTML là không đạt" của policy; nên ghi chú lại ở phần Audit để giải thích. |
+| G-09 (các ca cùng gọi `GET /api/products` không tham số) | **Gộp nhóm trùng lặp thuần Schema: 059, 060, 061, 062 (và có thể cả 065). Giữ tách các ca khác nhóm coverage: 001 (Domain), 040 (State), 049 (Security), 058 (Security).** | Một ca Schema duy nhất kiểm: `Content-Type` JSON + array (SV-01, SV-02), đủ 6 field (SV-03), đúng kiểu và `price` integer > 0 (SV-04). 062 (field thừa, SV-05) và 065 (`id` trùng, SV-10) là Exploratory: nếu gộp vào thì đặt thành `pm.test` riêng có tiền tố `[EXP]`, chỉ ghi nhận, không làm ca Chắc chắn bị Fail. Bảng traceability: SV-01..SV-05, SV-10 trỏ về ca gộp. Tổng số ca giảm từ 65 xuống 62 (gộp 4 ca) hoặc 61 (gộp cả 065), vẫn ≥ 35 theo Mục 6 bước 1. Các ca Schema khác giữ nguyên vì khác request hoặc khác trạng thái: 063 (kết quả tìm kiếm), 064 (S5, sản phẩm thiếu field). |
+

@@ -166,6 +166,28 @@ Lưu vào hw06/pool-a/04-review-ai.md.
 
 ---
 
+## #07 — Pool A — Ghi nhận quyết định của người dùng về A-AI-026 và G-09
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 22:47
+- **Prompt:**
+
+```
+1. Về A-AI-026 (search=%E0%A4%A — percent-encoding hỏng). Đề xuất: Chỉ ghi nhận (Observation), KHÔNG tính là bug.
+2. Về G-09 (9 ca cùng gọi GET /api/products không tham số). Đề xuất: Gộp nhóm trùng lặp thuần Schema (059, 060, 061, 062 và có thể cả 065), giữ tách các ca khác nhóm coverage
+  (001, 040, 049, 058).
+```
+
+- **AI output:**
+  - Thêm mục 4 "Quyết định của người dùng" vào `04-review-ai.md`; không sửa file 03.
+  - A-AI-026: giữ Exploratory, assertion cứng chỉ còn "không 5xx", lỗi 4xx dạng HTML ghi vào Actual như quan sát, tiền tố `[EXP]`; AI lưu ý đây là ngoại lệ có chủ đích với quy tắc "phản hồi lỗi HTML là không đạt" của policy, nên giải thích ở phần Audit.
+  - G-09: gộp 059–062 (tùy chọn 065) thành một ca Schema (SV-01..SV-04 cứng; SV-05, SV-10 là `pm.test` riêng tiền tố `[EXP]`); giữ tách 001, 040, 049, 058; giữ 063, 064. Tổng còn 62 (hoặc 61 nếu gộp 065), vẫn ≥ 35.
+  - Còn mở: người dùng chốt có gộp 065 hay không.
+  - Quyết định giữ/sửa/loại: quyết định do người dùng đưa ra; AI chỉ ghi lại và nêu hệ quả.
+  - File: `hw06/pool-a/04-review-ai.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
