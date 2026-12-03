@@ -4,7 +4,7 @@
 
 | AI tool | Model | Dùng cho |
 |---|---|---|
-| Grok Build | Claude Opus 5.5 | Pool A: trích xuất yêu cầu `GET /api/products`, quan sát SUT qua curl |
+| Grok Build | Claude Opus 5.5 | Pool A: trích xuất yêu cầu `GET /api/products`, quan sát SUT qua curl, lập ma trận kiểm thử |
 
 Mỗi mục gồm đúng 4 trường bắt buộc theo đề (mục 9): **AI tool**, **Date & time**, **Prompt**, **AI output** (kèm ghi chú quyết định giữ/sửa/loại sau khi tự review).
 
@@ -43,6 +43,54 @@ Lưu vào hw06/pool-a/01-requirements.md, kèm phần "Quan sát thật" ghi l�
   - Cần xác minh: `hw06/test-oracle-policy.md` suy schema từ cấu trúc CSDL, mâu thuẫn nguyên tắc black-box; lấy token admin cho fixture cần §1.2 (ngoài các mục được giao). AI đã đọc toàn bộ `README.md` và `api_specification.md` nhưng chỉ trích các mục được chỉ định; không đọc `backend/` và `HW06-KE-HOACH.md`.
   - Quyết định giữ/sửa/loại: <người dùng điền sau khi review>
   - File: `hw06/pool-a/01-requirements.md`
+
+---
+
+## #02 — Pool A — Lập ma trận kiểm thử GET /api/products (bản đầu)
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 21:22
+- **Prompt:**
+
+```
+Đọc hw06/pool-a/01-requirements.md (tôi đã duyệt, sửa và trả lời các câu hỏi xác minh ở cuối file)
+và hw06/test-oracle-policy.md.
+
+Lập ma trận kiểm thử cho GET /api/products, phủ 4 nhóm:
+1. Domain partitions & giá trị biên cho mọi tham số (path/query/body/header).
+2. State transitions (FR-10 nếu áp dụng; nếu endpoint không có state machine thì dùng Data State).
+3. Security, đối chiếu từng mục SEC-01..SEC-07.
+4. Schema validation theo test-oracle-policy.
+
+Expected status chỉ lấy theo test-oracle-policy. FR/SEC không áp dụng thì ghi lý do;
+điểm chưa rõ ghi "cần xác minh" hoặc "exploratory". Liệt kê fixture cần có. Chưa viết test case.
+Lưu vào hw06/pool-a/02-matrix.md.
+```
+
+- **AI output:**
+  - AI kiểm tra `git diff` và phát hiện `01-requirements.md` trên đĩa chưa có câu trả lời (file chưa được lưu), đồng thời `test-oracle-policy.md` không có dòng status cho ca thành công. AI dừng lại hỏi 2 câu; người dùng chọn: (1) cứ lập ma trận, đánh dấu điểm phụ thuộc câu hỏi mở là "cần xác minh"; (2) ca GET thành công dùng `200` + JSON array, người dùng sẽ tự bổ sung vào policy.
+  - Lập ma trận 79 điều kiện: 40 domain partition (DP), 13 Data State (ST; FR-10 không áp dụng vì là state machine đơn hàng), 15 security (SC; SEC-05 trực tiếp, SEC-02/03 gián tiếp, SEC-01 kiểm phụ, SEC-06/07 không áp dụng), 11 schema (SV); 11 fixture (F-01..F-11).
+  - Quyết định: bản này được thay thế ở #03 sau khi người dùng lưu câu trả lời.
+  - File: `hw06/pool-a/02-matrix.md`
+
+---
+
+## #03 — Pool A — Cập nhật ma trận theo quyết định xác minh D1..D11
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 22:23
+- **Prompt:**
+
+```
+tôi đã trả lời các câu hỏi trong @hw06/pool-a/01-requirements.md bạn có thể đọc lại và chỉnh sửa phần matrix cho phù hợp
+```
+
+- **AI output:**
+  - Đọc mục 6 "Quyết định xác minh" (D1..D11) do người dùng viết trong `01-requirements.md`, viết lại `02-matrix.md`: còn 72 điều kiện (37 chắc chắn, 8 cần xác minh, 27 exploratory).
+  - D11: cắt ca ghi trái phép còn 2 (`POST` không token → `401`, token user → `403`, kèm `GET` kiểm danh sách không đổi); loại user `PUT`/`DELETE`, token giả mạo trên request ghi, thao tác lên sản phẩm đã xóa (ghi lý do: thuộc Pool C). D10: ca đọc lại sau thêm/sửa/xóa thành chắc chắn. D2/D6: không có kết quả → `200 []`, gọi không token/token hợp lệ → `200` chắc chắn; token sai exploratory. D3: tìm theo `name` chắc chắn; 8 ô "cần xác minh" đều chờ xác nhận substring + không phân biệt hoa-thường. D4/D5: tham số lạ và wildcard exploratory; injection chấp nhận `200 []` hoặc `400`, cấm `500`/lộ lỗi CSDL/bypass. D1/D8: `price` integer > 0, field thừa chỉ ghi nhận, `null` là sai kiểu. D7: bỏ assert thứ tự. Bỏ fixture F-07 (thuộc FR-15).
+  - Việc còn mở: `test-oracle-policy.md` chưa có dòng "GET thành công → `200` + JSON array"; ma trận đang lấy căn cứ từ D2.
+  - Quyết định giữ/sửa/loại: <người dùng điền sau khi review>
+  - File: `hw06/pool-a/02-matrix.md`
 
 ---
 
