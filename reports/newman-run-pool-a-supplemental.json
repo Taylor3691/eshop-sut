@@ -1,0 +1,1623 @@
+{
+  "host": "localhost:3000",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 69,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 22,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 43,
+      "pending": 0,
+      "failed": 9
+    },
+    "testScripts": {
+      "total": 44,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 25,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "run": {
+    "executions": [
+      {
+        "cursor": {
+          "ref": "118e28aa-caef-4ed7-9568-f358a3a326d7",
+          "length": 22,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "2fef137b-fcdf-4282-8d24-b9bf317711ef"
+        },
+        "item": {
+          "name": "A-HUM-001 [setup 1] — Tạo SP1: từ khóa nằm ở name"
+        },
+        "response": {
+          "id": "878b493e-7eb4-4335-92fd-c722396dafb1",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 2,
+          "responseSize": 36
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-001 [setup 1] — POST SP1 tra 2xx",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "dcc66006-9b37-4620-8e62-f5f15e6765ff",
+          "length": 22,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "5f67a947-deae-455f-b475-34067cfdd046"
+        },
+        "item": {
+          "name": "A-HUM-001 [setup 2] — Tạo SP2: từ khóa chỉ nằm ở description"
+        },
+        "response": {
+          "id": "64f0f5b1-11b8-4afd-ac68-876908211865",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 36
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-001 [setup 2] — POST SP2 tra 2xx",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8398a5b6-0cbf-4df0-be9c-0597c0c2e11a",
+          "length": 22,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "076611d7-673f-4252-9e2d-6019f2063e59"
+        },
+        "item": {
+          "name": "A-HUM-001 [setup 3] — Lấy id của SP1 và SP2"
+        },
+        "response": {
+          "id": "2b95d560-a856-49cd-9681-c3822c983f1f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              50,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              51,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              52,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              53,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              54,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              55,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 1250
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-001 [setup 3] — tim duoc ca SP1 va SP2",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "dbcac196-d5bb-4528-baa8-3feabddfe100",
+          "length": 22,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "2213e70c-090b-47a9-a8af-69485ea8dd92"
+        },
+        "item": {
+          "name": "A-HUM-001 — Cặp đối chứng dương–âm: chỉ khớp name, loại khớp description"
+        },
+        "response": {
+          "id": "284dd566-d213-4368-8c42-5c1669d0b513",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              54,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 138
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-001 — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "A-HUM-001 — doi chung DUONG: tra SP1 (khop o name)",
+            "skipped": false
+          },
+          {
+            "assertion": "A-HUM-001 — doi chung AM: khong tra SP2 (chi khop o description)",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "4e12fa99-e9cd-4bfe-bb1d-3896dbfa2457",
+          "length": 22,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "58518129-eac8-41e1-9793-31a57185e7f5"
+        },
+        "item": {
+          "name": "A-HUM-001 [teardown 1] — Xóa SP1"
+        },
+        "response": {
+          "id": "fceec7c0-aa1e-419d-883e-3dbb073e9af7",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 2,
+          "responseSize": 29
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-001 [teardown 1] — don SP1 (status = 200)",
+            "skipped": true
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2ba6ef96-3790-4032-ac97-4c81621ffce3",
+          "length": 22,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "8e4872a4-fd31-42b4-b7e4-5d8d13adc442"
+        },
+        "item": {
+          "name": "A-HUM-001 [teardown 2] — Xóa SP2"
+        },
+        "response": {
+          "id": "f827fa69-c63f-4494-a77b-1971ba9dedbf",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 29
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-001 [teardown 2] — don SP2 (status = 200)",
+            "skipped": true
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "bcbcc600-89e8-43ea-a527-24f9b6e0620b",
+          "length": 22,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "7511ae82-0511-4981-9d34-9992501121a3"
+        },
+        "item": {
+          "name": "A-HUM-006 [setup] — Tạo SP \"Sạc & Cáp #1\" (ký tự dành riêng URL)"
+        },
+        "response": {
+          "id": "e82ddb81-277d-4ebd-b702-ab127aef7d7c",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 36
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-006 [setup] — POST SP tra 2xx",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "defdcc6a-a94d-4be5-9464-357b71242b6f",
+          "length": 22,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "c061af9a-3955-4105-825e-933f95b6c515"
+        },
+        "item": {
+          "name": "A-HUM-006 (1) — [EXP] search=BÀN PHÍM (hoa-thường trên ký tự có dấu)"
+        },
+        "response": {
+          "id": "cc461c95-677b-492e-a3a3-15d6c621f2b6",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 2
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] A-HUM-006 (1) — không 5xx",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-006 (1) — body parse được JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-006 (1) — không lộ dữ liệu nhạy cảm",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "437d5bd3-079f-42df-a190-58ae4caf3880",
+          "length": 22,
+          "cycles": 1,
+          "position": 10,
+          "iteration": 0,
+          "httpRequestId": "387b26d2-b22b-496f-80b4-dbb5597ef890"
+        },
+        "item": {
+          "name": "A-HUM-006 (2) — [EXP] search=Sạc & Cáp #1 (ký tự dành riêng URL)"
+        },
+        "response": {
+          "id": "c841e645-dd53-4783-994d-32ec99a92dcc",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              56,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 0,
+          "responseSize": 138
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] A-HUM-006 (2) — không 5xx",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-006 (2) — body parse được JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-006 (2) — không lộ dữ liệu nhạy cảm",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "27f2a8d8-3102-4341-8be1-4f3fb6614067",
+          "length": 22,
+          "cycles": 1,
+          "position": 11,
+          "iteration": 0,
+          "httpRequestId": "75d1efaa-dc44-4a2d-82ce-1873caebf5f3"
+        },
+        "item": {
+          "name": "A-HUM-006 [teardown] — Xóa SP \"Sạc & Cáp #1\""
+        },
+        "response": {
+          "id": "b6a31f4b-0b8d-44d1-af1a-0e9aef6d3ea3",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 29
+        },
+        "assertions": [
+          {
+            "assertion": "A-HUM-006 [teardown] — don fixture (status = 200)",
+            "skipped": true
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "220bc538-1d6e-40be-b051-871187f41f6f",
+          "length": 22,
+          "cycles": 1,
+          "position": 12,
+          "iteration": 0,
+          "httpRequestId": "9d063eae-11dd-464d-b0a1-2a7180b23b98"
+        },
+        "item": {
+          "name": "A-HUM-007 (1) — [EXP] search=iPhone_15 (wildcard _ xen giữa từ khóa)"
+        },
+        "response": {
+          "id": "9885cc18-ca8f-4d98-94bf-889d1747b965",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 185
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] A-HUM-007 (1) — không 5xx",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-007 (1) — body parse được JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-007 (1) — không lộ dữ liệu nhạy cảm",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "7144d676-2aee-41f0-9b96-4c9cff146868",
+          "length": 22,
+          "cycles": 1,
+          "position": 13,
+          "iteration": 0,
+          "httpRequestId": "932a17ff-1fe1-4b2c-8bed-ef8cd910d246"
+        },
+        "item": {
+          "name": "A-HUM-007 (2) — [EXP] search=iPhone%Max (wildcard % xen giữa từ khóa)"
+        },
+        "response": {
+          "id": "cd79b0b5-572c-49f2-920d-b3842d9bbf5f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 185
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] A-HUM-007 (2) — không 5xx",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-007 (2) — body parse được JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] A-HUM-007 (2) — không lộ dữ liệu nhạy cảm",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "0ef541ff-21cb-46cd-91e6-cc4cf840a4d1",
+          "length": 22,
+          "cycles": 1,
+          "position": 14,
+          "iteration": 0,
+          "httpRequestId": "0a252f48-47bc-450d-8c49-927a0d49f760"
+        },
+        "item": {
+          "name": "A-AI-045 [setup] — Chụp snapshot idSet trước khi POST không token"
+        },
+        "response": {
+          "id": "a4143675-6fc1-4462-ba8c-7d4ad4f50491",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              50,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              51,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              52,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              53,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 0,
+          "responseSize": 969
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-045 [setup] — GET snapshot tra 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "1d38d223-81db-474a-bf7f-84a8763c4979",
+          "length": 22,
+          "cycles": 1,
+          "position": 15,
+          "iteration": 0,
+          "httpRequestId": "d4d186ae-7165-422b-84d2-7c4cacebb1d6"
+        },
+        "item": {
+          "name": "A-AI-045 — POST /api/products không token → 401 (ghi trái phép)"
+        },
+        "response": {
+          "id": "b1dc13a9-0e22-411f-88ce-429f853a3d9b",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 2,
+          "responseSize": 36
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-045 — status 401",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "A-AI-045 — status 401",
+              "message": "expected 200 to deeply equal 401",
+              "stack": "AssertionError: expected 200 to deeply equal 401\n   at Object.eval sandbox-script.js:1:16)"
+            }
+          },
+          {
+            "assertion": "A-AI-045 — ERRSCHEMA: JSON {error:string}, không HTML/stack trace",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "A-AI-045 — ERRSCHEMA: JSON {error:string}, không HTML/stack trace",
+              "message": "field error phải là string: expected 'undefined' to deeply equal 'string'",
+              "stack": "AssertionError: field error phải là string: expected 'undefined' to deeply equal 'string'\n   at Object.eval sandbox-script.js:2:16)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e16de80b-75f4-4697-b143-49d916156967",
+          "length": 22,
+          "cycles": 1,
+          "position": 16,
+          "iteration": 0,
+          "httpRequestId": "16006e3c-fdad-4666-bb71-500e70049ae3"
+        },
+        "item": {
+          "name": "A-AI-045 (2) — Hậu điều kiện: idSet không đổi sau POST trái phép"
+        },
+        "response": {
+          "id": "d02c0711-1511-4ac5-a013-c025be41375f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              50,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              51,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              52,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              53,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              57,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 0,
+          "responseSize": 1079
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-045 (2) — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-045 (2) — idSet khong doi sau POST khong token",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "A-AI-045 (2) — idSet khong doi sau POST khong token",
+              "message": "expected '[1,2,3,4,5,9]' to deeply equal '[1,2,3,4,5]'",
+              "stack": "AssertionError: expected '[1,2,3,4,5,9]' to deeply equal '[1,2,3,4,5]'\n   at Object.eval sandbox-script.js:2:17)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f6abbf93-cdbe-4036-9a5b-36ff35d30843",
+          "length": 22,
+          "cycles": 1,
+          "position": 17,
+          "iteration": 0,
+          "httpRequestId": "1040f07e-0b8f-4aa8-b166-e8180d0f1523"
+        },
+        "item": {
+          "name": "A-AI-045 (3) — Hậu điều kiện: search tên trái phép → []"
+        },
+        "response": {
+          "id": "bafc625e-c8fd-4160-a269-e6be7568bae5",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              57,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 0,
+          "responseSize": 111
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-045 (3) — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-045 (3) — body là array rỗng []",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "A-AI-045 (3) — body là array rỗng []",
+              "message": "expected 1 to deeply equal +0",
+              "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:2:18)"
+            }
+          },
+          {
+            "assertion": "A-AI-045 (3) — Content-Type là application/json",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "427fc01a-2ecc-4c60-925e-8bd0f91a9cca",
+          "length": 22,
+          "cycles": 1,
+          "position": 18,
+          "iteration": 0,
+          "httpRequestId": "6a12f37e-d26f-49e2-853c-b3f8a8b7033e"
+        },
+        "item": {
+          "name": "A-AI-046 [setup] — Chụp snapshot idSet trước khi POST bằng token user"
+        },
+        "response": {
+          "id": "f36e13cd-c9f0-4190-91fa-7ba0754bae9e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              50,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              51,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              52,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              53,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              57,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 0,
+          "responseSize": 1079
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-046 [setup] — GET snapshot tra 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "b353b315-1a6c-47a5-8b6a-e30cebb95d60",
+          "length": 22,
+          "cycles": 1,
+          "position": 19,
+          "iteration": 0,
+          "httpRequestId": "8a3bc656-98ec-4140-9a72-8f0de429ab71"
+        },
+        "item": {
+          "name": "A-AI-046 — POST /api/products bằng token user → 403 (role escalation)"
+        },
+        "response": {
+          "id": "72476c48-3666-48ad-b2e0-adec45e50a49",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 37
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-046 — bat buoc khong 2xx",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "A-AI-046 — bat buoc khong 2xx",
+              "message": "expected 200 to not be within 200..299",
+              "stack": "AssertionError: expected 200 to not be within 200..299\n   at Object.eval sandbox-script.js:1:20)"
+            }
+          },
+          {
+            "assertion": "A-AI-046 — status 403",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "A-AI-046 — status 403",
+              "message": "expected 200 to deeply equal 403",
+              "stack": "AssertionError: expected 200 to deeply equal 403\n   at Object.eval sandbox-script.js:2:20)"
+            }
+          },
+          {
+            "assertion": "A-AI-046 — ERRSCHEMA: JSON {error:string}, không HTML/stack trace",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 2,
+              "test": "A-AI-046 — ERRSCHEMA: JSON {error:string}, không HTML/stack trace",
+              "message": "field error phải là string: expected 'undefined' to deeply equal 'string'",
+              "stack": "AssertionError: field error phải là string: expected 'undefined' to deeply equal 'string'\n   at Object.eval sandbox-script.js:3:20)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "47ce5519-fea0-454c-9ad5-45de340a7e8d",
+          "length": 22,
+          "cycles": 1,
+          "position": 20,
+          "iteration": 0,
+          "httpRequestId": "723b36a9-61a5-431b-ba25-aa13d7ac65d2"
+        },
+        "item": {
+          "name": "A-AI-046 (2) — Hậu điều kiện: idSet không đổi sau POST bằng token user"
+        },
+        "response": {
+          "id": "50017d75-3263-4ebf-a9e9-2d44e9070e5e",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              50,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              51,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              52,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              53,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              57,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              48,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 1188
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-046 (2) — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-046 (2) — idSet khong doi sau POST bang token user",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "A-AI-046 (2) — idSet khong doi sau POST bang token user",
+              "message": "expected '[1,2,3,4,5,9,10]' to deeply equal '[1,2,3,4,5,9]'",
+              "stack": "AssertionError: expected '[1,2,3,4,5,9,10]' to deeply equal '[1,2,3,4,5,9]'\n   at Object.eval sandbox-script.js:2:21)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d0920314-3b8c-438c-a7eb-8a2a98e26e05",
+          "length": 22,
+          "cycles": 1,
+          "position": 21,
+          "iteration": 0,
+          "httpRequestId": "a8e2b8a4-e6c1-45ce-82d1-c51ed5e2a035"
+        },
+        "item": {
+          "name": "A-AI-046 (3) — Hậu điều kiện: search tên user ghi → []"
+        },
+        "response": {
+          "id": "03f8ee4f-5b66-4bfe-b2c7-40b0c9e62029",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              48,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 110
+        },
+        "assertions": [
+          {
+            "assertion": "A-AI-046 (3) — status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-046 (3) — body là array rỗng []",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "A-AI-046 (3) — body là array rỗng []",
+              "message": "expected 1 to deeply equal +0",
+              "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:2:22)"
+            }
+          },
+          {
+            "assertion": "A-AI-046 (3) — Content-Type là application/json",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "cursor": {
+          "ref": "1d38d223-81db-474a-bf7f-84a8763c4979",
+          "length": 22,
+          "cycles": 1,
+          "position": 15,
+          "iteration": 0,
+          "httpRequestId": "d4d186ae-7165-422b-84d2-7c4cacebb1d6",
+          "scriptId": "90be900a-2615-42b8-8690-5cfb0cad240f",
+          "execution": "dfca4f3c-67de-48ce-a47d-0ab69c4de0c6"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "A-AI-045 — status 401",
+          "message": "expected 200 to deeply equal 401",
+          "stack": "AssertionError: expected 200 to deeply equal 401\n   at Object.eval sandbox-script.js:1:16)",
+          "checksum": "bf3344a1dd20babca435a78abc36745a",
+          "id": "4dcd98b1-a05c-4d06-bc38-05d4ba732188",
+          "timestamp": 1796317845479,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 16,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "1d38d223-81db-474a-bf7f-84a8763c4979",
+          "length": 22,
+          "cycles": 1,
+          "position": 15,
+          "iteration": 0,
+          "httpRequestId": "d4d186ae-7165-422b-84d2-7c4cacebb1d6",
+          "scriptId": "90be900a-2615-42b8-8690-5cfb0cad240f",
+          "execution": "dfca4f3c-67de-48ce-a47d-0ab69c4de0c6"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "A-AI-045 — ERRSCHEMA: JSON {error:string}, không HTML/stack trace",
+          "message": "field error phải là string: expected 'undefined' to deeply equal 'string'",
+          "stack": "AssertionError: field error phải là string: expected 'undefined' to deeply equal 'string'\n   at Object.eval sandbox-script.js:2:16)",
+          "checksum": "ab749a309751aba4f20a9151175d58f4",
+          "id": "27de1092-019f-4470-8083-65d9cba4c7da",
+          "timestamp": 1796317845480,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 16,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "e16de80b-75f4-4697-b143-49d916156967",
+          "length": 22,
+          "cycles": 1,
+          "position": 16,
+          "iteration": 0,
+          "httpRequestId": "16006e3c-fdad-4666-bb71-500e70049ae3",
+          "scriptId": "af92872b-83dc-41d9-b330-e8682b1ac6f7",
+          "execution": "f9ad921b-9e9e-4845-8268-3478508f1d28"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "A-AI-045 (2) — idSet khong doi sau POST khong token",
+          "message": "expected '[1,2,3,4,5,9]' to deeply equal '[1,2,3,4,5]'",
+          "stack": "AssertionError: expected '[1,2,3,4,5,9]' to deeply equal '[1,2,3,4,5]'\n   at Object.eval sandbox-script.js:2:17)",
+          "checksum": "07751ab85f3585b0694c5cfbe4d22a2b",
+          "id": "a70a71af-a1cf-4eec-b0f0-5b0dc05fc046",
+          "timestamp": 1796317845493,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 17,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "f6abbf93-cdbe-4036-9a5b-36ff35d30843",
+          "length": 22,
+          "cycles": 1,
+          "position": 17,
+          "iteration": 0,
+          "httpRequestId": "1040f07e-0b8f-4aa8-b166-e8180d0f1523",
+          "scriptId": "a0be259b-9273-4f28-9dae-906e60687ee2",
+          "execution": "2ecc0945-c0ad-4b6e-967a-ff86ee14e729"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "A-AI-045 (3) — body là array rỗng []",
+          "message": "expected 1 to deeply equal +0",
+          "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:2:18)",
+          "checksum": "8b7f313965167c14e6f1be613ff16770",
+          "id": "34ad2bf2-d11d-4e28-9cb2-3f05dbd49692",
+          "timestamp": 1796317845506,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 18,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "b353b315-1a6c-47a5-8b6a-e30cebb95d60",
+          "length": 22,
+          "cycles": 1,
+          "position": 19,
+          "iteration": 0,
+          "httpRequestId": "8a3bc656-98ec-4140-9a72-8f0de429ab71",
+          "scriptId": "1aefda28-40da-4a70-8c6b-f9d73b736bc9",
+          "execution": "f6d961ad-af15-4d96-8429-7fc50c5062f2"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "A-AI-046 — bat buoc khong 2xx",
+          "message": "expected 200 to not be within 200..299",
+          "stack": "AssertionError: expected 200 to not be within 200..299\n   at Object.eval sandbox-script.js:1:20)",
+          "checksum": "87b4214e723b6336fcdac5ba13519b2d",
+          "id": "9340af11-2501-4319-9b26-e23f69f01c8e",
+          "timestamp": 1796317845533,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 20,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "b353b315-1a6c-47a5-8b6a-e30cebb95d60",
+          "length": 22,
+          "cycles": 1,
+          "position": 19,
+          "iteration": 0,
+          "httpRequestId": "8a3bc656-98ec-4140-9a72-8f0de429ab71",
+          "scriptId": "1aefda28-40da-4a70-8c6b-f9d73b736bc9",
+          "execution": "f6d961ad-af15-4d96-8429-7fc50c5062f2"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "A-AI-046 — status 403",
+          "message": "expected 200 to deeply equal 403",
+          "stack": "AssertionError: expected 200 to deeply equal 403\n   at Object.eval sandbox-script.js:2:20)",
+          "checksum": "7503db493872948e90fda96966e856c7",
+          "id": "4110b13a-9375-4927-9877-7f7310f1dbf8",
+          "timestamp": 1796317845534,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 20,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "b353b315-1a6c-47a5-8b6a-e30cebb95d60",
+          "length": 22,
+          "cycles": 1,
+          "position": 19,
+          "iteration": 0,
+          "httpRequestId": "8a3bc656-98ec-4140-9a72-8f0de429ab71",
+          "scriptId": "1aefda28-40da-4a70-8c6b-f9d73b736bc9",
+          "execution": "f6d961ad-af15-4d96-8429-7fc50c5062f2"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 2,
+          "test": "A-AI-046 — ERRSCHEMA: JSON {error:string}, không HTML/stack trace",
+          "message": "field error phải là string: expected 'undefined' to deeply equal 'string'",
+          "stack": "AssertionError: field error phải là string: expected 'undefined' to deeply equal 'string'\n   at Object.eval sandbox-script.js:3:20)",
+          "checksum": "378ecc6aa5a896870b42376e33b233c3",
+          "id": "a80be770-9d0a-49df-8488-692b02af564b",
+          "timestamp": 1796317845534,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 3,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 20,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "47ce5519-fea0-454c-9ad5-45de340a7e8d",
+          "length": 22,
+          "cycles": 1,
+          "position": 20,
+          "iteration": 0,
+          "httpRequestId": "723b36a9-61a5-431b-ba25-aa13d7ac65d2",
+          "scriptId": "7cba105f-cd3f-4f41-bdbe-cbd70ca494f7",
+          "execution": "e4342cd1-f2e9-4d6a-b1ca-0ec723d490f7"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "A-AI-046 (2) — idSet khong doi sau POST bang token user",
+          "message": "expected '[1,2,3,4,5,9,10]' to deeply equal '[1,2,3,4,5,9]'",
+          "stack": "AssertionError: expected '[1,2,3,4,5,9,10]' to deeply equal '[1,2,3,4,5,9]'\n   at Object.eval sandbox-script.js:2:21)",
+          "checksum": "eac2f430b0e13612b53d74f7b23477d4",
+          "id": "7971a2c6-12d7-436a-8f63-d71005471369",
+          "timestamp": 1796317845547,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 21,
+              "native": false
+            }
+          ]
+        }
+      },
+      {
+        "cursor": {
+          "ref": "d0920314-3b8c-438c-a7eb-8a2a98e26e05",
+          "length": 22,
+          "cycles": 1,
+          "position": 21,
+          "iteration": 0,
+          "httpRequestId": "a8e2b8a4-e6c1-45ce-82d1-c51ed5e2a035",
+          "scriptId": "651b52ad-ba04-40ab-b508-c409a61af5f5",
+          "execution": "c3872553-9b57-45a0-a968-3f510c6c2818"
+        },
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "A-AI-046 (3) — body là array rỗng []",
+          "message": "expected 1 to deeply equal +0",
+          "stack": "AssertionError: expected 1 to deeply equal +0\n   at Object.eval sandbox-script.js:2:22)",
+          "checksum": "3c4fa39fe4ba6ee523f1d009fe4449be",
+          "id": "8f2bdd41-b619-4390-b682-799fa9eacf70",
+          "timestamp": 1796317845559,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 22,
+              "native": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
