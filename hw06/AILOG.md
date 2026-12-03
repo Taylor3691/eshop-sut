@@ -140,6 +140,32 @@ Lưu vào hw06/pool-a/03-testcases-ai.md.
 
 ---
 
+## #06 — Pool A — AI tự review test case GET /api/products (hỗ trợ bước 2: Audit)
+
+- **AI tool:** Grok Build (Claude Opus 5.5)
+- **Date & time:** 2026-12-03 22:35
+- **Prompt:**
+
+```
+Đọc lại các mục tài liệu ở Prompt 1 (vẫn không đọc backend/ và HW06-KE-HOACH.md),
+hw06/test-oracle-policy.md, hw06/pool-a/02-matrix.md và hw06/pool-a/03-testcases-ai.md.
+
+Với từng ID, chỉ ra: expected thiếu căn cứ hoặc bịa status code, thiếu fixture/setup,
+ca trùng mục đích, assertion chưa đủ (nhất là schema và hậu điều kiện).
+Đề xuất sửa kèm lý do và nguồn (file + mục). Giữ nguyên ID, không sửa file 03.
+Không gắn nhãn VALID/INVALID/INCOMPLETE, tôi tự chốt.
+Lưu vào hw06/pool-a/04-review-ai.md.
+```
+
+- **AI output:**
+  - Review đủ 65 ID: 5 mức Cao (014, 041, 045, 046, 053), 17 mức TB, 8 mức Thấp, 35 không phát hiện vấn đề; thêm 9 vấn đề chung G-01..G-09. Không phát hiện status code bịa; chỉ `2xx` của bước setup ghi (G-04) và ngưỡng 5 s ở 020 thiếu nguồn.
+  - Phát hiện chính: 053 dòng 2 (`iPhone'--`) không phân biệt được SUT an toàn với SUT nối chuỗi → đề xuất `iPhone%' --`; 045/046 kiểm hậu điều kiện bằng `search` tiền tố, phụ thuộc D3 (có thể pass sai); `{{$timestamp}}` sinh lại mỗi lần tham chiếu làm lệch tên fixture (G-01); 014 và 008 nhãn sai so với D3; 063 kiểm schema trên mảng có thể rỗng (luôn pass); 050/054/056 thiếu `body.length === 0`; 039 `HEAD`/`OPTIONS` không có body xung đột với SAFE.
+  - Cần người dùng chốt: A-AI-026 (lỗi `400` dạng HTML là bug theo policy hay chỉ ghi nhận); cách đếm các ca dùng chung request (G-09).
+  - Quyết định giữ/sửa/loại: <người dùng điền khi chốt nhãn VALID / INVALID / INCOMPLETE>
+  - File: `hw06/pool-a/04-review-ai.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
