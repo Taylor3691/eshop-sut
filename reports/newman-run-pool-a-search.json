@@ -1,0 +1,3448 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "eshop-hw06-api-testing-0001"
+    },
+    "item": [
+      {
+        "id": "08e5de4e-29f8-4e55-a18a-b5e2e0bcc2dd",
+        "name": "Pool-A-Products",
+        "description": {
+          "content": "Pool A — GET /api/products (FR-05 · API Spec 3.1).\nNguon: hw06/pool-a/05-testcases-final.md (bo ca cuoi sau Audit) + hw06/test-oracle-policy.md.\n\nQuy uoc:\n- Moi ca mot request, ten \"<ID> — <mo ta ngan>\". Request phu tro mang nhan [setup] / [teardown] va KHONG tinh vao thong ke test case.\n- Ca Exploratory: moi pm.test mang tien to \"[EXP]\" (G-08) de tach khoi thong ke bug.\n- Setup khong tra 2xx => ca phu thuoc duoc pm.test.skip (Blocked / N-A), khong tinh Fail (G-04).\n- Cot Actual duoc ghi ra Postman Console qua hw06.actual(); chua dien Actual / Pass / Fail vao Excel.\n\nThu tu chay (muc 4 cua 05-testcases-final.md):\n1. Ngoai collection: script F-01 khoi phuc DB sach.\n2. 00-Setup-Auth.\n3. A1 (A-AI-004 va cac ca data-driven A-AI-006 chot D3 som).\n4. A1 -> A3 -> A4 -> A5.\n5. A2 (A-AI-047/048 pha du lieu seed) chay sau cung.\n6. A9-Teardown, roi chay lai F-01 ngoai collection.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "a95fe768-ba37-4a9d-b658-b2fd03778a81",
+            "name": "A1-Domain-Partitions-BVA",
+            "description": {
+              "content": "Nhom Domain Partitions & BVA — ma tran DP-01..DP-40.",
+              "type": "text/plain"
+            },
+            "item": [
+              {
+                "id": "c412eb79-5086-4b18-beee-3902cb109099",
+                "name": "A-AI-001 — GET danh sách không tham số, không token (idSet = SEED)",
+                "request": {
+                  "description": {
+                    "content": "DP-01, DP-32, SC-02 · Chac chan (D2, D6, D7). Expected: 200 + idSet = {1,2,3,4,5}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [
+                  {
+                    "_": {
+                      "postman_previewlanguage": "json"
+                    },
+                    "id": "22911701-dd8c-4ce8-8ece-c9badcfc030b",
+                    "name": "200 OK — Seeded Products List (Spec)",
+                    "originalRequest": {
+                      "description": {
+                        "content": "DP-01, DP-32, SC-02 · Chac chan (D2, D6, D7). Expected: 200 + idSet = {1,2,3,4,5}.",
+                        "type": "text/plain"
+                      },
+                      "url": {
+                        "path": [
+                          "api",
+                          "products"
+                        ],
+                        "host": [
+                          "{{baseUrl}}"
+                        ],
+                        "query": [],
+                        "variable": []
+                      },
+                      "method": "GET"
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json; charset=utf-8"
+                      }
+                    ],
+                    "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"iPhone 15 Pro Max\",\n    \"price\": 30000000,\n    \"description\": \"Điện thoại cao cấp của Apple\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=iPhone+15\",\n    \"category_id\": 1\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Samsung Galaxy S24 Ultra\",\n    \"price\": 28000000,\n    \"description\": \"Màn hình hiển thị xuất sắc, camera siêu zoom\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=Samsung+S24\",\n    \"category_id\": 1\n  },\n  {\n    \"id\": 3,\n    \"name\": \"MacBook Pro M3\",\n    \"price\": 45000000,\n    \"description\": \"Laptop chuyên nghiệp mạnh mẽ\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=Macbook+Pro\",\n    \"category_id\": 2\n  },\n  {\n    \"id\": 4,\n    \"name\": \"Tai nghe AirPods Pro 2\",\n    \"price\": 6000000,\n    \"description\": \"Chống ồn chủ động xuất sắc\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=AirPods+Pro\",\n    \"category_id\": 3\n  },\n  {\n    \"id\": 5,\n    \"name\": \"Bàn phím cơ Keychron Q1\",\n    \"price\": 4000000,\n    \"description\": \"Gõ cực sướng, thiết kế kim loại\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\n    \"category_id\": 3\n  }\n]",
+                    "cookie": []
+                  }
+                ],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "977d8136-6026-45a9-9723-b2920f128336",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-001\", 200);",
+                        "hw06.idsEqual(\"A-AI-001\", [1, 2, 3, 4, 5]);",
+                        "hw06.jsonCT(\"A-AI-001\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "9e07ad38-db1b-4db4-89ee-8c0978dba68d",
+                "name": "A-AI-002 — search theo tên đầy đủ \"iPhone 15 Pro Max\"",
+                "request": {
+                  "description": {
+                    "content": "DP-02 · Chac chan (API Spec 3.1; FR-05). Expected: 200 + idSet = {1}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "iPhone 15 Pro Max"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [
+                  {
+                    "_": {
+                      "postman_previewlanguage": "json"
+                    },
+                    "id": "b5377b5c-5eb3-45d4-8dd6-f8db6a6f9125",
+                    "name": "200 OK — Exact Name Match iPhone 15 Pro Max (Spec)",
+                    "originalRequest": {
+                      "description": {
+                        "content": "DP-02 · Chac chan (API Spec 3.1; FR-05). Expected: 200 + idSet = {1}.",
+                        "type": "text/plain"
+                      },
+                      "url": {
+                        "path": [
+                          "api",
+                          "products"
+                        ],
+                        "host": [
+                          "{{baseUrl}}"
+                        ],
+                        "query": [
+                          {
+                            "key": "search",
+                            "value": "iPhone 15 Pro Max"
+                          }
+                        ],
+                        "variable": []
+                      },
+                      "method": "GET"
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json; charset=utf-8"
+                      }
+                    ],
+                    "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"iPhone 15 Pro Max\",\n    \"price\": 30000000,\n    \"description\": \"Điện thoại cao cấp của Apple\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=iPhone+15\",\n    \"category_id\": 1\n  }\n]",
+                    "cookie": []
+                  }
+                ],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "2ddea9e5-233b-4a36-b4bd-c19ea722d188",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-002\", 200);",
+                        "hw06.idsEqual(\"A-AI-002\", [1]);",
+                        "hw06.jsonCT(\"A-AI-002\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8c73a400-4481-419f-9c5b-05e528ca89b0",
+                "name": "A-AI-003 — search=iPhone (tiền tố tên)",
+                "request": {
+                  "description": {
+                    "content": "DP-03 · Can xac minh (D3). Expected: 200 + idSet = {1}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "iPhone"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "84c0dbd8-f11d-4013-84cd-6d88b1955e26",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-003\", 200);",
+                        "hw06.idsEqual(\"A-AI-003\", [1]);",
+                        "hw06.jsonCT(\"A-AI-003\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "02c2a08b-dc43-473c-901d-9281cf30943b",
+                "name": "A-AI-004 — search=Pro (chốt D3 substring — chạy sớm)",
+                "request": {
+                  "description": {
+                    "content": "DP-04 · Can xac minh (D3 substring). Chay som de chot ky vong D3 truoc khi ket luan bug. Expected: 200 + idSet = {1,3,4}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Pro"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "c322e593-62d7-428c-a9c9-f25ad4a11986",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-004\", 200);",
+                        "hw06.idsEqual(\"A-AI-004\", [1, 3, 4]);",
+                        "hw06.jsonCT(\"A-AI-004\");",
+                        "hw06.actual();",
+                        "if (pm.response.code === 200) {",
+                        "  var ids = hw06.idSet() || [];",
+                        "  pm.collectionVariables.set(\"d3Substring\", ids.length > 1 ? \"yes\" : \"no\");",
+                        "  hw06.note(\"D3 substring\", pm.collectionVariables.get(\"d3Substring\"));",
+                        "}"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "7b24eb44-e907-4d11-8e58-58104fb39f41",
+                "name": "A-AI-005 — search=Q1 (chuỗi con cuối tên)",
+                "request": {
+                  "description": {
+                    "content": "DP-05 · Can xac minh (D3). Expected: 200 + idSet = {5}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Q1"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "0526523d-254f-471f-87b2-99b6598eb143",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-005\", 200);",
+                        "hw06.idsEqual(\"A-AI-005\", [5]);",
+                        "hw06.jsonCT(\"A-AI-005\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8f49fbaf-82fe-48af-9c57-4c2fbc2b83a9",
+                "name": "A-AI-007 — search=Apple chỉ khớp description → []",
+                "request": {
+                  "description": {
+                    "content": "DP-07 · Chac chan (D3; API Spec 3.1; FR-05). \"Apple\" chi co trong description cua id=1 nen phai tra [].",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Apple"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "c2fc3679-2964-4691-98db-801e4021e280",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-007\", 200);",
+                        "hw06.emptyArray(\"A-AI-007\");",
+                        "hw06.jsonCT(\"A-AI-007\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "757f94f9-4867-45df-9f3d-589d09ea658b",
+                "name": "A-AI-008 — [EXP] search=Bàn phím (tiếng Việt có dấu, NFC)",
+                "request": {
+                  "description": {
+                    "content": "DP-08 · [EXP] Exploratory (D3 — tieng Viet co dau). Chi assert SAFE; ghi nhan co tra {5} khong.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Bàn phím"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "248f5c08-5db1-4e15-9040-3f161784b3ec",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-008\", { note: \"ky vong 200 + {5}; ghi idSet thuc te vao Actual\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "1fe860e3-085b-47f4-b304-c8bf154423a2",
+                "name": "A-AI-009 — [EXP] search=Ban phim (không dấu)",
+                "request": {
+                  "description": {
+                    "content": "DP-09 · [EXP] Exploratory (D3). Ghi nhan co chua id=5 khong.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Ban phim"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "f7f4d7f5-9190-46d0-858a-d0aab93ac612",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-009\", { note: \"ghi nhan co chua id=5 khong\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8a09c26b-fb43-4042-a34c-d253a1ee10b0",
+                "name": "A-AI-010 — search=Pro Max (chuỗi con có khoảng trắng)",
+                "request": {
+                  "description": {
+                    "content": "DP-10 · Can xac minh (D3). Expected: 200 + idSet = {1}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Pro Max"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "864abdd3-afc3-4022-b107-2cdf9ebcebba",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-010\", 200);",
+                        "hw06.idsEqual(\"A-AI-010\", [1]);",
+                        "hw06.jsonCT(\"A-AI-010\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8c781efe-151b-4b52-accb-c5cd81320213",
+                "name": "A-AI-011 — [EXP] search=Max Pro (đảo thứ tự từ)",
+                "request": {
+                  "description": {
+                    "content": "DP-11 · [EXP] Exploratory. LIKE lien tuc nen ky vong [].",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Max Pro"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "d1c1e1a4-7072-4ffa-b871-d49fbb5b6a59",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-011\", { note: \"ky vong [] vi LIKE khop chuoi lien tuc\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "d2e485ca-6523-4107-a39b-061121bc81b5",
+                "name": "A-AI-012 — search=2 (ký tự số trong nhiều tên)",
+                "request": {
+                  "description": {
+                    "content": "DP-12 · Can xac minh (D3). Expected: 200 + idSet = {2,4} (S24 Ultra, AirPods Pro 2).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "2"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "cb3857fd-616e-4aaf-8caa-5f74df270294",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-012\", 200);",
+                        "hw06.idsEqual(\"A-AI-012\", [2, 4]);",
+                        "hw06.jsonCT(\"A-AI-012\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "a3632395-fce7-452a-bbd7-2ecffc7a17b2",
+                "name": "A-AI-013 — search không khớp → 200 + [] (không 404)",
+                "request": {
+                  "description": {
+                    "content": "DP-13, SV-07 · Chac chan (D2; test-oracle-policy.md). Ket qua rong van la 200 + [], khong duoc dung 404.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "zzzz-khong-ton-tai"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [
+                  {
+                    "_": {
+                      "postman_previewlanguage": "json"
+                    },
+                    "id": "61332cc5-cf1d-4094-b26c-c81169a0608c",
+                    "name": "200 OK — No Matching Products (Spec)",
+                    "originalRequest": {
+                      "description": {
+                        "content": "DP-13, SV-07 · Chac chan (D2; test-oracle-policy.md). Ket qua rong van la 200 + [], khong duoc dung 404.",
+                        "type": "text/plain"
+                      },
+                      "url": {
+                        "path": [
+                          "api",
+                          "products"
+                        ],
+                        "host": [
+                          "{{baseUrl}}"
+                        ],
+                        "query": [
+                          {
+                            "key": "search",
+                            "value": "zzzz-khong-ton-tai"
+                          }
+                        ],
+                        "variable": []
+                      },
+                      "method": "GET"
+                    },
+                    "status": "OK",
+                    "code": 200,
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json; charset=utf-8"
+                      }
+                    ],
+                    "body": "[]",
+                    "cookie": []
+                  }
+                ],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "0b15be66-aeaa-41d5-9798-d8899bada45f",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-013\", 200);",
+                        "hw06.emptyArray(\"A-AI-013\");",
+                        "hw06.jsonCT(\"A-AI-013\");",
+                        "hw06.actual();",
+                        "pm.test(\"A-AI-013 — khong dung 404 cho ket qua rong\", function () { pm.expect(pm.response.code).to.not.eql(404); });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "5d55f1af-36db-4585-a939-27fec92f936c",
+                "name": "A-AI-014 (1) — search=iPhone%20 15 (space mã hoá %20)",
+                "request": {
+                  "description": {
+                    "content": "DP-14 dong 1 · Can xac minh (D3). Postman ma hoa khoang trang thanh %20. Expected: 200 + {1}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "iPhone 15"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "e29cc64d-7561-4633-b495-aa9c04a95dd3",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-014\", 200);",
+                        "hw06.idsEqual(\"A-AI-014\", [1]);",
+                        "hw06.jsonCT(\"A-AI-014\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "03c5245c-f24d-4885-ae30-718ad29aef35",
+                "name": "A-AI-014 (2) — [EXP] search=iPhone+15 (dấu + thay space)",
+                "request": {
+                  "description": {
+                    "content": "DP-14 dong 2 · [EXP] Exploratory (WHATWG application/x-www-form-urlencoded). LUU Y: Postman/Newman co the ma hoa \"+\" thanh %2B; neu can dung nguyen van \"+\" phai doi chieu them bang curl. Ghi nhan co trung ket qua dong 1 khong.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "iPhone+15"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "eb92c6d8-ae4c-4578-aa66-b68cdc71bb16",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-014 (2)\", { note: \"so sanh idSet voi dong (1); luu y encoding + / %2B\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "df3d485b-27de-42f4-bdbc-b6c8878d3722",
+                "name": "A-AI-015 — [EXP] search= (rỗng)",
+                "request": {
+                  "description": {
+                    "content": "DP-15 · [EXP] Exploratory (D4). Ky vong 200 + SEED (falsy => khong loc).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": ""
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "5973ba6d-c8cd-4129-bb37-56d52739644f",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-015\", { note: \"ky vong 200 + SEED\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "9255e584-035c-4d6a-a757-1f1bbb0321b6",
+                "name": "A-AI-016 — [EXP] search=%20%20 (chỉ khoảng trắng)",
+                "request": {
+                  "description": {
+                    "content": "DP-16 · [EXP] Exploratory (D3).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "  "
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "f139f54c-5f35-4373-9561-749be445e917",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-016\", { note: \"ghi idSet\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "ef4d7a44-1b45-47b0-ae22-2fa79072bf0a",
+                "name": "A-AI-017 — [EXP] search= iPhone (khoảng trắng đầu/cuối)",
+                "request": {
+                  "description": {
+                    "content": "DP-17 · [EXP] Exploratory (D3). Ghi nhan co trim ({1}) hay khong ([]).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": " iPhone "
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "8f83a9a6-6996-4eb3-8f78-d523e5baea26",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-017\", { note: \"co trim => {1}; khong trim => []\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "d884908e-1d31-4e7d-bfd1-28d51fcdffd0",
+                "name": "A-AI-018 — search=Q (biên dưới 1 ký tự)",
+                "request": {
+                  "description": {
+                    "content": "DP-18 · Can xac minh (D3). Expected: 200 + idSet = {5}.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "Q"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "c1e4fd07-3f68-4727-8f4a-f794447d6031",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-018\", 200);",
+                        "hw06.idsEqual(\"A-AI-018\", [5]);",
+                        "hw06.jsonCT(\"A-AI-018\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "dafedb5a-cf31-4e6b-80b0-e1de87d1caa1",
+                "name": "A-AI-019 — [EXP] search 255 ký tự \"a\"",
+                "request": {
+                  "description": {
+                    "content": "DP-19 · [EXP] Exploratory. Ky vong 200 + [].",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "{{len255}}"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "prerequest",
+                    "script": {
+                      "id": "1d94868f-9a93-4ada-a71f-f4a2ca1204d9",
+                      "type": "text/javascript",
+                      "exec": [
+                        "pm.collectionVariables.set(\"len255\", \"a\".repeat(255));"
+                      ]
+                    }
+                  },
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "cf6b2052-9456-42d9-93fb-57c14a56c9b8",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-019\", { note: \"ky vong [] ; ghi body.length\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8a784d40-0681-485e-a38f-b06cbb2b250c",
+                "name": "A-AI-020 — [EXP] search 10 000 ký tự \"a\"",
+                "request": {
+                  "description": {
+                    "content": "DP-20 · [EXP] Exploratory. Da bo nguong cung < 5000ms (khong co can cu) theo audit; chi ghi responseTime.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "{{len10000}}"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "prerequest",
+                    "script": {
+                      "id": "036d231f-0f3e-4717-a8ab-c291069ed652",
+                      "type": "text/javascript",
+                      "exec": [
+                        "pm.collectionVariables.set(\"len10000\", \"a\".repeat(10000));"
+                      ]
+                    }
+                  },
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "f84c65f2-f549-45b8-8456-5421158e8a8c",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-020\", { note: \"chi ghi status + responseTime\" });",
+                        "hw06.note(\"responseTime(ms)\", pm.response.responseTime);"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "d7c45eb3-de86-4a14-b2e8-9199ea714b38",
+                "name": "A-AI-021 (1) — [EXP] search=% (wildcard LIKE) trên S0",
+                "request": {
+                  "description": {
+                    "content": "DP-21 dong 1 · [EXP] Exploratory (D5). Ghi nhan tra [] (ky tu thuong) hay SEED (wildcard).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "%"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "1e5764aa-4d6e-4e90-83c6-823d5359dcdc",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-021 (1)\", { note: \"[] => ky tu thuong; SEED => wildcard chua escape\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "34b60a5e-0ca5-49ad-a0e6-2294937397b6",
+                "name": "A-AI-021 (2) — [EXP] search=_ (wildcard LIKE) trên S0",
+                "request": {
+                  "description": {
+                    "content": "DP-21 dong 2 · [EXP] Exploratory (D5).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "_"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "ec3fae84-f5ec-464c-ad86-c3fc5009c6af",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-021 (2)\", { note: \"[] => ky tu thuong; co ket qua => wildcard 1 ky tu\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "f066f6df-5e47-48ed-81f3-57540de585ad",
+                "name": "A-AI-024 — [EXP] search=📱 (emoji 4-byte UTF-8)",
+                "request": {
+                  "description": {
+                    "content": "DP-24 · [EXP] Exploratory. Ky vong [].",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "📱"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "d8152083-c52f-4721-a1ff-db71a30ec97f",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-024\", { note: \"ky vong []\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "f6018d65-980c-4332-8a56-79b9fff0037c",
+                "name": "A-AI-025 (1) — [EXP] search=%00 (NUL byte)",
+                "request": {
+                  "description": {
+                    "content": "DP-25 dong 1 · [EXP] Exploratory. LUU Y: Postman/Newman co the ma hoa \"%\" thanh %25; doi chieu bang curl neu can nguyen van %00.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "%00"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "7c60b17f-8e6e-4d4d-925e-eaafa96d1539",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-025 (1)\", { note: \"luu y encoding %00 / %2500\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "63fa3eef-c2b9-4cd0-af61-0f08c68eafe8",
+                "name": "A-AI-025 (2) — [EXP] search=%0A (newline)",
+                "request": {
+                  "description": {
+                    "content": "DP-25 dong 2 · [EXP] Exploratory. LUU Y encoding nhu tren.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "%0A"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "c4f0c47b-106d-4aba-a2bf-b57a78998240",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-025 (2)\", { note: \"luu y encoding %0A / %250A\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "d8cea0ac-f4ce-4144-8eac-f72304fbdcb6",
+                "name": "A-AI-026 — [EXP] search=%E0%A4%A (percent-encoding hỏng)",
+                "request": {
+                  "description": {
+                    "content": "DP-26 · [EXP] Exploratory — ngoai le co chu dich voi policy \"loi phai la JSON\" (quyet dinh 04 §4): neu tra 4xx dang HTML thi chi ghi Observation, khong danh Fail, khong tinh bug. Chi assert khong 5xx.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "%E0%A4%A"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "6edb8b4f-f7d5-44a6-a2d1-1b85600214f0",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "pm.test(\"[EXP] A-AI-026 — khong 5xx\", function () { pm.expect(pm.response.code).to.be.below(500); });",
+                        "hw06.note(\"status\", pm.response.code);",
+                        "hw06.note(\"content-type\", pm.response.headers.get(\"Content-Type\"));",
+                        "hw06.note(\"body (rut gon)\", hw06.text().substring(0, 200));"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "f669154c-96ec-45b0-857f-dd1222bc64dd",
+                "name": "A-AI-027 — [EXP] search lặp: iPhone & Samsung",
+                "request": {
+                  "description": {
+                    "content": "DP-27 · [EXP] Exploratory (D4). Express parse tham so lap thanh mang.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "iPhone"
+                      },
+                      {
+                        "key": "search",
+                        "value": "Samsung"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "0e9759ec-423e-4d40-bcc8-edcc46792436",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-027\", { note: \"Express parse thanh mang; ghi status + idSet\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "f88370d3-cf88-49d2-945e-3bbbe03cec71",
+                "name": "A-AI-028 (1) — [EXP] search[]=iPhone (cú pháp mảng)",
+                "request": {
+                  "description": {
+                    "content": "DP-28 dong 1 · [EXP] Exploratory (D4).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search[]",
+                        "value": "iPhone"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "f1677417-2b89-4745-b86e-87ef12f01363",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-028 (1)\", { note: \"ghi status + idSet\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "fa1e3176-becf-4439-9e3f-a2aaa1a755e6",
+                "name": "A-AI-028 (2) — [EXP] search[a]=b (cú pháp object)",
+                "request": {
+                  "description": {
+                    "content": "DP-28 dong 2 · [EXP] Exploratory (D4).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search[a]",
+                        "value": "b"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "48f39d25-f46b-4e54-8dba-92bf401fd121",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-028 (2)\", { note: \"ghi status + idSet\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b9e0ff2c-a2cf-4cd9-b1e5-5942b01792c9",
+                "name": "A-AI-029 — [EXP] tham số lạ foo=bar",
+                "request": {
+                  "description": {
+                    "content": "DP-29 · [EXP] Exploratory (D4). Ky vong bo qua, tra SEED.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "foo",
+                        "value": "bar"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "1009a9b2-7a7b-493b-8657-7363eb78cafa",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-029\", { note: \"ky vong bo qua tham so la => SEED\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "a2e2b883-e1f9-4dbc-99dc-255148bd8f7e",
+                "name": "A-AI-030 — [EXP] Search=iPhone (hoa-thường tên tham số)",
+                "request": {
+                  "description": {
+                    "content": "DP-30 · [EXP] Exploratory (D4). Ky vong khong loc (ten tham so phan biet hoa-thuong) => SEED.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "Search",
+                        "value": "iPhone"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "e7e42763-aa0a-4b32-a24b-256a3d2150b5",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-030\", { note: \"ky vong SEED vi ten tham so phan biet hoa-thuong\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "d3ca00e1-555b-4a60-ac0b-40700fa385d1",
+                "name": "A-AI-031 — [EXP] page=2&limit=1&sort=price",
+                "request": {
+                  "description": {
+                    "content": "DP-31 · [EXP] Exploratory (D7). Spec khong co phan trang => ky vong tra du SEED.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "page",
+                        "value": "2"
+                      },
+                      {
+                        "key": "limit",
+                        "value": "1"
+                      },
+                      {
+                        "key": "sort",
+                        "value": "price"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "f0120908-98d2-46ca-82da-2e2ab8c84648",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-031\", { note: \"ky vong idSet = SEED (khong ho tro phan trang)\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b39168f7-9642-4822-bdcc-685faad45082",
+                "name": "A-AI-036 (1) — [EXP] Accept: text/html",
+                "request": {
+                  "description": {
+                    "content": "DP-37 dong 1 · [EXP] Exploratory. Ghi nhan Content-Type tra ve.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "header": [
+                    {
+                      "key": "Accept",
+                      "value": "text/html"
+                    }
+                  ],
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "d73f5e96-9ca6-420a-8f9a-e6ed10b21fb2",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-036 (1)\", { note: \"ghi Content-Type tra ve\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "0d15101b-9a6c-4e19-a0fa-1bec83cf9359",
+                "name": "A-AI-036 (2) — [EXP] Accept: application/xml",
+                "request": {
+                  "description": {
+                    "content": "DP-37 dong 2 · [EXP] Exploratory.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "header": [
+                    {
+                      "key": "Accept",
+                      "value": "application/xml"
+                    }
+                  ],
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "d7a745e8-1797-4448-816f-e0a4d9b2dc8f",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-036 (2)\", { note: \"ghi Content-Type tra ve\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "d25a63a5-b3cf-4ab8-95bc-6879c5464175",
+                "name": "A-AI-037 — [EXP] GET kèm body JSON {\"search\":\"iPhone\"}",
+                "request": {
+                  "description": {
+                    "content": "DP-38 · [EXP] Exploratory. Ghi nhan body bi bo qua (SEED) hay duoc dung ({1}).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "method": "GET",
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"search\": \"iPhone\"\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  }
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "32d9fb00-4899-40a7-b3e2-ba1f5aea0b08",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-037\", { note: \"SEED => body bi bo qua; {1} => body duoc dung\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "ed17eb24-f6a2-4642-9931-eed1f116d8ab",
+                "name": "A-AI-038 (1) — [EXP] GET /api/products/ (dấu / cuối)",
+                "request": {
+                  "description": {
+                    "content": "DP-39 dong 1 · [EXP] Exploratory.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products",
+                      ""
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "1f50be63-dfc0-4a09-be93-8bdd0eccd6be",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-038 (1)\", { note: \"ghi status + idSet\" });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b4040ed0-f751-4236-afd4-7fc001595c80",
+                "name": "A-AI-038 (2) — [EXP] GET /API/products (hoa-thường path)",
+                "request": {
+                  "description": {
+                    "content": "DP-39 dong 2 · [EXP] Exploratory. Ky vong 404 (Express phan biet hoa-thuong).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "API",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "99a5dd4d-fd6b-4987-a208-a884042b7e39",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-038 (2)\", { note: \"ky vong 404; chi assert khong 5xx\", skipJson: true });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "0723bb2d-d15d-4e46-82c2-30f355f0faf5",
+                "name": "A-AI-039 [setup] — Chụp snapshot idSet trước PATCH",
+                "request": {
+                  "description": {
+                    "content": "G-02: chup snapshotIds ngay truoc hanh dong thay vi so cung SEED.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "d96d959b-afd0-4bab-a38c-456e342d3411",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "var ok = pm.response.code === 200 && Array.isArray(hw06.body());",
+                        "pm.test(\"A-AI-039 [setup] — GET snapshot tra 200\", function () { pm.expect(pm.response.code).to.eql(200); });",
+                        "if (ok) { pm.collectionVariables.set(\"snapshot039\", JSON.stringify(hw06.idSet())); }",
+                        "hw06.markSetup(\"snapshot039Ready\", ok);"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "132a992d-8ee6-4f86-b64b-985f726cd01e",
+                "name": "A-AI-039 (1) — [EXP] PATCH /api/products (method không hỗ trợ)",
+                "request": {
+                  "description": {
+                    "content": "DP-40 dong 1 · [EXP] Exploratory (RFC 9110 §9.3.2).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "PATCH"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "2a8e93f1-2d45-4a5b-8cd3-01752ca8f2ed",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.safe(\"A-AI-039 (1) PATCH\", { note: \"ky vong 404/405; khong duoc 5xx\", skipJson: true });"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "5ba15649-e014-49d3-b33d-f425318ba92c",
+                "name": "A-AI-039 (2) — [EXP] HEAD /api/products (miễn kiểm JSON body)",
+                "request": {
+                  "description": {
+                    "content": "DP-40 dong 2 · [EXP] Exploratory. G-03: HEAD duoc mien kiem JSON body.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "HEAD"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "7724f9a2-7116-4bdd-8a8d-c450b10f3dac",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "pm.test(\"[EXP] A-AI-039 (2) HEAD — khong 5xx\", function () { pm.expect(pm.response.code).to.be.below(500); });",
+                        "pm.test(\"[EXP] A-AI-039 (2) HEAD — khong co body\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });",
+                        "hw06.note(\"status\", pm.response.code);",
+                        "hw06.note(\"content-type\", pm.response.headers.get(\"Content-Type\"));"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "1dd19e76-5f69-499b-b9af-fc0a3414066c",
+                "name": "A-AI-039 (3) — [EXP] OPTIONS /api/products (ghi header CORS)",
+                "request": {
+                  "description": {
+                    "content": "DP-40 dong 3 · [EXP] Exploratory. G-03: mien kiem JSON body; ghi header CORS.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "OPTIONS"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "d84f0c68-ba52-4f70-ad39-b8246aed4251",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "pm.test(\"[EXP] A-AI-039 (3) OPTIONS — khong 5xx\", function () { pm.expect(pm.response.code).to.be.below(500); });",
+                        "hw06.note(\"status\", pm.response.code);",
+                        "hw06.note(\"Allow\", pm.response.headers.get(\"Allow\"));",
+                        "hw06.note(\"Access-Control-Allow-Origin\", pm.response.headers.get(\"Access-Control-Allow-Origin\"));",
+                        "hw06.note(\"Access-Control-Allow-Methods\", pm.response.headers.get(\"Access-Control-Allow-Methods\"));"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "4e0e7049-cca2-46dc-9af2-a35c956eb8d7",
+                "name": "A-AI-039 (4) — [EXP] Hậu điều kiện: idSet không đổi sau PATCH",
+                "request": {
+                  "description": {
+                    "content": "DP-40 hau dieu kien · [EXP] Exploratory (G-02). So idSet voi snapshot039.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "4b312dc8-1170-4348-b817-22f78aa3d754",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "if (hw06.requireSetup(\"A-AI-039 (4)\", \"snapshot039Ready\")) {",
+                        "  pm.test(\"[EXP] A-AI-039 (4) — idSet khong doi sau PATCH/HEAD/OPTIONS\", function () {",
+                        "    pm.expect(JSON.stringify(hw06.idSet())).to.eql(pm.collectionVariables.get(\"snapshot039\"));",
+                        "  });",
+                        "  hw06.actual(\"snapshot = \" + pm.collectionVariables.get(\"snapshot039\"));",
+                        "}"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "event": []
+          },
+          {
+            "id": "fa64dd60-7069-4841-8ee1-bab581176268",
+            "name": "A4-Schema-Validation",
+            "description": {
+              "content": "Nhom Schema Validation — ma tran SV-01..SV-10, kiem bang Ajv theo test-oracle-policy.md.",
+              "type": "text/plain"
+            },
+            "item": [
+              {
+                "id": "3b2d7bf3-3850-4fa0-af75-b57b1f71a642",
+                "name": "A-AI-059 — JSON Schema đầy đủ (hợp nhất SV-01..SV-05, SV-10)",
+                "request": {
+                  "description": {
+                    "content": "SV-01..SV-04 · Chac chan (D1, D8); SV-05, SV-10 · [EXP] Exploratory. Gop 060/061/062/065 theo quyet dinh G-09.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "7daf74e6-0d83-4f58-bbc1-ef9970e5f163",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-059\", 200);",
+                        "hw06.jsonCT(\"A-AI-059\");",
+                        "pm.test(\"A-AI-059 — body la JSON array\", function () { pm.expect(Array.isArray(hw06.body())).to.be.true; });",
+                        "hw06.schemaOk(\"A-AI-059\");",
+                        "",
+                        "// SV-05 — quan sat field thua (D1: field thua KHONG tinh la bug voi products)",
+                        "var allowed = [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"];",
+                        "var extras = [];",
+                        "(hw06.body() || []).forEach(function (p) {",
+                        "  Object.keys(p).forEach(function (k) { if (allowed.indexOf(k) === -1 && extras.indexOf(k) === -1) { extras.push(k); } });",
+                        "});",
+                        "pm.test(\"[EXP] A-AI-059 — SV-05: ghi nhan field thua = \" + JSON.stringify(extras), function () {",
+                        "  pm.expect(Array.isArray(hw06.body())).to.be.true;",
+                        "});",
+                        "",
+                        "// SV-10 — quan sat id khong trung",
+                        "pm.test(\"[EXP] A-AI-059 — SV-10: id khong trung lap\", function () {",
+                        "  var ids = hw06.idSet() || [];",
+                        "  pm.expect(new Set(ids).size).to.eql(ids.length);",
+                        "});",
+                        "hw06.actual(\"field thua: \" + JSON.stringify(extras));"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "9bf642bd-276d-4733-b3dc-57bce691bc8d",
+                "name": "A-AI-063 — JSON Schema trên kết quả search có phần tử",
+                "request": {
+                  "description": {
+                    "content": "SV-06 · Chac chan (D1, D8). Dung ten day du de tranh phu thuoc D3 va tranh mang rong (schema check tren [] pass vacuously).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "search",
+                        "value": "iPhone 15 Pro Max"
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "47bb9678-3028-420b-b933-903c01441ba7",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-063\", 200);",
+                        "pm.test(\"A-AI-063 — body.length > 0 (tranh pass vacuously)\", function () { pm.expect((hw06.body() || []).length).to.be.above(0); });",
+                        "hw06.schemaOk(\"A-AI-063\");",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "event": []
+          },
+          {
+            "id": "622bb663-5e37-49e5-b5ce-f028c24bd771",
+            "name": "A3-Security",
+            "description": {
+              "content": "Nhom Security — ma tran SC-01..SC-13 (SEC-01, SEC-04, SEC-05).",
+              "type": "text/plain"
+            },
+            "item": [
+              {
+                "id": "a8c33b9c-b695-49a4-909a-8a463cffa206",
+                "name": "A-AI-049 (1) — Không rò rỉ field nhạy cảm (không token)",
+                "request": {
+                  "description": {
+                    "content": "SC-01 (SEC-01 phu) · Chac chan (D1; policy). Khong phan tu nao co key thuoc SENSITIVE va khong co chuoi @eshop.com.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "b6227bdf-ed70-46a5-b752-2723c0ab3eb6",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-049 (1)\", 200);",
+                        "pm.test(\"A-AI-049 (1) — khong co key nhay cam / chuoi @eshop.com\", function () { pm.expect(hw06.sensitiveLeak()).to.be.false; });",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "a6098c87-aae8-4ed0-b964-8253f28b14ec",
+                "name": "A-AI-058 — [EXP] Ghi nhận header X-Powered-By (lộ công nghệ)",
+                "request": {
+                  "description": {
+                    "content": "SC-13 · [EXP] Exploratory (khong co SEC tuong ung). Chi ghi nhan gia tri header vao Actual.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "a5d0f11d-608d-474e-bf78-f15c9c3b363c",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-058\", 200);",
+                        "pm.test.skip(\"[EXP] A-AI-058 — quan sat: X-Powered-By = \" + pm.response.headers.get(\"X-Powered-By\"), function () {});",
+                        "hw06.note(\"X-Powered-By\", pm.response.headers.get(\"X-Powered-By\"));",
+                        "hw06.note(\"Server\", pm.response.headers.get(\"Server\"));"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "event": []
+          },
+          {
+            "id": "4eaa1d12-4966-4e59-a6bd-abd74b8e085d",
+            "name": "A2-State-Data-State",
+            "description": {
+              "content": "Nhom State / Data State — ma tran ST-01..ST-09. A-AI-047/048 PHA du lieu seed, luon chay cuoi cung.",
+              "type": "text/plain"
+            },
+            "item": [
+              {
+                "id": "c0fa207a-8b73-4143-bf6b-14f7ecc2a280",
+                "name": "A-AI-040 (1) — GET lần 1 (lưu body để so sánh tính nhất quán)",
+                "request": {
+                  "description": {
+                    "content": "ST-01 · Chac chan (policy). Luu body lan 1 de so sanh voi lan 2.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "5db68f84-a8b0-4ad0-9d24-fb771ca354b4",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "hw06.status(\"A-AI-040 (1)\", 200);",
+                        "var ok = pm.response.code === 200 && Array.isArray(hw06.body());",
+                        "if (ok) { pm.collectionVariables.set(\"body040\", JSON.stringify(hw06.body())); }",
+                        "hw06.markSetup(\"body040Ready\", ok);",
+                        "hw06.actual();"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "8d4a5eab-caf2-4f23-b7b0-adeb9ba7db96",
+                "name": "A-AI-040 (2) — GET lần 2: hai body bằng nhau (so theo id)",
+                "request": {
+                  "description": {
+                    "content": "ST-01 · Chac chan (policy). So tung phan tu theo id, khong so thu tu (D7).",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "products"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET"
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "ba14c2bf-5e34-4ec9-b1f7-78b6f875dca0",
+                      "type": "text/javascript",
+                      "exec": [
+                        "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                        "",
+                        "if (hw06.requireSetup(\"A-AI-040 (2)\", \"body040Ready\")) {",
+                        "  hw06.status(\"A-AI-040\", 200);",
+                        "  pm.test(\"A-AI-040 — hai lan GET tra cung du lieu (so theo id)\", function () {",
+                        "    var first = JSON.parse(pm.collectionVariables.get(\"body040\"));",
+                        "    var second = hw06.body();",
+                        "    pm.expect(Array.isArray(second)).to.be.true;",
+                        "    pm.expect(second.length).to.eql(first.length);",
+                        "    first.forEach(function (p) {",
+                        "      var q = second.filter(function (r) { return r.id === p.id; })[0];",
+                        "      pm.expect(q, \"thieu id=\" + p.id + \" o lan 2\").to.not.eql(undefined);",
+                        "      pm.expect(q).to.eql(p);",
+                        "    });",
+                        "  });",
+                        "  hw06.actual();",
+                        "}"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "event": []
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "da13429d-f110-4b26-81f6-67e9fdd4d900",
+        "name": "Pool-A-Data-Driven-Search",
+        "description": {
+          "content": "Cac ca lap theo input (chi khac nhau o GIA TRI cua tham so search). Chay rieng voi -d postman/data/pool-a-search.json. Cac ca khac bien theo header / ten tham so / method nam o cac folder tinh.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "0d770afb-1b2a-476d-ac0c-ffd50ecdc0e2",
+            "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
+            "request": {
+              "description": {
+                "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "api",
+                  "products"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [
+                  {
+                    "key": "search",
+                    "value": "{{search}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "3251e9ee-df4f-4569-802e-4c20f2ca5360",
+                  "type": "text/javascript",
+                  "exec": [
+                    "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                    "",
+                    "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
+                    "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
+                    "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
+                    "var note = pm.iterationData.get(\"note\") || \"\";",
+                    "",
+                    "hw06.statusIn(caseId, codes);",
+                    "hw06.jsonCT(caseId);",
+                    "hw06.noLeak(caseId);",
+                    "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
+                    "  hw06.errSchema(caseId);",
+                    "} else if (pm.response.code === 200) {",
+                    "  hw06.idsEqual(caseId, expectedIds);",
+                    "}",
+                    "hw06.actual(note);"
+                  ],
+                  "_lastExecutionId": "92dc1900-0a7e-4458-bfa0-3bb036c0d88d"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "e67ed984-2f32-4bcb-bd83-b830fb8f12c7",
+          "type": "text/javascript",
+          "exec": [
+            "// ---------------------------------------------------------------",
+            "// 1) X-Student-Id tren MOI request (de HW06 Muc 11 - Anti-AI-Cheat)",
+            "// ---------------------------------------------------------------",
+            "var studentId = pm.variables.get(\"studentId\") || \"\";",
+            "pm.request.headers.upsert({ key: \"X-Student-Id\", value: studentId });",
+            "console.log(\"[HW06] \" + pm.info.requestName + \" | X-Student-Id: \" + studentId);",
+            "",
+            "// ---------------------------------------------------------------",
+            "// 2) Thu vien assertion dung chung (test-oracle-policy.md).",
+            "//    Test script nap bang: eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+            "// ---------------------------------------------------------------",
+            "pm.collectionVariables.set(\"hw06Helpers\", [",
+            "  \"var hw06 = (function () {\",",
+            "  \"  var SEED_DATA = [\",",
+            "  \"    { id: 1, name: \\\"iPhone 15 Pro Max\\\", price: 30000000, description: \\\"\\\\u0110i\\\\u1ec7n tho\\\\u1ea1i cao c\\\\u1ea5p c\\\\u1ee7a Apple\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=iPhone+15\\\", category_id: 1 },\",",
+            "  \"    { id: 2, name: \\\"Samsung Galaxy S24 Ultra\\\", price: 28000000, description: \\\"M\\\\u00e0n h\\\\u00ecnh hi\\\\u1ec3n th\\\\u1ecb xu\\\\u1ea5t s\\\\u1eafc, camera si\\\\u00eau zoom\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=Samsung+S24\\\", category_id: 1 },\",",
+            "  \"    { id: 3, name: \\\"MacBook Pro M3\\\", price: 45000000, description: \\\"Laptop chuy\\\\u00ean nghi\\\\u1ec7p m\\\\u1ea1nh m\\\\u1ebd\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=Macbook+Pro\\\", category_id: 2 },\",",
+            "  \"    { id: 4, name: \\\"Tai nghe AirPods Pro 2\\\", price: 6000000, description: \\\"Ch\\\\u1ed1ng \\\\u1ed3n ch\\\\u1ee7 \\\\u0111\\\\u1ed9ng xu\\\\u1ea5t s\\\\u1eafc\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=AirPods+Pro\\\", category_id: 3 },\",",
+            "  \"    { id: 5, name: \\\"B\\\\u00e0n ph\\\\u00edm c\\\\u01a1 Keychron Q1\\\", price: 4000000, description: \\\"G\\\\u00f5 c\\\\u1ef1c s\\\\u01b0\\\\u1edbng, thi\\\\u1ebft k\\\\u1ebf kim lo\\\\u1ea1i\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=Keychron+Q1\\\", category_id: 3 }\",",
+            "  \"  ];\",",
+            "  \"  var SEED_IDS = [1, 2, 3, 4, 5];\",",
+            "  \"  var SENSITIVE = [\\\"password\\\", \\\"email\\\", \\\"role\\\", \\\"token\\\", \\\"resetToken\\\"];\",",
+            "  \"  var PRODUCT_SCHEMA = {\",",
+            "  \"    type: \\\"array\\\",\",",
+            "  \"    items: {\",",
+            "  \"      type: \\\"object\\\",\",",
+            "  \"      required: [\\\"id\\\", \\\"name\\\", \\\"price\\\", \\\"description\\\", \\\"imageUrl\\\", \\\"category_id\\\"],\",",
+            "  \"      properties: {\",",
+            "  \"        id: { type: \\\"integer\\\" },\",",
+            "  \"        name: { type: \\\"string\\\" },\",",
+            "  \"        price: { type: \\\"integer\\\", minimum: 1 },\",",
+            "  \"        description: { type: \\\"string\\\" },\",",
+            "  \"        imageUrl: { type: \\\"string\\\" },\",",
+            "  \"        category_id: { type: \\\"integer\\\" }\",",
+            "  \"      }\",",
+            "  \"    }\",",
+            "  \"  };\",",
+            "  \"\",",
+            "  \"  function body() { try { return pm.response.json(); } catch (e) { return null; } }\",",
+            "  \"  function text() { try { return pm.response.text(); } catch (e) { return \\\"\\\"; } }\",",
+            "  \"  function idSet(b) {\",",
+            "  \"    var x = (b === undefined) ? body() : b;\",",
+            "  \"    return Array.isArray(x) ? x.map(function (p) { return p.id; }).sort(function (a, c) { return a - c; }) : null;\",",
+            "  \"  }\",",
+            "  \"  function isJson() {\",",
+            "  \"    var ct = pm.response.headers.get(\\\"Content-Type\\\") || \\\"\\\";\",",
+            "  \"    return ct.toLowerCase().indexOf(\\\"application/json\\\") === 0;\",",
+            "  \"  }\",",
+            "  \"  function dbLeak() {\",",
+            "  \"    var t = text();\",",
+            "  \"    return /SQLITE_|syntax error|near \\\"/i.test(t) || /\\\\n\\\\s+at\\\\s/.test(t);\",",
+            "  \"  }\",",
+            "  \"  function sensitiveLeak() {\",",
+            "  \"    if (text().indexOf(\\\"@eshop.com\\\") !== -1) return true;\",",
+            "  \"    var x = body();\",",
+            "  \"    if (!Array.isArray(x)) return false;\",",
+            "  \"    for (var i = 0; i < x.length; i++) {\",",
+            "  \"      if (!x[i] || typeof x[i] !== \\\"object\\\") continue;\",",
+            "  \"      var keys = Object.keys(x[i]);\",",
+            "  \"      for (var j = 0; j < keys.length; j++) { if (SENSITIVE.indexOf(keys[j]) !== -1) return true; }\",",
+            "  \"    }\",",
+            "  \"    return false;\",",
+            "  \"  }\",",
+            "  \"  function note(label, value) {\",",
+            "  \"    console.log(\\\"[HW06][Actual] \\\" + pm.info.requestName + \\\" | \\\" + label + \\\": \\\" + value);\",",
+            "  \"  }\",",
+            "  \"  function actual(extra) {\",",
+            "  \"    var ids = idSet();\",",
+            "  \"    note(\\\"status\\\", pm.response.code);\",",
+            "  \"    note(\\\"content-type\\\", pm.response.headers.get(\\\"Content-Type\\\"));\",",
+            "  \"    note(\\\"idSet\\\", ids ? JSON.stringify(ids) : \\\"(body khong phai array)\\\");\",",
+            "  \"    if (extra) note(\\\"ghi chu\\\", extra);\",",
+            "  \"  }\",",
+            "  \"  function status(id, code) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 status \\\" + code, function () { pm.expect(pm.response.code).to.eql(code); });\",",
+            "  \"  }\",",
+            "  \"  function statusIn(id, codes) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 status thu\\\\u1ed9c [\\\" + codes.join(\\\", \\\") + \\\"]\\\", function () { pm.expect(codes).to.include(pm.response.code); });\",",
+            "  \"  }\",",
+            "  \"  function idsEqual(id, expected) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 idSet = [\\\" + expected.join(\\\", \\\") + \\\"]\\\", function () { pm.expect(idSet()).to.eql(expected); });\",",
+            "  \"  }\",",
+            "  \"  function emptyArray(id) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 body l\\\\u00e0 array r\\\\u1ed7ng []\\\", function () {\",",
+            "  \"      var x = body();\",",
+            "  \"      pm.expect(Array.isArray(x), \\\"body ph\\\\u1ea3i l\\\\u00e0 JSON array\\\").to.be.true;\",",
+            "  \"      pm.expect(x.length).to.eql(0);\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function jsonCT(id, prefix) {\",",
+            "  \"    pm.test((prefix || \\\"\\\") + id + \\\" \\\\u2014 Content-Type l\\\\u00e0 application/json\\\", function () { pm.expect(isJson()).to.be.true; });\",",
+            "  \"  }\",",
+            "  \"  function noLeak(id, prefix) {\",",
+            "  \"    pm.test((prefix || \\\"\\\") + id + \\\" \\\\u2014 kh\\\\u00f4ng l\\\\u1ed9 l\\\\u1ed7i CSDL / d\\\\u1eef li\\\\u1ec7u nh\\\\u1ea1y c\\\\u1ea3m\\\", function () {\",",
+            "  \"      pm.expect(dbLeak(), \\\"kh\\\\u00f4ng \\\\u0111\\\\u01b0\\\\u1ee3c l\\\\u1ed9 l\\\\u1ed7i CSDL / stack trace\\\").to.be.false;\",",
+            "  \"      pm.expect(sensitiveLeak(), \\\"kh\\\\u00f4ng \\\\u0111\\\\u01b0\\\\u1ee3c l\\\\u1ed9 d\\\\u1eef li\\\\u1ec7u nh\\\\u1ea1y c\\\\u1ea3m\\\").to.be.false;\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function errSchema(id) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 ERRSCHEMA: JSON {error:string}, kh\\\\u00f4ng HTML/stack trace\\\", function () {\",",
+            "  \"      pm.expect(isJson(), \\\"Content-Type ph\\\\u1ea3i l\\\\u00e0 application/json\\\").to.be.true;\",",
+            "  \"      var x = body();\",",
+            "  \"      pm.expect(x, \\\"body ph\\\\u1ea3i parse \\\\u0111\\\\u01b0\\\\u1ee3c JSON\\\").to.not.eql(null);\",",
+            "  \"      pm.expect(typeof x.error, \\\"field error ph\\\\u1ea3i l\\\\u00e0 string\\\").to.eql(\\\"string\\\");\",",
+            "  \"      pm.expect(dbLeak(), \\\"kh\\\\u00f4ng \\\\u0111\\\\u01b0\\\\u1ee3c l\\\\u1ed9 l\\\\u1ed7i CSDL / stack trace\\\").to.be.false;\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function safe(id, opts) {\",",
+            "  \"    opts = opts || {};\",",
+            "  \"    var p = \\\"[EXP] \\\";\",",
+            "  \"    pm.test(p + id + \\\" \\\\u2014 kh\\\\u00f4ng 5xx\\\", function () { pm.expect(pm.response.code).to.be.below(500); });\",",
+            "  \"    if (!opts.skipJson) {\",",
+            "  \"      pm.test(p + id + \\\" \\\\u2014 body parse \\\\u0111\\\\u01b0\\\\u1ee3c JSON\\\", function () { pm.expect(body(), \\\"body ph\\\\u1ea3i l\\\\u00e0 JSON\\\").to.not.eql(null); });\",",
+            "  \"    }\",",
+            "  \"    pm.test(p + id + \\\" \\\\u2014 kh\\\\u00f4ng l\\\\u1ed9 d\\\\u1eef li\\\\u1ec7u nh\\\\u1ea1y c\\\\u1ea3m\\\", function () { pm.expect(sensitiveLeak()).to.be.false; });\",",
+            "  \"    actual(opts.note);\",",
+            "  \"  }\",",
+            "  \"  function sqliSafe(id, opts) {\",",
+            "  \"    opts = opts || {};\",",
+            "  \"    statusIn(id, [200, 400]);\",",
+            "  \"    if (pm.response.code === 200) { emptyArray(id); }\",",
+            "  \"    else if (pm.response.code === 400) { errSchema(id); }\",",
+            "  \"    jsonCT(id);\",",
+            "  \"    noLeak(id);\",",
+            "  \"    actual(opts.note);\",",
+            "  \"  }\",",
+            "  \"  function schemaOk(id, prefix) {\",",
+            "  \"    var Ajv = require(\\\"ajv\\\");\",",
+            "  \"    var ajv = new Ajv({ allErrors: true });\",",
+            "  \"    var validate = ajv.compile(PRODUCT_SCHEMA);\",",
+            "  \"    pm.test((prefix || \\\"\\\") + id + \\\" \\\\u2014 JSON Schema (Ajv): 6 field b\\\\u1eaft bu\\\\u1ed9c, \\\\u0111\\\\u00fang ki\\\\u1ec3u, price >= 1\\\", function () {\",",
+            "  \"      var ok = validate(body());\",",
+            "  \"      pm.expect(ok, ok ? \\\"\\\" : JSON.stringify(validate.errors)).to.be.true;\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function matchesSeed(id) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 5 s\\\\u1ea3n ph\\\\u1ea9m seed kh\\\\u1edbp \\\\u0111\\\\u1ee7 6 field\\\", function () {\",",
+            "  \"      var x = body();\",",
+            "  \"      pm.expect(Array.isArray(x), \\\"body ph\\\\u1ea3i l\\\\u00e0 JSON array\\\").to.be.true;\",",
+            "  \"      SEED_DATA.forEach(function (s) {\",",
+            "  \"        var p = x.filter(function (q) { return q.id === s.id; })[0];\",",
+            "  \"        pm.expect(p, \\\"thi\\\\u1ebfu s\\\\u1ea3n ph\\\\u1ea9m id=\\\" + s.id).to.not.eql(undefined);\",",
+            "  \"        Object.keys(s).forEach(function (k) { pm.expect(p[k], \\\"id=\\\" + s.id + \\\" field \\\" + k).to.eql(s[k]); });\",",
+            "  \"      });\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function requireSetup(id, flagVar) {\",",
+            "  \"    if (pm.collectionVariables.get(flagVar) === \\\"ok\\\") { return true; }\",",
+            "  \"    pm.test.skip(id + \\\" \\\\u2014 BLOCKED: setup ch\\\\u01b0a s\\\\u1eb5n s\\\\u00e0ng (\\\" + flagVar + \\\")\\\", function () {});\",",
+            "  \"    return false;\",",
+            "  \"  }\",",
+            "  \"  function markSetup(flagVar, ok) { pm.collectionVariables.set(flagVar, ok ? \\\"ok\\\" : \\\"failed\\\"); }\",",
+            "  \"  return {\",",
+            "  \"    SEED_DATA: SEED_DATA, SEED_IDS: SEED_IDS, PRODUCT_SCHEMA: PRODUCT_SCHEMA,\",",
+            "  \"    body: body, text: text, idSet: idSet, isJson: isJson, dbLeak: dbLeak, sensitiveLeak: sensitiveLeak,\",",
+            "  \"    note: note, actual: actual, status: status, statusIn: statusIn, idsEqual: idsEqual,\",",
+            "  \"    emptyArray: emptyArray, jsonCT: jsonCT, noLeak: noLeak, errSchema: errSchema, safe: safe,\",",
+            "  \"    sqliSafe: sqliSafe, schemaOk: schemaOk, matchesSeed: matchesSeed,\",",
+            "  \"    requireSetup: requireSetup, markSetup: markSetup\",",
+            "  \"  };\",",
+            "  \"})();\"",
+            "].join(\"\\n\"));"
+          ],
+          "_lastExecutionId": "56efa496-79f3-475b-a8fe-153ef90b67e1"
+        }
+      },
+      {
+        "listen": "test",
+        "script": {
+          "id": "2eb6f618-c801-42aa-9884-c3b1fe6adee1",
+          "type": "text/javascript",
+          "exec": [
+            ""
+          ],
+          "_lastExecutionId": "e8b934d0-4f2d-4156-a2a4-243e907ec19b"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "string",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "string",
+        "value": "23120175",
+        "key": "studentId"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "adminToken"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "userToken"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "hw06Helpers"
+      }
+    ],
+    "info": {
+      "_postman_id": "eshop-hw06-api-testing-0001",
+      "name": "EShop HW06 — API Testing (functional verification)",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Collection kiem thu API cho HW06 tren SUT EShop local (http://localhost:3000).\n\nPre-request script cap collection gan header X-Student-Id: {{studentId}} bang upsert cho MOI request\n(de HW06 Muc 11 — Anti-AI-Cheat) va nap thu vien assertion dung chung vao bien hw06Helpers.\nTest script nap thu vien bang: eval(pm.collectionVariables.get(\"hw06Helpers\"));\n\nTRUOC KHI CHAY: dat studentId (bien collection hoac --env-var \"studentId=<MSSV>\").",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment",
+      "postman_exported_at": "2026-12-03T16:50:00.000Z",
+      "postman_exported_using": "Postman/11.0.0"
+    },
+    "id": "b7c9d201-4a38-4f8e-9c12-eshop-hw06-local",
+    "name": "EShop Local (HW06)",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "23120175",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "userToken"
+      }
+    ]
+  },
+  "globals": {
+    "id": "f00b33f6-bbb0-43d2-85f9-c2ff85b2d30f",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 6,
+      "responseMin": 1,
+      "responseMax": 11,
+      "responseSd": 5,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796317076622,
+      "completed": 1796317076669
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 1,
+          "cycles": 2,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "87d7eada-62d0-4015-b38e-43d5bfa0e4b4",
+          "httpRequestId": "1a0a1327-886e-4539-aedc-3de912201bc2"
+        },
+        "item": {
+          "id": "0d770afb-1b2a-476d-ac0c-ffd50ecdc0e2",
+          "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
+          "request": {
+            "description": {
+              "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{search}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3251e9ee-df4f-4569-802e-4c20f2ca5360",
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                  "",
+                  "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
+                  "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
+                  "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
+                  "var note = pm.iterationData.get(\"note\") || \"\";",
+                  "",
+                  "hw06.statusIn(caseId, codes);",
+                  "hw06.jsonCT(caseId);",
+                  "hw06.noLeak(caseId);",
+                  "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
+                  "  hw06.errSchema(caseId);",
+                  "} else if (pm.response.code === 200) {",
+                  "  hw06.idsEqual(caseId, expectedIds);",
+                  "}",
+                  "hw06.actual(note);"
+                ],
+                "_lastExecutionId": "92dc1900-0a7e-4458-bfa0-3bb036c0d88d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "search",
+                "value": "iphone"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120175"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "74fa7942-edaa-4167-8cfd-a05217bbff1d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "a57fc70f-b160-4ad1-a425-c4cc46a7d548",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "185"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"b9-rNNum7PNA2NuLbZleiVNOBAD/10\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 16:57:56 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              105,
+              80,
+              104,
+              111,
+              110,
+              101,
+              32,
+              49,
+              53,
+              32,
+              80,
+              114,
+              111,
+              32,
+              77,
+              97,
+              120,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              51,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              196,
+              144,
+              105,
+              225,
+              187,
+              135,
+              110,
+              32,
+              116,
+              104,
+              111,
+              225,
+              186,
+              161,
+              105,
+              32,
+              99,
+              97,
+              111,
+              32,
+              99,
+              225,
+              186,
+              165,
+              112,
+              32,
+              99,
+              225,
+              187,
+              167,
+              97,
+              32,
+              65,
+              112,
+              112,
+              108,
+              101,
+              34,
+              44,
+              34,
+              105,
+              109,
+              97,
+              103,
+              101,
+              85,
+              114,
+              108,
+              34,
+              58,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              112,
+              108,
+              97,
+              99,
+              101,
+              104,
+              111,
+              108,
+              100,
+              46,
+              99,
+              111,
+              47,
+              51,
+              48,
+              48,
+              120,
+              51,
+              48,
+              48,
+              47,
+              112,
+              110,
+              103,
+              63,
+              116,
+              101,
+              120,
+              116,
+              61,
+              105,
+              80,
+              104,
+              111,
+              110,
+              101,
+              43,
+              49,
+              53,
+              34,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              95,
+              105,
+              100,
+              34,
+              58,
+              49,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 11,
+          "responseSize": 185
+        },
+        "id": "0d770afb-1b2a-476d-ac0c-ffd50ecdc0e2",
+        "assertions": [
+          {
+            "assertion": "A-AI-006#1 — status thuộc [200]",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-006#1 — Content-Type là application/json",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-006#1 — không lộ lỗi CSDL / dữ liệu nhạy cảm",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-006#1 — idSet = [1]",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c89c8d41-a8b8-40fd-a062-9e4e6038c86d",
+          "length": 1,
+          "cycles": 2,
+          "position": 0,
+          "iteration": 1,
+          "cr": true,
+          "httpRequestId": "5eb128aa-06f8-4187-ac40-192f98e97d56"
+        },
+        "item": {
+          "id": "0d770afb-1b2a-476d-ac0c-ffd50ecdc0e2",
+          "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
+          "request": {
+            "description": {
+              "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{search}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "3251e9ee-df4f-4569-802e-4c20f2ca5360",
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                  "",
+                  "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
+                  "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
+                  "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
+                  "var note = pm.iterationData.get(\"note\") || \"\";",
+                  "",
+                  "hw06.statusIn(caseId, codes);",
+                  "hw06.jsonCT(caseId);",
+                  "hw06.noLeak(caseId);",
+                  "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
+                  "  hw06.errSchema(caseId);",
+                  "} else if (pm.response.code === 200) {",
+                  "  hw06.idsEqual(caseId, expectedIds);",
+                  "}",
+                  "hw06.actual(note);"
+                ],
+                "_lastExecutionId": "92dc1900-0a7e-4458-bfa0-3bb036c0d88d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "search",
+                "value": "IPHONE"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120175"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4f2ccae2-eb63-4483-95eb-faf687d9f9db",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "0a8fa614-1bc6-4806-ac66-ae6d1d055e91",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "185"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"b9-rNNum7PNA2NuLbZleiVNOBAD/10\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 16:57:56 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              105,
+              80,
+              104,
+              111,
+              110,
+              101,
+              32,
+              49,
+              53,
+              32,
+              80,
+              114,
+              111,
+              32,
+              77,
+              97,
+              120,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              51,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              196,
+              144,
+              105,
+              225,
+              187,
+              135,
+              110,
+              32,
+              116,
+              104,
+              111,
+              225,
+              186,
+              161,
+              105,
+              32,
+              99,
+              97,
+              111,
+              32,
+              99,
+              225,
+              186,
+              165,
+              112,
+              32,
+              99,
+              225,
+              187,
+              167,
+              97,
+              32,
+              65,
+              112,
+              112,
+              108,
+              101,
+              34,
+              44,
+              34,
+              105,
+              109,
+              97,
+              103,
+              101,
+              85,
+              114,
+              108,
+              34,
+              58,
+              34,
+              104,
+              116,
+              116,
+              112,
+              115,
+              58,
+              47,
+              47,
+              112,
+              108,
+              97,
+              99,
+              101,
+              104,
+              111,
+              108,
+              100,
+              46,
+              99,
+              111,
+              47,
+              51,
+              48,
+              48,
+              120,
+              51,
+              48,
+              48,
+              47,
+              112,
+              110,
+              103,
+              63,
+              116,
+              101,
+              120,
+              116,
+              61,
+              105,
+              80,
+              104,
+              111,
+              110,
+              101,
+              43,
+              49,
+              53,
+              34,
+              44,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              121,
+              95,
+              105,
+              100,
+              34,
+              58,
+              49,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 185
+        },
+        "id": "0d770afb-1b2a-476d-ac0c-ffd50ecdc0e2",
+        "assertions": [
+          {
+            "assertion": "A-AI-006#2 — status thuộc [200]",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-006#2 — Content-Type là application/json",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-006#2 — không lộ lỗi CSDL / dữ liệu nhạy cảm",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-006#2 — idSet = [1]",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 370
+    },
+    "failures": [],
+    "error": null
+  }
+}

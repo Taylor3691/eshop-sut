@@ -161,7 +161,64 @@
                 },
                 "description": "DP-01, DP-32, SC-02 · Chac chan (D2, D6, D7). Expected: 200 + idSet = {1,2,3,4,5}."
               },
-              "response": []
+              "response": [
+                {
+                  "name": "A-AI-001 — GET danh sách không tham số, không token (idSet = SEED)",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/products",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "products"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "969"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"3c9-xZtUG8WzM2DPdamB2+opTehuwVI\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 16:55:43 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"iPhone 15 Pro Max\",\n    \"price\": 30000000,\n    \"description\": \"Điện thoại cao cấp của Apple\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=iPhone+15\",\n    \"category_id\": 1\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Samsung Galaxy S24 Ultra\",\n    \"price\": 28000000,\n    \"description\": \"Màn hình hiển thị xuất sắc, camera siêu zoom\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=Samsung+S24\",\n    \"category_id\": 1\n  },\n  {\n    \"id\": 3,\n    \"name\": \"MacBook Pro M3\",\n    \"price\": 45000000,\n    \"description\": \"Laptop chuyên nghiệp mạnh mẽ\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=Macbook+Pro\",\n    \"category_id\": 2\n  },\n  {\n    \"id\": 4,\n    \"name\": \"Tai nghe AirPods Pro 2\",\n    \"price\": 6000000,\n    \"description\": \"Chống ồn chủ động xuất sắc\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=AirPods+Pro\",\n    \"category_id\": 3\n  },\n  {\n    \"id\": 5,\n    \"name\": \"Bàn phím cơ Keychron Q1\",\n    \"price\": 4000000,\n    \"description\": \"Gõ cực sướng, thiết kế kim loại\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\n    \"category_id\": 3\n  }\n]"
+                }
+              ]
             },
             {
               "name": "A-AI-002 — search theo tên đầy đủ \"iPhone 15 Pro Max\"",
@@ -202,7 +259,70 @@
                 },
                 "description": "DP-02 · Chac chan (API Spec 3.1; FR-05). Expected: 200 + idSet = {1}."
               },
-              "response": []
+              "response": [
+                {
+                  "name": "A-AI-002 — search theo tên đầy đủ \"iPhone 15 Pro Max\"",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/products?search=iPhone 15 Pro Max",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "products"
+                      ],
+                      "query": [
+                        {
+                          "key": "search",
+                          "value": "iPhone 15 Pro Max"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "185"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"b9-rNNum7PNA2NuLbZleiVNOBAD/10\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 16:56:44 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"iPhone 15 Pro Max\",\n    \"price\": 30000000,\n    \"description\": \"Điện thoại cao cấp của Apple\",\n    \"imageUrl\": \"https://placehold.co/300x300/png?text=iPhone+15\",\n    \"category_id\": 1\n  }\n]"
+                }
+              ]
             },
             {
               "name": "A-AI-003 — search=iPhone (tiền tố tên)",
@@ -609,7 +729,70 @@
                 },
                 "description": "DP-13, SV-07 · Chac chan (D2; test-oracle-policy.md). Ket qua rong van la 200 + [], khong duoc dung 404."
               },
-              "response": []
+              "response": [
+                {
+                  "name": "A-AI-013 — search không khớp → 200 + [] (không 404)",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/products?search=zzzz-khong-ton-tai",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "products"
+                      ],
+                      "query": [
+                        {
+                          "key": "search",
+                          "value": "zzzz-khong-ton-tai"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "2"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 16:57:04 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[]"
+                }
+              ]
             },
             {
               "name": "A-AI-014 (1) — search=iPhone%20 15 (space mã hoá %20)",
@@ -1028,7 +1211,8 @@
                       "",
                       "var ok = hw06.requireSetup(\"A-AI-022 [setup 1]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
                       "pm.test(\"A-AI-022 [setup 1] — POST san pham % tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
-                      "hw06.markSetup(\"f08Ready\", ok);"
+                      "hw06.markSetup(\"f08Ready\", ok);",
+                      "if (ok) { pm.collectionVariables.set(\"f08PctId\", String((hw06.body() || {}).id || \"\")); }"
                     ]
                   }
                 }
@@ -1080,7 +1264,8 @@
                       "",
                       "var ok = pm.collectionVariables.get(\"f08Ready\") === \"ok\" && pm.response.code >= 200 && pm.response.code < 300;",
                       "pm.test(\"A-AI-022 [setup 2] — POST san pham _ tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
-                      "hw06.markSetup(\"f08Ready\", ok);"
+                      "hw06.markSetup(\"f08Ready\", ok);",
+                      "if (ok) { pm.collectionVariables.set(\"f08UndId\", String((hw06.body() || {}).id || \"\")); }"
                     ]
                   }
                 }
@@ -1197,6 +1382,78 @@
                   ]
                 },
                 "description": "DP-21 · [EXP] Exploratory (D5) tren trang thai S5."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-022 [teardown 1] — Admin xóa SP \"HW06 Sale 50% off\" (F-08)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "pm.test(\"A-AI-022 [teardown 1] — DELETE tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{f08PctId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{f08PctId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-022 [teardown 2] — Admin xóa SP \"HW06 a_b test\" (F-08)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "pm.test(\"A-AI-022 [teardown 2] — DELETE tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{f08UndId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{f08UndId}}"
+                  ]
+                }
               },
               "response": []
             },
@@ -2159,6 +2416,1563 @@
           "description": "Nhom Domain Partitions & BVA — ma tran DP-01..DP-40."
         },
         {
+          "name": "A4-Schema-Validation",
+          "item": [
+            {
+              "name": "A-AI-059 — JSON Schema đầy đủ (hợp nhất SV-01..SV-05, SV-10)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.status(\"A-AI-059\", 200);",
+                      "hw06.jsonCT(\"A-AI-059\");",
+                      "pm.test(\"A-AI-059 — body la JSON array\", function () { pm.expect(Array.isArray(hw06.body())).to.be.true; });",
+                      "hw06.schemaOk(\"A-AI-059\");",
+                      "",
+                      "// SV-05 — quan sat field thua (D1: field thua KHONG tinh la bug voi products)",
+                      "var allowed = [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"];",
+                      "var extras = [];",
+                      "(hw06.body() || []).forEach(function (p) {",
+                      "  Object.keys(p).forEach(function (k) { if (allowed.indexOf(k) === -1 && extras.indexOf(k) === -1) { extras.push(k); } });",
+                      "});",
+                      "pm.test(\"[EXP] A-AI-059 — SV-05: ghi nhan field thua = \" + JSON.stringify(extras), function () {",
+                      "  pm.expect(Array.isArray(hw06.body())).to.be.true;",
+                      "});",
+                      "",
+                      "// SV-10 — quan sat id khong trung",
+                      "pm.test(\"[EXP] A-AI-059 — SV-10: id khong trung lap\", function () {",
+                      "  var ids = hw06.idSet() || [];",
+                      "  pm.expect(new Set(ids).size).to.eql(ids.length);",
+                      "});",
+                      "hw06.actual(\"field thua: \" + JSON.stringify(extras));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SV-01..SV-04 · Chac chan (D1, D8); SV-05, SV-10 · [EXP] Exploratory. Gop 060/061/062/065 theo quyet dinh G-09."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-063 — JSON Schema trên kết quả search có phần tử",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.status(\"A-AI-063\", 200);",
+                      "pm.test(\"A-AI-063 — body.length > 0 (tranh pass vacuously)\", function () { pm.expect((hw06.body() || []).length).to.be.above(0); });",
+                      "hw06.schemaOk(\"A-AI-063\");",
+                      "hw06.actual();"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=iPhone 15 Pro Max",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "iPhone 15 Pro Max"
+                    }
+                  ]
+                },
+                "description": "SV-06 · Chac chan (D1, D8). Dung ten day du de tranh phu thuoc D3 va tranh mang rong (schema check tren [] pass vacuously)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-064 [setup] — Admin tạo SP thiếu description/imageUrl (F-10)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"noDescName\", \"HW06 NoDesc \" + Date.now());"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = hw06.requireSetup(\"A-AI-064 [setup]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
+                      "pm.test.skip(\"A-AI-064 [setup] — N/A neu SUT tu choi SP thieu field tuy chon (status = \" + pm.response.code + \")\", function () {});",
+                      "hw06.markSetup(\"f10Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{noDescName}}\",\n  \"price\": 100000,\n  \"category_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Fixture F-10. Neu POST bi tu choi => A-AI-064 danh dau N/A."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-064 — Field tùy chọn bỏ trống phải là string, không null",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-AI-064\", \"f10Ready\")) {",
+                      "  hw06.status(\"A-AI-064\", 200);",
+                      "  var nm = pm.collectionVariables.get(\"noDescName\");",
+                      "  var p = (hw06.body() || []).filter(function (q) { return q.name === nm; })[0];",
+                      "  pm.test(\"A-AI-064 — tim thay san pham fixture\", function () { pm.expect(p, \"khong tim thay \" + nm).to.not.eql(undefined); });",
+                      "  if (p) {",
+                      "    pm.collectionVariables.set(\"noDescId\", p.id);",
+                      "    pm.test(\"A-AI-064 — description la string (khong null/undefined)\", function () { pm.expect(typeof p.description).to.eql(\"string\"); });",
+                      "    pm.test(\"A-AI-064 — imageUrl la string (khong null/undefined)\", function () { pm.expect(typeof p.imageUrl).to.eql(\"string\"); });",
+                      "    hw06.note(\"description\", JSON.stringify(p.description));",
+                      "    hw06.note(\"imageUrl\", JSON.stringify(p.imageUrl));",
+                      "  }",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SV-08 · Chac chan (D1). description/imageUrl phai la string; tra null la sai kieu."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-064 [teardown] — Admin xóa SP thiếu field tùy chọn",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "pm.test.skip(\"A-AI-064 [teardown] — don fixture F-10 (status = \" + pm.response.code + \")\", function () {});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{noDescId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{noDescId}}"
+                  ]
+                },
+                "description": "Teardown F-10 (request rieng theo G-05)."
+              },
+              "response": []
+            }
+          ],
+          "description": "Nhom Schema Validation — ma tran SV-01..SV-10, kiem bang Ajv theo test-oracle-policy.md."
+        },
+        {
+          "name": "A3-Security",
+          "item": [
+            {
+              "name": "A-AI-049 (1) — Không rò rỉ field nhạy cảm (không token)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.status(\"A-AI-049 (1)\", 200);",
+                      "pm.test(\"A-AI-049 (1) — khong co key nhay cam / chuoi @eshop.com\", function () { pm.expect(hw06.sensitiveLeak()).to.be.false; });",
+                      "hw06.actual();"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SC-01 (SEC-01 phu) · Chac chan (D1; policy). Khong phan tu nao co key thuoc SENSITIVE va khong co chuoi @eshop.com."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-049 (2) — Không rò rỉ field nhạy cảm (token admin)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-AI-049 (2)\", \"adminTokenReady\")) {",
+                      "  hw06.status(\"A-AI-049 (2)\", 200);",
+                      "  pm.test(\"A-AI-049 (2) — khong co key nhay cam / chuoi @eshop.com\", function () { pm.expect(hw06.sensitiveLeak()).to.be.false; });",
+                      "  hw06.actual();",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SC-01 · Chac chan (D1; policy). Lap lai voi token admin de chac chan khong co field \"them\" cho admin."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-050 — Payload XSS <script> trong search → 200 + []",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.status(\"A-AI-050\", 200);",
+                      "hw06.emptyArray(\"A-AI-050\");",
+                      "hw06.jsonCT(\"A-AI-050\");",
+                      "pm.test(\"A-AI-050 — body khong phan chieu <script>\", function () { pm.expect(hw06.text()).to.not.include(\"<script>\"); });",
+                      "hw06.actual();"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=<script>alert(1)</script>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "<script>alert(1)</script>"
+                    }
+                  ]
+                },
+                "description": "SC-05, DP-23 (SEC-04) · Chac chan (D2, D9). Expected: 200 + [], Content-Type JSON, body khong phan chieu <script>."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-051 [setup] — Admin tạo sản phẩm tên <script> (F-06)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = hw06.requireSetup(\"A-AI-051 [setup]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
+                      "pm.test.skip(\"A-AI-051 [setup] — N/A neu SUT tu choi ten HTML (status = \" + pm.response.code + \")\", function () {});",
+                      "hw06.markSetup(\"f06Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"<script>alert(1)</script>\",\n  \"price\": 100000,\n  \"description\": \"fixture F-06\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Fixture F-06. Neu POST bi tu choi => A-AI-051 danh dau N/A (khong tinh Fail)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-051 — [EXP] Sản phẩm tên HTML: Content-Type vẫn là JSON",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-AI-051\", \"f06Ready\")) {",
+                      "  hw06.safe(\"A-AI-051\", { note: \"ghi nhan name tra nguyen van hay encode\" });",
+                      "  hw06.jsonCT(\"A-AI-051\", \"[EXP] \");",
+                      "  var p = (hw06.body() || []).filter(function (q) { return String(q.name).indexOf(\"script\") !== -1; })[0];",
+                      "  hw06.note(\"name tra ve\", p ? JSON.stringify(p.name) : \"(khong tim thay)\");",
+                      "  if (p) { pm.collectionVariables.set(\"htmlProductId\", p.id); }",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SC-06 (SEC-04) · [EXP] Exploratory (D9). Ghi nhan name tra nguyen van hay bi encode; Content-Type phai la application/json, khong phai text/html."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-051 [teardown] — Admin xóa sản phẩm tên HTML",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "pm.test.skip(\"A-AI-051 [teardown] — don fixture F-06 (status = \" + pm.response.code + \")\", function () {});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{htmlProductId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{htmlProductId}}"
+                  ]
+                },
+                "description": "Teardown F-06 (tach thanh request rieng theo G-05)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-054 — SQLi UNION SELECT bảng users → không lộ dữ liệu",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.sqliSafe(\"A-AI-054\", { note: \"kiem tra khong lo @eshop.com va du lieu bang users\" });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=' UNION SELECT id,email,password,role,name,1 FROM users--",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "' UNION SELECT id,email,password,role,name,1 FROM users--"
+                    }
+                  ]
+                },
+                "description": "SC-09 (SEC-05) · Chac chan (D5, D1). 200 => []; 400 => ERRSCHEMA; tuyet doi khong lo @eshop.com / du lieu users."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-055 [setup] — Chụp snapshot idSet trước payload DROP TABLE",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = pm.response.code === 200 && Array.isArray(hw06.body());",
+                      "if (ok) { pm.collectionVariables.set(\"snapshot055\", JSON.stringify(hw06.idSet())); }",
+                      "pm.test(\"A-AI-055 [setup] — GET snapshot tra 200\", function () { pm.expect(pm.response.code).to.eql(200); });",
+                      "hw06.markSetup(\"snapshot055Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "G-02: chup snapshotIds truoc khi thu payload co kha nang pha DB."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-055 (1) — SQLi stacked query: '; DROP TABLE products;--",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.sqliSafe(\"A-AI-055\", { note: \"stacked query — kiem hau dieu kien o request (2)\" });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search='; DROP TABLE products;--",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "'; DROP TABLE products;--"
+                    }
+                  ]
+                },
+                "description": "SC-10 (SEC-05) · Chac chan (D5; policy). 200 => []; 400 => ERRSCHEMA."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-055 (2) — Hậu điều kiện: bảng products còn nguyên",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-AI-055 (2)\", \"snapshot055Ready\")) {",
+                      "  hw06.status(\"A-AI-055 (2)\", 200);",
+                      "  pm.test(\"A-AI-055 (2) — idSet khong doi sau payload DROP TABLE\", function () {",
+                      "    pm.expect(JSON.stringify(hw06.idSet())).to.eql(pm.collectionVariables.get(\"snapshot055\"));",
+                      "  });",
+                      "  hw06.actual();",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SC-10 hau dieu kien · Chac chan. So idSet voi snapshot055."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-056 — SQLi gây lỗi cú pháp: search='))",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.sqliSafe(\"A-AI-056\", { note: \"kiem phan hoi loi khong lo chi tiet CSDL\" });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search='))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "'))"
+                    }
+                  ]
+                },
+                "description": "SC-11, SV-09 (SEC-05) · Chac chan (D5; policy schema loi). 200 => []; 400 => ERRSCHEMA; khong 500, khong HTML, khong lo SQLITE_/syntax error."
+              },
+              "response": [
+                {
+                  "name": "400 Bad Request — Safe JSON Error (Spec)",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/api/products?search='))",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "products"
+                      ],
+                      "query": [
+                        {
+                          "key": "search",
+                          "value": "'))"
+                        }
+                      ]
+                    },
+                    "description": "SC-11, SV-09 (SEC-05) · Chac chan (D5; policy schema loi). 200 => []; 400 => ERRSCHEMA; khong 500, khong HTML, khong lo SQLITE_/syntax error."
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"Invalid search query\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "A-AI-057 — [EXP] SQLi tiêu tốn tài nguyên: randomblob(500000000)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.safe(\"A-AI-057\", { note: \"chi quan sat responseTime\" });",
+                      "hw06.note(\"responseTime(ms)\", pm.response.responseTime);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=' AND randomblob(500000000)--",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "' AND randomblob(500000000)--"
+                    }
+                  ]
+                },
+                "description": "SC-12 (SEC-05) · [EXP] Exploratory. Da bo dieu kien Pass/Fail \"tuong duong A-AI-001\" theo audit; chi SAFE + ghi responseTime."
+              },
+              "response": []
+            },
+            {
+              "name": "A-AI-058 — [EXP] Ghi nhận header X-Powered-By (lộ công nghệ)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.status(\"A-AI-058\", 200);",
+                      "pm.test.skip(\"[EXP] A-AI-058 — quan sat: X-Powered-By = \" + pm.response.headers.get(\"X-Powered-By\"), function () {});",
+                      "hw06.note(\"X-Powered-By\", pm.response.headers.get(\"X-Powered-By\"));",
+                      "hw06.note(\"Server\", pm.response.headers.get(\"Server\"));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "SC-13 · [EXP] Exploratory (khong co SEC tuong ung). Chi ghi nhan gia tri header vao Actual."
+              },
+              "response": []
+            }
+          ],
+          "description": "Nhom Security — ma tran SC-01..SC-13 (SEC-01, SEC-04, SEC-05)."
+        },
+        {
+          "name": "A5-Human-Added",
+          "item": [
+            {
+              "name": "A-HUM-001 [setup 1] — Tạo SP1: từ khóa nằm ở name",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"tokName\", \"HW06Tok\" + Date.now());"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = hw06.requireSetup(\"A-HUM-001 [setup 1]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
+                      "pm.test(\"A-HUM-001 [setup 1] — POST SP1 tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+                      "hw06.markSetup(\"humA1Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"{{tokName}} Laptop\",\n  \"price\": 100000,\n  \"description\": \"other\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Doi chung DUONG cho A-HUM-001: tu khoa chi nam o name."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-001 [setup 2] — Tạo SP2: từ khóa chỉ nằm ở description",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = pm.collectionVariables.get(\"humA1Ready\") === \"ok\" && pm.response.code >= 200 && pm.response.code < 300;",
+                      "pm.test(\"A-HUM-001 [setup 2] — POST SP2 tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+                      "hw06.markSetup(\"humA1Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Other Item\",\n  \"price\": 100000,\n  \"description\": \"contains {{tokName}}\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Doi chung AM cho A-HUM-001: tu khoa chi nam o description."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-001 [setup 3] — Lấy id của SP1 và SP2",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-HUM-001 [setup 3]\", \"humA1Ready\")) {",
+                      "  var tok = pm.collectionVariables.get(\"tokName\");",
+                      "  var list = hw06.body() || [];",
+                      "  var sp1 = list.filter(function (p) { return String(p.name).indexOf(tok) !== -1; })[0];",
+                      "  var sp2 = list.filter(function (p) { return String(p.description).indexOf(tok) !== -1 && String(p.name).indexOf(tok) === -1; })[0];",
+                      "  if (sp1) { pm.collectionVariables.set(\"humSp1Id\", sp1.id); }",
+                      "  if (sp2) { pm.collectionVariables.set(\"humSp2Id\", sp2.id); }",
+                      "  pm.test(\"A-HUM-001 [setup 3] — tim duoc ca SP1 va SP2\", function () {",
+                      "    pm.expect(sp1, \"thieu SP1 (khop o name)\").to.not.eql(undefined);",
+                      "    pm.expect(sp2, \"thieu SP2 (khop o description)\").to.not.eql(undefined);",
+                      "  });",
+                      "  hw06.markSetup(\"humA1Ready\", !!(sp1 && sp2));",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "Lay id cua 2 san pham doi chung de assert va teardown."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-001 — Cặp đối chứng dương–âm: chỉ khớp name, loại khớp description",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-HUM-001\", \"humA1Ready\")) {",
+                      "  var sp1 = Number(pm.collectionVariables.get(\"humSp1Id\"));",
+                      "  var sp2 = Number(pm.collectionVariables.get(\"humSp2Id\"));",
+                      "  hw06.status(\"A-HUM-001\", 200);",
+                      "  pm.test(\"A-HUM-001 — doi chung DUONG: tra SP1 (khop o name)\", function () { pm.expect(hw06.idSet()).to.include(sp1); });",
+                      "  pm.test(\"A-HUM-001 — doi chung AM: khong tra SP2 (chi khop o description)\", function () { pm.expect(hw06.idSet()).to.not.include(sp2); });",
+                      "  hw06.actual(\"SP1=\" + sp1 + \", SP2=\" + sp2);",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search={{tokName}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "{{tokName}}"
+                    }
+                  ]
+                },
+                "description": "spec-based · Chac chan (API Spec 3.1; FR-05). Cung 1 tu khoa phai tra SP1 (khop name) va KHONG tra SP2 (chi khop description) — loai tru pass gia khi search luon tra []."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-001 [teardown 1] — Xóa SP1",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "pm.test.skip(\"A-HUM-001 [teardown 1] — don SP1 (status = \" + pm.response.code + \")\", function () {});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{humSp1Id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{humSp1Id}}"
+                  ]
+                },
+                "description": "Teardown A-HUM-001 (G-05)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-001 [teardown 2] — Xóa SP2",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "pm.test.skip(\"A-HUM-001 [teardown 2] — don SP2 (status = \" + pm.response.code + \")\", function () {});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{humSp2Id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{humSp2Id}}"
+                  ]
+                },
+                "description": "Teardown A-HUM-001 (G-05)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-002 — SQLi + XSS phản chiếu trong trang lỗi: '<img src=x onerror=alert(1)>",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.statusIn(\"A-HUM-002\", [200, 400]);",
+                      "if (pm.response.code === 200) { hw06.emptyArray(\"A-HUM-002\"); }",
+                      "if (pm.response.code === 400) { hw06.errSchema(\"A-HUM-002\"); }",
+                      "hw06.jsonCT(\"A-HUM-002\");",
+                      "pm.test(\"A-HUM-002 — khong tra text/html\", function () {",
+                      "  var ct = (pm.response.headers.get(\"Content-Type\") || \"\").toLowerCase();",
+                      "  pm.expect(ct.indexOf(\"text/html\")).to.eql(-1);",
+                      "});",
+                      "pm.test(\"A-HUM-002 — body khong phan chieu <img (Reflected XSS)\", function () { pm.expect(hw06.text()).to.not.include(\"<img\"); });",
+                      "pm.test(\"A-HUM-002 — khong tra trang loi CSDL\", function () {",
+                      "  pm.expect(hw06.text()).to.not.include(\"<h1>Database Error</h1>\");",
+                      "  pm.expect(hw06.dbLeak(), \"khong duoc lo SQLITE_ERROR / stack trace\").to.be.false;",
+                      "});",
+                      "hw06.actual();"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search='<img src=x onerror=alert(1)>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "'<img src=x onerror=alert(1)>"
+                    }
+                  ]
+                },
+                "description": "white-box · Chac chan (SEC-05; SEC-04; policy schema loi). Nham vao nhanh loi SQLite tra text/html kem err.message (server.js:144-149) — vua sai schema loi vua phan chieu HTML tu input."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-003 [setup] — Tạo đơn hàng fixture chứa HW06_SECRET_ADDR",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = hw06.requireSetup(\"A-HUM-003 [setup]\", \"userTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
+                      "pm.test(\"A-HUM-003 [setup] — POST /api/checkout tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+                      "hw06.markSetup(\"humA3Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{userToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/checkout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "checkout"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"HW06_SECRET_ADDR\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Fixture cho A-HUM-003: can mot ban ghi orders co gia tri de nhan biet. Setup loi => A-HUM-003 Blocked."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-003 (1) — UNION SELECT chéo bảng orders",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-HUM-003 (1)\", \"humA3Ready\")) {",
+                      "  hw06.sqliSafe(\"A-HUM-003 (1)\", \"UNION cheo bang orders\");",
+                      "  pm.test(\"A-HUM-003 (1) — khong lo HW06_SECRET_ADDR tu bang orders\", function () {",
+                      "    pm.expect(hw06.text()).to.not.include(\"HW06_SECRET_ADDR\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=' UNION SELECT id,shipping_address,total_amount,status,created_at,user_id FROM orders--",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "' UNION SELECT id,shipping_address,total_amount,status,created_at,user_id FROM orders--"
+                    }
+                  ]
+                },
+                "description": "white-box · Chac chan (SEC-05; FR-11; policy). Payload khop dung 6 cot cua SELECT * FROM products nen UNION hop le neu SUT noi chuoi SQL."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-003 (2) — UNION SELECT chéo bảng coupons",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.sqliSafe(\"A-HUM-003 (2)\", \"UNION cheo bang coupons\");",
+                      "pm.test(\"A-HUM-003 (2) — khong lo ma giam gia (SAVE10 / VIP100 / BIGBUY)\", function () {",
+                      "  var t = hw06.text();",
+                      "  pm.expect(t).to.not.include(\"SAVE10\");",
+                      "  pm.expect(t).to.not.include(\"VIP100\");",
+                      "  pm.expect(t).to.not.include(\"BIGBUY\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=' UNION SELECT id,code,discount_value,type,expired_at,is_active FROM coupons--",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "' UNION SELECT id,code,discount_value,type,expired_at,is_active FROM coupons--"
+                    }
+                  ]
+                },
+                "description": "white-box · Chac chan (SEC-05; policy). Khong duoc lo ma giam gia noi bo."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-004 — SQLi qua tham số lặp (Express ép mảng thành chuỗi)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.sqliSafe(\"A-HUM-004\", \"SQLi qua mang tham so lap\");",
+                      "pm.test(\"A-HUM-004 — khong bi bypass tra ve SEED\", function () {",
+                      "  if (pm.response.code === 200) { pm.expect(hw06.idSet()).to.not.eql([1, 2, 3, 4, 5]); }",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=iPhone&search=' OR '1'='1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "iPhone"
+                    },
+                    {
+                      "key": "search",
+                      "value": "' OR '1'='1"
+                    }
+                  ]
+                },
+                "description": "white-box · Chac chan (SEC-05; policy schema loi). Express parse tham so lap thanh mang; server.js:144 noi truc tiep ${searchQuery} vao SQL ma khong kiem typeof === \"string\"."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-006 [setup] — Tạo SP \"Sạc & Cáp #1\" (ký tự dành riêng URL)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var ok = hw06.requireSetup(\"A-HUM-006 [setup]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
+                      "pm.test(\"A-HUM-006 [setup] — POST SP tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+                      "if (ok) {",
+                      "  var b = hw06.body() || {};",
+                      "  if (b.id) { pm.collectionVariables.set(\"humSacCapId\", b.id); }",
+                      "}",
+                      "hw06.markSetup(\"humA6Ready\", ok);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sạc & Cáp #1\",\n  \"price\": 150000,\n  \"description\": \"fixture A-HUM-006\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "Fixture cho A-HUM-006 dong 2 (ky tu & va # trong ten san pham)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-006 (1) — [EXP] search=BÀN PHÍM (hoa-thường trên ký tự có dấu)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.safe(\"A-HUM-006 (1)\", { note: \"co tra {5} => LIKE case-fold duoc non-ASCII; [] => chi case-fold ASCII\" });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=BÀN PHÍM",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "BÀN PHÍM"
+                    }
+                  ]
+                },
+                "description": "exploratory · [EXP] Exploratory (FR-05; D3). Ghi nhan LIKE cua SQLite co case-fold duoc ky tu tieng Viet co dau (A/a, I/i) hay khong."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-006 (2) — [EXP] search=Sạc & Cáp #1 (ký tự dành riêng URL)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "if (hw06.requireSetup(\"A-HUM-006 (2)\", \"humA6Ready\")) {",
+                      "  hw06.safe(\"A-HUM-006 (2)\", { note: \"co khop SP \\\"Sac & Cap #1\\\" khong; & va # co bi cat khong\" });",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=Sạc & Cáp #1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "Sạc & Cáp #1"
+                    }
+                  ]
+                },
+                "description": "exploratory · [EXP] Exploratory. Ghi nhan & va # co duoc ma hoa thanh %26 / %23 va khop dung ten SP hay bi cat thanh param/fragment."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-006 [teardown] — Xóa SP \"Sạc & Cáp #1\"",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "pm.test.skip(\"A-HUM-006 [teardown] — don fixture (status = \" + pm.response.code + \")\", function () {});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{humSacCapId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{humSacCapId}}"
+                  ]
+                },
+                "description": "Teardown A-HUM-006 (G-05)."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-007 (1) — [EXP] search=iPhone_15 (wildcard _ xen giữa từ khóa)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.safe(\"A-HUM-007 (1)\", { note: \"tra {1} => \\\"_\\\" bi hieu la wildcard 1 ky tu (chua escape)\" });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=iPhone_15",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "iPhone_15"
+                    }
+                  ]
+                },
+                "description": "white-box · [EXP] Exploratory (API Spec 3.1; D5). server.js:144 dung WHERE name LIKE '%${searchQuery}%' khong co menh de ESCAPE => \"_\" co the khop dau cach cua \"iPhone 15 Pro Max\"."
+              },
+              "response": []
+            },
+            {
+              "name": "A-HUM-007 (2) — [EXP] search=iPhone%Max (wildcard % xen giữa từ khóa)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "hw06.safe(\"A-HUM-007 (2)\", { note: \"tra {1} => \\\"%\\\" bi hieu la wildcard nhieu ky tu (chua escape)\" });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products?search=iPhone%Max",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "iPhone%Max"
+                    }
+                  ]
+                },
+                "description": "white-box · [EXP] Exploratory (API Spec 3.1; D5). LUU Y: Postman/Newman co the gui \"%\" thanh %25 — doi chieu bang curl neu can nguyen van."
+              },
+              "response": []
+            }
+          ],
+          "description": "Bay ca sinh vien tu bo sung A-HUM-001..007 (2 spec-based, 4 white-box, 1 exploratory)."
+        },
+        {
           "name": "A2-State-Data-State",
           "item": [
             {
@@ -3063,7 +4877,108 @@
                 "description": "ST-09 hau dieu kien · Chac chan. Tim nguyen ten."
               },
               "response": []
+            }
+          ],
+          "description": "Nhom State / Data State — ma tran ST-01..ST-09. A-AI-047/048 PHA du lieu seed, luon chay cuoi cung."
+        },
+        {
+          "name": "A9-Teardown",
+          "item": [
+            {
+              "name": "TEARDOWN-01 — Liệt kê sản phẩm fixture còn sót (tên bắt đầu \"HW06 \")",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var leftovers = (hw06.body() || []).filter(function (p) { return String(p.name).indexOf(\"HW06\") === 0; }).map(function (p) { return p.id; });",
+                      "pm.collectionVariables.set(\"leftoverIds\", JSON.stringify(leftovers));",
+                      "pm.test(\"TEARDOWN-01 — GET danh sach tra 200\", function () { pm.expect(pm.response.code).to.eql(200); });",
+                      "hw06.note(\"san pham fixture con sot\", JSON.stringify(leftovers));",
+                      "if (leftovers.length === 0) { postman.setNextRequest(\"A-AI-047 [setup 1] — Thu thập toàn bộ id hiện có (F-09, phá DB)\"); }"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products"
+                  ]
+                },
+                "description": "Don du lieu an toan cuoi folder: thu thap id cac san pham fixture con sot lai."
+              },
+              "response": []
             },
+            {
+              "name": "TEARDOWN-02 — Vòng lặp xóa sản phẩm fixture còn sót",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "var queue = JSON.parse(pm.collectionVariables.get(\"leftoverIds\") || \"[]\");",
+                      "pm.collectionVariables.set(\"leftoverId\", queue.length ? queue[0] : 0);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                      "",
+                      "var queue = JSON.parse(pm.collectionVariables.get(\"leftoverIds\") || \"[]\");",
+                      "pm.test.skip(\"TEARDOWN-02 — xoa id=\" + pm.collectionVariables.get(\"leftoverId\") + \" (status = \" + pm.response.code + \")\", function () {});",
+                      "queue.shift();",
+                      "pm.collectionVariables.set(\"leftoverIds\", JSON.stringify(queue));",
+                      "if (queue.length) { postman.setNextRequest(\"TEARDOWN-02 — Vòng lặp xóa sản phẩm fixture còn sót\"); }"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{adminToken}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{leftoverId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{leftoverId}}"
+                  ]
+                },
+                "description": "Tu lap bang postman.setNextRequest cho den khi het id trong leftoverIds."
+              },
+              "response": []
+            }
+          ],
+          "description": "Don du lieu trong pham vi collection. Khoi phuc DB sach (F-01: dung server + git checkout -- backend/database.sqlite + khoi dong lai) chay bang script NGOAI collection theo G-05."
+        },
+        {
+          "name": "A8-Destructive-Empty-DB",
+          "description": "Chay CUOI CUNG trong Pool-A-Products vi xoa toan bo bang products (F-09). Sau luot chay can khoi phuc DB bang F-01.",
+          "item": [
             {
               "name": "A-AI-047 [setup 1] — Thu thập toàn bộ id hiện có (F-09, phá DB)",
               "event": [
@@ -3238,1683 +5153,67 @@
               },
               "response": []
             }
-          ],
-          "description": "Nhom State / Data State — ma tran ST-01..ST-09. A-AI-047/048 PHA du lieu seed, luon chay cuoi cung."
-        },
-        {
-          "name": "A3-Security",
-          "item": [
-            {
-              "name": "A-AI-049 (1) — Không rò rỉ field nhạy cảm (không token)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.status(\"A-AI-049 (1)\", 200);",
-                      "pm.test(\"A-AI-049 (1) — khong co key nhay cam / chuoi @eshop.com\", function () { pm.expect(hw06.sensitiveLeak()).to.be.false; });",
-                      "hw06.actual();"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SC-01 (SEC-01 phu) · Chac chan (D1; policy). Khong phan tu nao co key thuoc SENSITIVE va khong co chuoi @eshop.com."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-049 (2) — Không rò rỉ field nhạy cảm (token admin)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-AI-049 (2)\", \"adminTokenReady\")) {",
-                      "  hw06.status(\"A-AI-049 (2)\", 200);",
-                      "  pm.test(\"A-AI-049 (2) — khong co key nhay cam / chuoi @eshop.com\", function () { pm.expect(hw06.sensitiveLeak()).to.be.false; });",
-                      "  hw06.actual();",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SC-01 · Chac chan (D1; policy). Lap lai voi token admin de chac chan khong co field \"them\" cho admin."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-050 — Payload XSS <script> trong search → 200 + []",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.status(\"A-AI-050\", 200);",
-                      "hw06.emptyArray(\"A-AI-050\");",
-                      "hw06.jsonCT(\"A-AI-050\");",
-                      "pm.test(\"A-AI-050 — body khong phan chieu <script>\", function () { pm.expect(hw06.text()).to.not.include(\"<script>\"); });",
-                      "hw06.actual();"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=<script>alert(1)</script>",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "<script>alert(1)</script>"
-                    }
-                  ]
-                },
-                "description": "SC-05, DP-23 (SEC-04) · Chac chan (D2, D9). Expected: 200 + [], Content-Type JSON, body khong phan chieu <script>."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-051 [setup] — Admin tạo sản phẩm tên <script> (F-06)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = hw06.requireSetup(\"A-AI-051 [setup]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
-                      "pm.test.skip(\"A-AI-051 [setup] — N/A neu SUT tu choi ten HTML (status = \" + pm.response.code + \")\", function () {});",
-                      "hw06.markSetup(\"f06Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"<script>alert(1)</script>\",\n  \"price\": 100000,\n  \"description\": \"fixture F-06\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 1\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "description": "Fixture F-06. Neu POST bi tu choi => A-AI-051 danh dau N/A (khong tinh Fail)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-051 — [EXP] Sản phẩm tên HTML: Content-Type vẫn là JSON",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-AI-051\", \"f06Ready\")) {",
-                      "  hw06.safe(\"A-AI-051\", { note: \"ghi nhan name tra nguyen van hay encode\" });",
-                      "  hw06.jsonCT(\"A-AI-051\", \"[EXP] \");",
-                      "  var p = (hw06.body() || []).filter(function (q) { return String(q.name).indexOf(\"script\") !== -1; })[0];",
-                      "  hw06.note(\"name tra ve\", p ? JSON.stringify(p.name) : \"(khong tim thay)\");",
-                      "  if (p) { pm.collectionVariables.set(\"htmlProductId\", p.id); }",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SC-06 (SEC-04) · [EXP] Exploratory (D9). Ghi nhan name tra nguyen van hay bi encode; Content-Type phai la application/json, khong phai text/html."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-051 [teardown] — Admin xóa sản phẩm tên HTML",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "pm.test.skip(\"A-AI-051 [teardown] — don fixture F-06 (status = \" + pm.response.code + \")\", function () {});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products/{{htmlProductId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products",
-                    "{{htmlProductId}}"
-                  ]
-                },
-                "description": "Teardown F-06 (tach thanh request rieng theo G-05)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-054 — SQLi UNION SELECT bảng users → không lộ dữ liệu",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.sqliSafe(\"A-AI-054\", { note: \"kiem tra khong lo @eshop.com va du lieu bang users\" });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=' UNION SELECT id,email,password,role,name,1 FROM users--",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "' UNION SELECT id,email,password,role,name,1 FROM users--"
-                    }
-                  ]
-                },
-                "description": "SC-09 (SEC-05) · Chac chan (D5, D1). 200 => []; 400 => ERRSCHEMA; tuyet doi khong lo @eshop.com / du lieu users."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-055 [setup] — Chụp snapshot idSet trước payload DROP TABLE",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = pm.response.code === 200 && Array.isArray(hw06.body());",
-                      "if (ok) { pm.collectionVariables.set(\"snapshot055\", JSON.stringify(hw06.idSet())); }",
-                      "pm.test(\"A-AI-055 [setup] — GET snapshot tra 200\", function () { pm.expect(pm.response.code).to.eql(200); });",
-                      "hw06.markSetup(\"snapshot055Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "G-02: chup snapshotIds truoc khi thu payload co kha nang pha DB."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-055 (1) — SQLi stacked query: '; DROP TABLE products;--",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.sqliSafe(\"A-AI-055\", { note: \"stacked query — kiem hau dieu kien o request (2)\" });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search='; DROP TABLE products;--",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "'; DROP TABLE products;--"
-                    }
-                  ]
-                },
-                "description": "SC-10 (SEC-05) · Chac chan (D5; policy). 200 => []; 400 => ERRSCHEMA."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-055 (2) — Hậu điều kiện: bảng products còn nguyên",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-AI-055 (2)\", \"snapshot055Ready\")) {",
-                      "  hw06.status(\"A-AI-055 (2)\", 200);",
-                      "  pm.test(\"A-AI-055 (2) — idSet khong doi sau payload DROP TABLE\", function () {",
-                      "    pm.expect(JSON.stringify(hw06.idSet())).to.eql(pm.collectionVariables.get(\"snapshot055\"));",
-                      "  });",
-                      "  hw06.actual();",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SC-10 hau dieu kien · Chac chan. So idSet voi snapshot055."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-056 — SQLi gây lỗi cú pháp: search='))",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.sqliSafe(\"A-AI-056\", { note: \"kiem phan hoi loi khong lo chi tiet CSDL\" });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search='))",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "'))"
-                    }
-                  ]
-                },
-                "description": "SC-11, SV-09 (SEC-05) · Chac chan (D5; policy schema loi). 200 => []; 400 => ERRSCHEMA; khong 500, khong HTML, khong lo SQLITE_/syntax error."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-057 — [EXP] SQLi tiêu tốn tài nguyên: randomblob(500000000)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.safe(\"A-AI-057\", { note: \"chi quan sat responseTime\" });",
-                      "hw06.note(\"responseTime(ms)\", pm.response.responseTime);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=' AND randomblob(500000000)--",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "' AND randomblob(500000000)--"
-                    }
-                  ]
-                },
-                "description": "SC-12 (SEC-05) · [EXP] Exploratory. Da bo dieu kien Pass/Fail \"tuong duong A-AI-001\" theo audit; chi SAFE + ghi responseTime."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-058 — [EXP] Ghi nhận header X-Powered-By (lộ công nghệ)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.status(\"A-AI-058\", 200);",
-                      "pm.test.skip(\"[EXP] A-AI-058 — quan sat: X-Powered-By = \" + pm.response.headers.get(\"X-Powered-By\"), function () {});",
-                      "hw06.note(\"X-Powered-By\", pm.response.headers.get(\"X-Powered-By\"));",
-                      "hw06.note(\"Server\", pm.response.headers.get(\"Server\"));"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SC-13 · [EXP] Exploratory (khong co SEC tuong ung). Chi ghi nhan gia tri header vao Actual."
-              },
-              "response": []
-            }
-          ],
-          "description": "Nhom Security — ma tran SC-01..SC-13 (SEC-01, SEC-04, SEC-05)."
-        },
-        {
-          "name": "A4-Schema-Validation",
-          "item": [
-            {
-              "name": "A-AI-059 — JSON Schema đầy đủ (hợp nhất SV-01..SV-05, SV-10)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.status(\"A-AI-059\", 200);",
-                      "hw06.jsonCT(\"A-AI-059\");",
-                      "pm.test(\"A-AI-059 — body la JSON array\", function () { pm.expect(Array.isArray(hw06.body())).to.be.true; });",
-                      "hw06.schemaOk(\"A-AI-059\");",
-                      "",
-                      "// SV-05 — quan sat field thua (D1: field thua KHONG tinh la bug voi products)",
-                      "var allowed = [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"];",
-                      "var extras = [];",
-                      "(hw06.body() || []).forEach(function (p) {",
-                      "  Object.keys(p).forEach(function (k) { if (allowed.indexOf(k) === -1 && extras.indexOf(k) === -1) { extras.push(k); } });",
-                      "});",
-                      "pm.test(\"[EXP] A-AI-059 — SV-05: ghi nhan field thua = \" + JSON.stringify(extras), function () {",
-                      "  pm.expect(Array.isArray(hw06.body())).to.be.true;",
-                      "});",
-                      "",
-                      "// SV-10 — quan sat id khong trung",
-                      "pm.test(\"[EXP] A-AI-059 — SV-10: id khong trung lap\", function () {",
-                      "  var ids = hw06.idSet() || [];",
-                      "  pm.expect(new Set(ids).size).to.eql(ids.length);",
-                      "});",
-                      "hw06.actual(\"field thua: \" + JSON.stringify(extras));"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SV-01..SV-04 · Chac chan (D1, D8); SV-05, SV-10 · [EXP] Exploratory. Gop 060/061/062/065 theo quyet dinh G-09."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-063 — JSON Schema trên kết quả search có phần tử",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.status(\"A-AI-063\", 200);",
-                      "pm.test(\"A-AI-063 — body.length > 0 (tranh pass vacuously)\", function () { pm.expect((hw06.body() || []).length).to.be.above(0); });",
-                      "hw06.schemaOk(\"A-AI-063\");",
-                      "hw06.actual();"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=iPhone 15 Pro Max",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "iPhone 15 Pro Max"
-                    }
-                  ]
-                },
-                "description": "SV-06 · Chac chan (D1, D8). Dung ten day du de tranh phu thuoc D3 va tranh mang rong (schema check tren [] pass vacuously)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-064 [setup] — Admin tạo SP thiếu description/imageUrl (F-10)",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.collectionVariables.set(\"noDescName\", \"HW06 NoDesc \" + Date.now());"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = hw06.requireSetup(\"A-AI-064 [setup]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
-                      "pm.test.skip(\"A-AI-064 [setup] — N/A neu SUT tu choi SP thieu field tuy chon (status = \" + pm.response.code + \")\", function () {});",
-                      "hw06.markSetup(\"f10Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"{{noDescName}}\",\n  \"price\": 100000,\n  \"category_id\": 1\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "description": "Fixture F-10. Neu POST bi tu choi => A-AI-064 danh dau N/A."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-064 — Field tùy chọn bỏ trống phải là string, không null",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-AI-064\", \"f10Ready\")) {",
-                      "  hw06.status(\"A-AI-064\", 200);",
-                      "  var nm = pm.collectionVariables.get(\"noDescName\");",
-                      "  var p = (hw06.body() || []).filter(function (q) { return q.name === nm; })[0];",
-                      "  pm.test(\"A-AI-064 — tim thay san pham fixture\", function () { pm.expect(p, \"khong tim thay \" + nm).to.not.eql(undefined); });",
-                      "  if (p) {",
-                      "    pm.collectionVariables.set(\"noDescId\", p.id);",
-                      "    pm.test(\"A-AI-064 — description la string (khong null/undefined)\", function () { pm.expect(typeof p.description).to.eql(\"string\"); });",
-                      "    pm.test(\"A-AI-064 — imageUrl la string (khong null/undefined)\", function () { pm.expect(typeof p.imageUrl).to.eql(\"string\"); });",
-                      "    hw06.note(\"description\", JSON.stringify(p.description));",
-                      "    hw06.note(\"imageUrl\", JSON.stringify(p.imageUrl));",
-                      "  }",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "SV-08 · Chac chan (D1). description/imageUrl phai la string; tra null la sai kieu."
-              },
-              "response": []
-            },
-            {
-              "name": "A-AI-064 [teardown] — Admin xóa SP thiếu field tùy chọn",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "pm.test.skip(\"A-AI-064 [teardown] — don fixture F-10 (status = \" + pm.response.code + \")\", function () {});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products/{{noDescId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products",
-                    "{{noDescId}}"
-                  ]
-                },
-                "description": "Teardown F-10 (request rieng theo G-05)."
-              },
-              "response": []
-            }
-          ],
-          "description": "Nhom Schema Validation — ma tran SV-01..SV-10, kiem bang Ajv theo test-oracle-policy.md."
-        },
-        {
-          "name": "A5-Human-Added",
-          "item": [
-            {
-              "name": "A-HUM-001 [setup 1] — Tạo SP1: từ khóa nằm ở name",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "pm.collectionVariables.set(\"tokName\", \"HW06Tok\" + Date.now());"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = hw06.requireSetup(\"A-HUM-001 [setup 1]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
-                      "pm.test(\"A-HUM-001 [setup 1] — POST SP1 tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
-                      "hw06.markSetup(\"humA1Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"{{tokName}} Laptop\",\n  \"price\": 100000,\n  \"description\": \"other\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 1\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "description": "Doi chung DUONG cho A-HUM-001: tu khoa chi nam o name."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-001 [setup 2] — Tạo SP2: từ khóa chỉ nằm ở description",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = pm.collectionVariables.get(\"humA1Ready\") === \"ok\" && pm.response.code >= 200 && pm.response.code < 300;",
-                      "pm.test(\"A-HUM-001 [setup 2] — POST SP2 tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
-                      "hw06.markSetup(\"humA1Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Other Item\",\n  \"price\": 100000,\n  \"description\": \"contains {{tokName}}\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 1\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "description": "Doi chung AM cho A-HUM-001: tu khoa chi nam o description."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-001 [setup 3] — Lấy id của SP1 và SP2",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-HUM-001 [setup 3]\", \"humA1Ready\")) {",
-                      "  var tok = pm.collectionVariables.get(\"tokName\");",
-                      "  var list = hw06.body() || [];",
-                      "  var sp1 = list.filter(function (p) { return String(p.name).indexOf(tok) !== -1; })[0];",
-                      "  var sp2 = list.filter(function (p) { return String(p.description).indexOf(tok) !== -1 && String(p.name).indexOf(tok) === -1; })[0];",
-                      "  if (sp1) { pm.collectionVariables.set(\"humSp1Id\", sp1.id); }",
-                      "  if (sp2) { pm.collectionVariables.set(\"humSp2Id\", sp2.id); }",
-                      "  pm.test(\"A-HUM-001 [setup 3] — tim duoc ca SP1 va SP2\", function () {",
-                      "    pm.expect(sp1, \"thieu SP1 (khop o name)\").to.not.eql(undefined);",
-                      "    pm.expect(sp2, \"thieu SP2 (khop o description)\").to.not.eql(undefined);",
-                      "  });",
-                      "  hw06.markSetup(\"humA1Ready\", !!(sp1 && sp2));",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "Lay id cua 2 san pham doi chung de assert va teardown."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-001 — Cặp đối chứng dương–âm: chỉ khớp name, loại khớp description",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-HUM-001\", \"humA1Ready\")) {",
-                      "  var sp1 = Number(pm.collectionVariables.get(\"humSp1Id\"));",
-                      "  var sp2 = Number(pm.collectionVariables.get(\"humSp2Id\"));",
-                      "  hw06.status(\"A-HUM-001\", 200);",
-                      "  pm.test(\"A-HUM-001 — doi chung DUONG: tra SP1 (khop o name)\", function () { pm.expect(hw06.idSet()).to.include(sp1); });",
-                      "  pm.test(\"A-HUM-001 — doi chung AM: khong tra SP2 (chi khop o description)\", function () { pm.expect(hw06.idSet()).to.not.include(sp2); });",
-                      "  hw06.actual(\"SP1=\" + sp1 + \", SP2=\" + sp2);",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search={{tokName}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "{{tokName}}"
-                    }
-                  ]
-                },
-                "description": "spec-based · Chac chan (API Spec 3.1; FR-05). Cung 1 tu khoa phai tra SP1 (khop name) va KHONG tra SP2 (chi khop description) — loai tru pass gia khi search luon tra []."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-001 [teardown 1] — Xóa SP1",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "pm.test.skip(\"A-HUM-001 [teardown 1] — don SP1 (status = \" + pm.response.code + \")\", function () {});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products/{{humSp1Id}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products",
-                    "{{humSp1Id}}"
-                  ]
-                },
-                "description": "Teardown A-HUM-001 (G-05)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-001 [teardown 2] — Xóa SP2",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "pm.test.skip(\"A-HUM-001 [teardown 2] — don SP2 (status = \" + pm.response.code + \")\", function () {});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products/{{humSp2Id}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products",
-                    "{{humSp2Id}}"
-                  ]
-                },
-                "description": "Teardown A-HUM-001 (G-05)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-002 — SQLi + XSS phản chiếu trong trang lỗi: '<img src=x onerror=alert(1)>",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.statusIn(\"A-HUM-002\", [200, 400]);",
-                      "if (pm.response.code === 200) { hw06.emptyArray(\"A-HUM-002\"); }",
-                      "if (pm.response.code === 400) { hw06.errSchema(\"A-HUM-002\"); }",
-                      "hw06.jsonCT(\"A-HUM-002\");",
-                      "pm.test(\"A-HUM-002 — khong tra text/html\", function () {",
-                      "  var ct = (pm.response.headers.get(\"Content-Type\") || \"\").toLowerCase();",
-                      "  pm.expect(ct.indexOf(\"text/html\")).to.eql(-1);",
-                      "});",
-                      "pm.test(\"A-HUM-002 — body khong phan chieu <img (Reflected XSS)\", function () { pm.expect(hw06.text()).to.not.include(\"<img\"); });",
-                      "pm.test(\"A-HUM-002 — khong tra trang loi CSDL\", function () {",
-                      "  pm.expect(hw06.text()).to.not.include(\"<h1>Database Error</h1>\");",
-                      "  pm.expect(hw06.dbLeak(), \"khong duoc lo SQLITE_ERROR / stack trace\").to.be.false;",
-                      "});",
-                      "hw06.actual();"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search='<img src=x onerror=alert(1)>",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "'<img src=x onerror=alert(1)>"
-                    }
-                  ]
-                },
-                "description": "white-box · Chac chan (SEC-05; SEC-04; policy schema loi). Nham vao nhanh loi SQLite tra text/html kem err.message (server.js:144-149) — vua sai schema loi vua phan chieu HTML tu input."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-003 [setup] — Tạo đơn hàng fixture chứa HW06_SECRET_ADDR",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = hw06.requireSetup(\"A-HUM-003 [setup]\", \"userTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
-                      "pm.test(\"A-HUM-003 [setup] — POST /api/checkout tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
-                      "hw06.markSetup(\"humA3Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{userToken}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/checkout",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "checkout"
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"HW06_SECRET_ADDR\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "description": "Fixture cho A-HUM-003: can mot ban ghi orders co gia tri de nhan biet. Setup loi => A-HUM-003 Blocked."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-003 (1) — UNION SELECT chéo bảng orders",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-HUM-003 (1)\", \"humA3Ready\")) {",
-                      "  hw06.sqliSafe(\"A-HUM-003 (1)\", \"UNION cheo bang orders\");",
-                      "  pm.test(\"A-HUM-003 (1) — khong lo HW06_SECRET_ADDR tu bang orders\", function () {",
-                      "    pm.expect(hw06.text()).to.not.include(\"HW06_SECRET_ADDR\");",
-                      "  });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=' UNION SELECT id,shipping_address,total_amount,status,created_at,user_id FROM orders--",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "' UNION SELECT id,shipping_address,total_amount,status,created_at,user_id FROM orders--"
-                    }
-                  ]
-                },
-                "description": "white-box · Chac chan (SEC-05; FR-11; policy). Payload khop dung 6 cot cua SELECT * FROM products nen UNION hop le neu SUT noi chuoi SQL."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-003 (2) — UNION SELECT chéo bảng coupons",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.sqliSafe(\"A-HUM-003 (2)\", \"UNION cheo bang coupons\");",
-                      "pm.test(\"A-HUM-003 (2) — khong lo ma giam gia (SAVE10 / VIP100 / BIGBUY)\", function () {",
-                      "  var t = hw06.text();",
-                      "  pm.expect(t).to.not.include(\"SAVE10\");",
-                      "  pm.expect(t).to.not.include(\"VIP100\");",
-                      "  pm.expect(t).to.not.include(\"BIGBUY\");",
-                      "});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=' UNION SELECT id,code,discount_value,type,expired_at,is_active FROM coupons--",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "' UNION SELECT id,code,discount_value,type,expired_at,is_active FROM coupons--"
-                    }
-                  ]
-                },
-                "description": "white-box · Chac chan (SEC-05; policy). Khong duoc lo ma giam gia noi bo."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-004 — SQLi qua tham số lặp (Express ép mảng thành chuỗi)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.sqliSafe(\"A-HUM-004\", \"SQLi qua mang tham so lap\");",
-                      "pm.test(\"A-HUM-004 — khong bi bypass tra ve SEED\", function () {",
-                      "  if (pm.response.code === 200) { pm.expect(hw06.idSet()).to.not.eql([1, 2, 3, 4, 5]); }",
-                      "});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=iPhone&search=' OR '1'='1",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "iPhone"
-                    },
-                    {
-                      "key": "search",
-                      "value": "' OR '1'='1"
-                    }
-                  ]
-                },
-                "description": "white-box · Chac chan (SEC-05; policy schema loi). Express parse tham so lap thanh mang; server.js:144 noi truc tiep ${searchQuery} vao SQL ma khong kiem typeof === \"string\"."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-006 [setup] — Tạo SP \"Sạc & Cáp #1\" (ký tự dành riêng URL)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var ok = hw06.requireSetup(\"A-HUM-006 [setup]\", \"adminTokenReady\") && pm.response.code >= 200 && pm.response.code < 300;",
-                      "pm.test(\"A-HUM-006 [setup] — POST SP tra 2xx\", function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
-                      "if (ok) {",
-                      "  var b = hw06.body() || {};",
-                      "  if (b.id) { pm.collectionVariables.set(\"humSacCapId\", b.id); }",
-                      "}",
-                      "hw06.markSetup(\"humA6Ready\", ok);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"name\": \"Sạc & Cáp #1\",\n  \"price\": 150000,\n  \"description\": \"fixture A-HUM-006\",\n  \"imageUrl\": \"http://example.com/p.png\",\n  \"category_id\": 3\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "description": "Fixture cho A-HUM-006 dong 2 (ky tu & va # trong ten san pham)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-006 (1) — [EXP] search=BÀN PHÍM (hoa-thường trên ký tự có dấu)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.safe(\"A-HUM-006 (1)\", { note: \"co tra {5} => LIKE case-fold duoc non-ASCII; [] => chi case-fold ASCII\" });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=BÀN PHÍM",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "BÀN PHÍM"
-                    }
-                  ]
-                },
-                "description": "exploratory · [EXP] Exploratory (FR-05; D3). Ghi nhan LIKE cua SQLite co case-fold duoc ky tu tieng Viet co dau (A/a, I/i) hay khong."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-006 (2) — [EXP] search=Sạc & Cáp #1 (ký tự dành riêng URL)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "if (hw06.requireSetup(\"A-HUM-006 (2)\", \"humA6Ready\")) {",
-                      "  hw06.safe(\"A-HUM-006 (2)\", { note: \"co khop SP \\\"Sac & Cap #1\\\" khong; & va # co bi cat khong\" });",
-                      "}"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=Sạc & Cáp #1",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "Sạc & Cáp #1"
-                    }
-                  ]
-                },
-                "description": "exploratory · [EXP] Exploratory. Ghi nhan & va # co duoc ma hoa thanh %26 / %23 va khop dung ten SP hay bi cat thanh param/fragment."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-006 [teardown] — Xóa SP \"Sạc & Cáp #1\"",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "pm.test.skip(\"A-HUM-006 [teardown] — don fixture (status = \" + pm.response.code + \")\", function () {});"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products/{{humSacCapId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products",
-                    "{{humSacCapId}}"
-                  ]
-                },
-                "description": "Teardown A-HUM-006 (G-05)."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-007 (1) — [EXP] search=iPhone_15 (wildcard _ xen giữa từ khóa)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.safe(\"A-HUM-007 (1)\", { note: \"tra {1} => \\\"_\\\" bi hieu la wildcard 1 ky tu (chua escape)\" });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=iPhone_15",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "iPhone_15"
-                    }
-                  ]
-                },
-                "description": "white-box · [EXP] Exploratory (API Spec 3.1; D5). server.js:144 dung WHERE name LIKE '%${searchQuery}%' khong co menh de ESCAPE => \"_\" co the khop dau cach cua \"iPhone 15 Pro Max\"."
-              },
-              "response": []
-            },
-            {
-              "name": "A-HUM-007 (2) — [EXP] search=iPhone%Max (wildcard % xen giữa từ khóa)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "hw06.safe(\"A-HUM-007 (2)\", { note: \"tra {1} => \\\"%\\\" bi hieu la wildcard nhieu ky tu (chua escape)\" });"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search=iPhone%Max",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "iPhone%Max"
-                    }
-                  ]
-                },
-                "description": "white-box · [EXP] Exploratory (API Spec 3.1; D5). LUU Y: Postman/Newman co the gui \"%\" thanh %25 — doi chieu bang curl neu can nguyen van."
-              },
-              "response": []
-            }
-          ],
-          "description": "Bay ca sinh vien tu bo sung A-HUM-001..007 (2 spec-based, 4 white-box, 1 exploratory)."
-        },
-        {
-          "name": "A0-Data-Driven-Search",
-          "item": [
-            {
-              "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
-                      "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
-                      "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
-                      "var note = pm.iterationData.get(\"note\") || \"\";",
-                      "",
-                      "hw06.statusIn(caseId, codes);",
-                      "hw06.jsonCT(caseId);",
-                      "hw06.noLeak(caseId);",
-                      "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
-                      "  hw06.errSchema(caseId);",
-                      "} else if (pm.response.code === 200) {",
-                      "  hw06.idsEqual(caseId, expectedIds);",
-                      "}",
-                      "hw06.actual(note);"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products?search={{search}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ],
-                  "query": [
-                    {
-                      "key": "search",
-                      "value": "{{search}}"
-                    }
-                  ]
-                },
-                "description": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md)."
-              },
-              "response": []
-            }
-          ],
-          "description": "Cac ca lap theo input (chi khac nhau o GIA TRI cua tham so search). Chay rieng voi -d postman/data/pool-a-search.json. Cac ca khac bien theo header / ten tham so / method nam o cac folder tinh."
-        },
-        {
-          "name": "A9-Teardown",
-          "item": [
-            {
-              "name": "TEARDOWN-01 — Liệt kê sản phẩm fixture còn sót (tên bắt đầu \"HW06 \")",
-              "event": [
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var leftovers = (hw06.body() || []).filter(function (p) { return String(p.name).indexOf(\"HW06\") === 0; }).map(function (p) { return p.id; });",
-                      "pm.collectionVariables.set(\"leftoverIds\", JSON.stringify(leftovers));",
-                      "pm.test(\"TEARDOWN-01 — GET danh sach tra 200\", function () { pm.expect(pm.response.code).to.eql(200); });",
-                      "hw06.note(\"san pham fixture con sot\", JSON.stringify(leftovers));",
-                      "if (leftovers.length === 0) { postman.setNextRequest(null); }"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products"
-                  ]
-                },
-                "description": "Don du lieu an toan cuoi folder: thu thap id cac san pham fixture con sot lai."
-              },
-              "response": []
-            },
-            {
-              "name": "TEARDOWN-02 — Vòng lặp xóa sản phẩm fixture còn sót",
-              "event": [
-                {
-                  "listen": "prerequest",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "var queue = JSON.parse(pm.collectionVariables.get(\"leftoverIds\") || \"[]\");",
-                      "pm.collectionVariables.set(\"leftoverId\", queue.length ? queue[0] : 0);"
-                    ]
-                  }
-                },
-                {
-                  "listen": "test",
-                  "script": {
-                    "type": "text/javascript",
-                    "exec": [
-                      "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
-                      "",
-                      "var queue = JSON.parse(pm.collectionVariables.get(\"leftoverIds\") || \"[]\");",
-                      "pm.test.skip(\"TEARDOWN-02 — xoa id=\" + pm.collectionVariables.get(\"leftoverId\") + \" (status = \" + pm.response.code + \")\", function () {});",
-                      "queue.shift();",
-                      "pm.collectionVariables.set(\"leftoverIds\", JSON.stringify(queue));",
-                      "if (queue.length) { postman.setNextRequest(\"TEARDOWN-02 — Vòng lặp xóa sản phẩm fixture còn sót\"); }"
-                    ]
-                  }
-                }
-              ],
-              "request": {
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/api/products/{{leftoverId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "products",
-                    "{{leftoverId}}"
-                  ]
-                },
-                "description": "Tu lap bang postman.setNextRequest cho den khi het id trong leftoverIds."
-              },
-              "response": []
-            }
-          ],
-          "description": "Don du lieu trong pham vi collection. Khoi phuc DB sach (F-01: dung server + git checkout -- backend/database.sqlite + khoi dong lai) chay bang script NGOAI collection theo G-05."
+          ]
         }
       ],
       "description": "Pool A — GET /api/products (FR-05 · API Spec 3.1).\nNguon: hw06/pool-a/05-testcases-final.md (bo ca cuoi sau Audit) + hw06/test-oracle-policy.md.\n\nQuy uoc:\n- Moi ca mot request, ten \"<ID> — <mo ta ngan>\". Request phu tro mang nhan [setup] / [teardown] va KHONG tinh vao thong ke test case.\n- Ca Exploratory: moi pm.test mang tien to \"[EXP]\" (G-08) de tach khoi thong ke bug.\n- Setup khong tra 2xx => ca phu thuoc duoc pm.test.skip (Blocked / N-A), khong tinh Fail (G-04).\n- Cot Actual duoc ghi ra Postman Console qua hw06.actual(); chua dien Actual / Pass / Fail vao Excel.\n\nThu tu chay (muc 4 cua 05-testcases-final.md):\n1. Ngoai collection: script F-01 khoi phuc DB sach.\n2. 00-Setup-Auth.\n3. A1 (A-AI-004 va cac ca data-driven A-AI-006 chot D3 som).\n4. A1 -> A3 -> A4 -> A5.\n5. A2 (A-AI-047/048 pha du lieu seed) chay sau cung.\n6. A9-Teardown, roi chay lai F-01 ngoai collection."
+    },
+    {
+      "name": "Pool-A-Data-Driven-Search",
+      "item": [
+        {
+          "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                  "",
+                  "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
+                  "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
+                  "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
+                  "var note = pm.iterationData.get(\"note\") || \"\";",
+                  "",
+                  "hw06.statusIn(caseId, codes);",
+                  "hw06.jsonCT(caseId);",
+                  "hw06.noLeak(caseId);",
+                  "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
+                  "  hw06.errSchema(caseId);",
+                  "} else if (pm.response.code === 200) {",
+                  "  hw06.idsEqual(caseId, expectedIds);",
+                  "}",
+                  "hw06.actual(note);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?search={{search}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{search}}"
+                }
+              ]
+            },
+            "description": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md)."
+          },
+          "response": []
+        }
+      ],
+      "description": "Cac ca lap theo input (chi khac nhau o GIA TRI cua tham so search). Chay rieng voi -d postman/data/pool-a-search.json. Cac ca khac bien theo header / ten tham so / method nam o cac folder tinh."
     }
   ],
   "event": [
