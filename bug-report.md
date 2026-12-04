@@ -89,12 +89,18 @@ Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với en
 
 | Ca | Quan sát qua Newman | Expected | GitHub Issue |
 | --- | --- | --- | --- |
-| B-AI-006 | Dạng thập phân `1.0` trả `200` với một đơn của chính chủ, trong khi `1.5` trả `404`. | `400` hoặc `404` và ERRSCHEMA cho từng dạng sai. | [#252](https://github.com/Taylor3691/eshop-sut/issues/252) |
-| B-HUM-007 | Checkout nhận fixture thiếu địa chỉ. Phản hồi chi tiết của chính chủ trả `shipping_address: null` và sai schema. | `shipping_address` là string theo ORDERS, SV-06. | [#253](https://github.com/Taylor3691/eshop-sut/issues/253) |
-| B-AI-025–031, B-HUM-003–006 | Các assertion phòng vệ xác thực và quyền sở hữu không đạt trên fixture synthetic. | Từ chối theo SEC-02, FR-11 và trả JSON lỗi. | [#254](https://github.com/Taylor3691/eshop-sut/issues/254) |
+| B-AI-006 | Dạng thập phân `1.0` trả `200` với một đơn của chính chủ, trong khi `1.5` trả `404`. | `400` hoặc `404` và ERRSCHEMA cho từng dạng sai. | [#252](https://github.com/Taylor3691/eshop-sut/issues/252) ([ảnh](reports/github-issue-252.jpg)) |
+| B-HUM-007 | Checkout nhận fixture thiếu địa chỉ. Phản hồi chi tiết của chính chủ trả `shipping_address: null` và sai schema. | `shipping_address` là string theo ORDERS, SV-06. | [#253](https://github.com/Taylor3691/eshop-sut/issues/253) ([ảnh](reports/github-issue-253.jpg)) |
+| B-AI-025–031, B-HUM-003–006 | Các assertion phòng vệ xác thực và quyền sở hữu không đạt trên fixture synthetic. | Từ chối theo SEC-02, FR-11 và trả JSON lỗi. | [#254](https://github.com/Taylor3691/eshop-sut/issues/254) ([ảnh](reports/github-issue-254.jpg)) |
 
 ## Quan sát exploratory
 
 `B-HUM-008` ghi `404 text/html` với bốn method ghi ngoài hợp đồng, `200` với HEAD và `204` với OPTIONS. Đọc lại cho thấy sáu trường của đơn giữ nguyên. Các assertion media type của nhóm ngoài GET được ghi là Observation.
 
 Đã dừng server local và khôi phục `backend/database.sqlite` bằng `git checkout -- backend/database.sqlite`.
+
+## Ảnh chụp trang GitHub Issues (Pool B)
+
+- ![GitHub Issue #252](reports/github-issue-252.jpg)
+- ![GitHub Issue #253](reports/github-issue-253.jpg)
+- ![GitHub Issue #254](reports/github-issue-254.jpg)
