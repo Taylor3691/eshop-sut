@@ -248,6 +248,104 @@ sstudent id của tôi là 23120175
 
 ---
 
+## #10 — Pool A — Rà soát Not run / Partial và đồng bộ Excel
+
+- **AI tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & time:** 2026-12-04 08:39
+- **Prompt:**
+
+```
+Trong repo HW06, hãy rà soát các dòng Not run và Partial trong sheet Pool-A của HW06_TestCases.xlsx. Đối chiếu từng mã ca với Expected cuối trong hw06/pool-a/05-testcases-final.md.
+
+Nếu có báo cáo Newman JSON bổ sung, hãy dùng scripts/sync_excel.py với cả báo cáo cũ lẫn báo cáo mới để cập nhật Actual Result và Pass/Fail. Với ca data-driven, kiểm tra đủ số dòng đã định trước khi đánh dấu Pass. Giữ Not run nếu chưa có bằng chứng và Partial nếu mới chạy một phần.
+
+Sau khi cập nhật, liệt kê các mã ca đổi trạng thái, tổng kết Pool A và báo cáo nguồn dùng để xác nhận. Không suy diễn kết quả từ mã nguồn hoặc từ Expected
+```
+
+- **AI output:**
+  - Chạy `scripts/sync_excel.py` với 4 báo cáo trong `reports/`. Không ca nào đổi trạng thái: 12 ca Not run (A-AI-050 đến 057, A-HUM-002 đến 005) chưa có bằng chứng, A-AI-023 vẫn Partial vì mới có dòng `#2` trên 2 dòng định trước.
+  - Tổng kết lúc đó: 51 Pass, 3 Fail, 1 Observation, 1 Partial, 12 Not run.
+  - File: `HW06_TestCases.xlsx` (ghi lại, giá trị không đổi)
+
+---
+
+## #11 — Pool A — Chạy Newman cho 12 ca Not run và A-AI-023
+
+- **AI tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & time:** 2026-12-04 08:42
+- **Prompt:**
+
+```
+bạn chạy 12 ca not run đi
+```
+
+- **AI output:**
+  - Khởi động `backend/server.js` sạch, chạy Newman `00-Setup-Auth` + `Pool-A-Products` (không `-d`) rồi `Pool-A-Data-Driven-Search` với `-d postman/data/pool-a-search.json`. Reset DB bằng `git checkout -- backend/database.sqlite` trước mỗi lượt và sau cùng. Lần chạy đầu áp `-d` lên toàn bộ folder làm nhiễu DB nên bị loại, chuyển vào `reports/discarded/`.
+  - Đồng bộ qua `sync_excel.py` với 6 báo cáo trên bản sao, chỉ chép 13 dòng cần cập nhật sang workbook thật để tránh lặp Actual Result ở các dòng khác.
+  - Kết quả: Pass A-AI-050, 051, 057, A-HUM-004, 005. Fail A-AI-023, 052, 053, 054, 055, 056, A-HUM-002. Blocked A-HUM-003 (setup checkout trả 401).
+  - Tổng kết: 56 Pass, 10 Fail, 1 Observation, 1 Blocked.
+  - File: `HW06_TestCases.xlsx`, `reports/newman-run-pool-a-rerun.json`, `reports/newman-run-pool-a-rerun-data.json`
+
+---
+
+## #12 — Pool A — Ghi bug report và nhật ký AI
+
+- **AI tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & time:** 2026-12-04 08:46
+- **Prompt:**
+
+```
+hãy ghi nào bug report và sau đó hãy ghi lại log của nảy giờ
+```
+
+- **AI output:**
+  - Thêm vào `bug-report.md` hai nhóm lỗi: SQLi trên `search` (A-AI-052 đến 055, A-HUM-003) và lỗi cú pháp SQL trả HTTP 500 `text/html` phản chiếu input (A-AI-023, 056, A-HUM-002). Cập nhật mục "Phạm vi lần chạy" theo số liệu mới.
+  - GitHub Issue chưa được tạo nên bug report ghi "chưa tạo", không điền số issue giả. Cần người dùng tạo issue kèm ảnh chụp rồi bổ sung link.
+  - Ghi mục #10 đến #12 vào nhật ký này. Prompt được chép nguyên văn.
+  - File: `bug-report.md`, `hw06/AILOG.md`
+
+---
+
+## #13 — Pool A — Sửa A-HUM-003 Blocked
+
+- **AI tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & time:** 2026-12-04 08:48
+- **Prompt:**
+
+```
+hãy fix A-HUM-003: ca này vẫn Blocked vì bước setup checkout trả 401.
+```
+
+- **AI output:**
+  - Nguyên nhân: `Local.postman_environment.json` có `adminToken` và `userToken` rỗng, che biến collection do SETUP-01/02 ghi, nên header là `Bearer ` rỗng và checkout trả 401. Đã xoá hai biến này khỏi environment.
+  - Chạy lại `00-Setup-Auth` + `Pool-A-Products` trên DB seed sạch (reset sau đó). Setup checkout trả 200. A-HUM-003 chuyển Blocked sang Fail: dòng (1) trả 6 phần tử, dòng (2) trả 9 phần tử và lộ mã giảm giá. Trạng thái các ca khác không đổi khi đồng bộ thử.
+  - Chỉ dòng A-HUM-003 được cập nhật trong workbook. Tổng: 56 Pass, 11 Fail, 1 Observation.
+  - Lưu ý: các báo cáo trước đó dùng token rỗng cho request cần xác thực. Server không kiểm tra token ở `/api/products`, nên kết quả không đổi, nhưng bằng chứng "token user" của A-AI-032 và A-AI-046 trong các báo cáo cũ chưa thật sự dùng token.
+  - File: `postman/Local.postman_environment.json`, `HW06_TestCases.xlsx`, `bug-report.md`, `reports/newman-run-pool-a-fixed-token.json`, `hw06/AILOG.md`
+
+---
+
+## #14 — Pool A — Ghi nhật ký và commit trước khi chạy lại
+
+- **AI tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & time:** 2026-12-04 08:51
+- **Prompt:**
+
+```
+ghi log trước rồi chạy lại đi
+```
+
+```
+ghi log rồi commit sau đó mới chạy lại
+```
+
+- **AI output:**
+  - Thứ tự theo yêu cầu: ghi mục nhật ký này, commit kết quả hiện tại, sau đó mới chạy lại toàn bộ Pool A với token thật.
+  - Commit gồm workbook, `bug-report.md`, `hw06/AILOG.md`, environment đã sửa và các báo cáo Newman của hai lượt chạy gần nhất.
+  - File: `hw06/AILOG.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 

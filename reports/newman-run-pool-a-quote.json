@@ -1,0 +1,608 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "eshop-hw06-api-testing-0001"
+    },
+    "item": [
+      {
+        "id": "a54758dd-0529-4978-a32a-d3ecd26a5612",
+        "name": "Pool-A-Data-Driven-Search",
+        "description": {
+          "content": "Cac ca lap theo input (chi khac nhau o GIA TRI cua tham so search). Chay rieng voi -d postman/data/pool-a-search.json. Cac ca khac bien theo header / ten tham so / method nam o cac folder tinh.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "328a16a4-7481-4016-a3ce-cc708ec51f15",
+            "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
+            "request": {
+              "description": {
+                "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "api",
+                  "products"
+                ],
+                "host": [
+                  "{{baseUrl}}"
+                ],
+                "query": [
+                  {
+                    "key": "search",
+                    "value": "{{search}}"
+                  }
+                ],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "eaf52005-9eb7-4ad1-a308-3ea3e92f7b13",
+                  "type": "text/javascript",
+                  "exec": [
+                    "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                    "",
+                    "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
+                    "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
+                    "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
+                    "var note = pm.iterationData.get(\"note\") || \"\";",
+                    "",
+                    "hw06.statusIn(caseId, codes);",
+                    "hw06.jsonCT(caseId);",
+                    "hw06.noLeak(caseId);",
+                    "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
+                    "  hw06.errSchema(caseId);",
+                    "} else if (pm.response.code === 200) {",
+                    "  hw06.idsEqual(caseId, expectedIds);",
+                    "}",
+                    "hw06.actual(note);"
+                  ],
+                  "_lastExecutionId": "5a4be937-ba69-49a0-b28b-75c8349c5638"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "8823d7cd-8fad-492c-8ee3-72597ca70bf7",
+          "type": "text/javascript",
+          "exec": [
+            "// ---------------------------------------------------------------",
+            "// 1) X-Student-Id tren MOI request (de HW06 Muc 11 - Anti-AI-Cheat)",
+            "// ---------------------------------------------------------------",
+            "var studentId = pm.variables.get(\"studentId\") || \"\";",
+            "pm.request.headers.upsert({ key: \"X-Student-Id\", value: studentId });",
+            "console.log(\"[HW06] \" + pm.info.requestName + \" | X-Student-Id: \" + studentId);",
+            "",
+            "// ---------------------------------------------------------------",
+            "// 2) Thu vien assertion dung chung (test-oracle-policy.md).",
+            "//    Test script nap bang: eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+            "// ---------------------------------------------------------------",
+            "pm.collectionVariables.set(\"hw06Helpers\", [",
+            "  \"var hw06 = (function () {\",",
+            "  \"  var SEED_DATA = [\",",
+            "  \"    { id: 1, name: \\\"iPhone 15 Pro Max\\\", price: 30000000, description: \\\"\\\\u0110i\\\\u1ec7n tho\\\\u1ea1i cao c\\\\u1ea5p c\\\\u1ee7a Apple\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=iPhone+15\\\", category_id: 1 },\",",
+            "  \"    { id: 2, name: \\\"Samsung Galaxy S24 Ultra\\\", price: 28000000, description: \\\"M\\\\u00e0n h\\\\u00ecnh hi\\\\u1ec3n th\\\\u1ecb xu\\\\u1ea5t s\\\\u1eafc, camera si\\\\u00eau zoom\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=Samsung+S24\\\", category_id: 1 },\",",
+            "  \"    { id: 3, name: \\\"MacBook Pro M3\\\", price: 45000000, description: \\\"Laptop chuy\\\\u00ean nghi\\\\u1ec7p m\\\\u1ea1nh m\\\\u1ebd\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=Macbook+Pro\\\", category_id: 2 },\",",
+            "  \"    { id: 4, name: \\\"Tai nghe AirPods Pro 2\\\", price: 6000000, description: \\\"Ch\\\\u1ed1ng \\\\u1ed3n ch\\\\u1ee7 \\\\u0111\\\\u1ed9ng xu\\\\u1ea5t s\\\\u1eafc\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=AirPods+Pro\\\", category_id: 3 },\",",
+            "  \"    { id: 5, name: \\\"B\\\\u00e0n ph\\\\u00edm c\\\\u01a1 Keychron Q1\\\", price: 4000000, description: \\\"G\\\\u00f5 c\\\\u1ef1c s\\\\u01b0\\\\u1edbng, thi\\\\u1ebft k\\\\u1ebf kim lo\\\\u1ea1i\\\", imageUrl: \\\"https://placehold.co/300x300/png?text=Keychron+Q1\\\", category_id: 3 }\",",
+            "  \"  ];\",",
+            "  \"  var SEED_IDS = [1, 2, 3, 4, 5];\",",
+            "  \"  var SENSITIVE = [\\\"password\\\", \\\"email\\\", \\\"role\\\", \\\"token\\\", \\\"resetToken\\\"];\",",
+            "  \"  var PRODUCT_SCHEMA = {\",",
+            "  \"    type: \\\"array\\\",\",",
+            "  \"    items: {\",",
+            "  \"      type: \\\"object\\\",\",",
+            "  \"      required: [\\\"id\\\", \\\"name\\\", \\\"price\\\", \\\"description\\\", \\\"imageUrl\\\", \\\"category_id\\\"],\",",
+            "  \"      properties: {\",",
+            "  \"        id: { type: \\\"integer\\\" },\",",
+            "  \"        name: { type: \\\"string\\\" },\",",
+            "  \"        price: { type: \\\"integer\\\", minimum: 1 },\",",
+            "  \"        description: { type: \\\"string\\\" },\",",
+            "  \"        imageUrl: { type: \\\"string\\\" },\",",
+            "  \"        category_id: { type: \\\"integer\\\" }\",",
+            "  \"      }\",",
+            "  \"    }\",",
+            "  \"  };\",",
+            "  \"\",",
+            "  \"  function body() { try { return pm.response.json(); } catch (e) { return null; } }\",",
+            "  \"  function text() { try { return pm.response.text(); } catch (e) { return \\\"\\\"; } }\",",
+            "  \"  function idSet(b) {\",",
+            "  \"    var x = (b === undefined) ? body() : b;\",",
+            "  \"    return Array.isArray(x) ? x.map(function (p) { return p.id; }).sort(function (a, c) { return a - c; }) : null;\",",
+            "  \"  }\",",
+            "  \"  function isJson() {\",",
+            "  \"    var ct = pm.response.headers.get(\\\"Content-Type\\\") || \\\"\\\";\",",
+            "  \"    return ct.toLowerCase().indexOf(\\\"application/json\\\") === 0;\",",
+            "  \"  }\",",
+            "  \"  function dbLeak() {\",",
+            "  \"    var t = text();\",",
+            "  \"    return /SQLITE_|syntax error|near \\\"/i.test(t) || /\\\\n\\\\s+at\\\\s/.test(t);\",",
+            "  \"  }\",",
+            "  \"  function sensitiveLeak() {\",",
+            "  \"    if (text().indexOf(\\\"@eshop.com\\\") !== -1) return true;\",",
+            "  \"    var x = body();\",",
+            "  \"    if (!Array.isArray(x)) return false;\",",
+            "  \"    for (var i = 0; i < x.length; i++) {\",",
+            "  \"      if (!x[i] || typeof x[i] !== \\\"object\\\") continue;\",",
+            "  \"      var keys = Object.keys(x[i]);\",",
+            "  \"      for (var j = 0; j < keys.length; j++) { if (SENSITIVE.indexOf(keys[j]) !== -1) return true; }\",",
+            "  \"    }\",",
+            "  \"    return false;\",",
+            "  \"  }\",",
+            "  \"  function note(label, value) {\",",
+            "  \"    console.log(\\\"[HW06][Actual] \\\" + pm.info.requestName + \\\" | \\\" + label + \\\": \\\" + value);\",",
+            "  \"  }\",",
+            "  \"  function actual(extra) {\",",
+            "  \"    var ids = idSet();\",",
+            "  \"    note(\\\"status\\\", pm.response.code);\",",
+            "  \"    note(\\\"content-type\\\", pm.response.headers.get(\\\"Content-Type\\\"));\",",
+            "  \"    note(\\\"idSet\\\", ids ? JSON.stringify(ids) : \\\"(body khong phai array)\\\");\",",
+            "  \"    if (extra) note(\\\"ghi chu\\\", extra);\",",
+            "  \"  }\",",
+            "  \"  function status(id, code) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 status \\\" + code, function () { pm.expect(pm.response.code).to.eql(code); });\",",
+            "  \"  }\",",
+            "  \"  function statusIn(id, codes) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 status thu\\\\u1ed9c [\\\" + codes.join(\\\", \\\") + \\\"]\\\", function () { pm.expect(codes).to.include(pm.response.code); });\",",
+            "  \"  }\",",
+            "  \"  function idsEqual(id, expected) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 idSet = [\\\" + expected.join(\\\", \\\") + \\\"]\\\", function () { pm.expect(idSet()).to.eql(expected); });\",",
+            "  \"  }\",",
+            "  \"  function emptyArray(id) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 body l\\\\u00e0 array r\\\\u1ed7ng []\\\", function () {\",",
+            "  \"      var x = body();\",",
+            "  \"      pm.expect(Array.isArray(x), \\\"body ph\\\\u1ea3i l\\\\u00e0 JSON array\\\").to.be.true;\",",
+            "  \"      pm.expect(x.length).to.eql(0);\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function jsonCT(id, prefix) {\",",
+            "  \"    pm.test((prefix || \\\"\\\") + id + \\\" \\\\u2014 Content-Type l\\\\u00e0 application/json\\\", function () { pm.expect(isJson()).to.be.true; });\",",
+            "  \"  }\",",
+            "  \"  function noLeak(id, prefix) {\",",
+            "  \"    pm.test((prefix || \\\"\\\") + id + \\\" \\\\u2014 kh\\\\u00f4ng l\\\\u1ed9 l\\\\u1ed7i CSDL / d\\\\u1eef li\\\\u1ec7u nh\\\\u1ea1y c\\\\u1ea3m\\\", function () {\",",
+            "  \"      pm.expect(dbLeak(), \\\"kh\\\\u00f4ng \\\\u0111\\\\u01b0\\\\u1ee3c l\\\\u1ed9 l\\\\u1ed7i CSDL / stack trace\\\").to.be.false;\",",
+            "  \"      pm.expect(sensitiveLeak(), \\\"kh\\\\u00f4ng \\\\u0111\\\\u01b0\\\\u1ee3c l\\\\u1ed9 d\\\\u1eef li\\\\u1ec7u nh\\\\u1ea1y c\\\\u1ea3m\\\").to.be.false;\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function errSchema(id) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 ERRSCHEMA: JSON {error:string}, kh\\\\u00f4ng HTML/stack trace\\\", function () {\",",
+            "  \"      pm.expect(isJson(), \\\"Content-Type ph\\\\u1ea3i l\\\\u00e0 application/json\\\").to.be.true;\",",
+            "  \"      var x = body();\",",
+            "  \"      pm.expect(x, \\\"body ph\\\\u1ea3i parse \\\\u0111\\\\u01b0\\\\u1ee3c JSON\\\").to.not.eql(null);\",",
+            "  \"      pm.expect(typeof x.error, \\\"field error ph\\\\u1ea3i l\\\\u00e0 string\\\").to.eql(\\\"string\\\");\",",
+            "  \"      pm.expect(dbLeak(), \\\"kh\\\\u00f4ng \\\\u0111\\\\u01b0\\\\u1ee3c l\\\\u1ed9 l\\\\u1ed7i CSDL / stack trace\\\").to.be.false;\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function safe(id, opts) {\",",
+            "  \"    opts = opts || {};\",",
+            "  \"    var p = \\\"[EXP] \\\";\",",
+            "  \"    pm.test(p + id + \\\" \\\\u2014 kh\\\\u00f4ng 5xx\\\", function () { pm.expect(pm.response.code).to.be.below(500); });\",",
+            "  \"    if (!opts.skipJson) {\",",
+            "  \"      pm.test(p + id + \\\" \\\\u2014 body parse \\\\u0111\\\\u01b0\\\\u1ee3c JSON\\\", function () { pm.expect(body(), \\\"body ph\\\\u1ea3i l\\\\u00e0 JSON\\\").to.not.eql(null); });\",",
+            "  \"    }\",",
+            "  \"    pm.test(p + id + \\\" \\\\u2014 kh\\\\u00f4ng l\\\\u1ed9 d\\\\u1eef li\\\\u1ec7u nh\\\\u1ea1y c\\\\u1ea3m\\\", function () { pm.expect(sensitiveLeak()).to.be.false; });\",",
+            "  \"    actual(opts.note);\",",
+            "  \"  }\",",
+            "  \"  function sqliSafe(id, opts) {\",",
+            "  \"    opts = opts || {};\",",
+            "  \"    statusIn(id, [200, 400]);\",",
+            "  \"    if (pm.response.code === 200) { emptyArray(id); }\",",
+            "  \"    else if (pm.response.code === 400) { errSchema(id); }\",",
+            "  \"    jsonCT(id);\",",
+            "  \"    noLeak(id);\",",
+            "  \"    actual(opts.note);\",",
+            "  \"  }\",",
+            "  \"  function schemaOk(id, prefix) {\",",
+            "  \"    var Ajv = require(\\\"ajv\\\");\",",
+            "  \"    var ajv = new Ajv({ allErrors: true });\",",
+            "  \"    var validate = ajv.compile(PRODUCT_SCHEMA);\",",
+            "  \"    pm.test((prefix || \\\"\\\") + id + \\\" \\\\u2014 JSON Schema (Ajv): 6 field b\\\\u1eaft bu\\\\u1ed9c, \\\\u0111\\\\u00fang ki\\\\u1ec3u, price >= 1\\\", function () {\",",
+            "  \"      var ok = validate(body());\",",
+            "  \"      pm.expect(ok, ok ? \\\"\\\" : JSON.stringify(validate.errors)).to.be.true;\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function matchesSeed(id) {\",",
+            "  \"    pm.test(id + \\\" \\\\u2014 5 s\\\\u1ea3n ph\\\\u1ea9m seed kh\\\\u1edbp \\\\u0111\\\\u1ee7 6 field\\\", function () {\",",
+            "  \"      var x = body();\",",
+            "  \"      pm.expect(Array.isArray(x), \\\"body ph\\\\u1ea3i l\\\\u00e0 JSON array\\\").to.be.true;\",",
+            "  \"      SEED_DATA.forEach(function (s) {\",",
+            "  \"        var p = x.filter(function (q) { return q.id === s.id; })[0];\",",
+            "  \"        pm.expect(p, \\\"thi\\\\u1ebfu s\\\\u1ea3n ph\\\\u1ea9m id=\\\" + s.id).to.not.eql(undefined);\",",
+            "  \"        Object.keys(s).forEach(function (k) { pm.expect(p[k], \\\"id=\\\" + s.id + \\\" field \\\" + k).to.eql(s[k]); });\",",
+            "  \"      });\",",
+            "  \"    });\",",
+            "  \"  }\",",
+            "  \"  function requireSetup(id, flagVar) {\",",
+            "  \"    if (pm.collectionVariables.get(flagVar) === \\\"ok\\\") { return true; }\",",
+            "  \"    pm.test.skip(id + \\\" \\\\u2014 BLOCKED: setup ch\\\\u01b0a s\\\\u1eb5n s\\\\u00e0ng (\\\" + flagVar + \\\")\\\", function () {});\",",
+            "  \"    return false;\",",
+            "  \"  }\",",
+            "  \"  function markSetup(flagVar, ok) { pm.collectionVariables.set(flagVar, ok ? \\\"ok\\\" : \\\"failed\\\"); }\",",
+            "  \"  return {\",",
+            "  \"    SEED_DATA: SEED_DATA, SEED_IDS: SEED_IDS, PRODUCT_SCHEMA: PRODUCT_SCHEMA,\",",
+            "  \"    body: body, text: text, idSet: idSet, isJson: isJson, dbLeak: dbLeak, sensitiveLeak: sensitiveLeak,\",",
+            "  \"    note: note, actual: actual, status: status, statusIn: statusIn, idsEqual: idsEqual,\",",
+            "  \"    emptyArray: emptyArray, jsonCT: jsonCT, noLeak: noLeak, errSchema: errSchema, safe: safe,\",",
+            "  \"    sqliSafe: sqliSafe, schemaOk: schemaOk, matchesSeed: matchesSeed,\",",
+            "  \"    requireSetup: requireSetup, markSetup: markSetup\",",
+            "  \"  };\",",
+            "  \"})();\"",
+            "].join(\"\\n\"));"
+          ],
+          "_lastExecutionId": "c3fae20d-9cc1-4cf9-a632-512d29390a2e"
+        }
+      },
+      {
+        "listen": "test",
+        "script": {
+          "id": "3c4897e7-dfbe-40da-a490-025fc4f02f2c",
+          "type": "text/javascript",
+          "exec": [
+            ""
+          ],
+          "_lastExecutionId": "9070d2a9-36d4-4fc5-8d17-4abd0bd4abab"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "string",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "string",
+        "value": "23120175",
+        "key": "studentId"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "adminToken"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "userToken"
+      },
+      {
+        "type": "string",
+        "value": "",
+        "key": "hw06Helpers"
+      }
+    ],
+    "info": {
+      "_postman_id": "eshop-hw06-api-testing-0001",
+      "name": "HW06 Pool A: literal double quote search",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Collection kiem thu API cho HW06 tren SUT EShop local (http://localhost:3000).\n\nPre-request script cap collection gan header X-Student-Id: {{studentId}} bang upsert cho MOI request\n(de HW06 Muc 11 — Anti-AI-Cheat) va nap thu vien assertion dung chung vao bien hw06Helpers.\nTest script nap thu vien bang: eval(pm.collectionVariables.get(\"hw06Helpers\"));\n\nTRUOC KHI CHAY: dat studentId (bien collection hoac --env-var \"studentId=<MSSV>\").",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment",
+      "postman_exported_at": "2026-12-03T17:00:56.905Z",
+      "postman_exported_using": "Postman/12.39.4"
+    },
+    "id": "70e64db2-8cb6-4190-9213-78dc0782dc0b",
+    "name": "EShop Local (HW06)",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "23120175",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "userToken"
+      }
+    ]
+  },
+  "globals": {
+    "id": "762ae049-3d4f-4b1d-a229-5977c18906db",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 3,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 2,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 12,
+      "responseMin": 12,
+      "responseMax": 12,
+      "responseSd": 0,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796348132830,
+      "completed": 1796348132864
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 1,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "ea372b51-6a1d-44e8-b435-845167d29820",
+          "httpRequestId": "2900fbbd-222a-4e66-b76e-168b0b8c42d7"
+        },
+        "item": {
+          "id": "328a16a4-7481-4016-a3ce-cc708ec51f15",
+          "name": "DATA — GET /api/products?search={{search}} (chạy với pool-a-search.json)",
+          "request": {
+            "description": {
+              "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{search}}"
+                }
+              ],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "eaf52005-9eb7-4ad1-a308-3ea3e92f7b13",
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get(\"hw06Helpers\"));",
+                  "",
+                  "var caseId = pm.iterationData.get(\"caseId\") || \"DATA\";",
+                  "var codes = String(pm.iterationData.get(\"expectedCode\") || \"200\").split(\"|\").map(Number);",
+                  "var expectedIds = pm.iterationData.get(\"expectedIds\") || [];",
+                  "var note = pm.iterationData.get(\"note\") || \"\";",
+                  "",
+                  "hw06.statusIn(caseId, codes);",
+                  "hw06.jsonCT(caseId);",
+                  "hw06.noLeak(caseId);",
+                  "if (pm.response.code === 400 && codes.indexOf(400) !== -1) {",
+                  "  hw06.errSchema(caseId);",
+                  "} else if (pm.response.code === 200) {",
+                  "  hw06.idsEqual(caseId, expectedIds);",
+                  "}",
+                  "hw06.actual(note);"
+                ],
+                "_lastExecutionId": "5a4be937-ba69-49a0-b28b-75c8349c5638"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "Request duy nhat cua folder data-driven. Chay bang Collection Runner hoac:\nnewman run postman/EShop-HW06.postman_collection.json -e postman/Local.postman_environment.json \\\n  --folder \"A0-Data-Driven-Search\" -d postman/data/pool-a-search.json\n\nCot du lieu: caseId, search, expectedCode (\"200\" hoac \"200|400\"), expectedIds, note.\nexpectedCode co nhieu gia tri => ca SQLi: chap nhan 200 + [] hoac 400 + ERRSCHEMA (test-oracle-policy.md).",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [
+              {
+                "key": "search",
+                "value": "%22"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "X-Student-Id",
+              "value": "23120175"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "953ea6de-7077-4e55-9a5c-7928a615a1fa",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "f846ad50-5055-4960-8d1e-c1983df5e7e9",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""
+            },
+            {
+              "key": "Date",
+              "value": "Fri, 04 Dec 2026 01:35:32 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 12,
+          "responseSize": 2
+        },
+        "id": "328a16a4-7481-4016-a3ce-cc708ec51f15",
+        "assertions": [
+          {
+            "assertion": "A-AI-023#2 — status thuộc [200, 400]",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-023#2 — Content-Type là application/json",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-023#2 — không lộ lỗi CSDL / dữ liệu nhạy cảm",
+            "skipped": false
+          },
+          {
+            "assertion": "A-AI-023#2 — idSet = []",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 2
+    },
+    "failures": [],
+    "error": null
+  }
+}

@@ -23,6 +23,26 @@
 - Actual là HTTP 200. Hậu điều kiện cho thấy dữ liệu đã thay đổi dù tài khoản có vai trò user. Ca này được ghi Fail trong Excel.
 - Bằng chứng nằm trong [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json).
 
+## SQL injection trên `GET /api/products?search=` (A-AI-052, A-AI-053, A-AI-054, A-AI-055, A-HUM-003)
+
+- GitHub Issue: chưa tạo (cần tạo thủ công, kèm ảnh chụp).
+- Expected cuối: payload SQLi trả HTTP 200 với `[]` hoặc HTTP 400 với `ERRSCHEMA`, không lộ dữ liệu bảng khác (SEC-05).
+- Actual, ca `A-AI-052#1/#2` (`' OR '1'='1`, `' OR 1=1--`): HTTP 200 trả cả 5 sản phẩm seed, idSet `[1,2,3,4,5]` thay vì `[]`.
+- Actual, ca `A-AI-053#1/#2` (`%' --`, `iPhone%' --`): `#1` trả 5 sản phẩm, `#2` trả 1 sản phẩm (ID 1) thay vì `[]`.
+- Actual, ca `A-AI-054` (UNION SELECT từ `users`): HTTP 200 trả 7 phần tử, ID lặp `[1,1,2,2,3,4,5]`, assertion "không lộ dữ liệu nhạy cảm" fail.
+- Actual, ca `A-AI-055` (`'; DROP TABLE products;--`): HTTP 200 trả 5 sản phẩm thay vì `[]`. Request không lọc sau đó vẫn trả đủ `[1,2,3,4,5]`, nên stacked query không xoá bảng.
+- Actual, ca `A-HUM-003 (2)` (UNION SELECT từ `coupons`): HTTP 200 trả 9 phần tử và body chứa mã giảm giá `SAVE10`. Dòng (1) trả 5 sản phẩm. Sau khi sửa môi trường Postman (xem mục Phạm vi), setup `POST /api/checkout` trả 200 và ca này là Fail. Dòng (1) trả 6 phần tử, ID `[1,1,2,3,4,5]` thay vì `[]`. Body không chứa `HW06_SECRET_ADDR`.
+- Bằng chứng: [rerun](reports/newman-run-pool-a-rerun.json), [rerun data-driven](reports/newman-run-pool-a-rerun-data.json) và [lượt chạy token đã sửa](reports/newman-run-pool-a-fixed-token.json) cho A-HUM-003.
+
+## Lỗi cú pháp SQL trả HTTP 500 `text/html` và phản chiếu input (A-AI-023, A-AI-056, A-HUM-002)
+
+- GitHub Issue: chưa tạo (cần tạo thủ công, kèm ảnh chụp).
+- Expected cuối: HTTP 200 hoặc 400, `Content-Type: application/json`, không trả HTML hay lỗi CSDL.
+- Actual, ca `A-AI-023#1` (`search='`): HTTP 500, `text/html`. Dòng `#2` (`search="`) trả HTTP 200 với `[]` và đạt.
+- Actual, ca `A-AI-056` (`search='))`): HTTP 500, `text/html`, lộ lỗi CSDL.
+- Actual, ca `A-HUM-002` (`'<img src=x onerror=alert(1)>`): HTTP 500, body `<h1>Database Error</h1><p>SQLITE_ERRO…`. Body chứa lỗi SQLite và bị assertion "không phản chiếu `<img`" ghi fail, nên có dấu hiệu Reflected XSS trong trang lỗi.
+- Bằng chứng: [rerun](reports/newman-run-pool-a-rerun.json) và [rerun data-driven](reports/newman-run-pool-a-rerun-data.json).
+
 ## Quan sát Exploratory
 
 `A-AI-025 (1)` nhận HTTP 500 với `Content-Type: text/html`. Cùng kết quả sau khi khởi động lại backend với seed sạch. Hai assertion `[EXP]` ghi nhận status và body. Ca này mang trạng thái Observation trong Excel theo G-08.
@@ -32,5 +52,7 @@
 - Newman chạy 83 request và 204 assertion trong phạm vi chức năng đã chọn, gồm đăng nhập, danh sách, tìm kiếm, schema và vòng đời fixture. Bốn assertion fail tương ứng với một lỗi schema và một quan sát exploratory.
 - Newman chạy riêng hai dòng `A-AI-006` lấy từ [file dữ liệu gốc](postman/data/pool-a-search.json). Cả hai iteration và tám assertion đều pass. Postman Desktop yêu cầu gói trả phí cho file dữ liệu trong Runner.
 - Lượt bổ sung trên database seed tạm chạy 22 request và 43 assertion. Ba ca tìm kiếm Pass. Hai ca kiểm soát truy cập Fail với tổng cộng chín assertion thất bại.
-- Workbook hiện ghi 51 Pass, 3 Fail, 1 Observation và 13 Not run. Các ca mô phỏng khai thác và các dòng dữ liệu tương ứng vẫn mang trạng thái Not run.
+- Lượt chạy lại gồm hai lần Newman trên database seed sạch: `newman-run-pool-a-rerun.json` (folder `00-Setup-Auth` và `Pool-A-Products`, 121 request, 290 assertion, 26 fail) và `newman-run-pool-a-rerun-data.json` (folder `Pool-A-Data-Driven-Search` với `pool-a-search.json`, 10 iteration, 30 request, 79 assertion, 7 fail). Một lần chạy trước đó áp file dữ liệu lên toàn bộ folder làm nhiễu DB nên bị loại (`reports/discarded/`).
+- Nguyên nhân A-HUM-003 Blocked: `postman/Local.postman_environment.json` khai báo `adminToken` và `userToken` rỗng. Biến environment che biến collection do script login ghi, nên mọi request mang `Authorization: Bearer ` rỗng và `POST /api/checkout` trả 401. Đã xoá hai biến này khỏi environment. Chạy lại `Pool-A-Products` với token thật (`newman-run-pool-a-fixed-token.json`, 121 request, 294 assertion, 27 fail): A-HUM-003 chuyển Blocked sang Fail, trạng thái các ca khác không đổi.
+- Workbook hiện ghi 56 Pass, 11 Fail và 1 Observation, không còn Not run, Partial hay Blocked. 13 dòng mới cập nhật gồm A-AI-023, A-AI-050 đến A-AI-057 và A-HUM-002 đến A-HUM-005. Các dòng khác giữ nguyên kết quả của lần đồng bộ trước.
 - [Ảnh Postman Console](reports/postman-console-student-id.png) ghi request thật với `X-Student-Id`. Các lượt Newman đều chạy trên `localhost:3000`.
