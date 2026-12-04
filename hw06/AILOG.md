@@ -363,6 +363,42 @@ ghi log rồi commit sau đó mới chạy lại
 
 ---
 
+## #16 — Pool B — Trích xuất yêu cầu GET /api/orders/:id
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 11:07
+- **Prompt:**
+
+```
+Tôi làm HW06 API Testing cho GET /api/orders/:id của EShop.
+
+Tự đọc đúng các mục sau:
+- `2026.HW06.API Testing_En.md`: Mục 6, bước 1.
+- `api_specification.md`: phần mở đầu, §1.1, §1.2, dòng đầu Mục 4, §4.3, §4.5, §4.6,
+  dòng đầu Mục 6 và §6.2 (chỉ §4.5 là đối tượng test; các mục còn lại để tạo fixture).
+- `README.md`: Mục 1 (tài khoản mặc định), FR-08, FR-10, FR-11, Mục 9 (SEC-01..SEC-07).
+KHÔNG đọc thư mục backend/ và file HW06-KE-HOACH.md (SUT là black-box).
+
+Quan sát thật: trong backend/ chạy `node server.js` (DB tự seed lại), rồi dùng curl -i gọi đúng các request sau, không gọi thêm:
+1. POST /api/login bằng test@eshop.com để lấy token
+2. POST /api/checkout bằng token đó, body {"total_amount":200000,"shipping_address":"123 Le Loi, TP.HCM"}
+3. GET /api/orders/<orderId vừa tạo> bằng token đó
+Xong thì dừng server và chạy `git checkout -- backend/database.sqlite`.
+
+Lập bảng: Yêu cầu | Nguồn (file + mục) | Đầu vào/trạng thái | Kết quả quan sát qua HTTP/JSON | Điểm đặc tả còn thiếu.
+Tách phạm vi endpoint và UI. Tài liệu không nêu status code, field hoặc hành vi thì ghi "chưa quy định".
+Cuối bảng liệt kê câu hỏi cần xác minh. Chưa lập ma trận.
+Lưu vào hw06/pool-b/01-requirements.md, kèm phần "Quan sát thật" ghi lệnh và response (che token thành <token>).
+```
+
+- **AI output:**
+  - Lập bảng yêu cầu endpoint, UI và fixture, đánh dấu các điểm chưa quy định và ghi tám câu hỏi cần xác minh. Chưa lập ma trận.
+  - Gửi đúng ba request login, checkout và GET chi tiết đơn hàng. Cả ba trả `200 OK`. Checkout tạo đơn `1`. GET trả trạng thái `pending` và tổng tiền `200000`, trùng giá trị gửi lúc checkout. Lượt chạy chưa xác minh cách backend tính tổng từ giỏ hàng.
+  - Lưu lệnh và phản hồi HTTP với JWT đã che thành `<token>`. Dừng server và khôi phục `backend/database.sqlite`.
+  - File: `hw06/pool-b/01-requirements.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
