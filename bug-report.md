@@ -104,3 +104,35 @@ Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với en
 - ![GitHub Issue #252](reports/github-issue-252.jpg)
 - ![GitHub Issue #253](reports/github-issue-253.jpg)
 - ![GitHub Issue #254](reports/github-issue-254.jpg)
+
+# Báo cáo thực thi HW06 Pool C
+
+## Phạm vi và kết quả
+
+Đã chạy hai lượt Newman trên SUT local (`http://localhost:3000`, `X-Student-Id: 23120175`), khôi phục `backend/database.sqlite` sạch trước mỗi lượt và sau khi chạy xong:
+- **Lượt đầy đủ 62/62 ca** (`00-Setup-Auth` + `Pool-C-Admin-Order-Status`, không `-d`): 64 item, 566 HTTP request, 522 assertion (63 fail) — [báo cáo HTML](reports/newman-report-pool-c.html), [Newman JSON](reports/newman-run-pool-c.json).
+- **Lượt data-driven 25 cặp ma trận FR-10** (`-d postman/data/pool-c-transitions.json`): 25 iteration, 220 HTTP request, 208 assertion (3 fail, đều thuộc `C-AI-044` `canceled → delivered`) — [báo cáo HTML](reports/newman-report-pool-c-transitions.html), [Newman JSON](reports/newman-run-pool-c-transitions.json).
+
+| Trạng thái ca (sheet `Pool-C`) | Số ca |
+| --- | ---: |
+| Pass | 28 |
+| Fail | 16 |
+| Observation | 15 |
+| Blocked | 3 |
+| Not run | 0 |
+| **Tổng** | **62** |
+
+- 3 ca `Blocked` (`C-AI-004`, `C-AI-005`, `C-AI-007`) do phụ thuộc riêng vào biên `orderId = 1` vốn đã được cấp cho lượt đầu tiên (`C-AI-001`) trong cùng phiên chạy liên tục.
+- `C-HUM-001` (4 payload SQLi trên `:id`) trả `HTTP 404` JSON lỗi và cả 2 đơn đối chứng giữ nguyên (thuộc chênh lệch D1 chấp nhận `404` vs cột Expected `400` theo policy — cần xác minh, không bị SQLi).
+- `C-HUM-002` trả `HTTP 400` JSON nhưng thông báo lỗi phản chiếu chuỗi `<script>alert(1)</script>` (2 đơn đối chứng giữ nguyên).
+
+## Bug xác nhận được (Pool C)
+
+| Ca | Quan sát qua Newman | Expected | GitHub Issue |
+| --- | --- | --- | --- |
+| `C-AI-051`, `C-AI-055`, `C-HUM-004` | User thường (cả chủ đơn `UA` lẫn user khác chủ `UB`) gọi `PUT /api/admin/orders/:id/status` nhận `HTTP 200` và đổi thật trạng thái đơn qua `confirmed`/`shipping`/`delivered`. | `403 Forbidden` + `ERRSCHEMA`, đơn giữ nguyên (FR-12, SEC-03). | [#255](https://github.com/Taylor3691/eshop-sut/issues/255) |
+| `C-AI-044`, `C-HUM-005` | Đơn ở trạng thái kết thúc `canceled` (cả Admin hủy lẫn User tự hủy) vẫn chuyển sang `delivered` với `HTTP 200`. | `400 Bad Request` + `ERRSCHEMA`, giữ nguyên `canceled` (FR-10). | [#256](https://github.com/Taylor3691/eshop-sut/issues/256) |
+| `C-HUM-006`, `C-AI-015`, `C-AI-016`, `C-HUM-007` | Body `text/plain` hoặc thiếu body gây crash **HTTP 500 `text/html`** (`TypeError: Cannot destructure property 'status' of 'req.body'`); JSON sai cú pháp / root scalar trả **HTTP 400 `text/html`** kèm stack trace. | `400`/`415` + `ERRSCHEMA` JSON, không `500`/HTML/stack trace (DP-11, DP-13, SV-02). | [#257](https://github.com/Taylor3691/eshop-sut/issues/257) |
+| `C-AI-046`–`049`, `C-HUM-003`, `C-AI-055` | Header rỗng, scheme `Basic`, JWT sai cấu trúc/chữ ký, hết hạn, `alg:none`, tự ký secret sai, sửa payload trả `403 Forbidden` thay vì `401 Unauthorized` (đơn giữ nguyên). | `401 Unauthorized` + `ERRSCHEMA` (SEC-02, RFC 9110 §15.5.2). | [#258](https://github.com/Taylor3691/eshop-sut/issues/258) |
+
+Đã dừng server local và khôi phục `backend/database.sqlite` bằng `git checkout -- backend/database.sqlite`.

@@ -7051,7 +7051,47 @@
             },
             "description": "C-AI-022 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "200 OK — pending → confirmed thành công",
+              "originalRequest": {
+                "method": "PUT",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{poolCOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\": \"confirmed\"}"
+                },
+                "description": "C-AI-022 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"message\":\"Order status updated\"}"
+            }
+          ]
         },
         {
           "name": "C-AI-001 — Cập nhật đúng đơn có ID lớn hơn 1",
@@ -7109,7 +7149,47 @@
             },
             "description": "C-AI-002 theo hw06/pool-c/05-testcases-final.md. Oracle status: 404. Fixture và biến thể được xử lý bởi script cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "404 Not Found — đơn không tồn tại",
+              "originalRequest": {
+                "method": "PUT",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{poolCOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\": \"confirmed\"}"
+                },
+                "description": "C-AI-002 theo hw06/pool-c/05-testcases-final.md. Oracle status: 404. Fixture và biến thể được xử lý bởi script cấp folder."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"error\":\"Order not found\"}"
+            }
+          ]
         },
         {
           "name": "C-AI-003 — ID bằng 0 và ID âm",
@@ -7688,7 +7768,47 @@
             },
             "description": "C-AI-023 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "400 Bad Request — chuyển trạng thái không hợp lệ",
+              "originalRequest": {
+                "method": "PUT",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{poolCOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\": \"shipping\"}"
+                },
+                "description": "C-AI-023 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"error\":\"Invalid state transition from pending to shipping\"}"
+            }
+          ]
         },
         {
           "name": "C-AI-024 — pending → delivered",
@@ -8355,7 +8475,47 @@
             },
             "description": "C-AI-046 theo hw06/pool-c/05-testcases-final.md. Oracle status: 401. Fixture và biến thể được xử lý bởi script cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "401 Unauthorized — thiếu JWT",
+              "originalRequest": {
+                "method": "PUT",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{poolCOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\": \"confirmed\"}"
+                },
+                "description": "C-AI-046 theo hw06/pool-c/05-testcases-final.md. Oracle status: 401. Fixture và biến thể được xử lý bởi script cấp folder."
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"error\":\"Unauthorized\"}"
+            }
+          ]
         },
         {
           "name": "C-AI-047 — Scheme sai hoặc Bearer không có token",
@@ -8500,7 +8660,47 @@
             },
             "description": "C-AI-051 theo hw06/pool-c/05-testcases-final.md. Oracle status: 403. Fixture và biến thể được xử lý bởi script cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "403 Forbidden — User thường gọi API Admin",
+              "originalRequest": {
+                "method": "PUT",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "orders",
+                    "{{poolCOrderId}}",
+                    "status"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\": \"confirmed\"}"
+                },
+                "description": "C-AI-051 theo hw06/pool-c/05-testcases-final.md. Oracle status: 403. Fixture và biến thể được xử lý bởi script cấp folder."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"error\":\"Forbidden\"}"
+            }
+          ]
         },
         {
           "name": "C-AI-052 — Path sai định dạng và toàn vẹn đơn",
@@ -8615,6 +8815,142 @@
               "raw": "{\"status\": \"confirmed\"}"
             },
             "description": "C-AI-055 theo hw06/pool-c/05-testcases-final.md. Oracle status: xem bằng chứng ca nguồn. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-001 — SQLi trên path param :id và toàn vẹn 2 đơn",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/1%20OR%201%3D1/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "1%20OR%201%3D1",
+                "status"
+              ]
+            },
+            "description": "Oracle: 400 (D1 chấp nhận thêm 404 — cần xác minh). Nguồn: hw06/pool-c/05-testcases-final.md — C-HUM-001."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-002 — SQLi và XSS trong body status",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"' OR '1'='1\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "description": "Oracle: 400 + ERRSCHEMA. Nguồn: hw06/pool-c/05-testcases-final.md — C-HUM-002."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-003 — JWT giả mạo role admin (alg:none, secret sai, sửa payload)",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "description": "Oracle: 401 + ERRSCHEMA. Nguồn: hw06/pool-c/05-testcases-final.md — C-HUM-003."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-004 — Leo thang đặc quyền SEC-03 đa trạng thái (UA/UB)",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ]
+            },
+            "description": "Oracle: 403 + ERRSCHEMA. Nguồn: hw06/pool-c/05-testcases-final.md — C-HUM-004."
           },
           "response": []
         },
@@ -8768,6 +9104,10 @@
               "    \"C-AI-053\": {\"variants\": [{\"label\": \"văn bản ngoài enum có dấu câu\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"ghi chú (thử nghiệm)\"}}], \"control\": true},",
               "    \"C-AI-054\": {\"variants\": [], \"reuse\": \"success\"},",
               "    \"C-AI-055\": {\"variants\": [], \"reuse\": \"errors\"},",
+              "    \"C-HUM-001\": {\"variants\": [{\"label\": \"SQLi OR 1=1\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1%20OR%201%3D1\", \"allow404Note\": true}, {\"label\": \"SQLi quote OR\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1'%20OR%20'1'%3D'1\", \"allow404Note\": true}, {\"label\": \"SQLi syntax ))\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1))\", \"allow404Note\": true}, {\"label\": \"SQLi DROP TABLE\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1';%20DROP%20TABLE%20orders;--\", \"allow404Note\": true}], \"control\": true},",
+              "    \"C-HUM-002\": {\"variants\": [{\"label\": \"status SQLi quote OR\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"' OR '1'='1\"}}, {\"label\": \"status SQLi DROP TABLE\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"confirmed'; DROP TABLE orders;--\"}}, {\"label\": \"status XSS script\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"<script>alert(1)</script>\"}}], \"control\": true},",
+              "    \"C-HUM-003\": {\"variants\": [{\"label\": \"JWT alg:none role admin\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"algNone\"}, {\"label\": \"JWT tự ký secret sai role admin\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"wrongSecret\"}, {\"label\": \"JWT userA đổi payload role admin\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"tamperedRole\"}]},",
+              "    \"C-HUM-004\": {\"variants\": [{\"label\": \"UA pending → confirmed\", \"expectedCode\": \"403\", \"from\": \"pending\", \"to\": \"confirmed\", \"setupPath\": [], \"auth\": \"owner\", \"expectedFinalStatus\": \"pending\"}, {\"label\": \"UA confirmed → shipping\", \"expectedCode\": \"403\", \"from\": \"confirmed\", \"to\": \"shipping\", \"setupPath\": [\"confirmed\"], \"auth\": \"owner\", \"expectedFinalStatus\": \"confirmed\"}, {\"label\": \"UA shipping → delivered\", \"expectedCode\": \"403\", \"from\": \"shipping\", \"to\": \"delivered\", \"setupPath\": [\"confirmed\", \"shipping\"], \"auth\": \"owner\", \"expectedFinalStatus\": \"shipping\"}, {\"label\": \"UB canceled → delivered\", \"expectedCode\": \"403\", \"from\": \"canceled\", \"to\": \"delivered\", \"setupPath\": [\"canceled\"], \"auth\": \"other\", \"expectedFinalStatus\": \"canceled\"}]},",
               "    \"C-HUM-005\": {\"variants\": [{\"label\": \"User hủy, Admin yêu cầu delivered\", \"expectedCode\": \"400\", \"to\": \"delivered\", \"from\": \"canceled\", \"setupPath\": [\"user:canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"adminReadback\": true},",
               "    \"C-HUM-006\": {\"variants\": [{\"label\": \"text/plain và body thô\", \"expectedCode\": \"400|415\", \"to\": \"confirmed\", \"contentType\": \"text/plain\", \"raw\": \"\\\"confirmed\\\"\"}, {\"label\": \"thiếu Content-Type và body\", \"expectedCode\": \"400|415\", \"to\": \"confirmed\", \"contentType\": false, \"empty\": true}]},",
               "    \"C-HUM-007\": {\"variants\": [{\"label\": \"chữ cái đầu viết hoa\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"Confirmed\"}}, {\"label\": \"chữ hoa toàn bộ\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"DELIVERED\"}}, {\"label\": \"khoảng trắng ngoài\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \" confirmed \"}}, {\"label\": \"null\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": null}}, {\"label\": \"thiếu status\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {}}, {\"label\": \"body non-JSON\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"raw\": \"not-json\"}, {\"label\": \"đối chứng hợp lệ cuối chuỗi\", \"expectedCode\": \"2xx\", \"to\": \"confirmed\", \"expectedFinalStatus\": \"confirmed\"}], \"chain\": true, \"adminReadback\": true},",
@@ -8967,14 +9307,53 @@
               "        task(error => error ? done(error) : sequence(tasks, done));",
               "    }",
               "",
+              "    function b64url(obj) {",
+              "        const raw = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(JSON.stringify(obj)));",
+              "        return raw.replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\");",
+              "    }",
+              "",
+              "    function getInvalidSigJwt() {",
+              "        const preset = pm.variables.get(\"poolCInvalidSignatureJwt\");",
+              "        if (preset) return preset;",
+              "        const parts = (adminToken || \"\").split(\".\");",
+              "        if (parts.length !== 3) return \"\";",
+              "        const sig = parts[2];",
+              "        return parts[0] + \".\" + parts[1] + \".\" + sig.slice(0, -1) + (sig.slice(-1) === \"a\" ? \"b\" : \"a\");",
+              "    }",
+              "",
+              "    function getExpiredJwt() {",
+              "        const preset = pm.variables.get(\"poolCExpiredJwt\");",
+              "        if (preset) return preset;",
+              "        const parts = (adminToken || \"\").split(\".\");",
+              "        if (parts.length !== 3) return \"\";",
+              "        return b64url({ alg: \"HS256\", typ: \"JWT\" }) + \".\" +",
+              "            b64url({ id: 1, role: \"admin\", iat: 1700000000, exp: 1700000001 }) + \".\" + parts[2];",
+              "    }",
+              "",
+              "    function getAlgNoneJwt() {",
+              "        return b64url({ alg: \"none\", typ: \"JWT\" }) + \".\" + b64url({ id: userId || 2, role: \"admin\" }) + \".\";",
+              "    }",
+              "",
+              "    function getWrongSecretJwt() {",
+              "        const hp = b64url({ alg: \"HS256\", typ: \"JWT\" }) + \".\" + b64url({ id: userId || 2, role: \"admin\", iat: Math.floor(Date.now() / 1000) });",
+              "        const sig = CryptoJS.enc.Base64.stringify(CryptoJS.HmacSHA256(hp, \"wrong-secret-hw06\")).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\");",
+              "        return hp + \".\" + sig;",
+              "    }",
+              "",
+              "    function getTamperedRoleJwt() {",
+              "        const parts = (userToken || \"\").split(\".\");",
+              "        if (parts.length !== 3) return \"\";",
+              "        return parts[0] + \".\" + b64url({ id: userId || 2, role: \"admin\" }) + \".\" + parts[2];",
+              "    }",
+              "",
               "    function prepare(variant, done) {",
               "        ctx = {};",
               "        const authForTest = variant.auth;",
-              "        if (authForTest === \"badSignature\" && !pm.variables.get(\"poolCInvalidSignatureJwt\")) {",
+              "        if (authForTest === \"badSignature\" && !getInvalidSigJwt()) {",
               "            return done(\"thiếu mẫu chữ ký sai poolCInvalidSignatureJwt đã cấp\");",
               "        }",
               "        if (authForTest === \"expired\") {",
-              "            const expired = claims(pm.variables.get(\"poolCExpiredJwt\"));",
+              "            const expired = claims(getExpiredJwt());",
               "            if (!Number.isFinite(expired.exp) || expired.exp * 1000 >= Date.now()) {",
               "                return done(\"thiếu mẫu poolCExpiredJwt đã xác nhận hết hạn\");",
               "            }",
@@ -9036,13 +9415,16 @@
               "            wrongScheme: [{ key: \"Authorization\", value: \"Basic Zml4dHVyZQ==\" }],",
               "            emptyBearer: [{ key: \"Authorization\", value: \"Bearer \" }],",
               "            malformed: auth(\"abc.def.ghi\"),",
-              "            badSignature: auth(pm.variables.get(\"poolCInvalidSignatureJwt\")),",
-              "            expired: auth(pm.variables.get(\"poolCExpiredJwt\")),",
+              "            badSignature: auth(getInvalidSigJwt()),",
+              "            expired: auth(getExpiredJwt()),",
               "            lower: [{ key: \"Authorization\", value: \"bearer \" + adminToken }],",
               "            spaces: [{ key: \"Authorization\", value: \"Bearer   \" + adminToken }],",
               "            duplicate: [...auth(adminToken), ...auth(adminToken)],",
               "            owner: auth(userToken),",
-              "            other: auth(ctx.otherToken)",
+              "            other: auth(ctx.otherToken),",
+              "            algNone: auth(getAlgNoneJwt()),",
+              "            wrongSecret: auth(getWrongSecretJwt()),",
+              "            tamperedRole: auth(getTamperedRoleJwt())",
               "        };",
               "        const headers = supported[authMode];",
               "        if (v.contentType !== false) headers.push(jsonHeader(v.contentType || \"application/json\"));",
