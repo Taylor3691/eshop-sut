@@ -399,6 +399,34 @@ Lưu vào hw06/pool-b/01-requirements.md, kèm phần "Quan sát thật" ghi l�
 
 ---
 
+## #17 — Pool B — Lập ma trận kiểm thử GET /api/orders/:id
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 11:21
+- **Prompt:**
+
+```
+Đọc hw06/pool-b/01-requirements.md (tôi đã duyệt, sửa và trả lời các câu hỏi xác minh ở cuối file)
+và hw06/test-oracle-policy.md.
+
+Lập ma trận kiểm thử cho GET /api/orders/:id, phủ 4 nhóm:
+1. Domain partitions & giá trị biên cho mọi tham số (path/query/body/header).
+2. State transitions (FR-10 nếu áp dụng; nếu endpoint không có state machine thì dùng Data State).
+3. Security, đối chiếu từng mục SEC-01..SEC-07.
+4. Schema validation theo test-oracle-policy.
+
+Expected status chỉ lấy theo test-oracle-policy. FR/SEC không áp dụng thì ghi lý do;
+điểm chưa rõ ghi "cần xác minh" hoặc "exploratory". Liệt kê fixture cần có. Chưa viết test case.
+Lưu vào hw06/pool-b/02-matrix.md.
+```
+
+- **AI output:**
+  - Lập ma trận cho bốn nhóm, gồm phân hoạch path/query/body/header, năm Data State, SEC-01 đến SEC-07 và schema thành công/lỗi. Liệt kê fixture và điều kiện Blocked. Chưa viết test case.
+  - Ma trận dùng `400` theo policy cho input sai đã xác định, dù D1 chấp nhận thêm `404`. Status thành công của GET chi tiết cần xác minh vì policy hiện chỉ ghi `200` cho GET danh sách, còn D4–D5 chốt `200` cho GET chi tiết.
+  - File: `hw06/pool-b/02-matrix.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
