@@ -14,14 +14,14 @@
 - GitHub Issue [#248](https://github.com/Taylor3691/eshop-sut/issues/248)
 - Expected theo D11 và SEC-02 là HTTP 401 và dữ liệu giữ nguyên.
 - Actual là HTTP 200. Hậu điều kiện cho thấy dữ liệu đã thay đổi. Ca này được ghi Fail trong Excel.
-- Bằng chứng nằm trong [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json).
+- Bằng chứng: [ảnh Postman A-AI-045](reports/postman-bug-a-ai-045.png) (HTTP 200, `"Product created"`), [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json) và [full-token](reports/newman-run-pool-a-full-token.json).
 
 ## A-AI-046 cho phép thay đổi từ vai trò thiếu quyền
 
 - GitHub Issue [#249](https://github.com/Taylor3691/eshop-sut/issues/249)
 - Expected theo D11 và SEC-03 là HTTP 403 đối với vai trò không có quyền ghi và dữ liệu giữ nguyên.
 - Actual là HTTP 200. Hậu điều kiện cho thấy dữ liệu đã thay đổi dù tài khoản có vai trò user. Ca này được ghi Fail trong Excel.
-- Bằng chứng nằm trong [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json).
+- Bằng chứng: [ảnh Postman A-AI-046](reports/postman-bug-a-ai-046.png) (HTTP 200, `"Product created"`, `Test Results 0/3`), [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json) và [full-token](reports/newman-run-pool-a-full-token.json).
 
 ## SQL injection trên `GET /api/products?search=` (A-AI-052, A-AI-053, A-AI-054, A-AI-055, A-HUM-003)
 
