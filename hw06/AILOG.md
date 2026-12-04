@@ -346,6 +346,23 @@ ghi log rồi commit sau đó mới chạy lại
 
 ---
 
+## #15 — Pool A — Chạy lại toàn bộ với token thật
+
+- **AI tool:** Antigravity (Claude Sonnet 5.5)
+- **Date & time:** 2026-12-04 08:52
+- **Prompt:**
+
+```
+ghi log rồi commit sau đó mới chạy lại
+```
+
+- **AI output:**
+  - Đã commit `5a7ff2d` trước khi chạy lại. Chạy `00-Setup-Auth` + `Pool-A-Products` (121 request, 294 assertion, 27 fail) và `Pool-A-Data-Driven-Search` với `pool-a-search.json` (10 iteration, 30 request, 79 assertion, 7 fail), mỗi lượt trên DB seed sạch, reset sau đó. Token user/admin lần này là token thật.
+  - Đồng bộ workbook chỉ từ hai báo cáo mới, nên Actual Result không còn dòng lặp. Không ca nào đổi trạng thái so với lần trước: 56 Pass, 11 Fail, 1 Observation.
+  - File: `HW06_TestCases.xlsx`, `reports/newman-run-pool-a-full-token.json`, `reports/newman-run-pool-a-full-token-data.json`, `hw06/AILOG.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
