@@ -1,0 +1,345 @@
+[
+  {
+    "caseId": "B-AI-005",
+    "idValue": "-1",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "ID âm -1"
+  },
+  {
+    "caseId": "B-AI-005",
+    "idValue": "-999",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "ID âm -999"
+  },
+  {
+    "caseId": "B-AI-006",
+    "idValue": "1.5",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "literal 1.5"
+  },
+  {
+    "caseId": "B-AI-006",
+    "idValue": "1.0",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "literal 1.0"
+  },
+  {
+    "caseId": "B-AI-007",
+    "idValue": "abc",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "literal abc"
+  },
+  {
+    "caseId": "B-AI-007",
+    "idValue": "1abc",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "literal 1abc"
+  },
+  {
+    "caseId": "B-AI-007",
+    "idValue": "null",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "literal null"
+  },
+  {
+    "caseId": "B-AI-007",
+    "idValue": "undefined",
+    "tokenVar": "userToken",
+    "expectedCode": "400|404",
+    "note": "literal undefined"
+  },
+  {
+    "caseId": "B-AI-009",
+    "idValue": "(no segment)",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "không slash cuối"
+  },
+  {
+    "caseId": "B-AI-009",
+    "idValue": "(trailing slash)",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "có slash cuối"
+  },
+  {
+    "caseId": "B-AI-010",
+    "idValue": "01",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "số 0 đầu"
+  },
+  {
+    "caseId": "B-AI-010",
+    "idValue": "+1",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "dấu cộng"
+  },
+  {
+    "caseId": "B-AI-010",
+    "idValue": "%EF%BC%91",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "chữ số full-width"
+  },
+  {
+    "caseId": "B-AI-011",
+    "idValue": "9007199254740991",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "literal 9007199254740991"
+  },
+  {
+    "caseId": "B-AI-011",
+    "idValue": "9007199254740992",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "literal 9007199254740992"
+  },
+  {
+    "caseId": "B-AI-011",
+    "idValue": "99999999999999999999",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "literal 99999999999999999999"
+  },
+  {
+    "caseId": "B-AI-012",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "scheme chữ thường"
+  },
+  {
+    "caseId": "B-AI-012",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "nhiều khoảng trắng"
+  },
+  {
+    "caseId": "B-AI-014",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "?foo=bar"
+  },
+  {
+    "caseId": "B-AI-014",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "?foo="
+  },
+  {
+    "caseId": "B-AI-014",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "?a=1&a=2"
+  },
+  {
+    "caseId": "B-AI-014",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "?status=delivered"
+  },
+  {
+    "caseId": "B-AI-015",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "body dài 0"
+  },
+  {
+    "caseId": "B-AI-015",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "object rỗng"
+  },
+  {
+    "caseId": "B-AI-017",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "text/html"
+  },
+  {
+    "caseId": "B-AI-017",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "application/xml"
+  },
+  {
+    "caseId": "B-AI-025",
+    "idValue": "{{orderA}}",
+    "tokenVar": "",
+    "expectedCode": "401",
+    "note": "bỏ header"
+  },
+  {
+    "caseId": "B-AI-025",
+    "idValue": "{{orderA}}",
+    "tokenVar": "",
+    "expectedCode": "401",
+    "note": "header rỗng"
+  },
+  {
+    "caseId": "B-AI-026",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "401",
+    "note": "thiếu Bearer"
+  },
+  {
+    "caseId": "B-AI-026",
+    "idValue": "{{orderA}}",
+    "tokenVar": "",
+    "expectedCode": "401",
+    "note": "scheme Basic"
+  },
+  {
+    "caseId": "B-AI-028",
+    "idValue": "{{orderA}}",
+    "tokenVar": "",
+    "expectedCode": "401",
+    "note": "mẫu sai cấu trúc"
+  },
+  {
+    "caseId": "B-AI-028",
+    "idValue": "{{orderA}}",
+    "tokenVar": "poolBInvalidSignatureJwt",
+    "expectedCode": "401",
+    "note": "mẫu sai chữ ký có sẵn"
+  },
+  {
+    "caseId": "B-AI-030",
+    "idValue": "{{orderBId}}",
+    "tokenVar": "userToken",
+    "expectedCode": "403|404",
+    "note": "User A đọc đơn B"
+  },
+  {
+    "caseId": "B-AI-030",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userBToken",
+    "expectedCode": "403|404",
+    "note": "User B đọc đơn A"
+  },
+  {
+    "caseId": "B-AI-031",
+    "idValue": "{{orderB_flow}}",
+    "tokenVar": "userToken",
+    "expectedCode": "403|404",
+    "note": "pending"
+  },
+  {
+    "caseId": "B-AI-031",
+    "idValue": "{{orderB_flow}}",
+    "tokenVar": "userToken",
+    "expectedCode": "403|404",
+    "note": "confirmed"
+  },
+  {
+    "caseId": "B-AI-032",
+    "idValue": "{{orderA}}",
+    "tokenVar": "adminToken",
+    "expectedCode": "<500",
+    "note": "đơn của A"
+  },
+  {
+    "caseId": "B-AI-032",
+    "idValue": "{{orderBId}}",
+    "tokenVar": "adminToken",
+    "expectedCode": "<500",
+    "note": "đơn của B"
+  },
+  {
+    "caseId": "B-AI-038",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "200",
+    "note": "đơn thường"
+  },
+  {
+    "caseId": "B-AI-038",
+    "idValue": "{{orderZero}}",
+    "tokenVar": "userToken",
+    "expectedCode": "200",
+    "note": "biên tổng tiền 0"
+  },
+  {
+    "caseId": "B-HUM-006",
+    "idValue": "{{orderB_flow}}",
+    "tokenVar": "userToken",
+    "expectedCode": "403|404",
+    "note": "shipping"
+  },
+  {
+    "caseId": "B-HUM-006",
+    "idValue": "{{orderB_flow}}",
+    "tokenVar": "userToken",
+    "expectedCode": "403|404",
+    "note": "delivered"
+  },
+  {
+    "caseId": "B-HUM-006",
+    "idValue": "{{orderB_canceled}}",
+    "tokenVar": "userToken",
+    "expectedCode": "403|404",
+    "note": "canceled"
+  },
+  {
+    "caseId": "B-HUM-008",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "POST"
+  },
+  {
+    "caseId": "B-HUM-008",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "PUT"
+  },
+  {
+    "caseId": "B-HUM-008",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "DELETE"
+  },
+  {
+    "caseId": "B-HUM-008",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "PATCH"
+  },
+  {
+    "caseId": "B-HUM-008",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "HEAD"
+  },
+  {
+    "caseId": "B-HUM-008",
+    "idValue": "{{orderA}}",
+    "tokenVar": "userToken",
+    "expectedCode": "<500",
+    "note": "OPTIONS"
+  }
+]

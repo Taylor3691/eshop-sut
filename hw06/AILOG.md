@@ -476,6 +476,33 @@ Lưu vào hw06/pool-b/04-review-ai.md.
 
 ---
 
+## #20 — Pool B — Chuyển bộ ca cuối sang Postman
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 13:17
+- **Prompt:**
+
+```
+Đọc hw06/pool-b/05-testcases-final.md (bộ ca cuối đã audit, gồm B-AI đã sửa và B-HUM)
+và hw06/test-oracle-policy.md.
+
+Thêm folder "Pool-B-Order-Detail" vào postman/EShop-HW06.postman_collection.json:
+- Mỗi ca một request, tên "<ID> — <mô tả ngắn>", giữ đúng expected cuối.
+- Dùng {{baseUrl}} và token do folder 00-Setup-Auth lưu; không sửa pre-request script cấp collection.
+- Test script: status code, business assertion, JSON Schema bằng Ajv theo test-oracle-policy.
+- Ca lặp theo input: tạo postman/data/pool-b-order-ids.json (caseId, idValue, tokenVar, expectedCode, note).
+Không chạy Newman, không điền Actual/Pass/Fail.
+```
+
+- **AI output:**
+  - Thêm 43 request vào folder `Pool-B-Order-Detail` và 49 dòng dữ liệu cho các biến thể lặp. Thêm assertion status, nghiệp vụ, hậu điều kiện và JSON Schema bằng Ajv.
+  - Dùng lại token User A và Admin từ `00-Setup-Auth`, thiết lập fixture User B trong Pool B và xóa cache đơn Pool B khi đăng nhập lại. Giữ nguyên pre-request script cấp collection.
+  - Collection chưa tự động hóa `B-HUM-001`–`005`. `B-AI-033` dùng markup vô hại với cùng oracle HTTP/JSON.
+  - Kiểm tra với response giả lập. Chưa chạy Newman hoặc điền Actual/Pass/Fail.
+  - File: `postman/EShop-HW06.postman_collection.json`, `postman/data/pool-b-order-ids.json`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 

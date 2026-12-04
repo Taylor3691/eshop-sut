@@ -83,7 +83,8 @@
                   "  pm.test(\"SETUP-02 — nhan duoc field token\", function () { pm.expect(typeof b.token).to.eql(\"string\"); });",
                   "  ok = typeof b.token === \"string\" && b.token.length > 0;",
                   "}",
-                  "hw06.markSetup(\"userTokenReady\", ok);"
+                  "hw06.markSetup(\"userTokenReady\", ok);",
+                  "pm.collectionVariables.unset(\"poolBBaseOrder\");"
                 ]
               }
             }
@@ -5214,6 +5215,1521 @@
         }
       ],
       "description": "Cac ca lap theo input (chi khac nhau o GIA TRI cua tham so search). Chay rieng voi -d postman/data/pool-a-search.json. Cac ca khac bien theo header / ten tham so / method nam o cac folder tinh."
+    },
+    {
+      "name": "Pool-B-Order-Detail",
+      "description": "Pool B — GET chi tiết đơn hàng, theo hw06/pool-b/05-testcases-final.md và hw06/test-oracle-policy.md.\nDùng SUT seed sạch. Chạy 00-Setup-Auth để lưu userToken/userId (User A) và adminToken trước khi chạy Pool B. Folder Pool B chuẩn bị User B và fixture theo từng ca. Có thể chạy riêng từng ca; biên ID 1 cần seed sạch hoặc fixture A đã tạo từ lần thiết lập hiện tại.\nChạy folder không data file để kiểm mọi biến thể. Mỗi case có một item chính; các biến thể, fixture và đọc hậu điều kiện dùng pm.sendRequest. Muốn chạy các biến thể lặp riêng, chọn folder này với postman/data/pool-b-order-ids.json. Data file lọc đúng case và biến thể. expectedCode '<500' là exploratory và giá trị có dấu '|' là tập status cho phép.\nB-AI-028/029 nhận poolBInvalidSignatureJwt / poolBExpiredJwt từ bộ fixture đã cấp nếu có. Thiếu mẫu thì chỉ lượt phụ thuộc BLOCKED. B-AI-033 dùng chuỗi HTML vô hại, giữ expected HTTP/JSON. B-HUM-007 ghi N/A nếu checkout từ chối 4xx.\nPhạm vi collection: 40 ca B-AI và B-HUM-006–008. B-HUM-001–005 không có request chạy trong collection. Các ca có quyền khác chủ còn lại dùng hai tài khoản fixture với ID đã biết và dữ liệu thử nghiệm.",
+      "item": [
+        {
+          "name": "B-AI-001 — ID hợp lệ tại biên dưới",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-001. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-002 — Đọc đơn A thứ hai theo ID",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA_2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA_2}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-002. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-003 — ID dương không tồn tại",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "999999"
+              ]
+            },
+            "description": "Oracle: 404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-003. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-004 — ID bằng 0",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "0"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-004. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-005 — ID âm",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "-1"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-005. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-006 — ID dạng thập phân",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1.5",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1.5"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-006. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-007 — ID phi số",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "abc"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-007. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-008 — Segment ID chứa khoảng trắng",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/%20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "%20"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-008. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-009 — Đường dẫn thiếu segment ID",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-009. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-010 — Biểu diễn ID khác chuẩn",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "01"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-010. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-011 — ID vượt miền số thông thường",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/9007199254740991",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "9007199254740991"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-011. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-012 — Biến thể chữ và khoảng trắng của Bearer",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-012. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-013 — Hai header Authorization giống nhau",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-013. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-014 — Query ngoài hợp đồng không làm đổi đơn",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-014. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-015 — GET có body rỗng hoặc object rỗng",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-015. Fixture, URL và headers được chuẩn bị ở cấp folder.",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-016 — GET có JSON sai cú pháp",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-016. Fixture, URL và headers được chuẩn bị ở cấp folder.",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-017 — Media type trong Accept ngoài hợp đồng",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-017. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-018 — Đọc đơn vừa tạo ở pending",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-018. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-019 — Đọc đơn sau khi chuyển confirmed",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA_flow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA_flow}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-019. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-020 — Đọc đơn sau khi chuyển shipping",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA_flow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA_flow}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-020. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-021 — Đọc đơn ở trạng thái delivered",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA_flow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA_flow}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-021. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-022 — Đọc đơn riêng đã hủy",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA_canceled}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA_canceled}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-022. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-023 — Hai lượt đọc cho cùng kết quả",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-023. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-024 — User B đọc đơn của chính mình",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderBId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderBId}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-024. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-025 — Thiếu Authorization hoặc giá trị rỗng",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-025. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-026 — Authorization thiếu hoặc sai scheme",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-026. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-027 — Bearer thiếu token",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-027. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-028 — JWT sai cấu trúc hoặc chữ ký",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-028. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-029 — JWT đã hết hạn",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-029. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-030 — Từ chối đọc đơn khác chủ theo hai chiều",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderBId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderBId}}"
+              ]
+            },
+            "description": "Oracle: 403|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-030. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-031 — Từ chối đọc đơn B ở pending và confirmed",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderB_flow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderB_flow}}"
+              ]
+            },
+            "description": "Oracle: 403|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-031. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-032 — Quyền Admin khi đọc chi tiết đơn User",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-032. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-033 — Địa chỉ chứa markup vô hại trả dưới dạng JSON",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderXssId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderXssId}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-033. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-034 — ID ký tự đặc biệt và tính toàn vẹn hai đơn",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/@!$",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "@!$"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-034. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-035 — Query user_id không đổi quyền trên đơn của A",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-035. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-036 — Body user_id không đổi quyền trên đơn của A",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-036. Fixture, URL và headers được chuẩn bị ở cấp folder.",
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-037 — Schema ORDERS và thông tin nhạy cảm",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-037. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-038 — Tổng tiền nguyên không âm và biên bằng 0",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-038. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-039 — Địa chỉ tiếng Việt giữ nguyên",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderUnicode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderUnicode}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-039. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-AI-040 — created_at là datetime có thể parse",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-040. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderB_flow}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderB_flow}}"
+              ]
+            },
+            "description": "Oracle: 403|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-006. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-007 — Schema địa chỉ khi checkout bỏ trường địa chỉ",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderNoAddrId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderNoAddrId}}"
+              ]
+            },
+            "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-007. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: <500. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-008. Fixture, URL và headers được chuẩn bị ở cấp folder."
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"poolBConfig\", JSON.stringify({",
+              "    \"B-AI-001\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"ID = 1\", \"fixture\": \"a\"}], \"id1\": true, \"pending\": true},",
+              "    \"B-AI-002\": {\"variants\": [{\"id\": \"{{orderA_2}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"đơn thứ hai\", \"fixture\": \"second\"}], \"fixtures\": [\"a\"], \"second\": true, \"address\": true},",
+              "    \"B-AI-003\": {\"variants\": [{\"id\": \"999999\", \"token\": \"userToken\", \"code\": \"404\", \"note\": \"ID chưa cấp\"}], \"absent\": true},",
+              "    \"B-AI-004\": {\"variants\": [{\"id\": \"0\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"biên dưới ngoài miền\"}]},",
+              "    \"B-AI-005\": {\"variants\": [{\"id\": \"-1\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"ID âm -1\"}, {\"id\": \"-999\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"ID âm -999\"}]},",
+              "    \"B-AI-006\": {\"variants\": [{\"id\": \"1.5\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"literal 1.5\"}, {\"id\": \"1.0\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"literal 1.0\"}], \"fixtures\": [\"a\"], \"id1\": true},",
+              "    \"B-AI-007\": {\"variants\": [{\"id\": \"abc\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"literal abc\"}, {\"id\": \"1abc\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"literal 1abc\"}, {\"id\": \"null\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"literal null\"}, {\"id\": \"undefined\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"literal undefined\"}], \"fixtures\": [\"a\"], \"id1\": true},",
+              "    \"B-AI-008\": {\"variants\": [{\"id\": \"%20\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"segment khoảng trắng\"}]},",
+              "    \"B-AI-009\": {\"variants\": [{\"id\": \"(no segment)\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"không slash cuối\"}, {\"id\": \"(trailing slash)\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"có slash cuối\"}], \"explore\": true, \"missingSegment\": true, \"denyAddresses\": [\"b\"]},",
+              "    \"B-AI-010\": {\"variants\": [{\"id\": \"01\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"số 0 đầu\"}, {\"id\": \"+1\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"dấu cộng\"}, {\"id\": \"%EF%BC%91\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"chữ số full-width\"}], \"explore\": true, \"normalize\": true, \"fixtures\": [\"a\"], \"id1\": true},",
+              "    \"B-AI-011\": {\"variants\": [{\"id\": \"9007199254740991\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"literal 9007199254740991\"}, {\"id\": \"9007199254740992\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"literal 9007199254740992\"}, {\"id\": \"99999999999999999999\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"literal 99999999999999999999\"}], \"explore\": true, \"largeId\": true, \"fixtures\": [\"a\"]},",
+              "    \"B-AI-012\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"scheme chữ thường\", \"fixture\": \"a\", \"auth\": \"lower\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"nhiều khoảng trắng\", \"fixture\": \"a\", \"auth\": \"space\"}], \"explore\": true},",
+              "    \"B-AI-013\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"header lặp\", \"fixture\": \"a\", \"auth\": \"duplicate\"}], \"explore\": true},",
+              "    \"B-AI-014\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"?foo=bar\", \"fixture\": \"a\", \"query\": \"?foo=bar\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"?foo=\", \"fixture\": \"a\", \"query\": \"?foo=\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"?a=1&a=2\", \"fixture\": \"a\", \"query\": \"?a=1&a=2\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"?status=delivered\", \"fixture\": \"a\", \"query\": \"?status=delivered\"}], \"explore\": true, \"pending\": true, \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
+              "    \"B-AI-015\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"body dài 0\", \"fixture\": \"a\", \"body\": \"\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"object rỗng\", \"fixture\": \"a\", \"body\": \"{}\"}], \"explore\": true, \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
+              "    \"B-AI-016\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"JSON sai cú pháp\", \"fixture\": \"a\", \"body\": \"{\"}], \"explore\": true, \"parser\": true, \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
+              "    \"B-AI-017\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"text/html\", \"fixture\": \"a\", \"accept\": \"text/html\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"application/xml\", \"fixture\": \"a\", \"accept\": \"application/xml\"}], \"explore\": true},",
+              "    \"B-AI-018\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"pending\", \"fixture\": \"a\", \"state\": \"pending\"}], \"address\": true},",
+              "    \"B-AI-019\": {\"variants\": [{\"id\": \"{{orderA_flow}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"confirmed\", \"fixture\": \"flow\", \"state\": \"confirmed\"}], \"preTransitionSnapshot\": true},",
+              "    \"B-AI-020\": {\"variants\": [{\"id\": \"{{orderA_flow}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"shipping\", \"fixture\": \"flow\", \"state\": \"shipping\"}]},",
+              "    \"B-AI-021\": {\"variants\": [{\"id\": \"{{orderA_flow}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"delivered\", \"fixture\": \"flow\", \"state\": \"delivered\"}]},",
+              "    \"B-AI-022\": {\"variants\": [{\"id\": \"{{orderA_canceled}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"canceled\", \"fixture\": \"canceled\", \"state\": \"canceled\"}], \"address\": true},",
+              "    \"B-AI-023\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"đọc lần đầu và đọc đối chứng\", \"fixture\": \"a\"}], \"repeat\": true},",
+              "    \"B-AI-024\": {\"variants\": [{\"id\": \"{{orderBId}}\", \"token\": \"userBToken\", \"code\": \"200\", \"note\": \"chủ đơn B\", \"fixture\": \"b\"}], \"address\": true},",
+              "    \"B-AI-025\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"bỏ header\", \"fixture\": \"a\", \"auth\": \"none\"}, {\"id\": \"{{orderA}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"header rỗng\", \"fixture\": \"a\", \"auth\": \"blank\"}]},",
+              "    \"B-AI-026\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"401\", \"note\": \"thiếu Bearer\", \"fixture\": \"a\", \"auth\": \"unprefixed\"}, {\"id\": \"{{orderA}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"scheme Basic\", \"fixture\": \"a\", \"auth\": \"basic\"}]},",
+              "    \"B-AI-027\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"Bearer rỗng\", \"fixture\": \"a\", \"auth\": \"bare\"}]},",
+              "    \"B-AI-028\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"mẫu sai cấu trúc\", \"fixture\": \"a\", \"auth\": \"malformed\"}, {\"id\": \"{{orderA}}\", \"token\": \"poolBInvalidSignatureJwt\", \"code\": \"401\", \"note\": \"mẫu sai chữ ký có sẵn\", \"fixture\": \"a\"}]},",
+              "    \"B-AI-029\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"poolBExpiredJwt\", \"code\": \"401\", \"note\": \"mẫu hết hạn có sẵn\", \"fixture\": \"a\"}]},",
+              "    \"B-AI-030\": {\"variants\": [{\"id\": \"{{orderBId}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"User A đọc đơn B\", \"fixture\": \"b\"}, {\"id\": \"{{orderA}}\", \"token\": \"userBToken\", \"code\": \"403|404\", \"note\": \"User B đọc đơn A\", \"fixture\": \"a\"}], \"fixtures\": [\"a\", \"b\"], \"snapshots\": [\"a\", \"b\"]},",
+              "    \"B-AI-031\": {\"variants\": [{\"id\": \"{{orderB_flow}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"pending\", \"fixture\": \"bFlow\", \"state\": \"pending\"}, {\"id\": \"{{orderB_flow}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"confirmed\", \"fixture\": \"bFlow\", \"state\": \"confirmed\"}], \"ownerControl\": true},",
+              "    \"B-AI-032\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"adminToken\", \"code\": \"<500\", \"note\": \"đơn của A\", \"fixture\": \"a\"}, {\"id\": \"{{orderBId}}\", \"token\": \"adminToken\", \"code\": \"<500\", \"note\": \"đơn của B\", \"fixture\": \"b\"}], \"explore\": true},",
+              "    \"B-AI-033\": {\"variants\": [{\"id\": \"{{orderXssId}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"markup vô hại\", \"fixture\": \"markup\"}], \"explore\": true, \"markup\": true},",
+              "    \"B-AI-034\": {\"variants\": [{\"id\": \"@!$\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"ký tự đặc biệt\"}], \"fixtures\": [\"a\", \"b\"], \"snapshots\": [\"a\", \"b\"], \"postSnapshots\": [\"a\", \"b\"]},",
+              "    \"B-AI-035\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"user_id trong query\", \"fixture\": \"a\", \"query\": \"userId\"}], \"explore\": true, \"fixtures\": [\"b\"], \"denyAddresses\": [\"b\"], \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
+              "    \"B-AI-036\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"user_id trong body\", \"fixture\": \"a\", \"body\": \"userId\"}], \"explore\": true, \"fixtures\": [\"b\"], \"denyAddresses\": [\"b\"], \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
+              "    \"B-AI-037\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"đúng sáu trường\", \"fixture\": \"a\"}]},",
+              "    \"B-AI-038\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"đơn thường\", \"fixture\": \"a\"}, {\"id\": \"{{orderZero}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"biên tổng tiền 0\", \"fixture\": \"zero\"}]},",
+              "    \"B-AI-039\": {\"variants\": [{\"id\": \"{{orderUnicode}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"dấu tiếng Việt và dấu câu\", \"fixture\": \"unicode\"}], \"address\": true},",
+              "    \"B-AI-040\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"datetime của đơn\", \"fixture\": \"a\"}], \"datetime\": true},",
+              "    \"B-HUM-006\": {\"variants\": [{\"id\": \"{{orderB_flow}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"shipping\", \"fixture\": \"bFlow\", \"state\": \"shipping\"}, {\"id\": \"{{orderB_flow}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"delivered\", \"fixture\": \"bFlow\", \"state\": \"delivered\"}, {\"id\": \"{{orderB_canceled}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"canceled\", \"fixture\": \"bCanceled\", \"state\": \"canceled\"}], \"ownerControl\": true},",
+              "    \"B-HUM-007\": {\"variants\": [{\"id\": \"{{orderNoAddrId}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"checkout thiếu địa chỉ\", \"fixture\": \"noAddr\"}]},",
+              "    \"B-HUM-008\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"POST\", \"fixture\": \"a\", \"method\": \"POST\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"PUT\", \"fixture\": \"a\", \"method\": \"PUT\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"DELETE\", \"fixture\": \"a\", \"method\": \"DELETE\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"PATCH\", \"fixture\": \"a\", \"method\": \"PATCH\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"HEAD\", \"fixture\": \"a\", \"method\": \"HEAD\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"OPTIONS\", \"fixture\": \"a\", \"method\": \"OPTIONS\"}], \"explore\": true, \"methodProbe\": true, \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
+              "}));",
+              "",
+              "function poolB() {",
+              "    const Ajv = require(\"ajv\");",
+              "    const ajv = new Ajv({ allErrors: true });",
+              "    const states = [\"pending\", \"confirmed\", \"shipping\", \"delivered\", \"canceled\"];",
+              "    const properties = {",
+              "        id: { type: \"integer\", minimum: 1 },",
+              "        user_id: { type: \"integer\", minimum: 1 },",
+              "        total_amount: { type: \"integer\", minimum: 0 },",
+              "        status: { type: \"string\", enum: states },",
+              "        shipping_address: { type: \"string\" },",
+              "        created_at: { type: \"string\", pattern: \"\\\\S\" }",
+              "    };",
+              "    const fields = Object.keys(properties);",
+              "    const orders = ajv.compile({ type: \"object\", properties, required: fields, additionalProperties: false });",
+              "    const errors = ajv.compile({",
+              "        type: \"object\", properties: { error: { type: \"string\", minLength: 1 } }, required: [\"error\"]",
+              "    });",
+              "    const id = pm.info.requestName.split(\" — \")[0];",
+              "    const config = JSON.parse(pm.variables.get(\"poolBConfig\"))[id];",
+              "    const base = pm.variables.replaceIn(\"{{baseUrl}}\").replace(/\\/$/, \"\");",
+              "    const studentId = pm.variables.replaceIn(\"{{studentId}}\");",
+              "    const contextKey = \"poolBCaseContext\";",
+              "    const address = {",
+              "        a: \"123 Le Loi, Pool B A\",",
+              "        second: \"321 Le Loi, Pool B A2\",",
+              "        flow: \"456 Le Loi, Pool B A flow\",",
+              "        canceled: \"789 Le Loi, Pool B A canceled\",",
+              "        markup: \"<b>Địa chỉ mẫu</b> — 123 Lê Lợi, Q.1\",",
+              "        unicode: \"123 Lê Lợi, Q.1, TP.HCM\",",
+              "        zero: \"123 Le Loi, Pool B zero\",",
+              "        b: \"456 Nguyen Hue, Pool B B\",",
+              "        bFlow: \"789 Nguyen Hue, Pool B B flow\",",
+              "        bCanceled: \"987 Nguyen Hue, Pool B B canceled\"",
+              "    };",
+              "    const leakKeys = [\"id\", \"user_id\", \"total_amount\", \"status\", \"shipping_address\", \"created_at\",",
+              "        \"password\", \"token\", \"email\", \"reset_token\"];",
+              "    let ctx = { order: {}, snap: {}, phase: {} };",
+              "",
+              "    function json(response) {",
+              "        try { return response.json(); } catch (_) { return null; }",
+              "    }",
+              "",
+              "    function isJson(response) {",
+              "        return (response.headers.get(\"Content-Type\") || \"\").split(\";\")[0].trim().toLowerCase() === \"application/json\";",
+              "    }",
+              "",
+              "    function validDate(value) {",
+              "        return typeof value === \"string\" && value.trim() !== \"\" && !isNaN(Date.parse(value.replace(\" \", \"T\")));",
+              "    }",
+              "",
+              "    function token(key) {",
+              "        return key === \"userBToken\" ? ctx.bToken :",
+              "            (key === \"userToken\" || key === \"adminToken\" ? pm.collectionVariables.get(key) : pm.variables.get(key));",
+              "    }",
+              "",
+              "    function send(method, path, headers, body, done) {",
+              "        const request = { method, url: base + path, header: [{ key: \"X-Student-Id\", value: studentId }, ...headers] };",
+              "        if (body !== undefined) request.body = { mode: \"raw\", raw: body };",
+              "        pm.sendRequest(request, done);",
+              "    }",
+              "",
+              "    function get(path, owner, done) {",
+              "        send(\"GET\", path, [{ key: \"Authorization\", value: \"Bearer \" + token(owner) }], undefined, done);",
+              "    }",
+              "",
+              "    function detail(orderId) { return \"/api/orders/\" + orderId; }",
+              "",
+              "    function setup(label, method, path, owner, body, validate, done) {",
+              "        const headers = owner ? [{ key: \"Authorization\", value: \"Bearer \" + token(owner) }] : [];",
+              "        if (body !== undefined) headers.push({ key: \"Content-Type\", value: \"application/json\" });",
+              "        send(method, path, headers, body === undefined ? undefined : JSON.stringify(body), (error, response) => {",
+              "            if (error) return done(\"BLOCKED: \" + label + \" — lỗi kết nối\");",
+              "            const value = json(response);",
+              "            if (label === \"checkout không địa chỉ\" && response.code >= 400 && response.code < 500) {",
+              "                return done(\"N/A: checkout từ chối đơn thiếu địa chỉ (\" + response.code + \")\");",
+              "            }",
+              "            if (response.code < 200 || response.code >= 300 || !validate(value, response)) {",
+              "                return done(\"BLOCKED: \" + label + \" — HTTP \" + response.code + \" hoặc thiếu dữ liệu fixture\");",
+              "            }",
+              "            done(null, value);",
+              "        });",
+              "    }",
+              "",
+              "    function series(steps, done) {",
+              "        const step = steps.shift();",
+              "        if (!step) return done();",
+              "        step(error => error ? done(error) : series(steps, done));",
+              "    }",
+              "",
+              "    function userB(done) {",
+              "        if (ctx.bToken) return done();",
+              "        const email = \"hw06_poolb_\" + pm.variables.replaceIn(\"{{$guid}}\") + \"@eshop.com\";",
+              "        const password = \"UserB123!\";",
+              "        setup(\"đăng ký User B\", \"POST\", \"/api/register\", null, { name: \"HW06 Pool B\", email, password },",
+              "            body => body && Number.isInteger(body.id) && body.id > 0, (error, registered) => {",
+              "                if (error) return done(error);",
+              "                setup(\"đăng nhập User B\", \"POST\", \"/api/login\", null, { email, password },",
+              "                    (body, response) => response.code === 200 && body && typeof body.token === \"string\" &&",
+              "                        body.token.length > 0 && body.user && body.user.id === registered.id, (loginError, body) => {",
+              "                            if (loginError) return done(loginError);",
+              "                            ctx.bToken = body.token;",
+              "                            ctx.bUserId = body.user.id;",
+              "                            done();",
+              "                        });",
+              "            });",
+              "    }",
+              "",
+              "    function fixture(key, done) {",
+              "        if (ctx.order[key]) return done();",
+              "        if (key === \"a\") {",
+              "            const cached = Number(pm.collectionVariables.get(\"poolBBaseOrder\"));",
+              "            if (Number.isInteger(cached) && cached > 0) {",
+              "                ctx.order.a = cached;",
+              "                ctx.phase.a = \"pending\";",
+              "                return done();",
+              "            }",
+              "        }",
+              "        const body = { total_amount: key === \"zero\" ? 0 : 200000 };",
+              "        if (key !== \"noAddr\") body.shipping_address = address[key];",
+              "        const isB = key.startsWith(\"b\");",
+              "        setup(key === \"noAddr\" ? \"checkout không địa chỉ\" : \"checkout \" + key,",
+              "            \"POST\", \"/api/checkout\", isB ? \"userBToken\" : \"userToken\", body,",
+              "            value => value && Number.isInteger(value.orderId) && value.orderId > 0, (error, value) => {",
+              "                if (error) return done(error);",
+              "                ctx.order[key] = value.orderId;",
+              "                ctx.phase[key] = \"pending\";",
+              "                if (key === \"a\") pm.collectionVariables.set(\"poolBBaseOrder\", value.orderId);",
+              "                done();",
+              "            });",
+              "    }",
+              "",
+              "    function transition(key, target, done) {",
+              "        const previous = ctx.phase[key];",
+              "        const cancel = target === \"canceled\";",
+              "        const owner = key.startsWith(\"b\") ? \"userBToken\" : \"userToken\";",
+              "        if (previous === target) return done();",
+              "        if (cancel && previous !== \"pending\") return done(\"BLOCKED: đơn hủy chưa ở pending\");",
+              "        if (!cancel && states.indexOf(target) <= states.indexOf(previous)) {",
+              "            return done(\"BLOCKED: thứ tự chuyển trạng thái fixture\");",
+              "        }",
+              "        const path = detail(ctx.order[key]) + (cancel ? \"/cancel\" : \"/status\");",
+              "        const next = cancel ? target : states[states.indexOf(previous) + 1];",
+              "        setup(\"chuyển trạng thái \" + next, \"PUT\", cancel ? path : \"/api/admin/orders/\" + ctx.order[key] + \"/status\",",
+              "            cancel ? owner : \"adminToken\", cancel ? undefined : { status: next },",
+              "            (_, response) => cancel || isJson(response), error => {",
+              "                if (error) return done(error);",
+              "                ctx.phase[key] = next;",
+              "                if (next === target) return done();",
+              "                transition(key, target, done);",
+              "            });",
+              "    }",
+              "",
+              "    function snapshot(key, done) {",
+              "        const owner = key.startsWith(\"b\") ? \"userBToken\" : \"userToken\";",
+              "        const ownerId = key.startsWith(\"b\") ? ctx.bUserId : ctx.aUserId;",
+              "        get(detail(ctx.order[key]), owner, (error, response) => {",
+              "            const value = error ? null : json(response);",
+              "            if (error || response.code !== 200 || !isJson(response) || !orders(value) || !validDate(value.created_at) ||",
+              "                    value.id !== ctx.order[key] || value.user_id !== ownerId || value.status !== ctx.phase[key]) {",
+              "                return done(\"BLOCKED: không xác nhận được snapshot \" + key);",
+              "            }",
+              "            ctx.snap[key] = value;",
+              "            done();",
+              "        });",
+              "    }",
+              "",
+              "    function checkMissing(done) {",
+              "        get(\"/api/admin/orders\", \"adminToken\", (error, response) => {",
+              "            const value = error ? null : json(response);",
+              "            if (error || response.code !== 200 || !Array.isArray(value) ||",
+              "                    value.some(order => !order || !Number.isInteger(order.id) || order.id === 999999)) {",
+              "                return done(\"BLOCKED: không xác nhận được ID 999999 vắng mặt\");",
+              "            }",
+              "            done();",
+              "        });",
+              "    }",
+              "",
+              "    function claims(jwt) {",
+              "        try {",
+              "            const Buffer = require(\"buffer\").Buffer;",
+              "            return JSON.parse(Buffer.from(jwt.split(\".\")[1], \"base64\").toString(\"utf8\"));",
+              "        } catch (_) { return {}; }",
+              "    }",
+              "",
+              "    function prepareVariant(v, done) {",
+              "        const steps = [];",
+              "        const keys = [...new Set([...(config.fixtures || []), ...(v.fixture ? [v.fixture] : [])])];",
+              "        const useB = keys.some(key => key.startsWith(\"b\"));",
+              "        const useAdmin = v.token === \"adminToken\" || config.absent || (v.state && v.state !== \"canceled\");",
+              "        const useA = keys.some(key => !key.startsWith(\"b\")) || v.token === \"userToken\" || config.id1 || config.ownA;",
+              "        ctx.aUserId = Number(pm.collectionVariables.get(\"userId\"));",
+              "        if (useA && (pm.collectionVariables.get(\"userTokenReady\") !== \"ok\" || !token(\"userToken\") ||",
+              "                !Number.isInteger(ctx.aUserId) || ctx.aUserId < 1)) return done(\"BLOCKED: chạy 00-Setup-Auth cho User A\");",
+              "        if (useAdmin && (pm.collectionVariables.get(\"adminTokenReady\") !== \"ok\" || !token(\"adminToken\"))) {",
+              "            return done(\"BLOCKED: chạy 00-Setup-Auth cho Admin\");",
+              "        }",
+              "        if (v.token === \"poolBInvalidSignatureJwt\" && !token(v.token)) {",
+              "            return done(\"BLOCKED: thiếu poolBInvalidSignatureJwt từ fixture kiểm thử\");",
+              "        }",
+              "        if (v.token === \"poolBExpiredJwt\") {",
+              "            const active = claims(token(\"userToken\"));",
+              "            const expired = claims(token(v.token));",
+              "            console.log(\"[Pool B] User A có exp: \" + Number.isFinite(active.exp));",
+              "            if (!Number.isFinite(expired.exp) || expired.exp * 1000 >= Date.now()) {",
+              "                return done(\"BLOCKED: thiếu poolBExpiredJwt đã xác nhận hết hạn\");",
+              "            }",
+              "        }",
+              "        if (useB) steps.push(userB);",
+              "        keys.forEach(key => steps.push(next => fixture(key, next)));",
+              "        if (config.id1) {",
+              "            steps.push(next => ctx.order.a === 1 ? next() : next(\"BLOCKED: fixture ID 1 không được cấp cho User A\"));",
+              "        }",
+              "        if (config.absent) steps.push(checkMissing);",
+              "        if (config.second) {",
+              "            steps.push(next => ctx.order.a === 1 && ctx.order.second > 1 ?",
+              "                next() : next(\"BLOCKED: đơn A thứ hai chưa thỏa fixture biên\"));",
+              "        }",
+              "        if (v.state && v.state !== \"pending\") {",
+              "            if (config.preTransitionSnapshot && !ctx.snap[v.fixture]) {",
+              "                steps.push(next => snapshot(v.fixture, next));",
+              "            }",
+              "            steps.push(next => transition(v.fixture, v.state, next));",
+              "        }",
+              "        (config.snapshots || []).forEach(key => steps.push(next => snapshot(key, next)));",
+              "        if (config.ownerControl) steps.push(next => snapshot(v.fixture, next));",
+              "        series(steps, done);",
+              "    }",
+              "",
+              "    function requestFor(v) {",
+              "        const key = v.id;",
+              "        const orderId = v.fixture ? ctx.order[v.fixture] : key;",
+              "        let path = key === \"(no segment)\" ? \"/api/orders\" :",
+              "            key === \"(trailing slash)\" ? \"/api/orders/\" : detail(orderId);",
+              "        const headers = [];",
+              "        const bearer = token(v.token);",
+              "        const auth = v.auth || \"bearer\";",
+              "        if (auth === \"blank\") headers.push({ key: \"Authorization\", value: \"\" });",
+              "        if (auth === \"bare\") headers.push({ key: \"Authorization\", value: \"Bearer \" });",
+              "        if (auth === \"basic\") headers.push({ key: \"Authorization\", value: \"Basic dGVzdDp0ZXN0\" });",
+              "        if (auth === \"malformed\") headers.push({ key: \"Authorization\", value: \"Bearer abc.def.ghi\" });",
+              "        if (v.token && auth === \"unprefixed\") headers.push({ key: \"Authorization\", value: bearer });",
+              "        if (v.token && [\"bearer\", \"lower\", \"space\", \"duplicate\"].includes(auth)) {",
+              "            const value = (auth === \"lower\" ? \"bearer \" : auth === \"space\" ? \"Bearer   \" : \"Bearer \") + bearer;",
+              "            headers.push({ key: \"Authorization\", value });",
+              "            if (auth === \"duplicate\") headers.push({ key: \"Authorization\", value });",
+              "        }",
+              "        if (v.accept) headers.push({ key: \"Accept\", value: v.accept });",
+              "        if (v.query) path += v.query === \"userId\" ? \"?user_id=\" + ctx.bUserId : v.query;",
+              "        let body = v.body;",
+              "        if (body === \"userId\") body = JSON.stringify({ user_id: ctx.bUserId });",
+              "        if (body !== undefined) headers.push({ key: \"Content-Type\", value: \"application/json\" });",
+              "        return { path, orderId, headers, body, method: v.method || \"GET\" };",
+              "    }",
+              "",
+              "    function blocked(message, skipRequest) {",
+              "        pm.test.skip((config.explore ? \"[EXP] \" : \"\") + id + \" — \" + message, function () {});",
+              "        if (skipRequest) pm.execution.skipRequest();",
+              "    }",
+              "",
+              "    function pre() {",
+              "        pm.variables.unset(contextKey);",
+              "        const caseId = pm.iterationData.get(\"caseId\");",
+              "        if (caseId && caseId !== id) return pm.execution.skipRequest();",
+              "        const selected = caseId ? config.variants.findIndex(v =>",
+              "            v.id === pm.iterationData.get(\"idValue\") &&",
+              "            (v.token || \"\") === pm.iterationData.get(\"tokenVar\") &&",
+              "            v.code === pm.iterationData.get(\"expectedCode\") &&",
+              "            v.note === pm.iterationData.get(\"note\")) : 0;",
+              "        if (selected < 0) return blocked(\"BLOCKED: dòng dữ liệu không khớp oracle đã chốt\", true);",
+              "        const v = config.variants[selected];",
+              "        prepareVariant(v, error => {",
+              "            if (error) return blocked(error, true);",
+              "            const r = requestFor(v);",
+              "            pm.request.url.update(base + r.path);",
+              "            pm.request.method = r.method;",
+              "            [\"Authorization\", \"Accept\", \"Content-Type\"].forEach(key => pm.request.headers.remove(key));",
+              "            r.headers.forEach(header => pm.request.headers.add(header));",
+              "            if (r.body !== undefined) pm.request.body.update({ mode: \"raw\", raw: r.body });",
+              "            pm.variables.set(contextKey, JSON.stringify({ ctx, selected, dataDriven: Boolean(caseId) }));",
+              "        });",
+              "    }",
+              "",
+              "    function assert(v, label, fn) {",
+              "        pm.test((config.explore ? \"[EXP] \" : \"\") + id + \" — \" + v.note + \" — \" + label, fn);",
+              "    }",
+              "",
+              "    function safeText(response, value) {",
+              "        return response.text() + \"\\n\" + (value === null ? \"\" : JSON.stringify(value));",
+              "    }",
+              "",
+              "    function leakFree(response, value, addresses, strict) {",
+              "        const text = safeText(response, value);",
+              "        if (/SQLITE_|syntax error|near \"|\\n\\s+at\\s|\\\\n\\s*at\\s/i.test(text) || /@eshop\\.com|Test1234!|Admin123!|UserB123!/i.test(text)) {",
+              "            return false;",
+              "        }",
+              "        if (addresses.some(addr => addr && text.includes(addr))) return false;",
+              "        function contains(value) {",
+              "            if (!value || typeof value !== \"object\") return false;",
+              "            return Object.keys(value).some(key => {",
+              "                const normalized = key.replace(/([a-z])([A-Z])/g, \"$1_$2\").toLowerCase();",
+              "                return (!Array.isArray(value) && (strict ? leakKeys : [\"password\", \"token\", \"email\", \"reset_token\"]).includes(normalized)) ||",
+              "                    (typeof value[key] === \"string\" && strict && /\"(?:id|user_id|shipping_address)\"\\s*:/i.test(value[key])) ||",
+              "                    contains(value[key]);",
+              "            });",
+              "        }",
+              "        return !contains(value);",
+              "    }",
+              "",
+              "    function checkOrders(v, r, response, body) {",
+              "        assert(v, \"ORDERS JSON Schema (Ajv)\", () => {",
+              "            pm.expect(isJson(response), \"media type\").to.eql(true);",
+              "            pm.expect(orders(body), \"kiểu, enum, miền và đúng sáu trường\").to.eql(true);",
+              "            pm.expect(validDate(body.created_at), \"datetime có thể parse\").to.eql(true);",
+              "        });",
+              "        assert(v, \"đúng ID/chủ và dữ liệu fixture\", () => {",
+              "            pm.expect(body && typeof body === \"object\").to.eql(true);",
+              "            pm.expect(leakFree(response, body, [], false)).to.eql(true);",
+              "            const expectedId = config.normalize ? 1 : Number(r.orderId);",
+              "            pm.expect(body.id === expectedId).to.eql(true);",
+              "            const fixtureOwner = v.fixture && v.fixture.startsWith(\"b\") ? ctx.bUserId : ctx.aUserId;",
+              "            pm.expect(body.user_id === fixtureOwner).to.eql(true);",
+              "            if (config.pending || v.state) pm.expect(body.status).to.eql(v.state || \"pending\");",
+              "            if (config.address) pm.expect(body.shipping_address === address[v.fixture]).to.eql(true);",
+              "            if (v.fixture === \"zero\") pm.expect(body.total_amount).to.eql(0);",
+              "            if (config.preTransitionSnapshot) {",
+              "                [\"id\", \"user_id\", \"shipping_address\", \"created_at\"].forEach(field =>",
+              "                    pm.expect(body[field] === ctx.snap[v.fixture][field], field).to.eql(true));",
+              "            }",
+              "        });",
+              "        if (config.datetime) console.log(\"[EXP] \" + id + \" — created_at có offset/UTC:\",",
+              "            /(?:Z|[+-]\\d{2}:?\\d{2})$/i.test(body && typeof body.created_at === \"string\" ? body.created_at : \"\"));",
+              "        if (config.markup && body && typeof body.shipping_address === \"string\") {",
+              "            console.log(\"[EXP] \" + id + \" — địa chỉ được giữ nguyên:\", body.shipping_address === address.markup);",
+              "        }",
+              "    }",
+              "",
+              "    function inspect(v, r, response) {",
+              "        const body = json(response);",
+              "        const deniedAddresses = config.denyAddresses ? config.denyAddresses.map(key => address[key]) : [];",
+              "        assert(v, \"status \" + v.code, () => {",
+              "            if (v.code === \"<500\") pm.expect(response.code).to.be.below(500);",
+              "            else pm.expect(v.code.split(\"|\").map(Number)).to.include(response.code);",
+              "        });",
+              "        if (v.code !== \"<500\" && v.code !== \"200\") {",
+              "            assert(v, \"ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm\", () => {",
+              "                pm.expect(isJson(response), \"media type\").to.eql(true);",
+              "                pm.expect(errors(body), \"JSON object có error string không rỗng\").to.eql(true);",
+              "                pm.expect(leakFree(response, body, Object.values(address), true), \"không lộ dữ liệu\").to.eql(true);",
+              "            });",
+              "        } else if (v.code === \"200\" || (response.code === 200 && !config.missingSegment &&",
+              "                   !config.largeId && !config.methodProbe)) {",
+              "            checkOrders(v, r, response, body);",
+              "        }",
+              "        if (config.explore) {",
+              "            const skipJson = [\"HEAD\", \"OPTIONS\"].includes(r.method) || config.missingSegment || config.parser;",
+              "            if (!skipJson) {",
+              "                assert(v, \"media type JSON và body parse được\", () => {",
+              "                    pm.expect(isJson(response)).to.eql(true);",
+              "                    pm.expect(body !== null).to.eql(true);",
+              "                });",
+              "            }",
+              "            if (config.markup) {",
+              "                assert(v, \"ORDERS kể cả khi không nhận status dự kiến\", () => {",
+              "                    pm.expect(orders(body)).to.eql(true);",
+              "                    pm.expect(validDate(body.created_at)).to.eql(true);",
+              "                });",
+              "            }",
+              "            assert(v, \"không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn\", () => {",
+              "                pm.expect(leakFree(response, body, deniedAddresses, false)).to.eql(true);",
+              "                if (config.missingSegment) {",
+              "                    const records = Array.isArray(body) ? body : [body];",
+              "                    records.forEach(record => {",
+              "                        if (record && Object.prototype.hasOwnProperty.call(record, \"user_id\")) {",
+              "                            pm.expect(record.user_id === ctx.aUserId).to.eql(true);",
+              "                        }",
+              "                    });",
+              "                }",
+              "                if (config.largeId && body && Object.prototype.hasOwnProperty.call(body, \"id\")) {",
+              "                    const rawId = response.text().match(/\"id\"\\s*:\\s*(\\d+)/);",
+              "                    pm.expect(rawId && rawId[1] === v.id).to.eql(true);",
+              "                }",
+              "            });",
+              "            const shape = body === null ? \"other\" : Array.isArray(body) ? \"array\" : typeof body;",
+              "            console.log(\"[EXP] \" + id + \" — \" + v.note + \" | \" + response.code +",
+              "                \" | media type JSON=\" + isJson(response) + \" | shape=\" + shape +",
+              "                (r.method === \"OPTIONS\" ? \" | CORS origin=\" + (response.headers.get(\"Access-Control-Allow-Origin\") || \"(absent)\") : \"\"));",
+              "        }",
+              "    }",
+              "",
+              "    function verifyUnchanged(v, keys, done) {",
+              "        series(keys.map(key => next => {",
+              "            const role = key.startsWith(\"b\") ? \"userBToken\" : \"userToken\";",
+              "            get(detail(ctx.order[key]), role, (error, response) => {",
+              "                assert(v, \"GET đối chứng — \" + key + \" giữ nguyên sáu trường\", () => {",
+              "                    pm.expect(!error && response.code === 200 && isJson(response)).to.eql(true);",
+              "                    const after = json(response);",
+              "                    pm.expect(orders(after) && validDate(after.created_at)).to.eql(true);",
+              "                    fields.forEach(field => pm.expect(after[field] === ctx.snap[key][field], field).to.eql(true));",
+              "                });",
+              "                next();",
+              "            });",
+              "        }), done);",
+              "    }",
+              "",
+              "    function post() {",
+              "        const serialized = pm.variables.get(contextKey);",
+              "        if (!serialized) return;",
+              "        const saved = JSON.parse(serialized);",
+              "        ctx = saved.ctx;",
+              "        pm.variables.unset(contextKey);",
+              "        const first = config.variants[saved.selected];",
+              "        inspect(first, requestFor(first), pm.response);",
+              "        if (config.repeat) {",
+              "            ctx.snap.a = json(pm.response) || {};",
+              "            return verifyUnchanged(first, [\"a\"], function () {});",
+              "        }",
+              "        const remaining = saved.dataDriven ? [] : config.variants.slice(1);",
+              "        function nextVariant() {",
+              "            const v = remaining.shift();",
+              "            if (!v) return;",
+              "            prepareVariant(v, error => {",
+              "                if (error) {",
+              "                    blocked(error, false);",
+              "                    return nextVariant();",
+              "                }",
+              "                const r = requestFor(v);",
+              "                send(r.method, r.path, r.headers, r.body, (requestError, response) => {",
+              "                    if (requestError) {",
+              "                        assert(v, \"nhận được HTTP response\", () => pm.expect(false).to.eql(true));",
+              "                        return nextVariant();",
+              "                    }",
+              "                    inspect(v, r, response);",
+              "                    verifyUnchanged(v, config.postSnapshots || [], nextVariant);",
+              "                });",
+              "            });",
+              "        }",
+              "        verifyUnchanged(first, config.postSnapshots || [], nextVariant);",
+              "    }",
+              "",
+              "    return { pre, post };",
+              "}",
+              "pm.variables.set(\"poolBRunner\", \"(\" + poolB.toString() + \")\");",
+              "poolB().pre();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const poolBRunner = pm.variables.get(\"poolBRunner\");",
+              "if (poolBRunner) eval(poolBRunner)().post();"
+            ]
+          }
+        }
+      ]
     }
   ],
   "event": [
