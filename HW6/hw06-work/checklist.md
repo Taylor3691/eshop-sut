@@ -2,6 +2,8 @@
 
 Cập nhật ngày 04/12/2026 trên nhánh `hw6/phuc`. Đánh dấu từng mục khi có tệp, commit, kết quả chạy hoặc xác nhận tương ứng. [Đề HW06](<../2026.HW06.API Testing_En.pdf>) · [Lộ trình](../hw06-guide/ROADMAP.md)
 
+Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, cập nhật checklist và commit sau mỗi công đoạn. [Prompt chạy toàn bộ](../hw06-guide/prompts/00-run-all.md)
+
 | API | Pool | Yêu cầu | Endpoint |
 | --- | --- | --- | --- |
 | API-A | A | FR-02 · Đăng nhập và khóa tài khoản | `POST /api/login` |
@@ -21,7 +23,7 @@ Cập nhật ngày 04/12/2026 trên nhánh `hw6/phuc`. Đánh dấu từng mục
 ## 02. Sinh test case bằng AI · §6.1
 
 - [x] API-A · Hoàn thành lượt Contract cho `POST /api/login`, lưu đầu ra và nhật ký. [Hợp đồng](cases/AI-A-generated.md) · [Coverage](cases/AI-A-coverage.md) · [Nhật ký](audit/interactions/2026-12-04-step-02-api-a-contract.md)
-- [ ] API-A · Sinh viên duyệt Contract và cho phản hồi trước lượt Domain.
+- [ ] API-A · Agent đối chiếu lại Contract với API spec và FR-02, rồi tiếp tục Domain. Ghi giả định đối với điểm đặc tả chưa rõ.
 
 - [ ] API-A đạt mục tiêu ≥35 case khác nhau do AI sinh. Bao phủ `email`, `password`, ngưỡng khóa và thời gian mở khóa.
 - [ ] API-B đạt mục tiêu ≥35 case khác nhau do AI sinh. Bao phủ dữ liệu checkout, xác thực, tổng tiền, giỏ và đơn sau checkout. Có kịch bản FR-10 cho chuyển trạng thái và các nhánh hủy áp dụng.
