@@ -2,7 +2,7 @@
 
 ## A-AI-064 trả `null` cho hai trường kiểu string
 
-- GitHub Issue [#247](https://github.com/Taylor3691/eshop-sut/issues/247)
+- GitHub Issue [#247](https://github.com/Taylor3691/eshop-sut/issues/247) — [ảnh trang GitHub Issue #247](reports/github-issue-247.jpg)
 - Bằng chứng [ảnh Postman Runner](reports/postman-bug-a-ai-064.png) và [báo cáo Newman](reports/newman-report-pool-a.html)
 - Môi trường EShop Local (HW06) tại `http://localhost:3000`.
 - Fixture F-10 tạo sản phẩm chỉ với `name`, `price`, `category_id`. Bước tạo và bước dọn đều trả HTTP 200.
@@ -11,21 +11,21 @@
 
 ## A-AI-045 cho phép thay đổi khi chưa xác thực
 
-- GitHub Issue [#248](https://github.com/Taylor3691/eshop-sut/issues/248)
+- GitHub Issue [#248](https://github.com/Taylor3691/eshop-sut/issues/248) — [ảnh trang GitHub Issue #248](reports/github-issue-248.jpg)
 - Expected theo D11 và SEC-02 là HTTP 401 và dữ liệu giữ nguyên.
 - Actual là HTTP 200. Hậu điều kiện cho thấy dữ liệu đã thay đổi. Ca này được ghi Fail trong Excel.
 - Bằng chứng: [ảnh Postman A-AI-045](reports/postman-bug-a-ai-045.png) (HTTP 200, `"Product created"`), [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json) và [full-token](reports/newman-run-pool-a-full-token.json).
 
 ## A-AI-046 cho phép thay đổi từ vai trò thiếu quyền
 
-- GitHub Issue [#249](https://github.com/Taylor3691/eshop-sut/issues/249)
+- GitHub Issue [#249](https://github.com/Taylor3691/eshop-sut/issues/249) — [ảnh trang GitHub Issue #249](reports/github-issue-249.jpg)
 - Expected theo D11 và SEC-03 là HTTP 403 đối với vai trò không có quyền ghi và dữ liệu giữ nguyên.
 - Actual là HTTP 200. Hậu điều kiện cho thấy dữ liệu đã thay đổi dù tài khoản có vai trò user. Ca này được ghi Fail trong Excel.
 - Bằng chứng: [ảnh Postman A-AI-046](reports/postman-bug-a-ai-046.png) (HTTP 200, `"Product created"`, `Test Results 0/3`), [kết quả Newman bổ sung](reports/newman-run-pool-a-supplemental.json) và [full-token](reports/newman-run-pool-a-full-token.json).
 
 ## SQL injection trên `GET /api/products?search=` (A-AI-052, A-AI-053, A-AI-054, A-AI-055, A-HUM-003)
 
-- GitHub Issue [#250](https://github.com/Taylor3691/eshop-sut/issues/250)
+- GitHub Issue [#250](https://github.com/Taylor3691/eshop-sut/issues/250) — [ảnh trang GitHub Issue #250](reports/github-issue-250.jpg)
 - Expected cuối: payload SQLi trả HTTP 200 với `[]` hoặc HTTP 400 với `ERRSCHEMA`, không lộ dữ liệu bảng khác (SEC-05).
 - Actual, ca `A-AI-052#1/#2` (`' OR '1'='1`, `' OR 1=1--`): HTTP 200 trả cả 5 sản phẩm seed, idSet `[1,2,3,4,5]` thay vì `[]`.
 - Actual, ca `A-AI-053#1/#2` (`%' --`, `iPhone%' --`): `#1` trả 5 sản phẩm, `#2` trả 1 sản phẩm (ID 1) thay vì `[]`.
@@ -36,7 +36,7 @@
 
 ## Lỗi cú pháp SQL trả HTTP 500 `text/html` và phản chiếu input (A-AI-023, A-AI-056, A-HUM-002)
 
-- GitHub Issue [#251](https://github.com/Taylor3691/eshop-sut/issues/251)
+- GitHub Issue [#251](https://github.com/Taylor3691/eshop-sut/issues/251) — [ảnh trang GitHub Issue #251](reports/github-issue-251.jpg)
 - Expected cuối: HTTP 200 hoặc 400, `Content-Type: application/json`, không trả HTML hay lỗi CSDL.
 - Actual, ca `A-AI-023#1` (`search='`): HTTP 500, `text/html`. Dòng `#2` (`search="`) trả HTTP 200 với `[]` và đạt.
 - Actual, ca `A-AI-056` (`search='))`): HTTP 500, `text/html`, lộ lỗi CSDL.
@@ -57,3 +57,11 @@
 - Workbook hiện ghi 56 Pass, 11 Fail và 1 Observation, không còn Not run, Partial hay Blocked. 13 dòng mới cập nhật gồm A-AI-023, A-AI-050 đến A-AI-057 và A-HUM-002 đến A-HUM-005. Các dòng khác giữ nguyên kết quả của lần đồng bộ trước.
 - [Ảnh Postman Console](reports/postman-console-student-id.png) ghi request thật với `X-Student-Id`. Các lượt Newman đều chạy trên `localhost:3000`.
 - Lượt chạy lại toàn bộ với token thật: [full-token](reports/newman-run-pool-a-full-token.json) (121 request, 294 assertion, 27 fail) và [full-token data-driven](reports/newman-run-pool-a-full-token-data.json) (10 iteration, 30 request, 79 assertion, 7 fail). Trạng thái workbook không đổi: 56 Pass, 11 Fail, 1 Observation.
+
+## Ảnh chụp trang GitHub Issues (Pool A)
+
+- ![GitHub Issue #247](reports/github-issue-247.jpg)
+- ![GitHub Issue #248](reports/github-issue-248.jpg)
+- ![GitHub Issue #249](reports/github-issue-249.jpg)
+- ![GitHub Issue #250](reports/github-issue-250.jpg)
+- ![GitHub Issue #251](reports/github-issue-251.jpg)
