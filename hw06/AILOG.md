@@ -614,6 +614,58 @@ Lưu vào hw06/pool-c/02-matrix.md.
 
 ---
 
+## #25 — Pool C — Chốt câu hỏi xác minh D1–D7 và đồng bộ quy ước ID sai định dạng
+
+- **AI tool:** Antigravity (Gemini 4 Neon)
+- **Date & time:** 2026-12-04 14:31
+- **Prompt:**
+
+```
+trả lời các câu hỏi của pool c
+Câu hỏi cần xác minh
+
+
+
+
+
+:id chấp nhận cú pháp và miền giá trị nào? Status code và JSON lỗi là gì khi ID sai định dạng hoặc đơn không tồn tại?
+
+
+
+status có bắt buộc là chuỗi enum khớp chính xác không? Endpoint xử lý ra sao với giá trị thiếu, null, sai kiểu, dư khoảng trắng, body sai cú pháp hoặc field thừa?
+
+
+
+Hợp đồng thành công và lỗi của PUT là gì? Có chốt status code, media type, trường message hay error và cấu trúc phản hồi không?
+
+
+
+Phản hồi khi thiếu JWT, JWT không hợp lệ và JWT của User khác nhau thế nào? Có xác nhận đơn không đổi sau khi từ chối không?
+
+
+
+Admin có được hủy từ shipping không? Gửi cùng trạng thái hiện tại, kể cả delivered hoặc canceled, là thành công không đổi hay là chuyển đổi không hợp lệ?
+
+
+
+Sau PUT thành công, các trường nào của đơn phải giữ nguyên ngoài status? Có trường thời điểm cập nhật được công bố không?
+
+
+
+Bước setup chuẩn cần khẳng định những trường nào từ checkout, GET Admin và GET chi tiết để biết fixture đã được tạo và chuyển đúng trạng thái?
+```
+
+```
+Với ID sai định dạng, cột expected dùng 400 theo policy. Ma trận ghi rõ D1 chấp nhận thêm 404 và đánh dấu điểm này cần xác minh.
+```
+
+- **AI output:**
+  - Bổ sung mục `Quyết định xác minh (D1–D7)` vào cuối `hw06/pool-c/01-requirements.md` căn cứ `hw06/test-oracle-policy.md`, `api_specification.md` §6.2 và `README.md` FR-10/FR-12/FR-18/SEC-02..05.
+  - Theo quyết định của người dùng, cập nhật đồng bộ D1 trong `01-requirements.md` và các dòng `DP-03`, `DP-04` trong `02-matrix.md`: cột expected dùng `400` theo policy, ghi rõ D1 chấp nhận thêm `404` và đánh dấu **cần xác minh** nếu thực tế trả `404`.
+  - File: `hw06/pool-c/01-requirements.md`, `hw06/pool-c/02-matrix.md`, `hw06/AILOG.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
