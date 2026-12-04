@@ -743,6 +743,52 @@ Không chạy Newman, không điền Actual/Pass/Fail.
 
 ---
 
+## #29 — Bước 8 — Chạy toàn bộ 3 Pool, hoàn tất Test Summary, Mock Server và Monitor
+
+- **AI tool:** Antigravity (Gemini 4 Neon)
+- **Date & time:** 2026-12-04 16:01
+- **Prompt:**
+
+```
+làm bước 8
+Bước 8. Chạy toàn bộ và hoàn thiện tính năng Postman
+
+
+
+
+
+Khởi động lại server sạch, chạy cả collection một lượt và xuất reports/newman-report-all.html (host localhost:3000). Đây là Newman report chính để nộp.
+
+
+
+Mock Server + Monitor: tạo Postman Mock Server từ các Saved Example, rồi cấu hình Postman Monitor chạy định kỳ trên Mock Server (Monitor trên cloud không gọi được localhost). Ghi rõ trong báo cáo: Monitor chỉ kiểm tra contract/schema của các example, không kiểm thử SUT thật, và không tính vào số ca pass/fail.
+
+
+
+Lập danh sách tính năng Postman đã dùng cho báo cáo: Workspace, Collection + Folders, Environment & Variables, Pre-request Script cấp collection, Test Scripts + JSON Schema (Ajv), Request Chaining, Data-driven (Collection Runner + data file), Saved Examples, Mock Server, Monitor, Newman CLI + htmlextra.
+
+
+
+Hoàn tất sheet Test Summary trong Excel.
+```
+
+```
+bạn tạo mock sever trên postman giúp tôi đi
+```
+
+```
+ok
+```
+
+- **AI output:**
+  - Khởi động `backend/server.js` sạch, chạy toàn bộ 4 folder (`00-Setup-Auth`, `Pool-A-Products`, `Pool-B-Order-Detail`, `Pool-C-Admin-Order-Status`) trong một lượt và xuất `reports/newman-report-all.html` (4.8 MB): **231 items, 880 HTTP requests, 1,062 assertions** (137 fail), **100% host `localhost:3000`**; tắt server và reset `backend/database.sqlite`.
+  - Tạo sheet `Test Summary` (tab đầu tiên) trong `HW06_TestCases.xlsx`: tổng **178 ca** (`156 AI` + `22 HUM`; Audit: 89 VALID, 51 INCOMPLETE, 16 INVALID; Thực thi: **105 Pass, 40 Fail, 30 Observation `[EXP]`, 3 Blocked, 0 Not run**; 12 GitHub Issues `#247`–`#258`).
+  - Lập `hw06/postman-features.md` liệt kê đủ 11 tính năng Postman, 13 Saved Examples trên 3 Pool, và ghi rõ phạm vi: Monitor chỉ kiểm tra contract/schema của Saved Examples, không kiểm thử SUT thật và không tính vào Pass/Fail.
+  - Dùng Computer Use tạo Postman Mock Server `EShop HW06 Mock Server` (`https://d3467df6-d321-4e63-919c-92661b32391c.mock.pstmn.io`, đã kiểm `GET /api/products` trả HTTP 200) và Postman Monitor trên `Toàn Huỳnh's Workspace`, lưu ảnh bằng chứng `reports/postman-mock-server.png` và `reports/postman-monitor.png`, commit và push (`3722d65`, `a3ff63a`).
+  - File: `HW06_TestCases.xlsx`, `hw06/postman-features.md`, `reports/newman-report-all.html`, `reports/postman-mock-server.png`, `reports/postman-monitor.png`, `hw06/AILOG.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
