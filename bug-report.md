@@ -25,23 +25,23 @@
 
 ## SQL injection trên `GET /api/products?search=` (A-AI-052, A-AI-053, A-AI-054, A-AI-055, A-HUM-003)
 
-- GitHub Issue: chưa tạo (cần tạo thủ công, kèm ảnh chụp).
+- GitHub Issue [#250](https://github.com/Taylor3691/eshop-sut/issues/250)
 - Expected cuối: payload SQLi trả HTTP 200 với `[]` hoặc HTTP 400 với `ERRSCHEMA`, không lộ dữ liệu bảng khác (SEC-05).
 - Actual, ca `A-AI-052#1/#2` (`' OR '1'='1`, `' OR 1=1--`): HTTP 200 trả cả 5 sản phẩm seed, idSet `[1,2,3,4,5]` thay vì `[]`.
 - Actual, ca `A-AI-053#1/#2` (`%' --`, `iPhone%' --`): `#1` trả 5 sản phẩm, `#2` trả 1 sản phẩm (ID 1) thay vì `[]`.
 - Actual, ca `A-AI-054` (UNION SELECT từ `users`): HTTP 200 trả 7 phần tử, ID lặp `[1,1,2,2,3,4,5]`, assertion "không lộ dữ liệu nhạy cảm" fail.
 - Actual, ca `A-AI-055` (`'; DROP TABLE products;--`): HTTP 200 trả 5 sản phẩm thay vì `[]`. Request không lọc sau đó vẫn trả đủ `[1,2,3,4,5]`, nên stacked query không xoá bảng.
 - Actual, ca `A-HUM-003 (2)` (UNION SELECT từ `coupons`): HTTP 200 trả 9 phần tử và body chứa mã giảm giá `SAVE10`. Dòng (1) trả 5 sản phẩm. Sau khi sửa môi trường Postman (xem mục Phạm vi), setup `POST /api/checkout` trả 200 và ca này là Fail. Dòng (1) trả 6 phần tử, ID `[1,1,2,3,4,5]` thay vì `[]`. Body không chứa `HW06_SECRET_ADDR`.
-- Bằng chứng: [rerun](reports/newman-run-pool-a-rerun.json), [rerun data-driven](reports/newman-run-pool-a-rerun-data.json) và [lượt chạy token đã sửa](reports/newman-run-pool-a-fixed-token.json) cho A-HUM-003.
+- Bằng chứng: [ảnh Postman A-HUM-003 (2)](reports/postman-bug-a-hum-003-2-sqli-coupons.png) (HTTP 200, body chứa `SAVE10`), [rerun](reports/newman-run-pool-a-rerun.json), [rerun data-driven](reports/newman-run-pool-a-rerun-data.json) và [lượt chạy token đã sửa](reports/newman-run-pool-a-fixed-token.json) cho A-HUM-003.
 
 ## Lỗi cú pháp SQL trả HTTP 500 `text/html` và phản chiếu input (A-AI-023, A-AI-056, A-HUM-002)
 
-- GitHub Issue: chưa tạo (cần tạo thủ công, kèm ảnh chụp).
+- GitHub Issue [#251](https://github.com/Taylor3691/eshop-sut/issues/251)
 - Expected cuối: HTTP 200 hoặc 400, `Content-Type: application/json`, không trả HTML hay lỗi CSDL.
 - Actual, ca `A-AI-023#1` (`search='`): HTTP 500, `text/html`. Dòng `#2` (`search="`) trả HTTP 200 với `[]` và đạt.
 - Actual, ca `A-AI-056` (`search='))`): HTTP 500, `text/html`, lộ lỗi CSDL.
 - Actual, ca `A-HUM-002` (`'<img src=x onerror=alert(1)>`): HTTP 500, body `<h1>Database Error</h1><p>SQLITE_ERRO…`. Body chứa lỗi SQLite và bị assertion "không phản chiếu `<img`" ghi fail, nên có dấu hiệu Reflected XSS trong trang lỗi.
-- Bằng chứng: [rerun](reports/newman-run-pool-a-rerun.json) và [rerun data-driven](reports/newman-run-pool-a-rerun-data.json).
+- Bằng chứng: [ảnh Postman A-HUM-002](reports/postman-bug-a-hum-002-http500.png) (HTTP 500, body `<h1>Database Error</h1><p>SQLITE_ERROR: near "src": syntax error</p>`), [rerun](reports/newman-run-pool-a-rerun.json) và [rerun data-driven](reports/newman-run-pool-a-rerun-data.json).
 
 ## Quan sát Exploratory
 
