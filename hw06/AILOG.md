@@ -666,6 +666,31 @@ Với ID sai định dạng, cột expected dùng 400 theo policy. Ma trận ghi
 
 ---
 
+## #26 — Pool C — Sinh test case PUT /api/admin/orders/:id/status
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 14:56
+- **Prompt:**
+
+```
+Đọc hw06/pool-c/02-matrix.md (tôi đã duyệt và sửa) và hw06/test-oracle-policy.md.
+
+Sinh ít nhất 35 test case khác nhau cho PUT /api/admin/orders/:id/status, ID C-AI-001, C-AI-002...,
+chia 4 nhóm: Domain/BVA, State Transitions/Data State, Security, Schema.
+Cột: ID | Nguồn | Nhóm | Precondition | Method/Path | Headers | Query/Body |
+Expected status | Expected JSON/schema/hậu điều kiện | Cách xác nhận.
+Gộp ca trùng mục đích; giữ nhãn "chưa quy định"/"exploratory"; để trống Actual và Pass/Fail.
+Cuối file thêm bảng traceability: hàng ma trận → các ID.
+Lưu vào hw06/pool-c/03-testcases-ai.md.
+```
+
+- **AI output:**
+  - Sinh 55 ca từ `C-AI-001` đến `C-AI-055`, gồm 20 Domain/BVA, 25 State Transitions/Data State, 8 Security và 2 Schema. Mỗi cặp trạng thái có một đơn riêng. Bảng truy vết đối chiếu 41 hàng ma trận.
+  - Giữ nhãn exploratory và chưa quy định. Ghi giới hạn của SEC-05 với đầu vào sai vô hại và quy tắc dùng mẫu JWT kiểm thử đã cấp. Chưa chạy ca, để trống Actual và Pass/Fail.
+  - File: `hw06/pool-c/03-testcases-ai.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
