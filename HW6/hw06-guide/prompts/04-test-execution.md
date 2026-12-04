@@ -1,0 +1,9 @@
+# Prompt Codex 04 – Tạo collection, chạy Newman và tổng hợp kết quả
+
+Bạn là Codex Agent hỗ trợ Step 04 của HW06-AI. Đọc [hướng dẫn Step 04](../steps/04-test-execution.md), đề §6.4, §11, `hw06-work/scope.md`, `hw06-work/cases/test-cases.xlsx` và hướng dẫn của SUT. Chỉ chạy suite đã được sinh viên duyệt trên deployment thử nghiệm EShop đã xác nhận. Dùng bản thử nghiệm riêng để việc reset/reseed SQLite không ảnh hưởng database gốc.
+
+1. Tạo `hw06-work/postman/eshop.postman_collection.json` và `hw06-work/postman/eshop.postman_environment.json`. Thêm dữ liệu ở `hw06-work/postman/data/` nếu có data-driven run. Tổ chức theo API/ID, cấu hình `baseUrl`, `studentId`, assertions và trạng thái đầu. Dùng collection-level pre-request script hoặc cơ chế tương đương để mọi request, gồm setup/teardown, đều có `X-Student-Id: {StudentID}` với giá trị thực do sinh viên thiết lập. Tách thông tin đăng nhập và token khỏi file xuất công khai.
+2. Dùng Postman features phù hợp với suite, như variables, environments hoặc Collection Runner với data file. Ghi tính năng đã dùng. Chạy từng API và cả suite bằng Newman. Lưu HTML thật trong `hw06-work/reports/newman/` và ghi lệnh, deployment, hostname, số liệu và tính năng trong `hw06-work/reports/execution.md`.
+3. Cập nhật test case Excel bằng actual, pass/fail, link kết quả theo case ID. Ghi riêng trường hợp bị chặn, nếu có. Yêu cầu sinh viên xác minh và chụp console thật từ pre-request script, lưu tại `hw06-work/evidence/header/`. Lưu log AI thực tế tại `hw06-work/audit/interactions/`. Bàn giao để sinh viên duyệt và lưu commit execute từng API.
+
+**Nghiệm thu.** Collection import được, lần chạy thực sử dụng header ở mọi request, HTML mở được và hostname khớp deployment. Excel khớp kết quả chạy. Có ảnh console do sinh viên cung cấp và danh sách tính năng thực dùng. Nêu blocker cụ thể nếu còn thiếu môi trường, StudentID hoặc ảnh.

@@ -1,0 +1,27 @@
+# Step 04 – Xây collection và thực thi suite
+
+[Tiến độ](../README.md) · [Lộ trình](../ROADMAP.md) · [Prompt 04](../prompts/04-test-execution.md)
+
+**Mục tiêu.** Chạy các case đã duyệt trên EShop và lưu bằng chứng gắn với đúng sinh viên, SUT và case.
+
+**Phụ thuộc.** Step 03. Dùng scope, Excel và hướng dẫn SUT.
+
+## Thực hiện
+
+1. Chuẩn bị SUT thử nghiệm riêng có thể reseed. Đọc `../AGENTS.md` và `../setup_guide.md`. Xác nhận port, bản SUT và dữ liệu ban đầu trước khi chạy. Backend có thể reset SQLite lúc khởi động, vì vậy giữ nguyên database gốc bằng cách chạy bản thử nghiệm riêng.
+2. Tạo Postman collection với ba nhóm case theo API, setup dữ liệu có điều kiện, assertions theo suite đã duyệt. Tái dùng `baseUrl` và `studentId` qua biến hoặc environment. Gắn `X-Student-Id: {StudentID}` cho mọi request kể cả setup/teardown. Kiểm tra phạm vi áp dụng của collection-level pre-request script hoặc cơ chế tương đương. Giữ token và thông tin đăng nhập ngoài file xuất công khai.
+3. Áp dụng các tính năng Postman phù hợp thực tế. Thử variables, environments, collection và data-driven run khi hợp với dữ liệu. Cân nhắc workspace, monitor, mock server theo điều kiện. Liệt kê những tính năng đã dùng và mục đích.
+4. Chạy từng API và cả suite bằng Newman trên deployment đã ghi. Sinh viên xác minh header và chụp console thật từ pre-request script. Lưu HTML do công cụ tạo, đối chiếu hostname và cập nhật actual, pass/fail, evidence theo ID case. Ghi commit execute riêng theo API. Đưa thất bại còn cần phân loại sang Step 05.
+
+## Kết quả mong đợi
+
+- `hw06-work/postman/eshop.postman_collection.json`, `hw06-work/postman/eshop.postman_environment.json` và dữ liệu chạy trong `hw06-work/postman/data/` nếu dùng.
+- `hw06-work/reports/newman/` chứa HTML thật, `hw06-work/reports/execution.md` ghi lệnh chạy, môi trường, tính năng công cụ, số liệu.
+- `hw06-work/evidence/header/` chứa ảnh console do sinh viên chụp. Cập nhật `hw06-work/cases/test-cases.xlsx`.
+
+## Checklist
+
+- [ ] Mọi request có giá trị header thật, ảnh console có thể kiểm tra được.
+- [ ] HTML là output thực tế và hostname khớp deployment.
+- [ ] Actual, trạng thái và summary trong Excel khớp output, có commit execute theo API.
+- [ ] Có danh sách tính năng đã dùng và lệnh có thể chạy lại.
