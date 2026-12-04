@@ -65,3 +65,36 @@
 - ![GitHub Issue #249](reports/github-issue-249.jpg)
 - ![GitHub Issue #250](reports/github-issue-250.jpg)
 - ![GitHub Issue #251](reports/github-issue-251.jpg)
+
+# Báo cáo thực thi HW06 Pool B
+
+## Phạm vi và kết quả
+
+Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với environment HW06. Hai lượt login đều trả HTTP 200. Runner ghi 166 HTTP request, gồm setup, request kiểm thử và đọc đối chứng, cùng 246 assertion. Trong 33 assertion không đạt, 29 thuộc ca có oracle chốt và 4 thuộc ca exploratory về media type của method ngoài GET.
+
+| Trạng thái ca | Số ca |
+| --- | ---: |
+| Pass | 19 |
+| Fail | 9 |
+| Observation | 14 |
+| Blocked | 1 |
+| Not run | 5 |
+| Tổng | 48 |
+
+`B-AI-029` bị Blocked vì thiếu JWT fixture đã xác nhận hết hạn. `B-AI-028` có một biến thể Fail và một biến thể Blocked vì thiếu mẫu chữ ký sai. `B-HUM-001`–`005` không có request trong collection của lượt này. `B-AI-033` dùng địa chỉ chứa markup vô hại để giữ mục tiêu kiểm tra media type.
+
+Đã đối chiếu 49 dòng trong [fixture dữ liệu lặp](postman/data/pool-b-order-ids.json) với cấu hình từng biến thể. Lượt chính chạy các biến thể trong script của folder, không truyền `-d`. Đính kèm [báo cáo HTML](reports/newman-report-pool-b.html), [Newman JSON đã lọc](reports/newman-run-pool-b.json) và sheet `Pool-B` trong workbook. Các báo cáo lưu status và assertion, hạn chế nội dung nhạy cảm. Bốn Saved Example lấy từ response thật của `B-AI-001`, `B-AI-003`, `B-AI-022` và `B-HUM-007`.
+
+## Bug xác nhận được
+
+| Ca | Quan sát qua Newman | Expected | GitHub Issue |
+| --- | --- | --- | --- |
+| B-AI-006 | Dạng thập phân `1.0` trả `200` với một đơn của chính chủ, trong khi `1.5` trả `404`. | `400` hoặc `404` và ERRSCHEMA cho từng dạng sai. | [#252](https://github.com/Taylor3691/eshop-sut/issues/252) |
+| B-HUM-007 | Checkout nhận fixture thiếu địa chỉ. Phản hồi chi tiết của chính chủ trả `shipping_address: null` và sai schema. | `shipping_address` là string theo ORDERS, SV-06. | [#253](https://github.com/Taylor3691/eshop-sut/issues/253) |
+| B-AI-025–028, B-AI-030–031, B-HUM-006 | Các assertion phòng vệ xác thực và quyền sở hữu không đạt trên fixture synthetic. | Từ chối theo SEC-02, FR-11 và trả JSON lỗi. | [#254](https://github.com/Taylor3691/eshop-sut/issues/254) |
+
+## Quan sát exploratory
+
+`B-HUM-008` ghi `404 text/html` với bốn method ghi ngoài hợp đồng, `200` với HEAD và `204` với OPTIONS. Đọc lại cho thấy sáu trường của đơn giữ nguyên. Các assertion media type của nhóm ngoài GET được ghi là Observation.
+
+Đã dừng server local và khôi phục `backend/database.sqlite` bằng `git checkout -- backend/database.sqlite`.

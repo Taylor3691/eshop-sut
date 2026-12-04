@@ -5241,7 +5241,41 @@
             },
             "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-001. Fixture, URL và headers được chuẩn bị ở cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "200 — Chủ đơn đọc đơn pending",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderA}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 04 Dec 2026 06:22:46 GMT"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"id\":1,\"user_id\":2,\"total_amount\":200000,\"status\":\"pending\",\"shipping_address\":\"123 Le Loi, Pool B A\",\"created_at\":\"2026-12-04 06:22:46\"}"
+            }
+          ]
         },
         {
           "name": "B-AI-002 — Đọc đơn A thứ hai theo ID",
@@ -5287,7 +5321,41 @@
             },
             "description": "Oracle: 404. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-003. Fixture, URL và headers được chuẩn bị ở cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "404 — Đơn không tồn tại",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/999999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "999999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 04 Dec 2026 06:22:46 GMT"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"error\":\"Order not found\"}"
+            }
+          ]
         },
         {
           "name": "B-AI-004 — ID bằng 0",
@@ -5731,7 +5799,41 @@
             },
             "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-AI-022. Fixture, URL và headers được chuẩn bị ở cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "200 — Đơn đã hủy",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderA_canceled}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderA_canceled}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 04 Dec 2026 06:22:46 GMT"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"id\":6,\"user_id\":2,\"total_amount\":200000,\"status\":\"canceled\",\"shipping_address\":\"789 Le Loi, Pool B A canceled\",\"created_at\":\"2026-12-04 06:22:46\"}"
+            }
+          ]
         },
         {
           "name": "B-AI-023 — Hai lượt đọc cho cùng kết quả",
@@ -6195,7 +6297,41 @@
             },
             "description": "Oracle: 200. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-007. Fixture, URL và headers được chuẩn bị ở cấp folder."
           },
-          "response": []
+          "response": [
+            {
+              "name": "200 — Quan sát shipping_address null",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/orders/{{orderNoAddrId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "orders",
+                    "{{orderNoAddrId}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 04 Dec 2026 06:22:47 GMT"
+                }
+              ],
+              "cookie": [],
+              "body": "{\"id\":19,\"user_id\":2,\"total_amount\":200000,\"status\":\"pending\",\"shipping_address\":null,\"created_at\":\"2026-12-04 06:22:47\"}"
+            }
+          ]
         },
         {
           "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn",
@@ -6611,6 +6747,11 @@
               "",
               "    function inspect(v, r, response) {",
               "        const body = json(response);",
+              "        console.log(\"[POOL-B-RESULT] \" + JSON.stringify({",
+              "            id, variant: v.note, code: response.code, mediaType: (response.headers.get(\"Content-Type\") || \"\").split(\";\")[0],",
+              "            method: r.method, result: body && typeof body === \"object\" && Object.prototype.hasOwnProperty.call(body, \"shipping_address\") ?",
+              "                (body.shipping_address === null ? \"null-address\" : \"order\") : \"other\"",
+              "        }));",
               "        const deniedAddresses = config.denyAddresses ? config.denyAddresses.map(key => address[key]) : [];",
               "        assert(v, \"status \" + v.code, () => {",
               "            if (v.code === \"<500\") pm.expect(response.code).to.be.below(500);",

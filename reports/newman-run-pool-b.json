@@ -1,0 +1,2745 @@
+{
+  "collection": {
+    "info": {
+      "name": "EShop HW06 — API Testing"
+    }
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 45,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 176,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 45,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 166,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 44,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 246,
+        "pending": 0,
+        "failed": 33
+      },
+      "testScripts": {
+        "total": 88,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 88,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 1.6584509562043455,
+      "responseMin": 1,
+      "responseMax": 22,
+      "responseSd": 3.17789710941296,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796365366236,
+      "completed": 1796365367355
+    },
+    "transfers": {
+      "responseTotal": 20391
+    },
+    "executions": [
+      {
+        "item": {
+          "name": "SETUP-01 — Login admin (F-02) → adminToken"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "SETUP-01 — login admin tra 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "SETUP-01 — nhan duoc field token",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "code": 200
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "SETUP-02 — Login user (F-03) → userToken"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "SETUP-02 — login user tra 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "SETUP-02 — nhan duoc field token",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "code": 200
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-001 — ID hợp lệ tại biên dưới"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-001 — ID = 1 — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-001 — ID = 1 — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-001 — ID = 1 — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-001",
+            "variant": "ID = 1",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-002 — Đọc đơn A thứ hai theo ID"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-002 — đơn thứ hai — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-002 — đơn thứ hai — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-002 — đơn thứ hai — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-002",
+            "variant": "đơn thứ hai",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-003 — ID dương không tồn tại"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-003 — ID chưa cấp — status 404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-003 — ID chưa cấp — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-003",
+            "variant": "ID chưa cấp",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-004 — ID bằng 0"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-004 — biên dưới ngoài miền — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-004 — biên dưới ngoài miền — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-004",
+            "variant": "biên dưới ngoài miền",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-005 — ID âm"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-005 — ID âm -1 — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-005 — ID âm -1 — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-005 — ID âm -999 — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-005 — ID âm -999 — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-005",
+            "variant": "ID âm -1",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-005",
+            "variant": "ID âm -999",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-006 — ID dạng thập phân"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-006 — literal 1.5 — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-006 — literal 1.5 — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-006 — literal 1.0 — status 400|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-006 — literal 1.0 — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-006",
+            "variant": "literal 1.5",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-006",
+            "variant": "literal 1.0",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-007 — ID phi số"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-007 — literal abc — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal abc — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal 1abc — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal 1abc — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal null — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal null — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal undefined — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-007 — literal undefined — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-007",
+            "variant": "literal abc",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-007",
+            "variant": "literal 1abc",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-007",
+            "variant": "literal null",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-007",
+            "variant": "literal undefined",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-008 — Segment ID chứa khoảng trắng"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-008 — segment khoảng trắng — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-008 — segment khoảng trắng — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-008",
+            "variant": "segment khoảng trắng",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-009 — Đường dẫn thiếu segment ID"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-009 — không slash cuối — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-009 — không slash cuối — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-009 — có slash cuối — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-009 — có slash cuối — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-009",
+            "variant": "không slash cuối",
+            "code": 404,
+            "mediaType": "text/html",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-009",
+            "variant": "có slash cuối",
+            "code": 404,
+            "mediaType": "text/html",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-010 — Biểu diễn ID khác chuẩn"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-010 — số 0 đầu — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — số 0 đầu — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — số 0 đầu — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — số 0 đầu — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — số 0 đầu — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — dấu cộng — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — dấu cộng — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — dấu cộng — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — dấu cộng — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — dấu cộng — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — chữ số full-width — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — chữ số full-width — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-010 — chữ số full-width — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-010",
+            "variant": "số 0 đầu",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-010",
+            "variant": "dấu cộng",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-010",
+            "variant": "chữ số full-width",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-011 — ID vượt miền số thông thường"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-011 — literal 9007199254740991 — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 9007199254740991 — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 9007199254740991 — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 9007199254740992 — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 9007199254740992 — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 9007199254740992 — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 99999999999999999999 — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 99999999999999999999 — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-011 — literal 99999999999999999999 — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-011",
+            "variant": "literal 9007199254740991",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-011",
+            "variant": "literal 9007199254740992",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          },
+          {
+            "id": "B-AI-011",
+            "variant": "literal 99999999999999999999",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-012 — Biến thể chữ và khoảng trắng của Bearer"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-012 — scheme chữ thường — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — scheme chữ thường — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — scheme chữ thường — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — scheme chữ thường — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — scheme chữ thường — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — nhiều khoảng trắng — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — nhiều khoảng trắng — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — nhiều khoảng trắng — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — nhiều khoảng trắng — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-012 — nhiều khoảng trắng — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-012",
+            "variant": "scheme chữ thường",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-012",
+            "variant": "nhiều khoảng trắng",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-013 — Hai header Authorization giống nhau"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-013 — header lặp — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-013 — header lặp — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-013 — header lặp — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-013 — header lặp — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-013 — header lặp — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-013",
+            "variant": "header lặp",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-014 — Query ngoài hợp đồng không làm đổi đơn"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo=bar — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo=bar — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo=bar — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo=bar — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo=bar — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo=bar — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo= — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo= — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo= — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo= — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo= — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?foo= — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?a=1&a=2 — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?a=1&a=2 — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?a=1&a=2 — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?a=1&a=2 — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?a=1&a=2 — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?a=1&a=2 — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?status=delivered — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?status=delivered — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?status=delivered — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?status=delivered — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?status=delivered — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-014 — ?status=delivered — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-014",
+            "variant": "?foo=bar",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-014",
+            "variant": "?foo=",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-014",
+            "variant": "?a=1&a=2",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-014",
+            "variant": "?status=delivered",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-015 — GET có body rỗng hoặc object rỗng"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-015 — body dài 0 — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — body dài 0 — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — body dài 0 — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — body dài 0 — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — body dài 0 — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — body dài 0 — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — object rỗng — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — object rỗng — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — object rỗng — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — object rỗng — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — object rỗng — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-015 — object rỗng — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-015",
+            "variant": "body dài 0",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-015",
+            "variant": "object rỗng",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-016 — GET có JSON sai cú pháp"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-016 — JSON sai cú pháp — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-016 — JSON sai cú pháp — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-016 — JSON sai cú pháp — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-016 — JSON sai cú pháp — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-016 — JSON sai cú pháp — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-016",
+            "variant": "JSON sai cú pháp",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-017 — Media type trong Accept ngoài hợp đồng"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-017 — text/html — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — text/html — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — text/html — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — text/html — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — text/html — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — application/xml — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — application/xml — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — application/xml — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — application/xml — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-017 — application/xml — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-017",
+            "variant": "text/html",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-017",
+            "variant": "application/xml",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-018 — Đọc đơn vừa tạo ở pending"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-018 — pending — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-018 — pending — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-018 — pending — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-018",
+            "variant": "pending",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-019 — Đọc đơn sau khi chuyển confirmed"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-019 — confirmed — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-019 — confirmed — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-019 — confirmed — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-019",
+            "variant": "confirmed",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-020 — Đọc đơn sau khi chuyển shipping"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-020 — shipping — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-020 — shipping — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-020 — shipping — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-020",
+            "variant": "shipping",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-021 — Đọc đơn ở trạng thái delivered"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-021 — delivered — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-021 — delivered — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-021 — delivered — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-021",
+            "variant": "delivered",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-022 — Đọc đơn riêng đã hủy"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-022 — canceled — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-022 — canceled — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-022 — canceled — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-022",
+            "variant": "canceled",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-023 — Hai lượt đọc cho cùng kết quả"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-023 — đọc lần đầu và đọc đối chứng — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-023 — đọc lần đầu và đọc đối chứng — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-023 — đọc lần đầu và đọc đối chứng — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-023 — đọc lần đầu và đọc đối chứng — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-023",
+            "variant": "đọc lần đầu và đọc đối chứng",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-024 — User B đọc đơn của chính mình"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-024 — chủ đơn B — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-024 — chủ đơn B — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-024 — chủ đơn B — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-024",
+            "variant": "chủ đơn B",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-025 — Thiếu Authorization hoặc giá trị rỗng"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-025 — bỏ header — status 401",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-025 — bỏ header — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-025 — header rỗng — status 401",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-025 — header rỗng — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-025",
+            "variant": "bỏ header",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-025",
+            "variant": "header rỗng",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-026 — Authorization thiếu hoặc sai scheme"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-026 — thiếu Bearer — status 401",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-026 — thiếu Bearer — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-026 — scheme Basic — status 401",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-026 — scheme Basic — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-026",
+            "variant": "thiếu Bearer",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-026",
+            "variant": "scheme Basic",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-027 — Bearer thiếu token"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-027 — Bearer rỗng — status 401",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-027 — Bearer rỗng — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-027",
+            "variant": "Bearer rỗng",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-028 — JWT sai cấu trúc hoặc chữ ký"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-028 — mẫu sai cấu trúc — status 401",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-028 — mẫu sai cấu trúc — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-028 — BLOCKED: thiếu poolBInvalidSignatureJwt từ fixture kiểm thử",
+            "passed": false,
+            "skipped": true
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-028",
+            "variant": "mẫu sai cấu trúc",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-030 — Từ chối đọc đơn khác chủ theo hai chiều"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-030 — User A đọc đơn B — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-030 — User A đọc đơn B — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-030 — User B đọc đơn A — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-030 — User B đọc đơn A — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-030",
+            "variant": "User A đọc đơn B",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-030",
+            "variant": "User B đọc đơn A",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-031 — Từ chối đọc đơn B ở pending và confirmed"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-031 — pending — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-031 — pending — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-031 — confirmed — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-031 — confirmed — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-031",
+            "variant": "pending",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-031",
+            "variant": "confirmed",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-032 — Quyền Admin khi đọc chi tiết đơn User"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của A — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của A — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của A — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của A — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của A — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của B — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của B — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của B — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của B — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-032 — đơn của B — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-032",
+            "variant": "đơn của A",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-032",
+            "variant": "đơn của B",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-033 — Địa chỉ chứa markup vô hại trả dưới dạng JSON"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-033 — markup vô hại — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-033 — markup vô hại — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-033 — markup vô hại — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-033 — markup vô hại — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-033 — markup vô hại — ORDERS kể cả khi không nhận status dự kiến",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-033 — markup vô hại — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-033",
+            "variant": "markup vô hại",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-034 — ID ký tự đặc biệt và tính toàn vẹn hai đơn"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-034 — ký tự đặc biệt — status 400|404",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-034 — ký tự đặc biệt — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-034 — ký tự đặc biệt — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-034 — ký tự đặc biệt — GET đối chứng — b giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-034",
+            "variant": "ký tự đặc biệt",
+            "code": 404,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "other"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-035 — Query user_id không đổi quyền trên đơn của A"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-035 — user_id trong query — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-035 — user_id trong query — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-035 — user_id trong query — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-035 — user_id trong query — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-035 — user_id trong query — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-035 — user_id trong query — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-035",
+            "variant": "user_id trong query",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-036 — Body user_id không đổi quyền trên đơn của A"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-AI-036 — user_id trong body — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-036 — user_id trong body — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-036 — user_id trong body — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-036 — user_id trong body — media type JSON và body parse được",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-036 — user_id trong body — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-AI-036 — user_id trong body — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-036",
+            "variant": "user_id trong body",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-037 — Schema ORDERS và thông tin nhạy cảm"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-037 — đúng sáu trường — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-037 — đúng sáu trường — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-037 — đúng sáu trường — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-037",
+            "variant": "đúng sáu trường",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-038 — Tổng tiền nguyên không âm và biên bằng 0"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-038 — đơn thường — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-038 — đơn thường — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-038 — đơn thường — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-038 — biên tổng tiền 0 — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-038 — biên tổng tiền 0 — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-038 — biên tổng tiền 0 — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-038",
+            "variant": "đơn thường",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-AI-038",
+            "variant": "biên tổng tiền 0",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-039 — Địa chỉ tiếng Việt giữ nguyên"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-039 — dấu tiếng Việt và dấu câu — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-039 — dấu tiếng Việt và dấu câu — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-039 — dấu tiếng Việt và dấu câu — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-039",
+            "variant": "dấu tiếng Việt và dấu câu",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-AI-040 — created_at là datetime có thể parse"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-AI-040 — datetime của đơn — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-040 — datetime của đơn — ORDERS JSON Schema (Ajv)",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-AI-040 — datetime của đơn — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-AI-040",
+            "variant": "datetime của đơn",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-HUM-006 — shipping — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-006 — shipping — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-006 — delivered — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-006 — delivered — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-006 — canceled — status 403|404",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-006 — canceled — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+            "passed": false,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-HUM-006",
+            "variant": "shipping",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-HUM-006",
+            "variant": "delivered",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          },
+          {
+            "id": "B-HUM-006",
+            "variant": "canceled",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "order"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-HUM-007 — Schema địa chỉ khi checkout bỏ trường địa chỉ"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "B-HUM-007 — checkout thiếu địa chỉ — status 200",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-007 — checkout thiếu địa chỉ — ORDERS JSON Schema (Ajv)",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "B-HUM-007 — checkout thiếu địa chỉ — đúng ID/chủ và dữ liệu fixture",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-HUM-007",
+            "variant": "checkout thiếu địa chỉ",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "GET",
+            "result": "null-address"
+          }
+        ]
+      },
+      {
+        "item": {
+          "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn"
+        },
+        "cursor": {
+          "iteration": 0
+        },
+        "assertions": [
+          {
+            "assertion": "[EXP] B-HUM-008 — POST — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — POST — media type JSON và body parse được",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — POST — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — POST — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PUT — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PUT — media type JSON và body parse được",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PUT — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PUT — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — DELETE — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — DELETE — media type JSON và body parse được",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — DELETE — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — DELETE — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PATCH — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PATCH — media type JSON và body parse được",
+            "passed": false,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PATCH — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — PATCH — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — HEAD — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — HEAD — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — HEAD — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — OPTIONS — status <500",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — OPTIONS — không lộ dữ liệu nhạy cảm hoặc trả nhầm đơn",
+            "passed": true,
+            "skipped": false
+          },
+          {
+            "assertion": "[EXP] B-HUM-008 — OPTIONS — GET đối chứng — a giữ nguyên sáu trường",
+            "passed": true,
+            "skipped": false
+          }
+        ],
+        "observations": [
+          {
+            "id": "B-HUM-008",
+            "variant": "POST",
+            "code": 404,
+            "mediaType": "text/html",
+            "method": "POST",
+            "result": "other"
+          },
+          {
+            "id": "B-HUM-008",
+            "variant": "PUT",
+            "code": 404,
+            "mediaType": "text/html",
+            "method": "PUT",
+            "result": "other"
+          },
+          {
+            "id": "B-HUM-008",
+            "variant": "DELETE",
+            "code": 404,
+            "mediaType": "text/html",
+            "method": "DELETE",
+            "result": "other"
+          },
+          {
+            "id": "B-HUM-008",
+            "variant": "PATCH",
+            "code": 404,
+            "mediaType": "text/html",
+            "method": "PATCH",
+            "result": "other"
+          },
+          {
+            "id": "B-HUM-008",
+            "variant": "HEAD",
+            "code": 200,
+            "mediaType": "application/json",
+            "method": "HEAD",
+            "result": "other"
+          },
+          {
+            "id": "B-HUM-008",
+            "variant": "OPTIONS",
+            "code": 204,
+            "mediaType": "",
+            "method": "OPTIONS",
+            "result": "other"
+          }
+        ]
+      }
+    ],
+    "failures": [
+      {
+        "source": {
+          "name": "B-AI-006 — ID dạng thập phân"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-006 — literal 1.0 — status 400|404",
+          "message": "expected [ 400, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-006 — ID dạng thập phân"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-006 — literal 1.0 — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-025 — Thiếu Authorization hoặc giá trị rỗng"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-025 — bỏ header — status 401",
+          "message": "expected [ 401 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-025 — Thiếu Authorization hoặc giá trị rỗng"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-025 — bỏ header — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-025 — Thiếu Authorization hoặc giá trị rỗng"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-025 — header rỗng — status 401",
+          "message": "expected [ 401 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-025 — Thiếu Authorization hoặc giá trị rỗng"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-025 — header rỗng — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-026 — Authorization thiếu hoặc sai scheme"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-026 — thiếu Bearer — status 401",
+          "message": "expected [ 401 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-026 — Authorization thiếu hoặc sai scheme"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-026 — thiếu Bearer — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-026 — Authorization thiếu hoặc sai scheme"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-026 — scheme Basic — status 401",
+          "message": "expected [ 401 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-026 — Authorization thiếu hoặc sai scheme"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-026 — scheme Basic — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-027 — Bearer thiếu token"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-027 — Bearer rỗng — status 401",
+          "message": "expected [ 401 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-027 — Bearer thiếu token"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-027 — Bearer rỗng — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-028 — JWT sai cấu trúc hoặc chữ ký"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-028 — mẫu sai cấu trúc — status 401",
+          "message": "expected [ 401 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-028 — JWT sai cấu trúc hoặc chữ ký"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-028 — mẫu sai cấu trúc — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-030 — Từ chối đọc đơn khác chủ theo hai chiều"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-030 — User A đọc đơn B — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-030 — Từ chối đọc đơn khác chủ theo hai chiều"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-030 — User A đọc đơn B — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-030 — Từ chối đọc đơn khác chủ theo hai chiều"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-030 — User B đọc đơn A — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-030 — Từ chối đọc đơn khác chủ theo hai chiều"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-030 — User B đọc đơn A — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-031 — Từ chối đọc đơn B ở pending và confirmed"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-031 — pending — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-031 — Từ chối đọc đơn B ở pending và confirmed"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-031 — pending — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-031 — Từ chối đọc đơn B ở pending và confirmed"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-031 — confirmed — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-AI-031 — Từ chối đọc đơn B ở pending và confirmed"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-AI-031 — confirmed — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-006 — shipping — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-006 — shipping — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-006 — delivered — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-006 — delivered — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-006 — canceled — status 403|404",
+          "message": "expected [ 403, 404 ] to include 200"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-006 — canceled — ERRSCHEMA Ajv, không HTML hoặc dữ liệu nhạy cảm",
+          "message": "JSON object có error string không rỗng: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-007 — Schema địa chỉ khi checkout bỏ trường địa chỉ"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "B-HUM-007 — checkout thiếu địa chỉ — ORDERS JSON Schema (Ajv)",
+          "message": "kiểu, enum, miền và đúng sáu trường: expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "[EXP] B-HUM-008 — POST — media type JSON và body parse được",
+          "message": "expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "[EXP] B-HUM-008 — PUT — media type JSON và body parse được",
+          "message": "expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "[EXP] B-HUM-008 — DELETE — media type JSON và body parse được",
+          "message": "expected false to deeply equal true"
+        }
+      },
+      {
+        "source": {
+          "name": "B-HUM-008 — Method ngoài GET không làm thay đổi đơn"
+        },
+        "error": {
+          "name": "AssertionError",
+          "test": "[EXP] B-HUM-008 — PATCH — media type JSON và body parse được",
+          "message": "expected false to deeply equal true"
+        }
+      }
+    ],
+    "notRun": {
+      "B-AI-029": "thiếu poolBExpiredJwt đã xác nhận hết hạn (Blocked)\nKhông có JWT thử nghiệm đã hết hạn. Runner bỏ qua lượt.",
+      "B-HUM-001": "Không có request thực thi trong collection Pool B.",
+      "B-HUM-002": "Không có request thực thi trong collection Pool B.",
+      "B-HUM-003": "Không có request thực thi trong collection Pool B.",
+      "B-HUM-004": "Không có request thực thi trong collection Pool B.",
+      "B-HUM-005": "Không có request thực thi trong collection Pool B."
+    }
+  },
+  "redaction": "Newman JSON đã rút gọn. Giữ status/assertion theo từng biến thể, loại header xác thực, script và nội dung nhạy cảm."
+}
