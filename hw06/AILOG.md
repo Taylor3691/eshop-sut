@@ -427,6 +427,31 @@ Lưu vào hw06/pool-b/02-matrix.md.
 
 ---
 
+## #18 — Pool B — Sinh test case GET /api/orders/:id
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 11:50
+- **Prompt:**
+
+```
+Đọc hw06/pool-b/02-matrix.md (tôi đã duyệt và sửa) và hw06/test-oracle-policy.md.
+
+Sinh ít nhất 35 test case khác nhau cho GET /api/orders/:id, ID B-AI-001, B-AI-002...,
+chia 4 nhóm: Domain/BVA, State Transitions/Data State, Security, Schema.
+Cột: ID | Nguồn | Nhóm | Precondition | Method/Path | Headers | Query/Body |
+Expected status | Expected JSON/schema/hậu điều kiện | Cách xác nhận.
+Gộp ca trùng mục đích; giữ nhãn "chưa quy định"/"exploratory"; để trống Actual và Pass/Fail.
+Cuối file thêm bảng traceability: hàng ma trận → các ID.
+Lưu vào hw06/pool-b/03-testcases-ai.md.
+```
+
+- **AI output:**
+  - Sinh 40 ca từ `B-AI-001` đến `B-AI-040`: 17 Domain/BVA, 6 State Transitions/Data State, 13 Security và 4 Schema. Đối chiếu 53 hàng ma trận trong bảng truy vết.
+  - Dùng oracle Pool B theo ma trận đã duyệt và schema lỗi của policy. Giữ nhãn exploratory, quy tắc BLOCKED và dùng đầu vào sai định dạng vô hại cho kiểm phòng vệ SEC-05. Chưa thực thi, để trống Actual và Pass/Fail.
+  - File: `hw06/pool-b/03-testcases-ai.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
