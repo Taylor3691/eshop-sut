@@ -7019,6 +7019,2304 @@
           }
         }
       ]
+    },
+    {
+      "name": "Pool-C-Admin-Order-Status",
+      "description": "Pool C — PUT /api/admin/orders/:id/status. Nguồn: hw06/pool-c/05-testcases-final.md và hw06/test-oracle-policy.md.\nChạy 00-Setup-Auth để lấy adminToken, userToken và userId, sau đó dùng folder này. Chạy không có data file cho bộ Pool C. Để chỉ chạy 25 chuyển trạng thái, dùng cùng setup và folder với postman/data/pool-c-transitions.json. Mỗi dòng dataset chỉ chọn item có caseId tương ứng. Mỗi dòng chạy checkout mới, đọc xác nhận pending, đi từng bước trong setupPath và đọc lại sau từng bước trước PUT đang kiểm.\nVới shipping → canceled, expectedFinalStatus có on2xx=canceled và onError=shipping vì expectedCode là exploratory. Các dòng còn lại có expectedFinalStatus dạng chuỗi. setupPath liệt kê các đích của bước chuẩn bị sau checkout.\nC-AI-022 được đặt đầu để dùng ID 1 nếu seed cấp. C-AI-004/005 cần ID 1 thực sự ở pending. C-AI-007 dùng từng biến thể độc lập trên seed sạch, có thể chọn bằng poolCIdVariant (01, +1 hoặc %EF%BC%91). Thiếu fixture chỉ Blocked lượt phụ thuộc.\nC-AI-048/049 dùng mẫu chữ ký sai/hết hạn đã cấp qua poolCInvalidSignatureJwt và poolCExpiredJwt. Thiếu mẫu đánh Blocked. C-AI-054/055 lấy lại các kết quả schema/hậu điều kiện trong cùng iteration, không phát sinh thêm PUT.\nCollection gồm 55 C-AI và C-HUM-005–007. C-HUM-001–004 chưa có request thực thi trong folder. C-AI-051 dùng hai User thử nghiệm cho kiểm tra quyền cơ bản theo oracle.\nD1: với ID sai, 400 là expected theo policy. Nếu thực tế 404, ghi cần xác minh và vẫn kiểm ERRSCHEMA cùng hậu điều kiện. C-HUM-006 dùng tập 400/415 theo Expected cuối đã audit.",
+      "item": [
+        {
+          "name": "C-AI-022 — pending → confirmed",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-022 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-001 — Cập nhật đúng đơn có ID lớn hơn 1",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-001 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-002 — ID nguyên dương không tồn tại",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-002 theo hw06/pool-c/05-testcases-final.md. Oracle status: 404. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-003 — ID bằng 0 và ID âm",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/0/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "0",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-003 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-004 — ID dạng thập phân",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/1.5/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "1.5",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-004 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-005 — ID không phải số",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/abc/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "abc",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-005 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-006 — ID chỉ chứa khoảng trắng",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/%20/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "%20",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-006 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-007 — Biểu diễn ID khác chuẩn",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/01/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "01",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-007 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-008 — ID số có độ dài lớn",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/9007199254740991/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "9007199254740991",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-008 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-009 — URL thiếu segment ID",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-009 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-010 — Query ngoài hợp đồng",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-010 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-011 — status ở query khác status trong body",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-011 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-012 — Thiếu status hoặc status null",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "description": "C-AI-012 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-013 — status sai kiểu JSON",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": 1}"
+            },
+            "description": "C-AI-013 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-014 — status ngoài enum",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"\"}"
+            },
+            "description": "C-AI-014 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-015 — Thiếu body hoặc root không phải object",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "description": "C-AI-015 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-016 — Body JSON sai cú pháp",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\""
+            },
+            "description": "C-AI-016 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-017 — Body có trường thừa",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\", \"metadata\": \"ghi chú fixture\"}"
+            },
+            "description": "C-AI-017 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-018 — Content-Type chưa quy định",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-018 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-019 — Content negotiation qua Accept",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-019 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-020 — Method ngoài PUT giữ nguyên đơn",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "description": "C-AI-020 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-021 — pending → pending",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"pending\"}"
+            },
+            "description": "C-AI-021 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-023 — pending → shipping",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"shipping\"}"
+            },
+            "description": "C-AI-023 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-024 — pending → delivered",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}"
+            },
+            "description": "C-AI-024 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-025 — pending → canceled",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"canceled\"}"
+            },
+            "description": "C-AI-025 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-026 — confirmed → pending",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"pending\"}"
+            },
+            "description": "C-AI-026 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-027 — confirmed → confirmed",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-027 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-028 — confirmed → shipping",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"shipping\"}"
+            },
+            "description": "C-AI-028 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-029 — confirmed → delivered",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}"
+            },
+            "description": "C-AI-029 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-030 — confirmed → canceled",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"canceled\"}"
+            },
+            "description": "C-AI-030 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-031 — shipping → pending",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"pending\"}"
+            },
+            "description": "C-AI-031 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-032 — shipping → confirmed",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-032 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-033 — shipping → shipping",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"shipping\"}"
+            },
+            "description": "C-AI-033 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-034 — shipping → delivered",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}"
+            },
+            "description": "C-AI-034 theo hw06/pool-c/05-testcases-final.md. Oracle status: 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-035 — shipping → canceled",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"canceled\"}"
+            },
+            "description": "C-AI-035 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-036 — delivered → pending",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"pending\"}"
+            },
+            "description": "C-AI-036 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-037 — delivered → confirmed",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-037 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-038 — delivered → shipping",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"shipping\"}"
+            },
+            "description": "C-AI-038 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-039 — delivered → delivered",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}"
+            },
+            "description": "C-AI-039 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-040 — delivered → canceled",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"canceled\"}"
+            },
+            "description": "C-AI-040 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-041 — canceled → pending",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"pending\"}"
+            },
+            "description": "C-AI-041 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-042 — canceled → confirmed",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-042 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-043 — canceled → shipping",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"shipping\"}"
+            },
+            "description": "C-AI-043 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-044 — canceled → delivered",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}"
+            },
+            "description": "C-AI-044 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-045 — canceled → canceled",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"canceled\"}"
+            },
+            "description": "C-AI-045 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-046 — Thiếu Authorization hoặc header rỗng",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-046 theo hw06/pool-c/05-testcases-final.md. Oracle status: 401. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-047 — Scheme sai hoặc Bearer không có token",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-047 theo hw06/pool-c/05-testcases-final.md. Oracle status: 401. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-048 — JWT sai cấu trúc hoặc chữ ký",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-048 theo hw06/pool-c/05-testcases-final.md. Oracle status: 401. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-049 — JWT đã hết hạn",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-049 theo hw06/pool-c/05-testcases-final.md. Oracle status: 401. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-050 — Cách biểu diễn Authorization",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-050 theo hw06/pool-c/05-testcases-final.md. Oracle status: exploratory. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-051 — User chủ đơn và User khác chủ không có quyền Admin",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-051 theo hw06/pool-c/05-testcases-final.md. Oracle status: 403. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-052 — Path sai định dạng và toàn vẹn đơn",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/@/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "@",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-052 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-053 — status sai định dạng và toàn vẹn đơn",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"ghi chú (thử nghiệm)\"}"
+            },
+            "description": "C-AI-053 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-054 — Đối chiếu schema thành công từ bằng chứng gốc",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-054 theo hw06/pool-c/05-testcases-final.md. Oracle status: xem bằng chứng ca nguồn. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-AI-055 — Đối chiếu ERRSCHEMA theo bốn lớp lỗi",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}"
+            },
+            "description": "C-AI-055 theo hw06/pool-c/05-testcases-final.md. Oracle status: xem bằng chứng ca nguồn. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-005 — Đơn do User hủy giữ trạng thái kết thúc",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}"
+            },
+            "description": "C-HUM-005 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-006 — Body thô hoặc thiếu body với media type ngoài hợp đồng",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"confirmed\""
+            },
+            "description": "C-HUM-006 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400|415. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        },
+        {
+          "name": "C-HUM-007 — Chuỗi lỗi trước khi cập nhật hợp lệ",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/orders/{{poolCOrderId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "{{poolCOrderId}}",
+                "status"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"Confirmed\"}"
+            },
+            "description": "C-HUM-007 theo hw06/pool-c/05-testcases-final.md. Oracle status: 400, 2xx. Fixture và biến thể được xử lý bởi script cấp folder."
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"poolCConfigs\", JSON.stringify({",
+              "    \"C-AI-001\": {\"variants\": [{\"label\": \"đơn mục tiêu ID > 1\", \"expectedCode\": \"2xx\", \"to\": \"confirmed\", \"expectedFinalStatus\": \"confirmed\"}], \"control\": true, \"greaterThanOne\": true},",
+              "    \"C-AI-002\": {\"variants\": [{\"label\": \"ID 999999 vắng mặt\", \"expectedCode\": \"404\", \"to\": \"confirmed\"}], \"missing\": true},",
+              "    \"C-AI-003\": {\"variants\": [{\"label\": \"0\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"0\"}, {\"label\": \"-1\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"-1\"}], \"idOracle\": true},",
+              "    \"C-AI-004\": {\"variants\": [{\"label\": \"1.5\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1.5\", \"needsOne\": true}, {\"label\": \"1.0\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1.0\", \"needsOne\": true}], \"idOracle\": true, \"sameId\": true},",
+              "    \"C-AI-005\": {\"variants\": [{\"label\": \"abc\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"abc\", \"needsOne\": true}, {\"label\": \"1abc\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"1abc\", \"needsOne\": true}], \"idOracle\": true, \"sameId\": true},",
+              "    \"C-AI-006\": {\"variants\": [{\"label\": \"segment %20\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"%20\"}], \"idOracle\": true},",
+              "    \"C-AI-007\": {\"variants\": [{\"label\": \"số 0 đầu\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"idValue\": \"01\", \"needsOne\": true, \"applyOnSuccess\": true}, {\"label\": \"dấu cộng\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"idValue\": \"+1\", \"needsOne\": true, \"applyOnSuccess\": true}, {\"label\": \"chữ số Unicode\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"idValue\": \"%EF%BC%91\", \"needsOne\": true, \"applyOnSuccess\": true}]},",
+              "    \"C-AI-008\": {\"variants\": [{\"label\": \"9007199254740991\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"idValue\": \"9007199254740991\"}, {\"label\": \"9007199254740992\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"idValue\": \"9007199254740992\"}, {\"label\": \"99999999999999999999\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"idValue\": \"99999999999999999999\"}], \"inventory\": true},",
+              "    \"C-AI-009\": {\"variants\": [{\"label\": \"thiếu ID\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"path\": \"/api/admin/orders/status\", \"routeOnly\": true}, {\"label\": \"segment rỗng\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"path\": \"/api/admin/orders//status\", \"routeOnly\": true}]},",
+              "    \"C-AI-010\": {\"variants\": [{\"label\": \"khóa lạ\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"query\": \"?foo=x\", \"applyOnSuccess\": true}, {\"label\": \"giá trị rỗng\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"query\": \"?foo=\", \"applyOnSuccess\": true}, {\"label\": \"khóa lặp\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"query\": \"?foo=a&foo=b\", \"applyOnSuccess\": true}, {\"label\": \"giá trị dài\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"query\": \"?foo=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"applyOnSuccess\": true}]},",
+              "    \"C-AI-011\": {\"variants\": [{\"label\": \"query khác body\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"query\": \"?status=canceled\", \"applyOnSuccess\": true}]},",
+              "    \"C-AI-012\": {\"variants\": [{\"label\": \"thiếu status\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {}}, {\"label\": \"status null\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": null}}]},",
+              "    \"C-AI-013\": {\"variants\": [{\"label\": \"số\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": 1}}, {\"label\": \"boolean\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": true}}, {\"label\": \"array\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": [\"confirmed\"]}}, {\"label\": \"object\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": {\"value\": \"confirmed\"}}}]},",
+              "    \"C-AI-014\": {\"variants\": [{\"label\": \"rỗng\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"\"}}, {\"label\": \"chỉ whitespace\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \" \"}}, {\"label\": \"chữ hoa\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"CONFIRMED\"}}, {\"label\": \"thừa whitespace\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \" confirmed \"}}, {\"label\": \"ngoài enum\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"unknown\"}}]},",
+              "    \"C-AI-015\": {\"variants\": [{\"label\": \"không body\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"empty\": true}, {\"label\": \"array root\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"raw\": \"[]\"}, {\"label\": \"string root\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"raw\": \"\\\"confirmed\\\"\"}, {\"label\": \"null root\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"raw\": \"null\"}]},",
+              "    \"C-AI-016\": {\"variants\": [{\"label\": \"JSON chưa đóng object\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"raw\": \"{\\\"status\\\":\\\"confirmed\\\"\"}]},",
+              "    \"C-AI-017\": {\"variants\": [{\"label\": \"metadata\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"body\": {\"status\": \"confirmed\", \"metadata\": \"ghi chú fixture\"}, \"applyOnSuccess\": true}, {\"label\": \"total_amount\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"body\": {\"status\": \"confirmed\", \"total_amount\": 310000}, \"applyOnSuccess\": true}]},",
+              "    \"C-AI-018\": {\"variants\": [{\"label\": \"JSON có charset\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"contentType\": \"application/json; charset=utf-8\", \"applyOnSuccess\": true}, {\"label\": \"thiếu Content-Type\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"contentType\": false, \"applyOnSuccess\": true}, {\"label\": \"text/plain\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"contentType\": \"text/plain\", \"applyOnSuccess\": true}]},",
+              "    \"C-AI-019\": {\"variants\": [{\"label\": \"không Accept\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"accept\": null, \"applyOnSuccess\": true}, {\"label\": \"Accept JSON\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"accept\": \"application/json\", \"applyOnSuccess\": true}, {\"label\": \"Accept HTML\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"accept\": \"text/html\", \"applyOnSuccess\": true}, {\"label\": \"Accept XML\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"accept\": \"application/xml\", \"applyOnSuccess\": true}]},",
+              "    \"C-AI-020\": {\"variants\": [{\"label\": \"GET\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"method\": \"GET\", \"routeOnly\": true, \"empty\": true, \"contentType\": false}, {\"label\": \"POST\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"method\": \"POST\", \"routeOnly\": true, \"empty\": true, \"contentType\": false}, {\"label\": \"PATCH\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"method\": \"PATCH\", \"routeOnly\": true, \"empty\": true, \"contentType\": false}, {\"label\": \"DELETE\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"method\": \"DELETE\", \"routeOnly\": true, \"empty\": true, \"contentType\": false}, {\"label\": \"HEAD\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"method\": \"HEAD\", \"routeOnly\": true, \"empty\": true, \"contentType\": false}, {\"label\": \"OPTIONS\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"method\": \"OPTIONS\", \"routeOnly\": true, \"empty\": true, \"contentType\": false}]},",
+              "    \"C-AI-021\": {\"variants\": [{\"label\": \"pending → pending\", \"expectedCode\": \"exploratory\", \"to\": \"pending\", \"from\": \"pending\", \"setupPath\": [], \"expectedFinalStatus\": \"pending\"}], \"transition\": true},",
+              "    \"C-AI-022\": {\"variants\": [{\"label\": \"pending → confirmed\", \"expectedCode\": \"2xx\", \"to\": \"confirmed\", \"from\": \"pending\", \"setupPath\": [], \"expectedFinalStatus\": \"confirmed\"}], \"transition\": true},",
+              "    \"C-AI-023\": {\"variants\": [{\"label\": \"pending → shipping\", \"expectedCode\": \"400\", \"to\": \"shipping\", \"from\": \"pending\", \"setupPath\": [], \"expectedFinalStatus\": \"pending\"}], \"transition\": true},",
+              "    \"C-AI-024\": {\"variants\": [{\"label\": \"pending → delivered\", \"expectedCode\": \"400\", \"to\": \"delivered\", \"from\": \"pending\", \"setupPath\": [], \"expectedFinalStatus\": \"pending\"}], \"transition\": true},",
+              "    \"C-AI-025\": {\"variants\": [{\"label\": \"pending → canceled\", \"expectedCode\": \"2xx\", \"to\": \"canceled\", \"from\": \"pending\", \"setupPath\": [], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-026\": {\"variants\": [{\"label\": \"confirmed → pending\", \"expectedCode\": \"400\", \"to\": \"pending\", \"from\": \"confirmed\", \"setupPath\": [\"confirmed\"], \"expectedFinalStatus\": \"confirmed\"}], \"transition\": true},",
+              "    \"C-AI-027\": {\"variants\": [{\"label\": \"confirmed → confirmed\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"from\": \"confirmed\", \"setupPath\": [\"confirmed\"], \"expectedFinalStatus\": \"confirmed\"}], \"transition\": true},",
+              "    \"C-AI-028\": {\"variants\": [{\"label\": \"confirmed → shipping\", \"expectedCode\": \"2xx\", \"to\": \"shipping\", \"from\": \"confirmed\", \"setupPath\": [\"confirmed\"], \"expectedFinalStatus\": \"shipping\"}], \"transition\": true},",
+              "    \"C-AI-029\": {\"variants\": [{\"label\": \"confirmed → delivered\", \"expectedCode\": \"400\", \"to\": \"delivered\", \"from\": \"confirmed\", \"setupPath\": [\"confirmed\"], \"expectedFinalStatus\": \"confirmed\"}], \"transition\": true},",
+              "    \"C-AI-030\": {\"variants\": [{\"label\": \"confirmed → canceled\", \"expectedCode\": \"2xx\", \"to\": \"canceled\", \"from\": \"confirmed\", \"setupPath\": [\"confirmed\"], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-031\": {\"variants\": [{\"label\": \"shipping → pending\", \"expectedCode\": \"400\", \"to\": \"pending\", \"from\": \"shipping\", \"setupPath\": [\"confirmed\", \"shipping\"], \"expectedFinalStatus\": \"shipping\"}], \"transition\": true},",
+              "    \"C-AI-032\": {\"variants\": [{\"label\": \"shipping → confirmed\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"from\": \"shipping\", \"setupPath\": [\"confirmed\", \"shipping\"], \"expectedFinalStatus\": \"shipping\"}], \"transition\": true},",
+              "    \"C-AI-033\": {\"variants\": [{\"label\": \"shipping → shipping\", \"expectedCode\": \"exploratory\", \"to\": \"shipping\", \"from\": \"shipping\", \"setupPath\": [\"confirmed\", \"shipping\"], \"expectedFinalStatus\": \"shipping\"}], \"transition\": true},",
+              "    \"C-AI-034\": {\"variants\": [{\"label\": \"shipping → delivered\", \"expectedCode\": \"2xx\", \"to\": \"delivered\", \"from\": \"shipping\", \"setupPath\": [\"confirmed\", \"shipping\"], \"expectedFinalStatus\": \"delivered\"}], \"transition\": true},",
+              "    \"C-AI-035\": {\"variants\": [{\"label\": \"shipping → canceled\", \"expectedCode\": \"exploratory\", \"to\": \"canceled\", \"from\": \"shipping\", \"setupPath\": [\"confirmed\", \"shipping\"], \"expectedFinalStatus\": {\"on2xx\": \"canceled\", \"onError\": \"shipping\"}}], \"transition\": true},",
+              "    \"C-AI-036\": {\"variants\": [{\"label\": \"delivered → pending\", \"expectedCode\": \"400\", \"to\": \"pending\", \"from\": \"delivered\", \"setupPath\": [\"confirmed\", \"shipping\", \"delivered\"], \"expectedFinalStatus\": \"delivered\"}], \"transition\": true},",
+              "    \"C-AI-037\": {\"variants\": [{\"label\": \"delivered → confirmed\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"from\": \"delivered\", \"setupPath\": [\"confirmed\", \"shipping\", \"delivered\"], \"expectedFinalStatus\": \"delivered\"}], \"transition\": true},",
+              "    \"C-AI-038\": {\"variants\": [{\"label\": \"delivered → shipping\", \"expectedCode\": \"400\", \"to\": \"shipping\", \"from\": \"delivered\", \"setupPath\": [\"confirmed\", \"shipping\", \"delivered\"], \"expectedFinalStatus\": \"delivered\"}], \"transition\": true},",
+              "    \"C-AI-039\": {\"variants\": [{\"label\": \"delivered → delivered\", \"expectedCode\": \"exploratory\", \"to\": \"delivered\", \"from\": \"delivered\", \"setupPath\": [\"confirmed\", \"shipping\", \"delivered\"], \"expectedFinalStatus\": \"delivered\"}], \"transition\": true},",
+              "    \"C-AI-040\": {\"variants\": [{\"label\": \"delivered → canceled\", \"expectedCode\": \"400\", \"to\": \"canceled\", \"from\": \"delivered\", \"setupPath\": [\"confirmed\", \"shipping\", \"delivered\"], \"expectedFinalStatus\": \"delivered\"}], \"transition\": true},",
+              "    \"C-AI-041\": {\"variants\": [{\"label\": \"canceled → pending\", \"expectedCode\": \"400\", \"to\": \"pending\", \"from\": \"canceled\", \"setupPath\": [\"canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-042\": {\"variants\": [{\"label\": \"canceled → confirmed\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"from\": \"canceled\", \"setupPath\": [\"canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-043\": {\"variants\": [{\"label\": \"canceled → shipping\", \"expectedCode\": \"400\", \"to\": \"shipping\", \"from\": \"canceled\", \"setupPath\": [\"canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-044\": {\"variants\": [{\"label\": \"canceled → delivered\", \"expectedCode\": \"400\", \"to\": \"delivered\", \"from\": \"canceled\", \"setupPath\": [\"canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-045\": {\"variants\": [{\"label\": \"canceled → canceled\", \"expectedCode\": \"exploratory\", \"to\": \"canceled\", \"from\": \"canceled\", \"setupPath\": [\"canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"transition\": true},",
+              "    \"C-AI-046\": {\"variants\": [{\"label\": \"thiếu header\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"absent\"}, {\"label\": \"header rỗng\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"blank\"}]},",
+              "    \"C-AI-047\": {\"variants\": [{\"label\": \"thiếu scheme\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"noScheme\"}, {\"label\": \"scheme khác\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"wrongScheme\"}, {\"label\": \"Bearer rỗng\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"emptyBearer\"}]},",
+              "    \"C-AI-048\": {\"variants\": [{\"label\": \"JWT sai cấu trúc\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"malformed\"}, {\"label\": \"mẫu kiểm thử sai chữ ký đã cấp\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"badSignature\"}]},",
+              "    \"C-AI-049\": {\"variants\": [{\"label\": \"mẫu hết hạn đã cấp\", \"expectedCode\": \"401\", \"to\": \"confirmed\", \"auth\": \"expired\"}]},",
+              "    \"C-AI-050\": {\"variants\": [{\"label\": \"bearer chữ thường\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"auth\": \"lower\", \"applyOnSuccess\": true}, {\"label\": \"nhiều khoảng trắng\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"auth\": \"spaces\", \"applyOnSuccess\": true}, {\"label\": \"Authorization lặp\", \"expectedCode\": \"exploratory\", \"to\": \"confirmed\", \"auth\": \"duplicate\", \"applyOnSuccess\": true}]},",
+              "    \"C-AI-051\": {\"variants\": [{\"label\": \"User chủ đơn\", \"expectedCode\": \"403\", \"to\": \"confirmed\", \"auth\": \"owner\"}, {\"label\": \"User khác chủ\", \"expectedCode\": \"403\", \"to\": \"confirmed\", \"auth\": \"other\"}], \"adminControl\": true},",
+              "    \"C-AI-052\": {\"variants\": [{\"label\": \"ký tự đặc biệt vô hại\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"idValue\": \"@\"}], \"idOracle\": true, \"control\": true},",
+              "    \"C-AI-053\": {\"variants\": [{\"label\": \"văn bản ngoài enum có dấu câu\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"ghi chú (thử nghiệm)\"}}], \"control\": true},",
+              "    \"C-AI-054\": {\"variants\": [], \"reuse\": \"success\"},",
+              "    \"C-AI-055\": {\"variants\": [], \"reuse\": \"errors\"},",
+              "    \"C-HUM-005\": {\"variants\": [{\"label\": \"User hủy, Admin yêu cầu delivered\", \"expectedCode\": \"400\", \"to\": \"delivered\", \"from\": \"canceled\", \"setupPath\": [\"user:canceled\"], \"expectedFinalStatus\": \"canceled\"}], \"adminReadback\": true},",
+              "    \"C-HUM-006\": {\"variants\": [{\"label\": \"text/plain và body thô\", \"expectedCode\": \"400|415\", \"to\": \"confirmed\", \"contentType\": \"text/plain\", \"raw\": \"\\\"confirmed\\\"\"}, {\"label\": \"thiếu Content-Type và body\", \"expectedCode\": \"400|415\", \"to\": \"confirmed\", \"contentType\": false, \"empty\": true}]},",
+              "    \"C-HUM-007\": {\"variants\": [{\"label\": \"chữ cái đầu viết hoa\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"Confirmed\"}}, {\"label\": \"chữ hoa toàn bộ\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \"DELIVERED\"}}, {\"label\": \"khoảng trắng ngoài\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": \" confirmed \"}}, {\"label\": \"null\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {\"status\": null}}, {\"label\": \"thiếu status\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"body\": {}}, {\"label\": \"body non-JSON\", \"expectedCode\": \"400\", \"to\": \"confirmed\", \"raw\": \"not-json\"}, {\"label\": \"đối chứng hợp lệ cuối chuỗi\", \"expectedCode\": \"2xx\", \"to\": \"confirmed\", \"expectedFinalStatus\": \"confirmed\"}], \"chain\": true, \"adminReadback\": true},",
+              "}));",
+              "",
+              "function poolC() {",
+              "    const id = pm.info.requestName.split(\" — \")[0];",
+              "    const config = JSON.parse(pm.variables.get(\"poolCConfigs\"))[id];",
+              "    const baseUrl = pm.variables.replaceIn(\"{{baseUrl}}\").replace(/\\/$/, \"\");",
+              "    const studentId = pm.variables.replaceIn(\"{{studentId}}\");",
+              "    const contextKey = \"poolCCaseContext\";",
+              "    const evidenceKey = \"poolCSchemaEvidence\";",
+              "    const Ajv = require(\"ajv\");",
+              "    const ajv = new Ajv({ allErrors: true });",
+              "    const states = [\"pending\", \"confirmed\", \"shipping\", \"delivered\", \"canceled\"];",
+              "    const properties = {",
+              "        id: { type: \"integer\", minimum: 1 },",
+              "        user_id: { type: \"integer\", minimum: 1 },",
+              "        total_amount: { type: \"integer\" },",
+              "        status: { type: \"string\", enum: states },",
+              "        shipping_address: { type: \"string\" },",
+              "        created_at: { type: \"string\", minLength: 1 }",
+              "    };",
+              "    const orderFields = Object.keys(properties);",
+              "    const validateOrder = ajv.compile({",
+              "        type: \"object\", required: orderFields, additionalProperties: false, properties",
+              "    });",
+              "    const validateError = ajv.compile({",
+              "        type: \"object\", required: [\"error\"], properties: { error: { type: \"string\", minLength: 1 } }",
+              "    });",
+              "    const validatePutSuccess = ajv.compile({",
+              "        type: [\"object\", \"array\", \"string\", \"number\", \"boolean\", \"null\"]",
+              "    });",
+              "    const adminToken = pm.collectionVariables.get(\"adminToken\");",
+              "    const userToken = pm.collectionVariables.get(\"userToken\");",
+              "    const userId = Number(pm.collectionVariables.get(\"userId\"));",
+              "    let ctx;",
+              "",
+              "    function parse(response) {",
+              "        try { return { ok: true, value: response.json() }; } catch (_) { return { ok: false }; }",
+              "    }",
+              "",
+              "    function isJson(response) {",
+              "        return (response.headers.get(\"Content-Type\") || \"\").split(\";\")[0].trim().toLowerCase() === \"application/json\";",
+              "    }",
+              "",
+              "    function isSuccess(code) { return code >= 200 && code < 300; }",
+              "",
+              "    function isOrder(value) {",
+              "        return validateOrder(value) && value.created_at.trim().length > 0 &&",
+              "            !isNaN(Date.parse(value.created_at.replace(\" \", \"T\")));",
+              "    }",
+              "",
+              "    function claims(jwt) {",
+              "        try {",
+              "            const part = jwt.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\");",
+              "            return JSON.parse(require(\"buffer\").Buffer.from(part, \"base64\").toString(\"utf8\"));",
+              "        } catch (_) { return {}; }",
+              "    }",
+              "",
+              "    function compare(before, after, expectedStatus) {",
+              "        return isOrder(after) && orderFields.every(key =>",
+              "            after[key] === (key === \"status\" ? expectedStatus : before[key]));",
+              "    }",
+              "",
+              "    function sensitive(value, includeOrderFields) {",
+              "        if (!value || typeof value !== \"object\") return false;",
+              "        const blockedKeys = [\"password\", \"token\", \"reset_token\", \"email\"];",
+              "        return Object.keys(value).some(key => {",
+              "            const canonical = key.replace(/([a-z])([A-Z])/g, \"$1_$2\").toLowerCase();",
+              "            return blockedKeys.includes(canonical) ||",
+              "                (includeOrderFields && orderFields.includes(canonical) && canonical !== \"status\") ||",
+              "                sensitive(value[key], includeOrderFields);",
+              "        });",
+              "    }",
+              "",
+              "    function noDisclosure(response, value, err) {",
+              "        const text = response.text() + \"\\n\" + (value === undefined ? \"\" : JSON.stringify(value));",
+              "        const addresses = [ctx && ctx.before && ctx.before.shipping_address,",
+              "            ctx && ctx.controlBefore && ctx.controlBefore.shipping_address].filter(Boolean);",
+              "        const databaseOrTrace = /SQLITE_|syntax error|near \"|\\n\\s+at\\s|\\\\n\\s*at\\s|cannot destructure|typeerror/i;",
+              "        const secret = /@eshop\\.com|eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+/i;",
+              "        return !databaseOrTrace.test(text) && !secret.test(text) && !sensitive(value, err) &&",
+              "            (!err || (!/<(?:html|!doctype|script)\\b/i.test(text) &&",
+              "                !addresses.some(address => text.includes(address))));",
+              "    }",
+              "",
+              "    function schemaError(response, parsed) {",
+              "        return isJson(response) && parsed.ok && validateError(parsed.value) && noDisclosure(response, parsed.value, true);",
+              "    }",
+              "",
+              "    function test(variant, title, result) {",
+              "        const prefix = variant.expectedCode === \"exploratory\" ? \"[EXP] \" : \"\";",
+              "        pm.test(prefix + id + \" — \" + variant.label + \" — \" + title, () => pm.expect(result).to.eql(true));",
+              "    }",
+              "",
+              "    function blocked(message, skip) {",
+              "        pm.test.skip(id + \" — BLOCKED: \" + message, function () {});",
+              "        if (skip) pm.execution.skipRequest();",
+              "    }",
+              "",
+              "    function auth(token) { return [{ key: \"Authorization\", value: \"Bearer \" + token }]; }",
+              "    function jsonHeader(value = \"application/json\") { return { key: \"Content-Type\", value }; }",
+              "    function endpoint(orderId) { return \"/api/admin/orders/\" + orderId + \"/status\"; }",
+              "",
+              "    function send(method, path, headers, body, done) {",
+              "        const params = {",
+              "            url: baseUrl + path, method, auth: { type: \"noauth\" },",
+              "            header: [{ key: \"X-Student-Id\", value: studentId }, ...headers]",
+              "        };",
+              "        if (body !== undefined) params.body = { mode: \"raw\", raw: body };",
+              "        pm.sendRequest(params, done);",
+              "    }",
+              "",
+              "    function setup(label, method, path, headers, body, valid, done, requireJson = true) {",
+              "        send(method, path, headers, body, (error, response) => {",
+              "            const result = response && parse(response);",
+              "            if (error || !response || !isSuccess(response.code) || (requireJson && (!result.ok || !isJson(response))) ||",
+              "                    !valid(response, result.value)) {",
+              "                return done(label + \": kiểm tra fixture không đạt\" + (response ? \" (HTTP \" + response.code + \")\" : \"\"));",
+              "            }",
+              "            done(null, result.value);",
+              "        });",
+              "    }",
+              "",
+              "    function readOrder(orderId, done) {",
+              "        send(\"GET\", \"/api/orders/\" + orderId, auth(userToken), undefined, (error, response) => {",
+              "            const parsed = response && parse(response);",
+              "            const passed = !error && response && response.code === 200 && isJson(response) &&",
+              "                parsed.ok && isOrder(parsed.value) && parsed.value.id === orderId && parsed.value.user_id === userId;",
+              "            done(passed ? null : \"GET đơn không đạt ID, chủ hoặc ORDERS\", passed ? parsed.value : undefined);",
+              "        });",
+              "    }",
+              "",
+              "    function readAdmin(done) {",
+              "        setup(\"GET danh sách Admin\", \"GET\", \"/api/admin/orders\", auth(adminToken), undefined,",
+              "            (response, body) => response.code === 200 && Array.isArray(body), done);",
+              "    }",
+              "",
+              "    function checkout(label, done) {",
+              "        const address = \"123 Lê Lợi, Pool C \" + id + \" \" + label;",
+              "        setup(\"checkout \" + label, \"POST\", \"/api/checkout\", [...auth(userToken), jsonHeader()],",
+              "            JSON.stringify({ total_amount: 200000, shipping_address: address }),",
+              "            (_, body) => body && Number.isInteger(body.orderId) && body.orderId >= 1,",
+              "            (error, body) => {",
+              "                if (error) return done(error);",
+              "                readOrder(body.orderId, (readError, order) => {",
+              "                    if (readError || order.status !== \"pending\") {",
+              "                        return done(\"checkout chưa xác nhận được đơn pending đúng chủ\");",
+              "                    }",
+              "                    done(null, order);",
+              "                });",
+              "            });",
+              "    }",
+              "",
+              "    function walk(before, path, done) {",
+              "        const [next, ...tail] = path;",
+              "        if (!next) return done(null, before);",
+              "        const cancelByUser = next === \"user:canceled\";",
+              "        const goal = cancelByUser ? \"canceled\" : next;",
+              "        const url = cancelByUser ? \"/api/orders/\" + before.id + \"/cancel\" : endpoint(before.id);",
+              "        const headers = cancelByUser ? auth(userToken) : [...auth(adminToken), jsonHeader()];",
+              "        const body = cancelByUser ? undefined : JSON.stringify({ status: goal });",
+              "        setup(\"PUT setup: \" + before.status + \" → \" + goal, \"PUT\", url, headers, body,",
+              "            () => true, error => {",
+              "                if (error) return done(error);",
+              "                readOrder(before.id, (readError, after) => {",
+              "                    if (readError || !compare(before, after, goal)) return done(\"GET chưa xác nhận bước setup \" + goal);",
+              "                    walk(after, tail, done);",
+              "                });",
+              "            }, !cancelByUser);",
+              "    }",
+              "",
+              "    function otherUser(done) {",
+              "        const email = \"hw06_poolc_\" + pm.variables.replaceIn(\"{{$guid}}\") + \"@eshop.com\";",
+              "        const password = \"PoolCUserB123!\";",
+              "        setup(\"đăng ký User B\", \"POST\", \"/api/register\", [jsonHeader()],",
+              "            JSON.stringify({ name: \"Pool C User B\", email, password }),",
+              "            (_, value) => value && Number.isInteger(value.id) && value.id > 0 && value.id !== userId,",
+              "            (error, registered) => {",
+              "                if (error) return done(error);",
+              "                setup(\"đăng nhập User B\", \"POST\", \"/api/login\", [jsonHeader()], JSON.stringify({ email, password }),",
+              "                    (response, value) => response.code === 200 && value && value.user &&",
+              "                        value.user.id === registered.id && value.user.role === \"user\" &&",
+              "                        typeof value.token === \"string\" && value.token.length > 0,",
+              "                    (loginError, value) => {",
+              "                        if (loginError) return done(loginError);",
+              "                        ctx.otherToken = value.token;",
+              "                        done();",
+              "                    });",
+              "            });",
+              "    }",
+              "",
+              "    function sequence(tasks, done) {",
+              "        const task = tasks.shift();",
+              "        if (!task) return done();",
+              "        task(error => error ? done(error) : sequence(tasks, done));",
+              "    }",
+              "",
+              "    function prepare(variant, done) {",
+              "        ctx = {};",
+              "        const authForTest = variant.auth;",
+              "        if (authForTest === \"badSignature\" && !pm.variables.get(\"poolCInvalidSignatureJwt\")) {",
+              "            return done(\"thiếu mẫu chữ ký sai poolCInvalidSignatureJwt đã cấp\");",
+              "        }",
+              "        if (authForTest === \"expired\") {",
+              "            const expired = claims(pm.variables.get(\"poolCExpiredJwt\"));",
+              "            if (!Number.isFinite(expired.exp) || expired.exp * 1000 >= Date.now()) {",
+              "                return done(\"thiếu mẫu poolCExpiredJwt đã xác nhận hết hạn\");",
+              "            }",
+              "        }",
+              "        const tasks = [];",
+              "        if (authForTest === \"other\") tasks.push(otherUser);",
+              "        if (config.control || config.missing) {",
+              "            tasks.push(next => checkout(\"đối chứng\", (error, order) => {",
+              "                if (!error) ctx.controlBefore = order;",
+              "                next(error);",
+              "            }));",
+              "        }",
+              "        if (!config.missing) {",
+              "            tasks.push(next => checkout(\"mục tiêu \" + variant.label, (error, order) => {",
+              "                if (error) return next(error);",
+              "                if (variant.needsOne && order.id !== 1) return next(\"fixture cần checkout cấp ID 1\");",
+              "                if (config.greaterThanOne && order.id <= 1) return next(\"fixture cần ID > 1\");",
+              "                if (id === \"C-AI-022\") {",
+              "                    if (order.id === 1) test(variant, \"biên dưới ID 1\", true);",
+              "                    else blocked(\"riêng lượt biên ID 1, vẫn kiểm transition trên ID hợp lệ\", false);",
+              "                }",
+              "                walk(order, variant.setupPath || [], (walkError, before) => {",
+              "                    if (walkError) return next(walkError);",
+              "                    if (variant.from && before.status !== variant.from) return next(\"trạng thái nguồn sai\");",
+              "                    ctx.before = before;",
+              "                    next();",
+              "                });",
+              "            }));",
+              "        } else {",
+              "            tasks.push(next => readAdmin((error, orders) => {",
+              "                if (error) return next(error);",
+              "                if (orders.some(order => !order || !Number.isInteger(order.id))) {",
+              "                    return next(\"không xác nhận được danh sách ID hiện có\");",
+              "                }",
+              "                ctx.missingId = 999999;",
+              "                if (orders.some(order => order.id === ctx.missingId)) return next(\"ID 999999 không vắng\");",
+              "                next();",
+              "            }));",
+              "        }",
+              "        if (config.inventory) {",
+              "            tasks.push(next => readAdmin((error, orders) => {",
+              "                if (error || orders.some(order => !order || !Number.isInteger(order.id))) {",
+              "                    return next(\"không xác nhận được danh sách ID đối chứng\");",
+              "                }",
+              "                ctx.inventory = orders.map(order => order.id).sort((a, b) => a - b);",
+              "                next();",
+              "            }));",
+              "        }",
+              "        sequence(tasks, done);",
+              "    }",
+              "",
+              "    function buildRequest(v) {",
+              "        const authMode = v.auth || \"admin\";",
+              "        const supported = {",
+              "            admin: auth(adminToken),",
+              "            absent: [],",
+              "            blank: [{ key: \"Authorization\", value: \"\" }],",
+              "            noScheme: [{ key: \"Authorization\", value: adminToken }],",
+              "            wrongScheme: [{ key: \"Authorization\", value: \"Basic Zml4dHVyZQ==\" }],",
+              "            emptyBearer: [{ key: \"Authorization\", value: \"Bearer \" }],",
+              "            malformed: auth(\"abc.def.ghi\"),",
+              "            badSignature: auth(pm.variables.get(\"poolCInvalidSignatureJwt\")),",
+              "            expired: auth(pm.variables.get(\"poolCExpiredJwt\")),",
+              "            lower: [{ key: \"Authorization\", value: \"bearer \" + adminToken }],",
+              "            spaces: [{ key: \"Authorization\", value: \"Bearer   \" + adminToken }],",
+              "            duplicate: [...auth(adminToken), ...auth(adminToken)],",
+              "            owner: auth(userToken),",
+              "            other: auth(ctx.otherToken)",
+              "        };",
+              "        const headers = supported[authMode];",
+              "        if (v.contentType !== false) headers.push(jsonHeader(v.contentType || \"application/json\"));",
+              "        if (v.accept) headers.push({ key: \"Accept\", value: v.accept });",
+              "        let path = v.path || endpoint(v.idValue === undefined ?",
+              "            (config.missing ? ctx.missingId : ctx.before.id) : v.idValue);",
+              "        if (v.query) path += v.query;",
+              "        const body = v.empty ? undefined :",
+              "            (v.raw !== undefined ? v.raw : JSON.stringify(v.body !== undefined ? v.body : { status: v.to }));",
+              "        return { method: v.method || \"PUT\", path, headers, body };",
+              "    }",
+              "",
+              "    function oracleStatus(expected, actual) {",
+              "        if (expected === \"2xx\") return isSuccess(actual);",
+              "        if (expected === \"exploratory\") return actual < 500;",
+              "        return String(expected).split(\"|\").map(Number).includes(actual);",
+              "    }",
+              "",
+              "    function expectedFinal(variant, actual) {",
+              "        const expected = variant.expectedFinalStatus;",
+              "        if (expected && typeof expected === \"object\") return isSuccess(actual) ? expected.on2xx : expected.onError;",
+              "        if (variant.expectedCode === \"exploratory\" && variant.applyOnSuccess) {",
+              "            return isSuccess(actual) ? variant.to : ctx.before.status;",
+              "        }",
+              "        return expected || (ctx.before && ctx.before.status);",
+              "    }",
+              "",
+              "    function assertPut(variant, response) {",
+              "        const parsed = parse(response);",
+              "        const code = response.code;",
+              "        const successful = isSuccess(code);",
+              "        const observedPath = pm.request.url.getPath();",
+              "        const strippedSpace = variant.idValue === \"%20\" &&",
+              "            /^\\/api\\/admin\\/orders\\/(?:\\/)?status$/.test(observedPath);",
+              "        const exploratory = variant.expectedCode === \"exploratory\" || strippedSpace;",
+              "        if (strippedSpace) variant = { ...variant, expectedCode: \"exploratory\", routeOnly: true };",
+              "        const record = { label: variant.label, status: code, errorJson: schemaError(response, parsed),",
+              "            putJson: isJson(response) && parsed.ok && validatePutSuccess(parsed.value) };",
+              "        if (config.idOracle && code === 404) {",
+              "            pm.test.skip(id + \" — \" + variant.label + \" — cần xác minh: D1 chấp nhận 404, cột Expected dùng 400\", function () {});",
+              "        } else {",
+              "            test(variant, \"status \" + variant.expectedCode, oracleStatus(variant.expectedCode, code));",
+              "        }",
+              "        if (exploratory) {",
+              "            if (!variant.routeOnly && ![\"HEAD\", \"OPTIONS\"].includes(variant.method)) {",
+              "                if (successful && variant.applyOnSuccess) test(variant, \"PUT JSON thành công\", record.putJson);",
+              "                else test(variant, \"JSON theo nhánh exploratory\", isJson(response) && parsed.ok);",
+              "            }",
+              "            if (variant.expectedFinalStatus && typeof variant.expectedFinalStatus === \"object\" && code === 400) {",
+              "                test(variant, \"ERRSCHEMA cho nhánh 400\", record.errorJson);",
+              "            }",
+              "            test(variant, \"không lộ dữ liệu nhạy cảm\", noDisclosure(response, parsed.value, !successful));",
+              "            console.log(\"[EXP] \" + id + \" — \" + variant.label + \" — HTTP \" + code +",
+              "                \" — \" + (response.headers.get(\"Content-Type\") || \"(không media type)\") +",
+              "                (variant.method === \"OPTIONS\" ?",
+              "                    \" — CORS \" + (response.headers.get(\"Access-Control-Allow-Origin\") || \"(không có)\") : \"\"));",
+              "        } else if (variant.expectedCode === \"2xx\") {",
+              "            test(variant, \"PUT thành công có JSON parse được (Ajv)\", record.putJson);",
+              "        } else {",
+              "            test(variant, \"ERRSCHEMA (Ajv), không HTML, CSDL, stack trace hoặc dữ liệu nhạy cảm\", record.errorJson);",
+              "        }",
+              "        return record;",
+              "    }",
+              "",
+              "    function assertAfter(variant, response, record, done) {",
+              "        const tasks = [];",
+              "        if (ctx.before) {",
+              "            tasks.push(next => readOrder(ctx.before.id, (error, after) => {",
+              "                record.getOrders = !error;",
+              "                test(variant, \"GET chi tiết đúng ID/chủ và ORDERS (Ajv)\", record.getOrders);",
+              "                record.opensFinal = !error && compare(ctx.before, after, expectedFinal(variant, response.code));",
+              "                test(variant, \"trạng thái đích/nguồn và các trường bất biến\", record.opensFinal);",
+              "                ctx.lastAfter = after;",
+              "                next();",
+              "            }));",
+              "        }",
+              "        if (ctx.controlBefore) {",
+              "            tasks.push(next => readOrder(ctx.controlBefore.id, (error, after) => {",
+              "                record.controlUnchanged = !error && compare(ctx.controlBefore, after, ctx.controlBefore.status);",
+              "                test(variant, \"đơn đối chứng giữ nguyên sáu trường\", record.controlUnchanged);",
+              "                next();",
+              "            }));",
+              "        }",
+              "        if (config.missing || config.adminReadback) {",
+              "            tasks.push(next => readAdmin((error, orders) => {",
+              "                const value = !error && orders.find(item => item && item.id === (ctx.missingId || ctx.before.id));",
+              "                record.adminReadback = !error && (config.missing ? !value :",
+              "                    Boolean(value && value.user_id === userId && value.status === expectedFinal(variant, response.code)));",
+              "                test(variant, \"GET Admin xác nhận đúng hậu điều kiện\", record.adminReadback);",
+              "                next();",
+              "            }));",
+              "        }",
+              "        if (config.inventory) {",
+              "            tasks.push(next => readAdmin((error, orders) => {",
+              "                const ids = !error && orders.map(order => order && order.id).sort((a, b) => a - b);",
+              "                test(variant, \"tập ID không đổi\", Boolean(ids &&",
+              "                    ids.length === ctx.inventory.length && ids.every((id, i) => id === ctx.inventory[i])));",
+              "                next();",
+              "            }));",
+              "        }",
+              "        sequence(tasks, done);",
+              "    }",
+              "",
+              "    function loadEvidence() {",
+              "        const record = JSON.parse(pm.variables.get(evidenceKey) || \"null\");",
+              "        return record && record.iteration === pm.info.iteration ? record : { iteration: pm.info.iteration, rows: {} };",
+              "    }",
+              "",
+              "    function saveEvidence(rows) {",
+              "        const record = loadEvidence();",
+              "        record.rows[id] = rows;",
+              "        pm.variables.set(evidenceKey, JSON.stringify(record));",
+              "    }",
+              "",
+              "    function reviewSchema() {",
+              "        const evidence = loadEvidence().rows;",
+              "        if (config.reuse === \"success\") {",
+              "            const sources = [\"C-AI-022\", \"C-AI-025\", \"C-AI-028\", \"C-AI-030\", \"C-AI-034\"];",
+              "            const present = sources.filter(source => evidence[source] && evidence[source].length);",
+              "            if (!present.length) return blocked(\"chưa có lượt gốc kỳ vọng thành công trong iteration này\", true);",
+              "            present.forEach(source => evidence[source].forEach(row => {",
+              "                const variant = { label: source, expectedCode: \"2xx\" };",
+              "                test(variant, \"PUT 2xx + JSON parse được (Ajv)\", isSuccess(row.status) && row.putJson);",
+              "                test(variant, \"GET ORDERS (Ajv) và đúng hậu điều kiện\", row.getOrders && row.opensFinal);",
+              "            }));",
+              "        } else {",
+              "            Object.entries({ \"C-AI-012\": 400, \"C-AI-046\": 401, \"C-AI-051\": 403, \"C-AI-002\": 404 })",
+              "                .forEach(([source, code]) => {",
+              "                    const records = evidence[source] || [];",
+              "                    if (!records.length) return blocked(\"chưa có bằng chứng \" + source, false);",
+              "                    records.forEach(row => {",
+              "                        const variant = { label: source + \" \" + row.label, expectedCode: String(code) };",
+              "                        test(variant, \"status và ERRSCHEMA (Ajv)\", row.status === code && row.errorJson);",
+              "                        test(variant, \"GET và toàn vẹn dữ liệu\",",
+              "                            code === 404 ? row.adminReadback && row.controlUnchanged : row.getOrders && row.opensFinal);",
+              "                    });",
+              "                });",
+              "        }",
+              "        // Schema rows reuse recorded assertions and snapshots, so they must not send another PUT.",
+              "        pm.execution.skipRequest();",
+              "    }",
+              "",
+              "    function matchesData(v) {",
+              "        const d = pm.iterationData.toObject();",
+              "        const sorted = value => JSON.stringify(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)));",
+              "        return d.from === v.from && d.to === v.to && Array.isArray(d.setupPath) &&",
+              "            d.setupPath.length === v.setupPath.length && d.setupPath.every((step, i) => step === v.setupPath[i]) &&",
+              "            String(d.expectedCode) === v.expectedCode &&",
+              "            (v.expectedFinalStatus && typeof v.expectedFinalStatus === \"object\" ?",
+              "                d.expectedFinalStatus && typeof d.expectedFinalStatus === \"object\" &&",
+              "                    sorted(d.expectedFinalStatus) === sorted(v.expectedFinalStatus) :",
+              "                d.expectedFinalStatus === v.expectedFinalStatus);",
+              "    }",
+              "",
+              "    function pre() {",
+              "        pm.variables.unset(contextKey);",
+              "        const datasetCase = pm.iterationData.get(\"caseId\");",
+              "        if (datasetCase && datasetCase !== id) return pm.execution.skipRequest();",
+              "        if (config.reuse) return reviewSchema();",
+              "        if (pm.collectionVariables.get(\"adminTokenReady\") !== \"ok\" || !adminToken || claims(adminToken).role !== \"admin\" ||",
+              "                pm.collectionVariables.get(\"userTokenReady\") !== \"ok\" || !userToken || claims(userToken).role !== \"user\" ||",
+              "                !Number.isInteger(userId) || userId < 1 || Number(claims(userToken).id) !== userId) {",
+              "            return blocked(\"chạy 00-Setup-Auth và xác nhận JWT đúng vai trò/ID\", true);",
+              "        }",
+              "        const selector = id === \"C-AI-007\" ? pm.variables.get(\"poolCIdVariant\") : undefined;",
+              "        let variants = config.variants;",
+              "        if (datasetCase) {",
+              "            if (!config.transition || !matchesData(variants[0])) {",
+              "                return blocked(\"dòng data không khớp transition và oracle đã duyệt\", true);",
+              "            }",
+              "            variants = [variants[0]];",
+              "        } else if (selector) {",
+              "            variants = variants.filter(v => v.idValue === selector);",
+              "            if (!variants.length) return blocked(\"poolCIdVariant không khớp một biến thể đã duyệt\", true);",
+              "        }",
+              "        const [first, ...rest] = variants;",
+              "        prepare(first, error => {",
+              "            if (error) return blocked(first.label + \" — \" + error, true);",
+              "            const r = buildRequest(first);",
+              "            pm.request.method = r.method;",
+              "            pm.request.url.update(baseUrl + r.path);",
+              "            [\"Authorization\", \"Content-Type\", \"Accept\"].forEach(key => pm.request.headers.remove(key));",
+              "            r.headers.forEach(header => pm.request.headers.add(header));",
+              "            if (r.body === undefined) pm.request.body = null;",
+              "            else pm.request.body.update({ mode: \"raw\", raw: r.body });",
+              "            pm.variables.set(contextKey, JSON.stringify({ ctx, first, rest }));",
+              "        });",
+              "    }",
+              "",
+              "    function post() {",
+              "        const state = pm.variables.get(contextKey);",
+              "        if (!state) return;",
+              "        pm.variables.unset(contextKey);",
+              "        const saved = JSON.parse(state);",
+              "        ctx = saved.ctx;",
+              "        const results = [];",
+              "",
+              "        function observe(v, response, done) {",
+              "            const record = assertPut(v, response);",
+              "            assertAfter(v, response, record, () => {",
+              "                results.push(record);",
+              "                done();",
+              "            });",
+              "        }",
+              "",
+              "        function runRest() {",
+              "            const v = saved.rest.shift();",
+              "            if (!v) return saveEvidence(results);",
+              "            function execute() {",
+              "                const r = buildRequest(v);",
+              "                send(r.method, r.path, r.headers, r.body, (error, response) => {",
+              "                    if (error || !response) {",
+              "                        test(v, \"nhận HTTP response\", false);",
+              "                        return runRest();",
+              "                    }",
+              "                    observe(v, response, () => adminControl(v, runRest));",
+              "                });",
+              "            }",
+              "            if (config.sameId || (config.chain && v.expectedCode === \"2xx\")) {",
+              "                if (!ctx.lastAfter || !compare(ctx.before, ctx.lastAfter, ctx.before.status)) {",
+              "                    blocked(v.label + \" — đơn đã lệch snapshot nguồn\", false);",
+              "                    return runRest();",
+              "                }",
+              "            }",
+              "            if (config.chain || config.sameId) return execute();",
+              "            prepare(v, error => {",
+              "                if (error) {",
+              "                    blocked(v.label + \" — \" + error, false);",
+              "                    return runRest();",
+              "                }",
+              "                execute();",
+              "            });",
+              "        }",
+              "",
+              "        function adminControl(variant, done) {",
+              "            if (!config.adminControl) return done();",
+              "            if (!ctx.lastAfter || !compare(ctx.before, ctx.lastAfter, ctx.before.status)) {",
+              "                blocked(variant.label + \" — đối chứng Admin cần đơn giữ nguyên sau lượt User\", false);",
+              "                return done();",
+              "            }",
+              "            const v = { ...variant, expectedCode: \"2xx\", expectedFinalStatus: variant.to,",
+              "                label: variant.label + \" (đối chứng Admin)\", auth: \"admin\" };",
+              "            const request = buildRequest(v);",
+              "            send(request.method, request.path, request.headers, request.body, (error, response) => {",
+              "                if (error || !response) {",
+              "                    test(v, \"nhận HTTP response\", false);",
+              "                    return done();",
+              "                }",
+              "                // Keep control assertions separate from the reused 403 evidence.",
+              "                const record = assertPut(v, response);",
+              "                assertAfter(v, response, record, done);",
+              "            });",
+              "        }",
+              "        observe(saved.first, pm.response, () => adminControl(saved.first, runRest));",
+              "    }",
+              "",
+              "    return { pre, post };",
+              "}",
+              "pm.variables.set(\"poolCRunner\", \"(\" + poolC.toString() + \")\");",
+              "poolC().pre();"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const poolCRunner = pm.variables.get(\"poolCRunner\");",
+              "if (poolCRunner) eval(poolCRunner)().post();"
+            ]
+          }
+        }
+      ]
     }
   ],
   "event": [

@@ -715,6 +715,34 @@ Lưu vào hw06/pool-c/04-review-ai.md.
 
 ---
 
+## #28 — Pool C — Chuyển bộ ca cuối sang Postman
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 15:15
+- **Prompt:**
+
+```
+Đọc hw06/pool-c/05-testcases-final.md (bộ ca cuối đã audit, gồm C-AI đã sửa và C-HUM)
+và hw06/test-oracle-policy.md.
+
+Thêm folder "Pool-C-Admin-Order-Status" vào postman/EShop-HW06.postman_collection.json:
+- Mỗi ca một request, tên "<ID> — <mô tả ngắn>", giữ đúng expected cuối.
+- Dùng {{baseUrl}} và token do folder 00-Setup-Auth lưu; không sửa pre-request script cấp collection.
+- Test script: status code, business assertion, JSON Schema bằng Ajv theo test-oracle-policy.
+- Ca lặp theo input: tạo postman/data/pool-c-transitions.json (caseId, from, to, setupPath, expectedCode,
+  expectedFinalStatus). Mỗi iteration: checkout đơn mới → đi theo setupPath về trạng thái from
+  (assert từng bước) → PUT status = to → đọc lại đơn, assert status = expectedFinalStatus.
+Không chạy Newman, không điền Actual/Pass/Fail.
+```
+
+- **AI output:**
+  - Thêm 58 mục Postman và 25 dòng transition FR-10. Mỗi iteration checkout đơn mới, xác nhận từng bước setup, chấm PUT và đọc lại hậu điều kiện.
+  - Dùng token từ `00-Setup-Auth`, giữ nguyên pre-request script cấp collection và dùng Ajv kiểm schema. `C-HUM-001`–`004` nằm ngoài phần tự động hóa. `C-AI-048/049` dùng fixture JWT đã cấp và đánh Blocked khi thiếu mẫu.
+  - Kiểm tra bằng response giả lập. Chưa chạy Newman hoặc điền Actual/Pass/Fail.
+  - File: `postman/EShop-HW06.postman_collection.json`, `postman/data/pool-c-transitions.json`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 

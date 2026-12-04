@@ -1,0 +1,260 @@
+[
+  {
+    "caseId": "C-AI-022",
+    "from": "pending",
+    "to": "confirmed",
+    "setupPath": [],
+    "expectedCode": "2xx",
+    "expectedFinalStatus": "confirmed"
+  },
+  {
+    "caseId": "C-AI-021",
+    "from": "pending",
+    "to": "pending",
+    "setupPath": [],
+    "expectedCode": "exploratory",
+    "expectedFinalStatus": "pending"
+  },
+  {
+    "caseId": "C-AI-023",
+    "from": "pending",
+    "to": "shipping",
+    "setupPath": [],
+    "expectedCode": "400",
+    "expectedFinalStatus": "pending"
+  },
+  {
+    "caseId": "C-AI-024",
+    "from": "pending",
+    "to": "delivered",
+    "setupPath": [],
+    "expectedCode": "400",
+    "expectedFinalStatus": "pending"
+  },
+  {
+    "caseId": "C-AI-025",
+    "from": "pending",
+    "to": "canceled",
+    "setupPath": [],
+    "expectedCode": "2xx",
+    "expectedFinalStatus": "canceled"
+  },
+  {
+    "caseId": "C-AI-026",
+    "from": "confirmed",
+    "to": "pending",
+    "setupPath": [
+      "confirmed"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "confirmed"
+  },
+  {
+    "caseId": "C-AI-027",
+    "from": "confirmed",
+    "to": "confirmed",
+    "setupPath": [
+      "confirmed"
+    ],
+    "expectedCode": "exploratory",
+    "expectedFinalStatus": "confirmed"
+  },
+  {
+    "caseId": "C-AI-028",
+    "from": "confirmed",
+    "to": "shipping",
+    "setupPath": [
+      "confirmed"
+    ],
+    "expectedCode": "2xx",
+    "expectedFinalStatus": "shipping"
+  },
+  {
+    "caseId": "C-AI-029",
+    "from": "confirmed",
+    "to": "delivered",
+    "setupPath": [
+      "confirmed"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "confirmed"
+  },
+  {
+    "caseId": "C-AI-030",
+    "from": "confirmed",
+    "to": "canceled",
+    "setupPath": [
+      "confirmed"
+    ],
+    "expectedCode": "2xx",
+    "expectedFinalStatus": "canceled"
+  },
+  {
+    "caseId": "C-AI-031",
+    "from": "shipping",
+    "to": "pending",
+    "setupPath": [
+      "confirmed",
+      "shipping"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "shipping"
+  },
+  {
+    "caseId": "C-AI-032",
+    "from": "shipping",
+    "to": "confirmed",
+    "setupPath": [
+      "confirmed",
+      "shipping"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "shipping"
+  },
+  {
+    "caseId": "C-AI-033",
+    "from": "shipping",
+    "to": "shipping",
+    "setupPath": [
+      "confirmed",
+      "shipping"
+    ],
+    "expectedCode": "exploratory",
+    "expectedFinalStatus": "shipping"
+  },
+  {
+    "caseId": "C-AI-034",
+    "from": "shipping",
+    "to": "delivered",
+    "setupPath": [
+      "confirmed",
+      "shipping"
+    ],
+    "expectedCode": "2xx",
+    "expectedFinalStatus": "delivered"
+  },
+  {
+    "caseId": "C-AI-035",
+    "from": "shipping",
+    "to": "canceled",
+    "setupPath": [
+      "confirmed",
+      "shipping"
+    ],
+    "expectedCode": "exploratory",
+    "expectedFinalStatus": {
+      "on2xx": "canceled",
+      "onError": "shipping"
+    }
+  },
+  {
+    "caseId": "C-AI-036",
+    "from": "delivered",
+    "to": "pending",
+    "setupPath": [
+      "confirmed",
+      "shipping",
+      "delivered"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "delivered"
+  },
+  {
+    "caseId": "C-AI-037",
+    "from": "delivered",
+    "to": "confirmed",
+    "setupPath": [
+      "confirmed",
+      "shipping",
+      "delivered"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "delivered"
+  },
+  {
+    "caseId": "C-AI-038",
+    "from": "delivered",
+    "to": "shipping",
+    "setupPath": [
+      "confirmed",
+      "shipping",
+      "delivered"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "delivered"
+  },
+  {
+    "caseId": "C-AI-039",
+    "from": "delivered",
+    "to": "delivered",
+    "setupPath": [
+      "confirmed",
+      "shipping",
+      "delivered"
+    ],
+    "expectedCode": "exploratory",
+    "expectedFinalStatus": "delivered"
+  },
+  {
+    "caseId": "C-AI-040",
+    "from": "delivered",
+    "to": "canceled",
+    "setupPath": [
+      "confirmed",
+      "shipping",
+      "delivered"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "delivered"
+  },
+  {
+    "caseId": "C-AI-041",
+    "from": "canceled",
+    "to": "pending",
+    "setupPath": [
+      "canceled"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "canceled"
+  },
+  {
+    "caseId": "C-AI-042",
+    "from": "canceled",
+    "to": "confirmed",
+    "setupPath": [
+      "canceled"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "canceled"
+  },
+  {
+    "caseId": "C-AI-043",
+    "from": "canceled",
+    "to": "shipping",
+    "setupPath": [
+      "canceled"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "canceled"
+  },
+  {
+    "caseId": "C-AI-044",
+    "from": "canceled",
+    "to": "delivered",
+    "setupPath": [
+      "canceled"
+    ],
+    "expectedCode": "400",
+    "expectedFinalStatus": "canceled"
+  },
+  {
+    "caseId": "C-AI-045",
+    "from": "canceled",
+    "to": "canceled",
+    "setupPath": [
+      "canceled"
+    ],
+    "expectedCode": "exploratory",
+    "expectedFinalStatus": "canceled"
+  }
+]
