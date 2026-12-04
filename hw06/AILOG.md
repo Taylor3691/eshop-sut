@@ -503,6 +503,51 @@ Không chạy Newman, không điền Actual/Pass/Fail.
 
 ---
 
+## #21 — Pool B — Chạy lại Newman đối chiếu kết quả của GPT
+
+- **AI tool:** Antigravity (Gemini 4 Neon)
+- **Date & time:** 2026-12-04 13:51
+- **Prompt:**
+
+```
+hãy chạy lại tất cả các test case của pool b, gpt chạy rồi nhưng chưa tin tưởng
+```
+
+- **AI output:**
+  - Khởi động `backend/server.js` sạch (reset DB trước và sau khi chạy), chạy lại `00-Setup-Auth` + `Pool-B-Order-Detail` bằng Newman và đối chiếu trực tiếp với `reports/newman-run-pool-b.json`.
+  - Xác nhận kết quả khớp 100% với lượt chạy của GPT: 45 item, 166 request, 246 assertion, 33 assertion fail (trùng khớp từng lỗi).
+  - Chỉ ra phần còn thiếu trong collection của GPT: 5 ca `Not run` (`B-HUM-001`–`005` chưa có request trong collection), 1 ca `Blocked` (`B-AI-029` thiếu `poolBExpiredJwt`) và 1 nhánh bị skip ở `B-AI-028` (thiếu `poolBInvalidSignatureJwt`).
+  - File: không sửa file trong repo (chỉ chạy đối chiếu tạm).
+
+---
+
+## #22 — Pool B — Bổ sung B-HUM-001..005, fix JWT fixture và chạy full 48/48 ca
+
+- **AI tool:** Antigravity (Gemini 4 Neon)
+- **Date & time:** 2026-12-04 13:55
+- **Prompt:**
+
+```
+tại sao chưa thêm test case đó vào
+```
+
+```
+oke
+```
+
+```
+ok
+```
+
+- **AI output:**
+  - Bổ sung 5 request `B-HUM-001`–`005` (SQLi path param, UNION SELECT bảng `users`, đọc đơn A/B không token, giả mạo `user_id` trên `orderBId`, JWT `alg:none` và đổi payload giữ chữ ký A) vào `Pool-B-Order-Detail`; tự dựng `poolBInvalidSignatureJwt` (`B-AI-028`) và `poolBExpiredJwt` (`B-AI-029`) trong pre-request script của folder.
+  - Chạy lại toàn bộ 48/48 ca Pool B bằng `npx newman` + `htmlextra` trên DB seed sạch (50 item gồm 2 setup + 48 ca, 208 request, 280 assertion, 49 fail, 0 skip); tắt server và reset `backend/database.sqlite`.
+  - Kết quả mới: `B-HUM-001` và `B-HUM-002` **Pass** (truy vấn tham số hóa chặn SQLi, trả `404` JSON và 2 đơn giữ nguyên); `B-AI-028` đủ 2/2 nhánh **Fail**; `B-AI-029` (`Blocked` → **Fail**), `B-HUM-003`, `B-HUM-004`, `B-HUM-005` (`Not run` → **Fail**, đều trả `200` thay vì `401`/`403`/`404`).
+  - Tổng kết Pool B trong Excel: **21 Pass, 13 Fail, 14 Observation, 0 Blocked, 0 Not run**. Cập nhật `bug-report.md` (gộp các ca thiếu auth/IDOR mới vào `#254`), xuất lại `newman-report-pool-b.html` & `newman-run-pool-b.json`, commit và push (`c86f611`).
+  - File: `postman/EShop-HW06.postman_collection.json`, `HW06_TestCases.xlsx`, `bug-report.md`, `reports/newman-report-pool-b.html`, `reports/newman-run-pool-b.json`, `hw06/AILOG.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
