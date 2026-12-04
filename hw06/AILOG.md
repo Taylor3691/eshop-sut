@@ -548,6 +548,44 @@ ok
 
 ---
 
+## #23 — Pool C — Trích xuất yêu cầu PUT /api/admin/orders/:id/status
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 14:22
+- **Prompt:**
+
+```
+Tôi làm HW06 API Testing cho PUT /api/admin/orders/:id/status của EShop.
+
+Tự đọc đúng các mục sau:
+- `2026.HW06.API Testing_En.md`: Mục 6, bước 1.
+- `api_specification.md`: phần mở đầu, §1.2, §4.3, §4.5, dòng đầu Mục 6, §6.2
+  (đối tượng test là PUT .../status; các mục còn lại để tạo fixture và kiểm tra hậu điều kiện).
+- `README.md`: Mục 1 (tài khoản mặc định), FR-10, FR-12, FR-18, Mục 9 (SEC-01..SEC-07).
+KHÔNG đọc thư mục backend/ và file HW06-KE-HOACH.md (SUT là black-box).
+
+Quan sát thật: trong backend/ chạy `node server.js` (DB tự seed lại), rồi dùng curl -i gọi đúng các request sau, không gọi thêm:
+1. POST /api/login bằng admin@eshop.com và bằng test@eshop.com để lấy 2 token
+2. POST /api/checkout bằng token user, body {"total_amount":200000,"shipping_address":"123 Le Loi, TP.HCM"}
+3. GET /api/admin/orders bằng token admin
+4. PUT /api/admin/orders/<orderId>/status bằng token admin, body {"status":"confirmed"}
+5. GET /api/orders/<orderId> bằng token user
+Xong thì dừng server và chạy `git checkout -- backend/database.sqlite`.
+
+Lập bảng: Yêu cầu | Nguồn (file + mục) | Đầu vào/trạng thái | Kết quả quan sát qua HTTP/JSON | Điểm đặc tả còn thiếu.
+Tách phạm vi endpoint và UI. Tài liệu không nêu status code, field hoặc hành vi thì ghi "chưa quy định".
+Cuối bảng liệt kê câu hỏi cần xác minh. Chưa lập ma trận.
+Lưu vào hw06/pool-c/01-requirements.md, kèm phần "Quan sát thật" ghi lệnh và response (che token thành <token>).
+```
+
+- **AI output:**
+  - Lập bảng yêu cầu endpoint, UI và fixture, đánh dấu các điểm chưa quy định và ghi bảy câu hỏi cần xác minh. Chưa lập ma trận.
+  - Gửi đúng sáu request, gồm hai lần đăng nhập. Cả sáu trả `200 OK`. GET danh sách Admin cho thấy đơn `1` ở `pending`. PUT trả `{"message":"Order status updated"}`, và GET của User xác nhận cùng đơn ở `confirmed`.
+  - Lưu lệnh và response HTTP với JWT và mật khẩu đã che. Dừng server và khôi phục `backend/database.sqlite`.
+  - File: `hw06/pool-c/01-requirements.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
