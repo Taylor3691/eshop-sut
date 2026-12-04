@@ -130,9 +130,16 @@ Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với en
 
 | Ca | Quan sát qua Newman | Expected | GitHub Issue |
 | --- | --- | --- | --- |
-| `C-AI-051`, `C-AI-055`, `C-HUM-004` | User thường (cả chủ đơn `UA` lẫn user khác chủ `UB`) gọi `PUT /api/admin/orders/:id/status` nhận `HTTP 200` và đổi thật trạng thái đơn qua `confirmed`/`shipping`/`delivered`. | `403 Forbidden` + `ERRSCHEMA`, đơn giữ nguyên (FR-12, SEC-03). | [#255](https://github.com/Taylor3691/eshop-sut/issues/255) |
-| `C-AI-044`, `C-HUM-005` | Đơn ở trạng thái kết thúc `canceled` (cả Admin hủy lẫn User tự hủy) vẫn chuyển sang `delivered` với `HTTP 200`. | `400 Bad Request` + `ERRSCHEMA`, giữ nguyên `canceled` (FR-10). | [#256](https://github.com/Taylor3691/eshop-sut/issues/256) |
-| `C-HUM-006`, `C-AI-015`, `C-AI-016`, `C-HUM-007` | Body `text/plain` hoặc thiếu body gây crash **HTTP 500 `text/html`** (`TypeError: Cannot destructure property 'status' of 'req.body'`); JSON sai cú pháp / root scalar trả **HTTP 400 `text/html`** kèm stack trace. | `400`/`415` + `ERRSCHEMA` JSON, không `500`/HTML/stack trace (DP-11, DP-13, SV-02). | [#257](https://github.com/Taylor3691/eshop-sut/issues/257) |
-| `C-AI-046`–`049`, `C-HUM-003`, `C-AI-055` | Header rỗng, scheme `Basic`, JWT sai cấu trúc/chữ ký, hết hạn, `alg:none`, tự ký secret sai, sửa payload trả `403 Forbidden` thay vì `401 Unauthorized` (đơn giữ nguyên). | `401 Unauthorized` + `ERRSCHEMA` (SEC-02, RFC 9110 §15.5.2). | [#258](https://github.com/Taylor3691/eshop-sut/issues/258) |
+| `C-AI-051`, `C-AI-055`, `C-HUM-004` | User thường (cả chủ đơn `UA` lẫn user khác chủ `UB`) gọi `PUT /api/admin/orders/:id/status` nhận `HTTP 200` và đổi thật trạng thái đơn qua `confirmed`/`shipping`/`delivered`. | `403 Forbidden` + `ERRSCHEMA`, đơn giữ nguyên (FR-12, SEC-03). | [#255](https://github.com/Taylor3691/eshop-sut/issues/255) ([ảnh](reports/github-issue-255.jpg)) |
+| `C-AI-044`, `C-HUM-005` | Đơn ở trạng thái kết thúc `canceled` (cả Admin hủy lẫn User tự hủy) vẫn chuyển sang `delivered` với `HTTP 200`. | `400 Bad Request` + `ERRSCHEMA`, giữ nguyên `canceled` (FR-10). | [#256](https://github.com/Taylor3691/eshop-sut/issues/256) ([ảnh](reports/github-issue-256.jpg)) |
+| `C-HUM-006`, `C-AI-015`, `C-AI-016`, `C-HUM-007` | Body `text/plain` hoặc thiếu body gây crash **HTTP 500 `text/html`** (`TypeError: Cannot destructure property 'status' of 'req.body'`); JSON sai cú pháp / root scalar trả **HTTP 400 `text/html`** kèm stack trace. | `400`/`415` + `ERRSCHEMA` JSON, không `500`/HTML/stack trace (DP-11, DP-13, SV-02). | [#257](https://github.com/Taylor3691/eshop-sut/issues/257) ([ảnh](reports/github-issue-257.jpg)) |
+| `C-AI-046`–`049`, `C-HUM-003`, `C-AI-055` | Header rỗng, scheme `Basic`, JWT sai cấu trúc/chữ ký, hết hạn, `alg:none`, tự ký secret sai, sửa payload trả `403 Forbidden` thay vì `401 Unauthorized` (đơn giữ nguyên). | `401 Unauthorized` + `ERRSCHEMA` (SEC-02, RFC 9110 §15.5.2). | [#258](https://github.com/Taylor3691/eshop-sut/issues/258) ([ảnh](reports/github-issue-258.jpg)) |
 
 Đã dừng server local và khôi phục `backend/database.sqlite` bằng `git checkout -- backend/database.sqlite`.
+
+## Ảnh chụp trang GitHub Issues (Pool C)
+
+- ![GitHub Issue #255](reports/github-issue-255.jpg)
+- ![GitHub Issue #256](reports/github-issue-256.jpg)
+- ![GitHub Issue #257](reports/github-issue-257.jpg)
+- ![GitHub Issue #258](reports/github-issue-258.jpg)
