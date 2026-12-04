@@ -6254,6 +6254,121 @@
           "response": []
         },
         {
+          "name": "B-HUM-001 — SQLi trên path param và tính toàn vẹn hai đơn",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/1%20OR%201%3D1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "1%20OR%201%3D1"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-001."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-002 — SQLi UNION SELECT bảng users trên path param",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/0%20UNION%20SELECT%20id,id,0,role,email,password%20FROM%20users--",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "0%20UNION%20SELECT%20id,id,0,role,email,password%20FROM%20users--"
+              ]
+            },
+            "description": "Oracle: 400|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-002."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-003 — Quét đơn đa người dùng không xác thực (orderA & orderBId)",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderA}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-003."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-004 — Giả mạo user_id trong query/body trên đơn User B",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderBId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderBId}}"
+              ]
+            },
+            "description": "Oracle: 403|404. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-004."
+          },
+          "response": []
+        },
+        {
+          "name": "B-HUM-005 — Giả mạo JWT alg:none và đổi payload trên đơn User B",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/{{orderBId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderBId}}"
+              ]
+            },
+            "description": "Oracle: 401. Nguồn: hw06/pool-b/05-testcases-final.md — B-HUM-005."
+          },
+          "response": []
+        },
+        {
           "name": "B-HUM-006 — Từ chối đọc đơn B ở các trạng thái còn lại",
           "request": {
             "method": "GET",
@@ -6404,6 +6519,11 @@
               "    \"B-AI-038\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"đơn thường\", \"fixture\": \"a\"}, {\"id\": \"{{orderZero}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"biên tổng tiền 0\", \"fixture\": \"zero\"}]},",
               "    \"B-AI-039\": {\"variants\": [{\"id\": \"{{orderUnicode}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"dấu tiếng Việt và dấu câu\", \"fixture\": \"unicode\"}], \"address\": true},",
               "    \"B-AI-040\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"datetime của đơn\", \"fixture\": \"a\"}], \"datetime\": true},",
+              "    \"B-HUM-001\": {\"variants\": [{\"id\": \"1%20OR%201%3D1\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"SQLi OR 1=1\"}, {\"id\": \"1'%20OR%20'1'%3D'1\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"SQLi quote OR\"}, {\"id\": \"1))\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"SQLi syntax ))\"}, {\"id\": \"1';%20DROP%20TABLE%20orders;--\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"SQLi DROP TABLE\"}], \"fixtures\": [\"a\", \"b\"], \"snapshots\": [\"a\", \"b\"], \"postSnapshots\": [\"a\", \"b\"]},",
+              "    \"B-HUM-002\": {\"variants\": [{\"id\": \"0%20UNION%20SELECT%20id,id,0,role,email,password%20FROM%20users--\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"UNION SELECT users\"}, {\"id\": \"0'%20UNION%20SELECT%20id,id,0,role,email,password%20FROM%20users--\", \"token\": \"userToken\", \"code\": \"400|404\", \"note\": \"UNION SELECT quote\"}], \"fixtures\": [\"a\"]},",
+              "    \"B-HUM-003\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"không token đọc đơn A\", \"fixture\": \"a\", \"auth\": \"none\"}, {\"id\": \"{{orderBId}}\", \"token\": \"\", \"code\": \"401\", \"note\": \"không token đọc đơn B\", \"fixture\": \"b\", \"auth\": \"none\"}], \"fixtures\": [\"a\", \"b\"], \"denyAddresses\": [\"a\", \"b\"]},",
+              "    \"B-HUM-004\": {\"variants\": [{\"id\": \"{{orderBId}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"query user_id trên đơn B\", \"fixture\": \"b\", \"query\": \"userId\"}, {\"id\": \"{{orderBId}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"body user_id trên đơn B\", \"fixture\": \"b\", \"body\": \"userId\"}], \"fixtures\": [\"b\"], \"denyAddresses\": [\"b\"]},",
+              "    \"B-HUM-005\": {\"variants\": [{\"id\": \"{{orderBId}}\", \"token\": \"userToken\", \"code\": \"401\", \"note\": \"JWT alg:none\", \"fixture\": \"b\", \"auth\": \"algNone\"}, {\"id\": \"{{orderBId}}\", \"token\": \"userToken\", \"code\": \"401\", \"note\": \"JWT đổi payload giữ chữ ký A\", \"fixture\": \"b\", \"auth\": \"tamperedPayload\"}], \"fixtures\": [\"b\"], \"denyAddresses\": [\"b\"]},",
               "    \"B-HUM-006\": {\"variants\": [{\"id\": \"{{orderB_flow}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"shipping\", \"fixture\": \"bFlow\", \"state\": \"shipping\"}, {\"id\": \"{{orderB_flow}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"delivered\", \"fixture\": \"bFlow\", \"state\": \"delivered\"}, {\"id\": \"{{orderB_canceled}}\", \"token\": \"userToken\", \"code\": \"403|404\", \"note\": \"canceled\", \"fixture\": \"bCanceled\", \"state\": \"canceled\"}], \"ownerControl\": true},",
               "    \"B-HUM-007\": {\"variants\": [{\"id\": \"{{orderNoAddrId}}\", \"token\": \"userToken\", \"code\": \"200\", \"note\": \"checkout thiếu địa chỉ\", \"fixture\": \"noAddr\"}]},",
               "    \"B-HUM-008\": {\"variants\": [{\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"POST\", \"fixture\": \"a\", \"method\": \"POST\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"PUT\", \"fixture\": \"a\", \"method\": \"PUT\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"DELETE\", \"fixture\": \"a\", \"method\": \"DELETE\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"PATCH\", \"fixture\": \"a\", \"method\": \"PATCH\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"HEAD\", \"fixture\": \"a\", \"method\": \"HEAD\"}, {\"id\": \"{{orderA}}\", \"token\": \"userToken\", \"code\": \"<500\", \"note\": \"OPTIONS\", \"fixture\": \"a\", \"method\": \"OPTIONS\"}], \"explore\": true, \"methodProbe\": true, \"snapshots\": [\"a\"], \"postSnapshots\": [\"a\"]},",
@@ -6459,9 +6579,28 @@
               "        return typeof value === \"string\" && value.trim() !== \"\" && !isNaN(Date.parse(value.replace(\" \", \"T\")));",
               "    }",
               "",
+              "    function b64url(obj) {",
+              "        const raw = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(JSON.stringify(obj)));",
+              "        return raw.replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\");",
+              "    }",
+              "",
               "    function token(key) {",
-              "        return key === \"userBToken\" ? ctx.bToken :",
-              "            (key === \"userToken\" || key === \"adminToken\" ? pm.collectionVariables.get(key) : pm.variables.get(key));",
+              "        if (key === \"userBToken\") return ctx.bToken;",
+              "        if (key === \"userToken\" || key === \"adminToken\") return pm.collectionVariables.get(key);",
+              "        const existing = pm.variables.get(key);",
+              "        if (existing) return existing;",
+              "        const baseTok = pm.collectionVariables.get(\"userToken\") || \"\";",
+              "        const parts = baseTok.split(\".\");",
+              "        if (key === \"poolBInvalidSignatureJwt\" && parts.length === 3) {",
+              "            const sig = parts[2];",
+              "            const flipped = sig.slice(0, -1) + (sig.slice(-1) === \"a\" ? \"b\" : \"a\");",
+              "            return parts[0] + \".\" + parts[1] + \".\" + flipped;",
+              "        }",
+              "        if (key === \"poolBExpiredJwt\" && parts.length === 3) {",
+              "            return b64url({ alg: \"HS256\", typ: \"JWT\" }) + \".\" +",
+              "                b64url({ id: ctx.aUserId || 2, role: \"user\", iat: 1700000000, exp: 1700000001 }) + \".\" + parts[2];",
+              "        }",
+              "        return existing;",
               "    }",
               "",
               "    function send(method, path, headers, body, done) {",
@@ -6649,6 +6788,15 @@
               "        if (auth === \"bare\") headers.push({ key: \"Authorization\", value: \"Bearer \" });",
               "        if (auth === \"basic\") headers.push({ key: \"Authorization\", value: \"Basic dGVzdDp0ZXN0\" });",
               "        if (auth === \"malformed\") headers.push({ key: \"Authorization\", value: \"Bearer abc.def.ghi\" });",
+              "        if (auth === \"algNone\") {",
+              "            const forged = b64url({ alg: \"none\", typ: \"JWT\" }) + \".\" + b64url({ id: ctx.bUserId, role: \"user\" }) + \".\";",
+              "            headers.push({ key: \"Authorization\", value: \"Bearer \" + forged });",
+              "        }",
+              "        if (auth === \"tamperedPayload\" && bearer) {",
+              "            const parts = bearer.split(\".\");",
+              "            const forged = parts[0] + \".\" + b64url({ id: ctx.bUserId, role: \"admin\" }) + \".\" + (parts[2] || \"\");",
+              "            headers.push({ key: \"Authorization\", value: \"Bearer \" + forged });",
+              "        }",
               "        if (v.token && auth === \"unprefixed\") headers.push({ key: \"Authorization\", value: bearer });",
               "        if (v.token && [\"bearer\", \"lower\", \"space\", \"duplicate\"].includes(auth)) {",
               "            const value = (auth === \"lower\" ? \"bearer \" : auth === \"space\" ? \"Bearer   \" : \"Bearer \") + bearer;",

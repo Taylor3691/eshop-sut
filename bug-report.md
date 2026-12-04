@@ -70,18 +70,18 @@
 
 ## Phạm vi và kết quả
 
-Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với environment HW06. Hai lượt login đều trả HTTP 200. Runner ghi 166 HTTP request, gồm setup, request kiểm thử và đọc đối chứng, cùng 246 assertion. Trong 33 assertion không đạt, 29 thuộc ca có oracle chốt và 4 thuộc ca exploratory về media type của method ngoài GET.
+Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với environment HW06. Hai lượt login đều trả HTTP 200. Runner ghi 208 HTTP request (50 item gồm 2 setup và 48 ca Pool B), cùng 280 assertion. Trong 49 assertion không đạt, 45 thuộc ca có oracle chốt và 4 thuộc ca exploratory (`B-HUM-008`) về media type của method ngoài GET.
 
 | Trạng thái ca | Số ca |
 | --- | ---: |
-| Pass | 19 |
-| Fail | 9 |
+| Pass | 21 |
+| Fail | 13 |
 | Observation | 14 |
-| Blocked | 1 |
-| Not run | 5 |
+| Blocked | 0 |
+| Not run | 0 |
 | Tổng | 48 |
 
-`B-AI-029` bị Blocked vì thiếu JWT fixture đã xác nhận hết hạn. `B-AI-028` có một biến thể Fail và một biến thể Blocked vì thiếu mẫu chữ ký sai. `B-HUM-001`–`005` không có request trong collection của lượt này. `B-AI-033` dùng địa chỉ chứa markup vô hại để giữ mục tiêu kiểm tra media type.
+Đã bổ sung đủ 5 ca `B-HUM-001`–`005` vào collection và tự dựng JWT sai chữ ký (`B-AI-028`) cùng JWT đã hết hạn (`B-AI-029`) trong pre-request script. Kết quả: `B-HUM-001` và `B-HUM-002` Pass (SQLi bị chặn nhờ truy vấn tham số hóa, trả `404` JSON và dữ liệu 2 đơn giữ nguyên); `B-AI-029`, `B-HUM-003`, `B-HUM-004`, `B-HUM-005` đều Fail (trả `200` thay vì `401`/`403`/`404`). Không còn ca `Not run` hay `Blocked`.
 
 Đã đối chiếu 49 dòng trong [fixture dữ liệu lặp](postman/data/pool-b-order-ids.json) với cấu hình từng biến thể. Lượt chính chạy các biến thể trong script của folder, không truyền `-d`. Đính kèm [báo cáo HTML](reports/newman-report-pool-b.html), [Newman JSON đã lọc](reports/newman-run-pool-b.json) và sheet `Pool-B` trong workbook. Các báo cáo lưu status và assertion, hạn chế nội dung nhạy cảm. Bốn Saved Example lấy từ response thật của `B-AI-001`, `B-AI-003`, `B-AI-022` và `B-HUM-007`.
 
@@ -91,7 +91,7 @@ Newman chạy `00-Setup-Auth` và `Pool-B-Order-Detail` trên SUT local với en
 | --- | --- | --- | --- |
 | B-AI-006 | Dạng thập phân `1.0` trả `200` với một đơn của chính chủ, trong khi `1.5` trả `404`. | `400` hoặc `404` và ERRSCHEMA cho từng dạng sai. | [#252](https://github.com/Taylor3691/eshop-sut/issues/252) |
 | B-HUM-007 | Checkout nhận fixture thiếu địa chỉ. Phản hồi chi tiết của chính chủ trả `shipping_address: null` và sai schema. | `shipping_address` là string theo ORDERS, SV-06. | [#253](https://github.com/Taylor3691/eshop-sut/issues/253) |
-| B-AI-025–028, B-AI-030–031, B-HUM-006 | Các assertion phòng vệ xác thực và quyền sở hữu không đạt trên fixture synthetic. | Từ chối theo SEC-02, FR-11 và trả JSON lỗi. | [#254](https://github.com/Taylor3691/eshop-sut/issues/254) |
+| B-AI-025–031, B-HUM-003–006 | Các assertion phòng vệ xác thực và quyền sở hữu không đạt trên fixture synthetic. | Từ chối theo SEC-02, FR-11 và trả JSON lỗi. | [#254](https://github.com/Taylor3691/eshop-sut/issues/254) |
 
 ## Quan sát exploratory
 
