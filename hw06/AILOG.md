@@ -452,6 +452,30 @@ Lưu vào hw06/pool-b/03-testcases-ai.md.
 
 ---
 
+## #19 — Pool B — Rà soát test case GET /api/orders/:id
+
+- **AI tool:** Codex (GPT-6)
+- **Date & time:** 2026-12-04 11:55
+- **Prompt:**
+
+```
+Đọc lại các mục tài liệu ở Prompt 1 (vẫn không đọc backend/ và HW06-KE-HOACH.md),
+hw06/test-oracle-policy.md, hw06/pool-b/02-matrix.md và hw06/pool-b/03-testcases-ai.md.
+
+Với từng ID, chỉ ra: expected thiếu căn cứ hoặc bịa status code, thiếu fixture/setup,
+ca trùng mục đích, assertion chưa đủ (nhất là schema và hậu điều kiện).
+Đề xuất sửa kèm lý do và nguồn (file + mục). Giữ nguyên ID, không sửa file 03.
+Không gắn nhãn VALID/INVALID/INCOMPLETE, tôi tự chốt.
+Lưu vào hw06/pool-b/04-review-ai.md.
+```
+
+- **AI output:**
+  - Rà soát đủ 40 ID, nêu căn cứ oracle, fixture cần xác nhận, mục tiêu trùng hoặc dùng chung bằng chứng và đề xuất bổ sung assertion kèm nguồn theo file và mục.
+  - Chỉ ra khác biệt status giữa ma trận và policy, nguy cơ dùng chính GET đang chấm để xác nhận fixture, cùng các giới hạn phủ trong truy vết bảo mật. Giữ nguyên ID và file 03. Chưa phân loại hoặc chạy ca.
+  - File: `hw06/pool-b/04-review-ai.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
