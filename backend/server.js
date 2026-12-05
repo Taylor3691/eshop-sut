@@ -99,14 +99,27 @@ app.post("/api/reset-password", (req, res) => {
 
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
-  const token = authHeader && authHeader.split(" ")[1];
-  if (token == null) return res.status(401).json({ error: "Unauthorized" });
+  if (!authHeader || typeof authHeader !== "string") {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const match = authHeader.match(/^Bearer\s+(\S+)$/);
+  if (!match) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const token = match[1];
 
-  jwt.verify(token, SECRET_KEY, (err, user) => {
-    if (err) return res.status(403).json({ error: "Forbidden" });
+  jwt.verify(token, SECRET_KEY, { algorithms: ["HS256"] }, (err, user) => {
+    if (err) return res.status(401).json({ error: "Unauthorized" });
     req.user = user;
     next();
   });
+};
+
+const requireAdmin = (req, res, next) => {
+  if (!req.user || req.user.role !== "admin") {
+    return res.status(403).json({ error: "Forbidden" });
+  }
+  next();
 };
 
 app.get("/api/users/me", authenticateToken, (req, res) => {
@@ -139,18 +152,26 @@ app.put("/api/users/me", authenticateToken, (req, res) => {
 // ==========================================
 
 app.get("/api/products", (req, res) => {
-  const searchQuery = req.query.search;
-  if (searchQuery) {
-    const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
-    db.all(query, [], (err, rows) => {
-      if (err)
-        return res
-          .status(500)
-          .send(`<h1>Database Error</h1><p>${err.message}</p>`);
-      res.json(rows);
-    });
+  const rawSearch = req.query.search;
+  if (rawSearch !== undefined && rawSearch !== "") {
+    const searchQuery = Array.isArray(rawSearch)
+      ? rawSearch.join(",")
+      : String(rawSearch);
+    if (searchQuery.includes("\0")) {
+      return res.json([]);
+    }
+    db.all(
+      "SELECT * FROM products WHERE name LIKE ?",
+      [`%${searchQuery}%`],
+      (err, rows) => {
+        if (err)
+          return res.status(500).json({ error: "Internal server error" });
+        res.json(rows);
+      },
+    );
   } else {
     db.all("SELECT * FROM products", [], (err, rows) => {
+      if (err) return res.status(500).json({ error: "Internal server error" });
       res.json(rows);
     });
   }
@@ -164,11 +185,13 @@ app.get("/api/products/:id", (req, res) => {
   });
 });
 
-app.post("/api/products", (req, res) => {
+app.post("/api/products", authenticateToken, requireAdmin, (req, res) => {
   const { name, price, description, imageUrl, category_id } = req.body;
+  const safeDescription = description == null ? "" : String(description);
+  const safeImageUrl = imageUrl == null ? "" : String(imageUrl);
   db.run(
     "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
-    [name, price, description, imageUrl, category_id],
+    [name, price, safeDescription, safeImageUrl, category_id],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Product created", id: this.lastID });
@@ -176,11 +199,13 @@ app.post("/api/products", (req, res) => {
   );
 });
 
-app.put("/api/products/:id", (req, res) => {
+app.put("/api/products/:id", authenticateToken, requireAdmin, (req, res) => {
   const { name, price, description, imageUrl, category_id } = req.body;
+  const safeDescription = description == null ? "" : String(description);
+  const safeImageUrl = imageUrl == null ? "" : String(imageUrl);
   db.run(
     "UPDATE products SET name = ?, price = ?, description = ?, imageUrl = ?, category_id = ? WHERE id = ?",
-    [name, price, description, imageUrl, category_id, req.params.id],
+    [name, price, safeDescription, safeImageUrl, category_id, req.params.id],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Product updated" });
@@ -188,7 +213,7 @@ app.put("/api/products/:id", (req, res) => {
   );
 });
 
-app.delete("/api/products/:id", (req, res) => {
+app.delete("/api/products/:id", authenticateToken, requireAdmin, (req, res) => {
   db.run("DELETE FROM products WHERE id = ?", [req.params.id], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: "Product deleted" });
@@ -297,10 +322,11 @@ app.post("/api/cart", authenticateToken, (req, res) => {
 app.post("/api/checkout", authenticateToken, (req, res) => {
   const userId = req.user.id;
   const { total_amount, shipping_address } = req.body;
+  const safeAddress = shipping_address == null ? "" : String(shipping_address);
 
   db.run(
     "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
-    [userId, total_amount, "pending", shipping_address],
+    [userId, total_amount, "pending", safeAddress],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Checkout successful", orderId: this.lastID });
@@ -341,9 +367,16 @@ app.put("/api/orders/:id/cancel", authenticateToken, (req, res) => {
   );
 });
 
-app.get("/api/orders/:id", (req, res) => {
+app.get("/api/orders/:id", authenticateToken, (req, res) => {
+  if (!/^\d+$/.test(req.params.id)) {
+    return res.status(404).json({ error: "Order not found" });
+  }
   db.get("SELECT * FROM orders WHERE id = ?", [req.params.id], (err, order) => {
+    if (err) return res.status(500).json({ error: "Internal server error" });
     if (!order) return res.status(404).json({ error: "Order not found" });
+    if (order.user_id !== req.user.id && req.user.role !== "admin") {
+      return res.status(403).json({ error: "Forbidden" });
+    }
     res.json(order);
   });
 });
@@ -522,49 +555,78 @@ app.get("/api/admin/orders", authenticateToken, (req, res) => {
   );
 });
 
-app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
-  const { status } = req.body; // pending, confirmed, shipping, delivered, canceled
+app.put(
+  "/api/admin/orders/:id/status",
+  authenticateToken,
+  requireAdmin,
+  (req, res) => {
+    const contentType = req.headers["content-type"] || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return res.status(415).json({ error: "Unsupported Media Type" });
+    }
+    if (!/^\d+$/.test(req.params.id)) {
+      return res.status(400).json({ error: "Invalid order ID" });
+    }
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({ error: "Invalid request body" });
+    }
+    const { status } = req.body; // pending, confirmed, shipping, delivered, canceled
+    if (typeof status !== "string") {
+      return res.status(400).json({ error: "Invalid status" });
+    }
 
-  db.get(
-    "SELECT status FROM orders WHERE id = ?",
-    [req.params.id],
-    (err, order) => {
-      if (!order) return res.status(404).json({ error: "Order not found" });
+    db.get(
+      "SELECT status FROM orders WHERE id = ?",
+      [req.params.id],
+      (err, order) => {
+        if (err) return res.status(500).json({ error: "Internal server error" });
+        if (!order) return res.status(404).json({ error: "Order not found" });
 
-      const currentStatus = order.status;
-      let isValidTransition = false;
+        const currentStatus = order.status;
+        let isValidTransition = false;
 
-      if (
-        currentStatus === "pending" &&
-        (status === "confirmed" || status === "canceled")
-      )
-        isValidTransition = true;
-      if (
-        currentStatus === "confirmed" &&
-        (status === "shipping" || status === "canceled")
-      )
-        isValidTransition = true;
-      if (currentStatus === "shipping" && status === "delivered")
-        isValidTransition = true;
+        if (
+          currentStatus === "pending" &&
+          (status === "confirmed" || status === "canceled")
+        )
+          isValidTransition = true;
+        if (
+          currentStatus === "confirmed" &&
+          (status === "shipping" || status === "canceled")
+        )
+          isValidTransition = true;
+        if (currentStatus === "shipping" && status === "delivered")
+          isValidTransition = true;
 
-      if (currentStatus === "canceled" && status === "delivered")
-        isValidTransition = true;
+        if (!isValidTransition) {
+          return res.status(400).json({
+            error: "Invalid state transition",
+          });
+        }
 
-      if (!isValidTransition) {
-        return res.status(400).json({
-          error: `Invalid state transition from ${currentStatus} to ${status}`,
-        });
-      }
+        db.run(
+          "UPDATE orders SET status = ? WHERE id = ?",
+          [status, req.params.id],
+          function (err) {
+            if (err)
+              return res.status(500).json({ error: "Internal server error" });
+            res.json({ message: "Order status updated" });
+          },
+        );
+      },
+    );
+  },
+);
 
-      db.run(
-        "UPDATE orders SET status = ? WHERE id = ?",
-        [status, req.params.id],
-        function (err) {
-          res.json({ message: "Order status updated" });
-        },
-      );
-    },
-  );
+app.use((req, res) => {
+  res.status(404).json({ error: "Not found" });
+});
+
+app.use((err, req, res, next) => {
+  if (err && (err.type === "entity.parse.failed" || err instanceof SyntaxError)) {
+    return res.status(400).json({ error: "Invalid JSON body" });
+  }
+  res.status(500).json({ error: "Internal server error" });
 });
 
 app.listen(PORT, () => {
