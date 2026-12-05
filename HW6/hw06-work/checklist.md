@@ -47,6 +47,7 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 - [x] Chuẩn bị hồ sơ nhận case tự viết, ghi số thực có 0/5 cho từng API. [API-A](cases/AI-A-human-extension.md) · [API-B](cases/AI-B-human-extension.md) · [API-C](cases/AI-C-human-extension.md)
 - [x] Tạo Excel nháp kỹ thuật với 107 case, 12 luồng FR-10 riêng, 101 case sẵn sàng chuẩn bị chạy và các ô nhập audit, actual, evidence, issue. [Workbook](cases/test-cases.xlsx)
 - [x] Lưu công đoạn rà sơ bộ và chuẩn bị hồ sơ mở rộng bằng commit riêng theo API. [Nhật ký](audit/interactions/2026-12-05-step-03-audit-extension.md)
+- [x] Chuẩn bị bảng làm việc cho audit chính thức và câu hỏi tìm khoảng trống theo từng API. [Hướng dẫn rà](audit/step-03-review-guide.md)
 - [ ] Nhập audit chính thức của sinh viên cho API-A, gồm verdict, lý do và bản sửa với case sai hoặc thiếu.
 - [ ] Nhập audit chính thức của sinh viên cho API-B, gồm verdict, lý do và bản sửa với case sai hoặc thiếu.
 - [ ] Nhập audit chính thức của sinh viên cho API-C, gồm verdict, lý do và bản sửa với case sai hoặc thiếu.
