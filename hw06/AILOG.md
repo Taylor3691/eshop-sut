@@ -789,6 +789,31 @@ ok
 
 ---
 
+## #30 — Bước 9 — Tích hợp CI/CD (GitHub Actions) và lập báo cáo CI/CD
+
+- **AI tool:** Antigravity (Gemini 4 Neon)
+- **Date & time:** 2026-12-05 11:40
+- **Prompt:**
+
+```
+hãy tạo cicd trong nhánh này như yêu cầu trong @"2026.HW06.API Testing_En.md"
+```
+
+```
+log lại prompt này
+```
+
+- **AI output:**
+  - Tạo workflow `.github/workflows/api-tests.yml` trên nhánh `hw06/toanhuynh`: cài đặt `backend` (`npm ci`), khởi động `node server.js`, đợi `http://localhost:3000/api/products`, chạy toàn bộ 3 Pool bằng Newman với `--env-var "studentId=23120175"`, và upload Newman HTML/JSON report làm artifact `newman-api-test-report` với `if: always()`.
+  - Commit và push lên `hw06/toanhuynh` (`01928ac`, giữ nguyên 100% SUT gốc) để tạo lượt chạy Baseline trên GitHub Actions: Run `#47480052061` (`failure`, 880 requests, 1,062 assertions, 137 failed — khớp báo cáo local).
+  - Tạo nhánh demo riêng `ci-demo` (không sửa SUT trên `hw06/toanhuynh` và không đổi bất kỳ assertion nào trong collection) với 2 commit mẫu:
+    - **Commit 1 — All-Passing (`77e9610`)**: vá các bug thật của `backend/server.js` trên 3 API → GitHub Actions Run `#47480261045` đạt **`success`** (882 requests, **1,066 / 1,066 assertions PASS, 0 failed**).
+    - **Commit 2 — Exactly 1 Failing (`674d809`)**: đưa vào đúng 1 regression ở `POST /api/checkout` (`shipping_address` trả `null`, tương ứng Issue `#253`) → GitHub Actions Run `#47480363045` **`failure`** với **đúng 1 ca fail (`B-HUM-007`)** (1,065 PASS / 1 failed).
+  - Quay về nhánh `hw06/toanhuynh`, viết báo cáo `hw06/cicd-report.md` kèm cấu hình, bảng kết quả, link 3 lượt chạy và ghi chú chèn 2 ảnh chụp màn hình (`reports/ci-run-pass.png`, `reports/ci-run-fail.png`), commit và push (`fcb5626`).
+  - File: `.github/workflows/api-tests.yml`, `hw06/cicd-report.md`, `hw06/AILOG.md` (và `backend/server.js` chỉ trên nhánh `ci-demo`)
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
