@@ -33,6 +33,8 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 ## 03. Audit, bổ sung và lập Excel · §6.2–3
 
+- [x] Chuẩn bị mẫu test case Markdown theo tài liệu quản lý test case trên GitHub, có trường phù hợp cho cả ba API. [Mẫu test case](cases/test-case-template.md)
+
 - [ ] Audit API-A. Mỗi case có verdict `VALID`, `INVALID` hoặc `INCOMPLETE`, lý do và bản sửa nếu sai hoặc thiếu.
 - [ ] Audit API-B theo cùng tiêu chí, có đối chiếu FR-08 và FR-10.
 - [ ] Audit API-C theo cùng tiêu chí, có đối chiếu FR-12 và FR-16.
