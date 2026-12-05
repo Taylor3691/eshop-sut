@@ -17,41 +17,41 @@
 
 | Case | Kỹ thuật | Phân hoạch hoặc mục tiêu | Oracle |
 | --- | --- | --- | --- |
-| B-001 | Domain | Tổng giỏ một sản phẩm số lượng một | FR-08 |
-| B-002 | Domain | Nhân đơn giá với số lượng của một sản phẩm | FR-08 |
-| B-003 | Domain | Cộng các thành tiền từ nhiều sản phẩm | FR-08 |
-| B-004 | Domain | Checkout tính cả hai lượt thêm cùng sản phẩm | FR-07, FR-08 |
-| B-005 | Domain | Đặt hàng với địa chỉ tiếng Việt có dấu | FR-08, FR-18 |
-| B-006 | Domain | Địa chỉ có số căn hộ và số nhà dạng phân nhánh | FR-08, FR-18 |
-| B-007 | Domain | Tổng client thấp hơn tổng giỏ một đơn vị | FR-08 |
-| B-008 | Domain | Tổng client cao hơn tổng giỏ một đơn vị | FR-08 |
-| B-009 | Domain | Tổng client bằng 0 với giỏ có giá trị | FR-08 |
-| B-010 | Domain | Tổng client âm | FR-08 |
-| B-011 | Domain | Tổng client có phần thập phân | FR-08 |
-| B-012 | Domain | Tổng client là chuỗi số | FR-08 |
-| B-013 | Domain | Tổng client là null | FR-08 |
-| B-014 | Domain | Request không có total_amount | FR-08 |
-| B-015 | Domain | Tổng client là boolean | FR-08 |
-| B-016 | Domain | Tổng client là mảng | FR-08 |
-| B-017 | Domain | Tổng client là object | FR-08 |
-| B-018 | Domain | Tổng client tại giới hạn số nguyên an toàn JSON | FR-08 |
-| B-019 | State | Đơn mới bắt đầu ở pending | FR-08, FR-10 |
-| B-020 | State | Checkout thành công chuyển giỏ U sang trống | FR-08 |
-| B-021 | State | Đặt đơn thứ hai từ giỏ mới, không mang giá trị giỏ cũ | FR-08 |
-| B-022 | State | Checkout U không xóa giỏ V | FR-08 |
-| B-023 | State | Checkout mới không ghi đè đơn pending đã có | FR-08, FR-10 |
-| B-024 | State | Checkout mới không thay đổi đơn delivered đã có | FR-08, FR-10 |
-| B-025 | State | Một lần checkout bị từ chối rồi thử lại có xác thực | FR-08, SEC-02 |
-| B-026 | State | Đơn đã tạo giữ tổng tiền khi giỏ sau đó thay đổi | FR-08 |
-| B-027 | Security | Checkout thiếu Authorization | FR-08, SEC-02 |
-| B-028 | Security | Bearer có scheme nhưng không có giá trị JWT | FR-08, SEC-02 |
-| B-029 | Security | Checkout dùng scheme khác Bearer | FR-08, SEC-02 |
-| B-030 | Security | JWT không hợp lệ về định dạng | FR-08, SEC-02 |
-| B-031 | Security | JWT đã hết hạn | FR-08, SEC-02 |
-| B-032 | Security | JWT không được gửi trong Authorization | FR-08, SEC-02 |
-| B-033 | Security | Đơn checkout của U không xuất hiện trong lịch sử V | FR-08, FR-11, SEC-02 |
-| B-034 | Security | Thông tin chủ đơn bổ sung trong JSON không thay danh tính xác thực | FR-08, FR-11, SEC-02 |
-| B-035 | Schema | Đơn mới hiển thị các trường nghiệp vụ của lịch sử | FR-08, FR-11 |
+| [B-001](<checkout/TC-CHECKOUT-001.md>) | Domain | Tổng giỏ một sản phẩm số lượng một | FR-08 |
+| [B-002](<checkout/TC-CHECKOUT-002.md>) | Domain | Nhân đơn giá với số lượng của một sản phẩm | FR-08 |
+| [B-003](<checkout/TC-CHECKOUT-003.md>) | Domain | Cộng các thành tiền từ nhiều sản phẩm | FR-08 |
+| [B-004](<checkout/TC-CHECKOUT-004.md>) | Domain | Checkout tính cả hai lượt thêm cùng sản phẩm | FR-07, FR-08 |
+| [B-005](<checkout/TC-CHECKOUT-005.md>) | Domain | Đặt hàng với địa chỉ tiếng Việt có dấu | FR-08, FR-18 |
+| [B-006](<checkout/TC-CHECKOUT-006.md>) | Domain | Địa chỉ có số căn hộ và số nhà dạng phân nhánh | FR-08, FR-18 |
+| [B-007](<checkout/TC-CHECKOUT-007.md>) | Domain | Tổng client thấp hơn tổng giỏ một đơn vị | FR-08 |
+| [B-008](<checkout/TC-CHECKOUT-008.md>) | Domain | Tổng client cao hơn tổng giỏ một đơn vị | FR-08 |
+| [B-009](<checkout/TC-CHECKOUT-009.md>) | Domain | Tổng client bằng 0 với giỏ có giá trị | FR-08 |
+| [B-010](<checkout/TC-CHECKOUT-010.md>) | Domain | Tổng client âm | FR-08 |
+| [B-011](<checkout/TC-CHECKOUT-011.md>) | Domain | Tổng client có phần thập phân | FR-08 |
+| [B-012](<checkout/TC-CHECKOUT-012.md>) | Domain | Tổng client là chuỗi số | FR-08 |
+| [B-013](<checkout/TC-CHECKOUT-013.md>) | Domain | Tổng client là null | FR-08 |
+| [B-014](<checkout/TC-CHECKOUT-014.md>) | Domain | Request không có total_amount | FR-08 |
+| [B-015](<checkout/TC-CHECKOUT-015.md>) | Domain | Tổng client là boolean | FR-08 |
+| [B-016](<checkout/TC-CHECKOUT-016.md>) | Domain | Tổng client là mảng | FR-08 |
+| [B-017](<checkout/TC-CHECKOUT-017.md>) | Domain | Tổng client là object | FR-08 |
+| [B-018](<checkout/TC-CHECKOUT-018.md>) | Domain | Tổng client tại giới hạn số nguyên an toàn JSON | FR-08 |
+| [B-019](<checkout/TC-CHECKOUT-019.md>) | State | Đơn mới bắt đầu ở pending | FR-08, FR-10 |
+| [B-020](<checkout/TC-CHECKOUT-020.md>) | State | Checkout thành công chuyển giỏ U sang trống | FR-08 |
+| [B-021](<checkout/TC-CHECKOUT-021.md>) | State | Đặt đơn thứ hai từ giỏ mới, không mang giá trị giỏ cũ | FR-08 |
+| [B-022](<checkout/TC-CHECKOUT-022.md>) | State | Checkout U không xóa giỏ V | FR-08 |
+| [B-023](<checkout/TC-CHECKOUT-023.md>) | State | Checkout mới không ghi đè đơn pending đã có | FR-08, FR-10 |
+| [B-024](<checkout/TC-CHECKOUT-024.md>) | State | Checkout mới không thay đổi đơn delivered đã có | FR-08, FR-10 |
+| [B-025](<checkout/TC-CHECKOUT-025.md>) | State | Một lần checkout bị từ chối rồi thử lại có xác thực | FR-08, SEC-02 |
+| [B-026](<checkout/TC-CHECKOUT-026.md>) | State | Đơn đã tạo giữ tổng tiền khi giỏ sau đó thay đổi | FR-08 |
+| [B-027](<checkout/TC-CHECKOUT-027.md>) | Security | Checkout thiếu Authorization | FR-08, SEC-02 |
+| [B-028](<checkout/TC-CHECKOUT-028.md>) | Security | Bearer có scheme nhưng không có giá trị JWT | FR-08, SEC-02 |
+| [B-029](<checkout/TC-CHECKOUT-029.md>) | Security | Checkout dùng scheme khác Bearer | FR-08, SEC-02 |
+| [B-030](<checkout/TC-CHECKOUT-030.md>) | Security | JWT không hợp lệ về định dạng | FR-08, SEC-02 |
+| [B-031](<checkout/TC-CHECKOUT-031.md>) | Security | JWT đã hết hạn | FR-08, SEC-02 |
+| [B-032](<checkout/TC-CHECKOUT-032.md>) | Security | JWT không được gửi trong Authorization | FR-08, SEC-02 |
+| [B-033](<checkout/TC-CHECKOUT-033.md>) | Security | Đơn checkout của U không xuất hiện trong lịch sử V | FR-08, FR-11, SEC-02 |
+| [B-034](<checkout/TC-CHECKOUT-034.md>) | Security | Thông tin chủ đơn bổ sung trong JSON không thay danh tính xác thực | FR-08, FR-11, SEC-02 |
+| [B-035](<checkout/TC-CHECKOUT-035.md>) | Schema | Đơn mới hiển thị các trường nghiệp vụ của lịch sử | FR-08, FR-11 |
 
 ## Đối chiếu SEC
 

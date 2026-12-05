@@ -21,4 +21,6 @@ Use the requested endpoint, API specification and, when available, the business 
 python "<skill-folder>/scripts/render_cases.py" "<cases.json>" --minimum-cases 35 --output "<cases.md>"
 ```
 
+For the HW06 repository template, add `--case-dir` with a lowercase module directory such as `cases/login`. Pass a new `--output` path for the linked index in the same parent folder. Source IDs such as `A-001` retain their numeric suffix in `TC-LOGIN-001.md` and are cited in the case metadata. This mode keeps existing identical case files and rejects conflicting ones.
+
 The Codex model performs the generation. The helper validates and renders its output without executing requests.

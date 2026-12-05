@@ -36,6 +36,7 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 - [x] Lưu bản AI sinh ban đầu và nhật ký từng lượt. Truy vết theo ID case và tạo commit generate cho từng API sau khi rà soát.
 
 - [x] Ghi luồng FR-10 với ID riêng ngoài số case checkout. [Luồng và quy tắc hủy](cases/AI-B-fr10-flows.md)
+- [x] Xuất 107 tệp Markdown theo mẫu HW06, giữ ID nguồn trong mỗi case và nối từ mục lục từng API. [Mẫu](cases/test-case-template.md) · [Login](cases/AI-A-generated.md#test-case) · [Checkout](cases/AI-B-generated.md#test-case) · [Import Products](cases/AI-C-generated.md#test-case)
 
 ## 03. Audit, bổ sung và lập Excel · §6.2–3
 

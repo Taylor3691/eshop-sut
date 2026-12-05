@@ -17,7 +17,7 @@
 
 ## Kết quả mong đợi
 
-Cho mỗi API, có `hw06-work/cases/AI-<A|B|C>-generated.md` và `hw06-work/cases/AI-<A|B|C>-coverage.md`, log tại `hw06-work/audit/interactions/` và commit generate riêng.
+Cho mỗi API, có mục lục case `hw06-work/cases/AI-<A|B|C>-generated.md`, ma trận `AI-<A|B|C>-coverage.md` và một tệp Markdown cho mỗi ID `TC-[MODULE]-[NNN]`. Ghi ID nguồn AI trong từng tệp để đối chiếu JSON gốc, ma trận và audit. Giữ log tại `hw06-work/audit/interactions/` và commit generate riêng. [Mẫu test case](../../hw06-work/cases/test-case-template.md).
 
 ## Checklist
 

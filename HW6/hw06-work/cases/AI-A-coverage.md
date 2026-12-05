@@ -17,41 +17,41 @@
 
 | Case | Kỹ thuật | Phân hoạch hoặc mục tiêu | Oracle |
 | --- | --- | --- | --- |
-| A-001 | Domain | Email đã đăng ký và mật khẩu đúng | FR-02 |
-| A-002 | Domain | Email hợp lệ nhưng chưa đăng ký | FR-02 |
-| A-003 | Domain | Mật khẩu khác mật khẩu của tài khoản | FR-02 |
-| A-004 | Domain | Body thiếu email | FR-02 |
-| A-005 | Domain | Body thiếu password | FR-02 |
-| A-006 | Domain | Email là null | FR-02 |
-| A-007 | Domain | Password là null | FR-02 |
-| A-008 | Domain | Email là chuỗi rỗng | FR-02 |
-| A-009 | Domain | Password là chuỗi rỗng | FR-02 |
-| A-010 | Domain | Email là số | FR-02 |
-| A-011 | Domain | Password là số | FR-02 |
-| A-012 | Domain | Email là object | FR-02 |
-| A-013 | Domain | Password là mảng | FR-02 |
-| A-014 | Domain | Chuỗi email thiếu tên miền | FR-02 |
-| A-015 | Domain | Password là boolean | FR-02 |
-| A-016 | Domain | Email là mảng | FR-02 |
-| A-017 | Domain | Password là object | FR-02 |
-| A-018 | Domain | Body là mảng thay vì object đăng nhập | FR-02 |
-| A-019 | State | Đăng nhập đúng sau một lần sai | FR-02 |
-| A-020 | State | Lần đúng ngay sau hai lần sai | FR-02 |
-| A-021 | State | Khóa ngay sau lần sai thứ ba | FR-02 |
-| A-022 | State | Khóa vẫn còn gần cuối cửa sổ 30 giây | FR-02 |
-| A-023 | State | Đăng nhập sau khi hết 30 giây | FR-02 |
-| A-024 | State | Tài khoản khác vẫn dùng được khi U bị khóa | FR-02 |
-| A-025 | State | Lần thành công ngắt chuỗi sai liên tiếp | FR-02 |
-| A-026 | State | Tài khoản khóa lại ở chu kỳ mới sau khi mở | FR-02 |
-| A-027 | State | Khóa theo tài khoản qua hai client | FR-02 |
-| A-028 | State | Lần sai của U không tích lũy vào bộ đếm V | FR-02 |
-| A-029 | Security | JWT mới cấp được chấp nhận cho hồ sơ tài khoản | FR-02, SEC-02 |
-| A-030 | Security | JWT cấp khi đăng nhập chưa được gửi qua header | FR-02, SEC-02 |
-| A-031 | Security | Header Bearer không có token | FR-02, SEC-02 |
-| A-032 | Security | JWT đăng nhập đã hết hạn | FR-02, SEC-02 |
-| A-033 | Security | Hai JWT khác tài khoản xác định đúng hai chủ thể | FR-02, SEC-02 |
-| A-034 | Security | Phản hồi lỗi hạn chế tiết lộ thông tin tài khoản | FR-02 |
-| A-035 | Schema | Schema phản hồi thành công được công bố | FR-02 |
+| [A-001](<login/TC-LOGIN-001.md>) | Domain | Email đã đăng ký và mật khẩu đúng | FR-02 |
+| [A-002](<login/TC-LOGIN-002.md>) | Domain | Email hợp lệ nhưng chưa đăng ký | FR-02 |
+| [A-003](<login/TC-LOGIN-003.md>) | Domain | Mật khẩu khác mật khẩu của tài khoản | FR-02 |
+| [A-004](<login/TC-LOGIN-004.md>) | Domain | Body thiếu email | FR-02 |
+| [A-005](<login/TC-LOGIN-005.md>) | Domain | Body thiếu password | FR-02 |
+| [A-006](<login/TC-LOGIN-006.md>) | Domain | Email là null | FR-02 |
+| [A-007](<login/TC-LOGIN-007.md>) | Domain | Password là null | FR-02 |
+| [A-008](<login/TC-LOGIN-008.md>) | Domain | Email là chuỗi rỗng | FR-02 |
+| [A-009](<login/TC-LOGIN-009.md>) | Domain | Password là chuỗi rỗng | FR-02 |
+| [A-010](<login/TC-LOGIN-010.md>) | Domain | Email là số | FR-02 |
+| [A-011](<login/TC-LOGIN-011.md>) | Domain | Password là số | FR-02 |
+| [A-012](<login/TC-LOGIN-012.md>) | Domain | Email là object | FR-02 |
+| [A-013](<login/TC-LOGIN-013.md>) | Domain | Password là mảng | FR-02 |
+| [A-014](<login/TC-LOGIN-014.md>) | Domain | Chuỗi email thiếu tên miền | FR-02 |
+| [A-015](<login/TC-LOGIN-015.md>) | Domain | Password là boolean | FR-02 |
+| [A-016](<login/TC-LOGIN-016.md>) | Domain | Email là mảng | FR-02 |
+| [A-017](<login/TC-LOGIN-017.md>) | Domain | Password là object | FR-02 |
+| [A-018](<login/TC-LOGIN-018.md>) | Domain | Body là mảng thay vì object đăng nhập | FR-02 |
+| [A-019](<login/TC-LOGIN-019.md>) | State | Đăng nhập đúng sau một lần sai | FR-02 |
+| [A-020](<login/TC-LOGIN-020.md>) | State | Lần đúng ngay sau hai lần sai | FR-02 |
+| [A-021](<login/TC-LOGIN-021.md>) | State | Khóa ngay sau lần sai thứ ba | FR-02 |
+| [A-022](<login/TC-LOGIN-022.md>) | State | Khóa vẫn còn gần cuối cửa sổ 30 giây | FR-02 |
+| [A-023](<login/TC-LOGIN-023.md>) | State | Đăng nhập sau khi hết 30 giây | FR-02 |
+| [A-024](<login/TC-LOGIN-024.md>) | State | Tài khoản khác vẫn dùng được khi U bị khóa | FR-02 |
+| [A-025](<login/TC-LOGIN-025.md>) | State | Lần thành công ngắt chuỗi sai liên tiếp | FR-02 |
+| [A-026](<login/TC-LOGIN-026.md>) | State | Tài khoản khóa lại ở chu kỳ mới sau khi mở | FR-02 |
+| [A-027](<login/TC-LOGIN-027.md>) | State | Khóa theo tài khoản qua hai client | FR-02 |
+| [A-028](<login/TC-LOGIN-028.md>) | State | Lần sai của U không tích lũy vào bộ đếm V | FR-02 |
+| [A-029](<login/TC-LOGIN-029.md>) | Security | JWT mới cấp được chấp nhận cho hồ sơ tài khoản | FR-02, SEC-02 |
+| [A-030](<login/TC-LOGIN-030.md>) | Security | JWT cấp khi đăng nhập chưa được gửi qua header | FR-02, SEC-02 |
+| [A-031](<login/TC-LOGIN-031.md>) | Security | Header Bearer không có token | FR-02, SEC-02 |
+| [A-032](<login/TC-LOGIN-032.md>) | Security | JWT đăng nhập đã hết hạn | FR-02, SEC-02 |
+| [A-033](<login/TC-LOGIN-033.md>) | Security | Hai JWT khác tài khoản xác định đúng hai chủ thể | FR-02, SEC-02 |
+| [A-034](<login/TC-LOGIN-034.md>) | Security | Phản hồi lỗi hạn chế tiết lộ thông tin tài khoản | FR-02 |
+| [A-035](<login/TC-LOGIN-035.md>) | Schema | Schema phản hồi thành công được công bố | FR-02 |
 
 ## Đối chiếu SEC
 

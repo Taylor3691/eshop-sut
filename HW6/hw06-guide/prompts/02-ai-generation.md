@@ -11,6 +11,6 @@ Bạn là Codex Agent hỗ trợ Step 02 của HW06-AI. Đọc [hướng dẫn S
 5. Ở lượt **Schema**, sinh case kiểm tra shape, required fields, types và extra fields đúng phần contract có căn cứ. Gắn câu hỏi audit vào điểm chưa đủ thông tin.
 6. Ở lượt **Coverage**, tổng hợp số case phân biệt theo API và kỹ thuật. Nếu còn thiếu so với mục tiêu ≥35/API hoặc có lỗ hổng coverage, thực hiện thêm lượt kỹ thuật phù hợp rồi đếm lại. Giữ dấu vết phần chưa thể kiểm chứng.
 
-**File.** Cập nhật `hw06-work/cases/AI-<A|B|C>-generated.md` với ID, kỹ thuật, FR/SEC, precondition, dữ liệu, thao tác, expected, oracle. Cập nhật `hw06-work/cases/AI-<A|B|C>-coverage.md`. Lưu hoặc liên kết prompt/output nguyên văn và thời điểm thực trong `hw06-work/audit/interactions/` cho từng lượt.
+**File.** Lưu dữ liệu AI gốc và dùng [mẫu test case](../../hw06-work/cases/test-case-template.md) để xuất một tệp Markdown cho mỗi case trong `hw06-work/cases/login/`, `checkout/` hoặc `import-products/`. Dùng ID `TC-[MODULE]-[NNN]` và giữ ID gốc trong trường nguồn. Skill hỗ trợ chế độ `--case-dir`. Cập nhật `hw06-work/cases/AI-<A|B|C>-generated.md` làm mục lục có hợp đồng API và liên kết từng case, cùng bảng `AI-<A|B|C>-coverage.md`. Lưu hoặc liên kết prompt/output nguyên văn và thời điểm thực trong `hw06-work/audit/interactions/` cho từng lượt.
 
 **Nghiệm thu.** Mỗi lượt có log riêng và tự kiểm tra đầu ra trước khi chuyển lượt. Mỗi API có dấu vết bốn kỹ thuật, số case phân biệt đối chiếu mục tiêu ≥35 và nguồn oracle. Giữ bản thô, cập nhật checklist và commit generate riêng theo API.

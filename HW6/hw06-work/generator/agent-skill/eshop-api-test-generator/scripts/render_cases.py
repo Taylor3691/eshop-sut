@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -10,6 +11,12 @@ import sys
 
 TECHNIQUES = ("domain", "state", "security", "schema")
 CASE_LISTS = ("targets", "requirements", "preconditions", "steps", "expected", "oracle")
+TEMPLATE_LABELS = {
+    "domain": ("Functional", "Phân lớp đầu vào / kiểm tra biên"),
+    "state": ("Functional", "State Transition"),
+    "security": ("Security", "Kiểm tra kiểm soát bảo mật"),
+    "schema": ("Schema", "Schema Validation"),
+}
 
 
 def object_at(value, label):
@@ -93,7 +100,7 @@ def validate(document, minimum_cases):
             raise ValueError(f"{technique} has uncovered targets: {', '.join(sorted(missing))}")
 
 
-def render(document):
+def render(document, case_links=None):
     cases = document["cases"]
     counts = Counter(case["technique"] for case in cases)
     lines = [
@@ -111,7 +118,13 @@ def render(document):
         else:
             lines.append(f'- **{technique}** · {document["excluded"][technique]}')
     lines.extend(["", "## Test case"])
-    for case in cases:
+    if case_links is not None:
+        lines.extend(["", "| Test case | ID nguồn | Hành vi cần kiểm tra |", "| --- | --- | --- |"])
+        for case in cases:
+            display_id, path = case_links[case["id"]]
+            title = case["title"].replace("|", r"\|").replace("\n", " ")
+            lines.append(f'| [{display_id}](<{path}>) | `{case["id"]}` | {title} |')
+    for case in cases if case_links is None else ():
         lines.extend([
             "",
             f'### {case["id"]} · {case["title"]}',
@@ -138,18 +151,131 @@ def render(document):
     return "\n".join(lines) + "\n"
 
 
+def render_test_case(document, case, display_id, module):
+    test_type, technique = TEMPLATE_LABELS[case["technique"]]
+    data = case["data"]
+    headers = "`Content-Type: application/json` · `X-Student-Id: {{studentId}}`"
+    if "authorization" in data:
+        authorization = data["authorization"]
+        headers += (
+            " · Không gửi Authorization trong request chính."
+            if authorization is None
+            else f" · `Authorization: {authorization}`"
+        )
+    elif document["path"] == "/api/login":
+        headers += " · Request hồ sơ, nếu có, dùng Authorization theo từng bước."
+    else:
+        headers += " · Authorization theo actor và từng bước."
+
+    metadata = (
+        ("API / Module", f'{document["api_id"]} / {module}'),
+        ("Method / Path", f'`{document["method"]} {document["path"]}`'),
+        ("Requirement ID", ", ".join(case["requirements"])),
+        ("Loại test", test_type),
+        ("Kỹ thuật", technique),
+        ("Điều kiện cần bao phủ", ", ".join(f"`{target}`" for target in case["targets"])),
+        ("Oracle", " · ".join(case["oracle"])),
+        ("Nguồn case / ID nguồn", f'AI / `{case["id"]}`'),
+    )
+    lines = [
+        f'# {display_id} · {case["title"]}',
+        "",
+        "## Thông tin test case",
+        "",
+        "| Trường | Giá trị |",
+        "| --- | --- |",
+    ]
+    for label, value in metadata:
+        escaped_value = value.replace("|", r"\|").replace("\n", " ")
+        lines.append(f"| {label} | {escaped_value} |")
+    lines.extend([
+        "",
+        "## Preconditions",
+        "",
+        *[f"- {item}" for item in case["preconditions"]],
+        "",
+        "## Test data",
+        "",
+        "| Thành phần | Giá trị |",
+        "| --- | --- |",
+        "| Path / Query | Theo method/path và tham số nếu có trong JSON. |",
+        f"| Headers | {headers} |",
+        "| Body / Fixture | JSON bên dưới. |",
+        "",
+        "```json",
+        json.dumps(data, ensure_ascii=False, indent=2),
+        "```",
+        "",
+        "## Test steps",
+        "",
+        *[f"{index}. {item}" for index, item in enumerate(case["steps"], 1)],
+        "",
+        "## Expected result",
+        "",
+        *[f"- {item}" for item in case["expected"]],
+        "",
+        "## Status / Related bugs",
+        "",
+        "| Trường | Giá trị |",
+        "| --- | --- |",
+        "| Status gần nhất | Not Run |",
+        "| Test run | — |",
+        "| Related bugs | — |",
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def render_split(document, case_dir, index_parent):
+    slug = case_dir.name
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        raise ValueError("--case-dir must end in a lowercase module name such as import-products")
+    module = slug.replace("-", " ").title()
+    relative_dir = Path(os.path.relpath(case_dir, index_parent))
+    files = {}
+    links = {}
+    for case in document["cases"]:
+        number = re.search(r"-(\d+)$", case["id"])
+        if not number:
+            raise ValueError(f'{case["id"]} needs a numeric suffix such as -001 for split output')
+        display_id = f"TC-{slug.upper()}-{int(number.group(1)):03}"
+        filename = f"{display_id}.md"
+        path = case_dir / filename
+        if path in files:
+            raise ValueError(f"duplicate template ID: {display_id}")
+        files[path] = render_test_case(document, case, display_id, module)
+        links[case["id"]] = (display_id, (relative_dir / filename).as_posix())
+
+    pending = {}
+    for path, content in files.items():
+        if not path.exists():
+            pending[path] = content
+        elif path.read_text(encoding="utf-8") != content:
+            raise ValueError(f"existing case differs: {path}")
+    case_dir.mkdir(parents=True, exist_ok=True)
+    for path, content in pending.items():
+        with path.open("x", encoding="utf-8", newline="\n") as output:
+            output.write(content)
+    return render(document, links)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="JSON generated by the skill")
     parser.add_argument("--minimum-cases", type=int, default=1)
     parser.add_argument("--output", type=Path, help="New Markdown path. Omit for stdout.")
+    parser.add_argument("--case-dir", type=Path, help="Write one HW06 template Markdown per case and return an index.")
     args = parser.parse_args()
     if args.minimum_cases < 1:
         parser.error("--minimum-cases must be at least 1")
     try:
         document = json.loads(args.input.read_text(encoding="utf-8-sig"))
         validate(document, args.minimum_cases)
-        markdown = render(document)
+        if args.output and args.output.exists():
+            raise FileExistsError(f"existing index: {args.output}")
+        index_parent = args.output.parent if args.output else Path.cwd()
+        if args.case_dir and args.output and not index_parent.is_dir():
+            raise FileNotFoundError(f"index directory does not exist: {index_parent}")
+        markdown = render_split(document, args.case_dir, index_parent) if args.case_dir else render(document)
         if args.output:
             with args.output.open("x", encoding="utf-8", newline="\n") as output:
                 output.write(markdown)

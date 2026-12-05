@@ -1,0 +1,52 @@
+# TC-IMPORT-PRODUCTS-003 · Trường products là null
+
+## Thông tin test case
+
+| Trường | Giá trị |
+| --- | --- |
+| API / Module | API-C / Import Products |
+| Method / Path | `POST /api/admin/import-products` |
+| Requirement ID | FR-16 |
+| Loại test | Functional |
+| Kỹ thuật | Phân lớp đầu vào / kiểm tra biên |
+| Điều kiện cần bao phủ | `products-null` |
+| Oracle | api_specification.md §6.3 · README.md FR-16 |
+| Nguồn case / ID nguồn | AI / `C-003` |
+
+## Preconditions
+
+- Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.
+- Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request.
+
+## Test data
+
+| Thành phần | Giá trị |
+| --- | --- |
+| Path / Query | Theo method/path và tham số nếu có trong JSON. |
+| Headers | `Content-Type: application/json` · `X-Student-Id: {{studentId}}` · Authorization theo actor và từng bước. |
+| Body / Fixture | JSON bên dưới. |
+
+```json
+{
+  "body": {
+    "products": null
+  }
+}
+```
+
+## Test steps
+
+1. Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.
+2. Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID.
+
+## Expected result
+
+- Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể.
+
+## Status / Related bugs
+
+| Trường | Giá trị |
+| --- | --- |
+| Status gần nhất | Not Run |
+| Test run | — |
+| Related bugs | — |
