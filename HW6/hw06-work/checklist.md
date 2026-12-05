@@ -41,15 +41,19 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 ## 03. Audit, bổ sung và lập Excel · §6.2–3
 
 - [x] Chuẩn bị mẫu test case Markdown theo tài liệu quản lý test case trên GitHub, có trường phù hợp cho cả ba API. [Mẫu test case](cases/test-case-template.md)
-
-- [ ] Audit API-A. Mỗi case có verdict `VALID`, `INVALID` hoặc `INCOMPLETE`, lý do và bản sửa nếu sai hoặc thiếu.
-- [ ] Audit API-B theo cùng tiêu chí, có đối chiếu FR-08 và FR-10.
-- [ ] Audit API-C theo cùng tiêu chí, có đối chiếu FR-12 và FR-16.
+- [x] Rà sơ bộ API-A bằng AI cho 35 case, có verdict, oracle, nhận định và sửa đề xuất. [Audit A](audit/AI-A-review.md)
+- [x] Rà sơ bộ API-B bằng AI cho 35 case, đối chiếu FR-08 và các luồng FR-10 bổ trợ. [Audit B](audit/AI-B-review.md)
+- [x] Rà sơ bộ API-C bằng AI cho 37 case, đối chiếu FR-12 và FR-16. [Audit C](audit/AI-C-review.md)
+- [x] Chuẩn bị hồ sơ nhận case tự viết, ghi số thực có 0/5 cho từng API. [API-A](cases/AI-A-human-extension.md) · [API-B](cases/AI-B-human-extension.md) · [API-C](cases/AI-C-human-extension.md)
+- [x] Tạo Excel nháp kỹ thuật với 107 case, 12 luồng FR-10 riêng, 101 case sẵn sàng chuẩn bị chạy và các ô nhập audit, actual, evidence, issue. [Workbook](cases/test-cases.xlsx)
+- [x] Lưu công đoạn rà sơ bộ và chuẩn bị hồ sơ mở rộng bằng commit riêng theo API. [Nhật ký](audit/interactions/2026-12-05-step-03-audit-extension.md)
+- [ ] Nhập audit chính thức của sinh viên cho API-A, gồm verdict, lý do và bản sửa với case sai hoặc thiếu.
+- [ ] Nhập audit chính thức của sinh viên cho API-B, gồm verdict, lý do và bản sửa với case sai hoặc thiếu.
+- [ ] Nhập audit chính thức của sinh viên cho API-C, gồm verdict, lý do và bản sửa với case sai hoặc thiếu.
 - [ ] Sinh viên tự viết ít nhất 5 case API-A mà AI bỏ sót và giải thích lý do từng case.
 - [ ] Sinh viên tự viết ít nhất 5 case API-B mà AI bỏ sót và giải thích lý do từng case.
 - [ ] Sinh viên tự viết ít nhất 5 case API-C mà AI bỏ sót và giải thích lý do từng case.
-- [ ] Tạo Excel chứa suite cuối và test summary. Mỗi case có ID, nguồn, expected và chỗ ghi actual/kết quả.
-- [ ] Lưu commit audit và extend riêng theo từng API.
+- [ ] Chốt suite chính thức và đồng bộ Excel sau khi có audit và phần mở rộng do sinh viên thực hiện.
 
 ## 04. Thực thi Postman và Newman · §6.4, §8, §11
 
