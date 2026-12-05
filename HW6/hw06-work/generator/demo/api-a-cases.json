@@ -1,0 +1,173 @@
+{
+  "api_id": "API-A demo",
+  "method": "POST",
+  "path": "/api/login",
+  "coverage": {
+    "domain": [
+      "registered-email-and-correct-password",
+      "unknown-email",
+      "incorrect-password",
+      "missing-email",
+      "missing-password"
+    ],
+    "state": ["before-lockout-threshold", "locked-after-third-failure", "expired-lockout"],
+    "security": ["issued-token-identifies-fixture-account", "protected-request-without-token"],
+    "schema": ["documented-success-response"]
+  },
+  "excluded": {},
+  "open_questions": [
+    "API spec §1.2 không quy định mã HTTP và schema lỗi khi thiếu trường, sai thông tin hoặc đang bị khóa.",
+    "API spec §1.2 chưa liệt kê thuộc tính con của user, quy tắc trường dư hay claims bắt buộc của JWT.",
+    "README FR-02 quy định khóa 30 giây, chưa quy định dung sai tại đúng mốc 30 giây hoặc cách request sai trong lúc khóa tác động đến bộ đếm."
+  ],
+  "cases": [
+    {
+      "id": "A-001",
+      "technique": "domain",
+      "title": "Email đã đăng ký và mật khẩu đúng",
+      "targets": ["registered-email-and-correct-password"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Tài khoản thử đã đăng ký, chưa có lần sai và không bị khóa."],
+      "data": {"email": "{{testUserEmail}}", "password": "{{testUserPassword}}"},
+      "steps": ["Gửi JSON tới POST /api/login."],
+      "expected": ["Đăng nhập thành công với HTTP 200."],
+      "oracle": ["api_specification.md §1.2", "README.md FR-02"]
+    },
+    {
+      "id": "A-002",
+      "technique": "domain",
+      "title": "Email đúng định dạng nhưng chưa đăng ký",
+      "targets": ["unknown-email"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Xác nhận email thử không có bản ghi tài khoản trong fixture."],
+      "data": {"email": "{{unregisteredEmail}}", "password": "{{testUserPassword}}"},
+      "steps": ["Gửi JSON tới POST /api/login."],
+      "expected": ["Yêu cầu không xác thực thành công và không cấp token đăng nhập."],
+      "oracle": ["README.md FR-02", "api_specification.md §1.2"]
+    },
+    {
+      "id": "A-003",
+      "technique": "domain",
+      "title": "Mật khẩu không khớp",
+      "targets": ["incorrect-password"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Tài khoản thử đã đăng ký, chưa có lần sai và không bị khóa."],
+      "data": {"email": "{{testUserEmail}}", "password": "{{incorrectPassword}}"},
+      "steps": ["Gửi JSON tới POST /api/login."],
+      "expected": ["Yêu cầu không xác thực thành công và không cấp token đăng nhập."],
+      "oracle": ["README.md FR-02"]
+    },
+    {
+      "id": "A-004",
+      "technique": "domain",
+      "title": "Thiếu trường email trong JSON",
+      "targets": ["missing-email"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Gửi request độc lập, dùng mật khẩu fixture đã biết."],
+      "data": {"password": "{{testUserPassword}}"},
+      "steps": ["Gửi JSON không có trường email tới POST /api/login."],
+      "expected": ["Yêu cầu không xác thực thành công và không cấp token đăng nhập."],
+      "oracle": ["README.md FR-02", "api_specification.md §1.2"]
+    },
+    {
+      "id": "A-005",
+      "technique": "domain",
+      "title": "Thiếu trường password trong JSON",
+      "targets": ["missing-password"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Tài khoản thử đã đăng ký và không bị khóa."],
+      "data": {"email": "{{testUserEmail}}"},
+      "steps": ["Gửi JSON không có trường password tới POST /api/login."],
+      "expected": ["Yêu cầu không xác thực thành công và không cấp token đăng nhập."],
+      "oracle": ["README.md FR-02", "api_specification.md §1.2"]
+    },
+    {
+      "id": "A-006",
+      "technique": "state",
+      "title": "Đăng nhập đúng sau hai lần sai liên tiếp",
+      "targets": ["before-lockout-threshold"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Tài khoản riêng bắt đầu ở trạng thái chưa khóa, bộ đếm sai bằng 0."],
+      "data": {"failedAttempts": 2, "email": "{{testUserEmail}}", "wrong": "{{incorrectPassword}}", "correct": "{{testUserPassword}}"},
+      "steps": [
+        "Gửi hai yêu cầu đăng nhập dùng mật khẩu sai liên tiếp cho cùng tài khoản.",
+        "Gửi ngay yêu cầu tiếp theo với mật khẩu đúng."
+      ],
+      "expected": ["Hai yêu cầu đầu bị từ chối. Yêu cầu cuối thành công với HTTP 200."],
+      "oracle": ["README.md FR-02", "api_specification.md §1.2"]
+    },
+    {
+      "id": "A-007",
+      "technique": "state",
+      "title": "Từ chối mật khẩu đúng trong thời gian khóa",
+      "targets": ["locked-after-third-failure"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Tài khoản riêng bắt đầu ở trạng thái chưa khóa, bộ đếm sai bằng 0."],
+      "data": {"failedAttempts": 3, "retryWithinSeconds": 5, "email": "{{testUserEmail}}", "wrong": "{{incorrectPassword}}", "correct": "{{testUserPassword}}"},
+      "steps": [
+        "Gửi ba yêu cầu đăng nhập sai liên tiếp và ghi mốc lúc yêu cầu thứ ba bị từ chối.",
+        "Gửi yêu cầu với mật khẩu đúng trong vòng 5 giây từ mốc đó."
+      ],
+      "expected": ["Yêu cầu với mật khẩu đúng vẫn bị từ chối trong thời gian khóa và không nhận token."],
+      "oracle": ["README.md FR-02"]
+    },
+    {
+      "id": "A-008",
+      "technique": "state",
+      "title": "Đăng nhập đúng sau khi hết thời gian khóa",
+      "targets": ["expired-lockout"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Tài khoản riêng bắt đầu ở trạng thái chưa khóa, bộ đếm sai bằng 0."],
+      "data": {"failedAttempts": 3, "waitSeconds": 31, "email": "{{testUserEmail}}", "wrong": "{{incorrectPassword}}", "correct": "{{testUserPassword}}"},
+      "steps": [
+        "Gửi ba yêu cầu đăng nhập sai liên tiếp và ghi mốc lúc yêu cầu thứ ba bị từ chối.",
+        "Đợi ít nhất 31 giây, không gửi request cho tài khoản này trong thời gian đợi.",
+        "Gửi yêu cầu đăng nhập với mật khẩu đúng."
+      ],
+      "expected": ["Tài khoản có thể đăng nhập lại. Yêu cầu trả HTTP 200 cùng JWT."],
+      "oracle": ["README.md FR-02", "api_specification.md §1.2"]
+    },
+    {
+      "id": "A-009",
+      "technique": "security",
+      "title": "JWT vừa cấp dùng được cho hồ sơ của tài khoản thử",
+      "targets": ["issued-token-identifies-fixture-account"],
+      "requirements": ["FR-02", "SEC-02"],
+      "preconditions": ["Có tài khoản fixture không bị khóa và biết hồ sơ định danh của tài khoản."],
+      "data": {"email": "{{testUserEmail}}", "password": "{{testUserPassword}}", "profilePath": "/api/users/me"},
+      "steps": [
+        "Đăng nhập bằng thông tin fixture và lấy token từ response.",
+        "Gọi GET /api/users/me với Authorization Bearer dùng token vừa cấp."
+      ],
+      "expected": ["API xác định hồ sơ là của đúng tài khoản thử."],
+      "oracle": ["api_specification.md §1.2, §2.1", "README.md FR-02, SEC-02"]
+    },
+    {
+      "id": "A-010",
+      "technique": "security",
+      "title": "JWT đăng nhập phải được gửi khi lấy hồ sơ",
+      "targets": ["protected-request-without-token"],
+      "requirements": ["FR-02", "SEC-02"],
+      "preconditions": ["Có tài khoản thử hợp lệ. Dùng hai client thử độc lập, không tự thêm Authorization."],
+      "data": {"email": "{{testUserEmail}}", "password": "{{testUserPassword}}", "profilePath": "/api/users/me"},
+      "steps": [
+        "Đăng nhập bằng client thứ nhất và lấy JWT, xác nhận lần đăng nhập thành công.",
+        "Dùng client thứ hai gọi GET /api/users/me mà không gửi JWT vừa cấp. Kiểm tra request không có Authorization."
+      ],
+      "expected": ["Yêu cầu bị từ chối và response không chứa hồ sơ tài khoản."],
+      "oracle": ["api_specification.md §2.1", "README.md SEC-02"]
+    },
+    {
+      "id": "A-011",
+      "technique": "schema",
+      "title": "Phản hồi đăng nhập thành công có token và user",
+      "targets": ["documented-success-response"],
+      "requirements": ["FR-02"],
+      "preconditions": ["Có tài khoản thử hợp lệ, chưa bị khóa."],
+      "data": {"email": "{{testUserEmail}}", "password": "{{testUserPassword}}"},
+      "steps": ["Đăng nhập và phân tích JSON của response HTTP 200."],
+      "expected": ["Response có token là chuỗi JWT và trường user chứa thông tin người dùng."],
+      "oracle": ["api_specification.md §1.2", "README.md FR-02"]
+    }
+  ]
+}

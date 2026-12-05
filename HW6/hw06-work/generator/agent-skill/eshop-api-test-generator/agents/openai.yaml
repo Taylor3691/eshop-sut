@@ -1,0 +1,4 @@
+interface:
+  display_name: "EShop API Test Generator"
+  short_description: "Generate traceable API tests from EShop specifications"
+  default_prompt: "Use $eshop-api-test-generator to generate test cases for POST /api/login from the EShop specification."
