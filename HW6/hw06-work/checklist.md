@@ -59,14 +59,15 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 ## 04. Thực thi Postman và Newman · §6.4, §8, §11
 
-- [ ] Chuẩn bị backend và dữ liệu thử. Ghi phiên bản SUT thực chạy, `baseUrl`, môi trường và cách lặp lại lần chạy.
-- [ ] Tạo collection `.json` import được từ suite đã duyệt. Gắn MSSV thực qua `X-Student-Id` cho mọi request, kể cả request setup.
-- [ ] Chạy API-A, ghi lại kết quả thực tế và kiểm tra khóa tài khoản theo chuỗi request.
-- [ ] Chạy API-B, đối chiếu giỏ hàng, đơn hàng và các kịch bản FR-10.
-- [ ] Chạy API-C, đối chiếu quyền, kết quả nhập và dữ liệu sản phẩm trước/sau.
-- [ ] Thu ảnh console có header thực. Xuất Newman HTML từ lần chạy, kiểm tra hostname khớp deployment và lưu lệnh chạy lại.
-- [ ] Cập nhật actual, pass/fail và summary trong Excel. Đối chiếu số liệu với báo cáo chạy và lưu commit execute theo từng API.
-- [ ] Liệt kê tính năng Postman thực dùng, ví dụ environments, variables và data-driven run. Ghi thêm monitor hoặc mock server nếu sử dụng.
+- [x] Dựng backend và SQLite thử nghiệm riêng, kiểm tra `baseUrl` và ghi cách chạy lại. [Báo cáo thực thi](reports/execution.md)
+- [x] Tạo collection Postman từ workbook nháp sau rà sơ bộ. Xác minh MSSV thực qua `X-Student-Id` trên 1.190/1.190 request, kể cả setup và request phụ. [Collection](postman/eshop.postman_collection.json) · [Environment mẫu](postman/eshop.postman_environment.json)
+- [x] Chạy API-A và các chuỗi khóa tài khoản. Kết quả 30 Pass, 4 Fail, 1 Blocked. Commit `1690dcd`. [HTML API-A](reports/newman/API-A.html)
+- [x] Chạy API-B và đối chiếu giỏ hàng, đơn hàng. Kết quả 13 Pass, 18 Fail, 3 Blocked, 1 Not Run. Commit `6234b9f`. [HTML API-B](reports/newman/API-B.html)
+- [x] Chạy API-C và đối chiếu quyền, kết quả nhập và dữ liệu trước/sau. Kết quả 19 Pass, 14 Fail, 3 Blocked, 1 Not Run. Commit `8666a3a`. [HTML API-C](reports/newman/API-C.html)
+- [x] Chạy toàn suite, gồm FR-10. Xác minh địa chỉ `127.0.0.1:3000`, lưu HTML từng API, toàn suite và commit thực thi theo từng API. [HTML toàn suite](reports/newman/all.html) · [Kết quả theo ID](reports/newman/results.json)
+- [x] Cập nhật actual, trạng thái, liên kết bằng chứng và số liệu tổng hợp trong Excel cho đủ 107 case API và 12 luồng FR-10. [Workbook](cases/test-cases.xlsx)
+- [x] Ghi lệnh chạy, tính năng Postman đã dùng, kết quả và nhật ký tương tác AI. [Báo cáo](reports/execution.md) · [Nhật ký](audit/interactions/2026-12-05-step-04-execution.md)
+- [ ] Thu ảnh console thật có header. Công cụ chụp giao diện không khởi động được. Đã lưu dòng header từ stdout Newman ở tệp cục bộ `evidence/header/newman-console.private.log`.
 
 ## 05. Báo cáo lỗi · §6.5
 
