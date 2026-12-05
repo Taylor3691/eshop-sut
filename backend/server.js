@@ -322,11 +322,10 @@ app.post("/api/cart", authenticateToken, (req, res) => {
 app.post("/api/checkout", authenticateToken, (req, res) => {
   const userId = req.user.id;
   const { total_amount, shipping_address } = req.body;
-  const safeAddress = shipping_address == null ? "" : String(shipping_address);
 
   db.run(
     "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
-    [userId, total_amount, "pending", safeAddress],
+    [userId, total_amount, "pending", shipping_address],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Checkout successful", orderId: this.lastID });
