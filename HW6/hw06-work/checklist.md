@@ -27,9 +27,9 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 ## 02. Sinh test case bằng AI · §6.1
 
 - [x] API-A · Hoàn thành lượt Contract cho `POST /api/login`, lưu đầu ra và nhật ký. [Hợp đồng](cases/AI-A-generated.md) · [Coverage](cases/AI-A-coverage.md) · [Nhật ký](audit/interactions/2026-12-04-step-02-api-a-contract.md)
-- [ ] API-A · Agent đối chiếu lại Contract với API spec và FR-02, rồi tiếp tục Domain. Ghi giả định đối với điểm đặc tả chưa rõ.
+- [x] API-A · Đối chiếu Contract với API spec và FR-02 rồi thực hiện Domain. Ghi các điểm chưa đủ oracle.
 
-- [ ] API-A đạt mục tiêu ≥35 case khác nhau do AI sinh. Bao phủ `email`, `password`, ngưỡng khóa và thời gian mở khóa.
+- [x] API-A đạt **35 case AI**. [Bộ case](cases/AI-A-generated.md) · [Coverage](cases/AI-A-coverage.md) · [Nhật ký](audit/interactions/2026-12-05-step-02-api-a-generation.md)
 - [ ] API-B đạt mục tiêu ≥35 case khác nhau do AI sinh. Bao phủ dữ liệu checkout, xác thực, tổng tiền, giỏ và đơn sau checkout. Có kịch bản FR-10 cho chuyển trạng thái và các nhánh hủy áp dụng.
 - [ ] API-C đạt mục tiêu ≥35 case khác nhau do AI sinh. Bao phủ cấu trúc mảng, từng trường sản phẩm, quyền admin, validation và rollback cả lô.
 - [ ] Dẫn AI qua từng kỹ thuật. Lập ma trận cho phân lớp đầu vào và biên, chuyển trạng thái, bảo mật và schema response. Liên kết case với FR/SEC và oracle, ghi rõ các điểm đặc tả còn mơ hồ.
