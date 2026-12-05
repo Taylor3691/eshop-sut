@@ -1,0 +1,1623 @@
+{
+  "api_id": "API-C",
+  "method": "POST",
+  "path": "/api/admin/import-products",
+  "coverage": {
+    "domain": [
+      "one-valid-row",
+      "image-url-empty-example",
+      "products-missing",
+      "products-null",
+      "products-object",
+      "products-string",
+      "products-empty",
+      "row-null",
+      "row-primitive",
+      "name-missing",
+      "name-empty",
+      "name-null",
+      "price-missing",
+      "price-null",
+      "price-zero",
+      "price-negative",
+      "price-not-number",
+      "price-boolean",
+      "price-small-positive",
+      "description-contains-comma",
+      "price-array",
+      "image-url-populated",
+      "second-category"
+    ],
+    "state": [
+      "commit-all-valid",
+      "rollback-first-invalid",
+      "rollback-middle-invalid",
+      "rollback-last-invalid",
+      "rollback-multiple-invalid",
+      "rollback-preserves-existing",
+      "retry-corrected-batch"
+    ],
+    "security": [
+      "admin-no-authorization",
+      "admin-invalid-jwt",
+      "admin-wrong-scheme",
+      "admin-expired-jwt",
+      "ordinary-user-role",
+      "admin-bearer-without-token"
+    ],
+    "schema": [
+      "all-valid-report",
+      "rollback-report-count-and-reason"
+    ]
+  },
+  "excluded": {},
+  "open_questions": [
+    "§6.3 không quy định status, danh sách khóa JSON của báo cáo hay quy tắc trường dư. Kiểm tra ý nghĩa báo cáo và lưu actual riêng.",
+    "Tệp .csv, header và dấu nháy RFC 4180 thuộc trình đọc CSV phía frontend. Một ca JSON chỉ kiểm tra giá trị đã đọc, không chứng minh parser CSV hoạt động đúng.",
+    "FR-16 yêu cầu tên không rỗng và giá là số dương. Chưa rõ xử lý tên chỉ toàn khoảng trắng, độ dài tên, giá lẻ theo đơn vị tiền, ép kiểu chuỗi số, hay giới hạn kích thước lô.",
+    "Cần làm rõ quan hệ FR-15 và FR-16 cho category_id thiếu/sai/không tồn tại, giới hạn của name, và các kiểu không hợp lệ của description/imageUrl. Không gán pass/fail cho phần oracle thiếu.",
+    "Mảng rỗng có thể trả no-op hoặc từ chối. Chỉ kiểm chứng không phát sinh sản phẩm.",
+    "Path/query không có tham số theo §6.3. Content-Type thiếu/sai, chính sách tải ảnh và việc trùng tên chưa có oracle cho API này."
+  ],
+  "cases": [
+    {
+      "id": "C-001",
+      "technique": "domain",
+      "title": "Mảng một dòng hợp lệ với imageUrl rỗng",
+      "targets": [
+        "one-valid-row",
+        "image-url-empty-example"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Có đúng một sản phẩm mới mang tên fixture và giá 25000."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-002",
+      "technique": "domain",
+      "title": "JSON thiếu trường products",
+      "targets": [
+        "products-missing"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {}
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-003",
+      "technique": "domain",
+      "title": "Trường products là null",
+      "targets": [
+        "products-null"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": null
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-004",
+      "technique": "domain",
+      "title": "Trường products là object thay vì mảng",
+      "targets": [
+        "products-object"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": {
+            "name": "{{PREFIX}}-P1",
+            "price": 25000,
+            "description": "Mô tả thử",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-005",
+      "technique": "domain",
+      "title": "Trường products là chuỗi",
+      "targets": [
+        "products-string"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": "sample"
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-006",
+      "technique": "domain",
+      "title": "Mảng products rỗng",
+      "targets": [
+        "products-empty"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": []
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không có sản phẩm mới. API có thể từ chối hoặc trả kết quả không ghi gì."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-007",
+      "technique": "domain",
+      "title": "Một phần tử của mảng là null",
+      "targets": [
+        "row-null"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            null
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-008",
+      "technique": "domain",
+      "title": "Một phần tử của mảng là chuỗi",
+      "targets": [
+        "row-primitive"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            "row 1"
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không ghi mới sản phẩm từ payload. Ghi HTTP status thực tế mà không yêu cầu con số cụ thể."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-009",
+      "technique": "domain",
+      "title": "Dòng thiếu trường name",
+      "targets": [
+        "name-missing"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-010",
+      "technique": "domain",
+      "title": "Tên sản phẩm là chuỗi rỗng",
+      "targets": [
+        "name-empty"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-011",
+      "technique": "domain",
+      "title": "Tên sản phẩm là null",
+      "targets": [
+        "name-null"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": null,
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-012",
+      "technique": "domain",
+      "title": "Dòng thiếu giá",
+      "targets": [
+        "price-missing"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-013",
+      "technique": "domain",
+      "title": "Giá là null",
+      "targets": [
+        "price-null"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": null,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-014",
+      "technique": "domain",
+      "title": "Giá bằng 0 tại ranh giới",
+      "targets": [
+        "price-zero"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 0,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-015",
+      "technique": "domain",
+      "title": "Giá âm ngay dưới ranh giới 0",
+      "targets": [
+        "price-negative"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": -1,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-016",
+      "technique": "domain",
+      "title": "Giá là chuỗi không biểu diễn số",
+      "targets": [
+        "price-not-number"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": "khong-phai-gia",
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-017",
+      "technique": "domain",
+      "title": "Giá là boolean thay vì số",
+      "targets": [
+        "price-boolean"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": true,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng không hợp lệ. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-018",
+      "technique": "domain",
+      "title": "Giá nguyên dương 1 ngay trên ranh giới 0",
+      "targets": [
+        "price-small-positive"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 1,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Sản phẩm được tạo với giá 1, đáp ứng điều kiện số dương."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-019",
+      "technique": "domain",
+      "title": "Mô tả có dấu phẩy sau khi đã đọc CSV",
+      "targets": [
+        "description-contains-comma"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request.",
+        "Fixture cung cấp JSON với một giá trị description duy nhất. Không chạy parser tệp."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Màu lam, bản giới hạn",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Sản phẩm được tạo với mô tả chứa đầy đủ nội dung ở hai bên dấu phẩy."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-020",
+      "technique": "domain",
+      "title": "Giá là mảng thay vì một số",
+      "targets": [
+        "price-array"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": [
+                25000
+              ],
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng có giá không phải số. Lô chỉ có dòng này không tạo sản phẩm mới."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-021",
+      "technique": "domain",
+      "title": "imageUrl là URL thử không rỗng",
+      "targets": [
+        "image-url-populated"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "https://example.test/product.png",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Sản phẩm nhập thành công và giá trị URL được liên kết với dòng. Chỉ đọc lại dữ liệu, không tải ảnh từ Internet."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-022",
+      "technique": "domain",
+      "title": "Dòng nhập dùng danh mục có sẵn khác",
+      "targets": [
+        "second-category"
+      ],
+      "requirements": [
+        "FR-15",
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 2
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Sản phẩm mới gắn với CAT2 của fixture."
+      ],
+      "oracle": [
+        "api_specification.md §3.4 và §6.3",
+        "README.md FR-15 và FR-16"
+      ]
+    },
+    {
+      "id": "C-023",
+      "technique": "state",
+      "title": "Batch nhiều dòng hợp lệ lưu toàn bộ",
+      "targets": [
+        "commit-all-valid"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Cả P1 và P2 tồn tại đúng một lần, với giá riêng đã gửi."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-024",
+      "technique": "state",
+      "title": "Lỗi ở dòng đầu ngăn cả dòng hợp lệ phía sau",
+      "targets": [
+        "rollback-first-invalid"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 0,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu P1 hoặc P2. Trong báo cáo có thông tin lỗi dòng đầu."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-025",
+      "technique": "state",
+      "title": "Lỗi ở giữa lô rollback cả dòng trước và sau",
+      "targets": [
+        "rollback-middle-invalid"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 0,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P3",
+              "price": 45000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "P1, P2 và P3 đều không được lưu."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-026",
+      "technique": "state",
+      "title": "Lỗi ở dòng cuối rollback mọi dòng trước",
+      "targets": [
+        "rollback-last-invalid"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P3",
+              "price": -1,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "P1, P2 và P3 đều không được lưu."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-027",
+      "technique": "state",
+      "title": "Hai dòng sai khác lý do vẫn giữ lô nguyên tử",
+      "targets": [
+        "rollback-multiple-invalid"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P3",
+              "price": -1,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Không lưu dòng mang tên P2. Catalog fixture không tăng số sản phẩm vì lô."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-028",
+      "technique": "state",
+      "title": "Lô lỗi không thay đổi sản phẩm đã có",
+      "targets": [
+        "rollback-preserves-existing"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request.",
+        "Tạo trước sản phẩm E với tên khác prefix và lưu snapshot chi tiết."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 0,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc lại snapshot catalog và so sánh đúng ID sản phẩm E."
+      ],
+      "expected": [
+        "Không tạo sản phẩm mới từ lô. Sản phẩm E có sẵn vẫn giữ nguyên ID, tên, giá và danh mục."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-029",
+      "technique": "state",
+      "title": "Sửa dữ liệu rồi nhập lại sau một lô bị lỗi",
+      "targets": [
+        "retry-corrected-batch"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "firstBody": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 0,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        },
+        "retryBody": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô đầu có P2 giá 0. Kiểm tra không có P1 và P2 trong catalog.",
+        "Sửa giá P2 thành 30000 rồi gửi lô lần hai cùng prefix.",
+        "Đọc catalog và đếm từng tên."
+      ],
+      "expected": [
+        "Lô đầu không ghi dòng nào. Sau lần sửa, P1 và P2 xuất hiện đúng một lần mỗi tên."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-030",
+      "technique": "security",
+      "title": "Nhập sản phẩm thiếu Authorization",
+      "targets": [
+        "admin-no-authorization"
+      ],
+      "requirements": [
+        "FR-12",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "authorization": null,
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô hợp lệ với Authorization đúng trạng thái đã mô tả. Tắt header mặc định của client nếu cần.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Yêu cầu bị từ chối và catalog không có sản phẩm mới từ lô."
+      ],
+      "oracle": [
+        "api_specification.md §6 và §6.3",
+        "README.md FR-12, SEC-02 và SEC-03"
+      ]
+    },
+    {
+      "id": "C-031",
+      "technique": "security",
+      "title": "Bearer JWT sai định dạng",
+      "targets": [
+        "admin-invalid-jwt"
+      ],
+      "requirements": [
+        "FR-12",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "authorization": "Bearer not-a-jwt",
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô hợp lệ với Authorization đúng trạng thái đã mô tả. Tắt header mặc định của client nếu cần.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Yêu cầu bị từ chối và catalog không có sản phẩm mới từ lô."
+      ],
+      "oracle": [
+        "api_specification.md §6 và §6.3",
+        "README.md FR-12, SEC-02 và SEC-03"
+      ]
+    },
+    {
+      "id": "C-032",
+      "technique": "security",
+      "title": "Header dùng scheme khác Bearer",
+      "targets": [
+        "admin-wrong-scheme"
+      ],
+      "requirements": [
+        "FR-12",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "authorization": "Basic dGVzdA==",
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô hợp lệ với Authorization đúng trạng thái đã mô tả. Tắt header mặc định của client nếu cần.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Yêu cầu bị từ chối và catalog không có sản phẩm mới từ lô."
+      ],
+      "oracle": [
+        "api_specification.md §6 và §6.3",
+        "README.md FR-12, SEC-02 và SEC-03"
+      ]
+    },
+    {
+      "id": "C-033",
+      "technique": "security",
+      "title": "JWT Admin đã hết hạn",
+      "targets": [
+        "admin-expired-jwt"
+      ],
+      "requirements": [
+        "FR-12",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request.",
+        "Có JWT do SUT cấp cho Admin đã qua exp, dùng JWT hợp lệ khác cho hậu kiểm nếu cần."
+      ],
+      "data": {
+        "authorization": "Bearer {{ADMIN_EXPIRED_JWT}}",
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô hợp lệ với Authorization đúng trạng thái đã mô tả. Tắt header mặc định của client nếu cần.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Yêu cầu bị từ chối và catalog không có sản phẩm mới từ lô."
+      ],
+      "oracle": [
+        "api_specification.md §6 và §6.3",
+        "README.md FR-12, SEC-02 và SEC-03"
+      ]
+    },
+    {
+      "id": "C-034",
+      "technique": "security",
+      "title": "JWT hợp lệ của user thường không cấp quyền import",
+      "targets": [
+        "ordinary-user-role"
+      ],
+      "requirements": [
+        "FR-12",
+        "SEC-03"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request.",
+        "Xác minh fixture USER_JWT đến từ tài khoản có vai trò user."
+      ],
+      "data": {
+        "authorization": "Bearer {{USER_JWT}}",
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô hợp lệ với Authorization đúng trạng thái đã mô tả. Tắt header mặc định của client nếu cần.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Yêu cầu bị từ chối và catalog không có sản phẩm mới từ lô."
+      ],
+      "oracle": [
+        "api_specification.md §6 và §6.3",
+        "README.md FR-12, SEC-02 và SEC-03"
+      ]
+    },
+    {
+      "id": "C-035",
+      "technique": "security",
+      "title": "Header Bearer không có giá trị token",
+      "targets": [
+        "admin-bearer-without-token"
+      ],
+      "requirements": [
+        "FR-12",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "authorization": "Bearer",
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi lô hợp lệ với Authorization đúng trạng thái đã mô tả. Tắt header mặc định của client nếu cần.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID."
+      ],
+      "expected": [
+        "Yêu cầu bị từ chối và catalog không có sản phẩm mới từ lô."
+      ],
+      "oracle": [
+        "api_specification.md §6 và §6.3",
+        "README.md FR-12, SEC-02 và SEC-03"
+      ]
+    },
+    {
+      "id": "C-036",
+      "technique": "schema",
+      "title": "Báo cáo của lô thành công nêu số dòng thành công và lỗi",
+      "targets": [
+        "all-valid-report"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "name": "{{PREFIX}}-P1",
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P3",
+              "price": 45000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID.",
+        "Đọc thông tin báo cáo trả về hoặc điểm xuất báo cáo được SUT cung cấp. Ghi riêng tầng quan sát."
+      ],
+      "expected": [
+        "Catalog có ba sản phẩm mới. Báo cáo thể hiện ba dòng thành công và không có dòng lỗi. Không áp tên trường JSON chưa được công bố."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    },
+    {
+      "id": "C-037",
+      "technique": "schema",
+      "title": "Báo cáo lô lỗi nêu số dòng lỗi và nguyên nhân",
+      "targets": [
+        "rollback-report-count-and-reason"
+      ],
+      "requirements": [
+        "FR-16"
+      ],
+      "preconditions": [
+        "Admin A có JWT hợp lệ và chưa hết hạn. Dùng SQLite thử riêng. CAT1 ID 1 và CAT2 ID 2 phải có sẵn hoặc map sang hai ID số của fixture.",
+        "Tạo PREFIX riêng cho case và xác nhận sản phẩm với prefix này chưa tồn tại. Lưu snapshot catalog trước request."
+      ],
+      "data": {
+        "body": {
+          "products": [
+            {
+              "price": 25000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P2",
+              "price": 30000,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            },
+            {
+              "name": "{{PREFIX}}-P3",
+              "price": -1,
+              "description": "Mô tả thử",
+              "imageUrl": "",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/admin/import-products với Bearer JWT và JSON đã ghi.",
+        "Đọc catalog độc lập sau request rồi so với snapshot bằng tên fixture và ID.",
+        "Đọc báo cáo và đối chiếu nguyên nhân với dòng thiếu name và dòng có price âm."
+      ],
+      "expected": [
+        "Báo cáo nêu hai dòng lỗi và lý do tương ứng. Không có sản phẩm của lô được lưu. Nếu báo cáo có số dòng hợp lệ về dữ liệu, phải phân biệt được với số dòng thực sự được lưu."
+      ],
+      "oracle": [
+        "api_specification.md §6.3",
+        "README.md FR-16"
+      ]
+    }
+  ],
+  "contract": {
+    "actor": "Admin có Bearer JWT hợp lệ. Tài khoản khách thông thường hoặc request không xác thực không có quyền nhập.",
+    "request": "JSON object chứa mảng products. Mỗi dòng mẫu gồm name, price, description, imageUrl và category_id. Kiểm thử đường dẫn này với JSON đã qua bước đọc CSV.",
+    "response": "§6.3 chưa quy định schema/status. FR-16 yêu cầu báo số dòng thành công, số dòng lỗi và lý do. Khi lỗi ở bất kỳ dòng nào, không dòng nào được lưu.",
+    "fixture": "Danh mục CAT1/CAT2 hiện hữu, ID kiểu số. Prefix tên riêng theo case. Snapshot sản phẩm trước/sau bằng GET /api/products hoặc kiểm chứng dữ liệu fixture được phép."
+  },
+  "sources": [
+    "api_specification.md §3.1, §3.2, §3.4, §6 và §6.3",
+    "README.md FR-12, FR-15, FR-16, SEC-01–SEC-07"
+  ],
+  "rounds": {
+    "contract": "Trích JSON products, năm trường, JWT và vai trò Admin. Phân biệt nghiệp vụ import và báo cáo với xử lý cú pháp CSV phía frontend.",
+    "domain": "Tách cấu trúc batch/row, name, price, description, imageUrl và category_id. Chọn giá trị hợp lệ/không hợp lệ có căn cứ và biên price quanh 0.",
+    "state": "Đối chiếu toàn bộ lô thành công, lỗi ở hàng đầu/giữa/cuối, nhiều lỗi, bảo toàn dữ liệu có sẵn và retry sau khi sửa.",
+    "security": "Kiểm tra từ chối nếu thiếu JWT hợp lệ hoặc thiếu role Admin. Đối chiếu trạng thái catalog trước/sau trên fixture riêng.",
+    "schema": "Kiểm tra số lượng và lý do báo cáo theo FR-16. Chưa yêu cầu tên khóa, HTTP status hay top-level shape cố định của §6.3.",
+    "coverage": "Đếm ca trực tiếp vào API import, kiểm tra nguồn FR/SEC và liệt kê các nhánh frontend hoặc oracle còn thiếu."
+  },
+  "started_ict": "2026-12-05 16:59",
+  "security_map": {
+    "SEC-01": "Lưu trữ mật khẩu nằm ngoài API import.",
+    "SEC-02": "C-030–C-035 kiểm tra Bearer JWT, định dạng và vòng đời xác thực trên fixture Admin/khách.",
+    "SEC-03": "C-034 dùng user đã xác thực có role thường; các ca thành công kiểm tra actor Admin hợp lệ. Thay đổi catalog là hậu kiểm.",
+    "SEC-04": "Escape dữ liệu mô tả hoặc URL khi hiển thị cần kiểm tra giao diện riêng. Ca JSON kiểm tra dữ liệu, không chứng minh an toàn DOM.",
+    "SEC-05": "Rà thao tác truy vấn/ghi catalog ở mã nguồn hoặc lớp truy cập dữ liệu. Không tính đánh giá này vào 37 ca API.",
+    "SEC-06": "Nằm ở route cập nhật hồ sơ.",
+    "SEC-07": "Nằm ở OTP đặt lại mật khẩu."
+  },
+  "recorded_ict": "2026-12-05 17:00"
+}
