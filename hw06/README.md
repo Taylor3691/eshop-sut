@@ -53,6 +53,7 @@
 | --- | --- |
 | **Main Report** (Markdown + xuất PDF) | `hw06/HW06_Report.md` |
 | **AI Audit Report** (Markdown + xuất PDF) | `hw06/AILOG.md` |
+| **AI Critique** (267 từ, Markdown + xuất PDF) | `hw06/AI_Critique.md` |
 | **Test Oracle Policy** | `hw06/test-oracle-policy.md` |
 | **Excel Test Cases & Test Summary** | `HW06_TestCases.xlsx` |
 | **Postman Collection & Environment** | `postman/EShop-HW06.postman_collection.json`, `postman/Local.postman_environment.json` |

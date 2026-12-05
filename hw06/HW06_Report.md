@@ -209,7 +209,8 @@ Generator tự động hóa chính quy trình 7 bước đã áp dụng cho 3 Po
 
 > **Khai báo AI:** *"I use AI tools for the following tasks:"* hỗ trợ trích xuất yêu cầu từ đặc tả, lập ma trận bao phủ, sinh bộ test case ban đầu và tự rà soát cho 3 API, hỗ trợ viết script kiểm thử Postman/Newman, đồng bộ dữ liệu Excel, cấu hình GitHub Actions CI/CD và biên tập báo cáo. Toàn bộ kết quả do AI tạo đều được sinh viên kiểm duyệt, chỉnh sửa, bổ sung test case thủ công, thực thi thật trên SUT local và chịu trách nhiệm hoàn toàn.
 
-- **AI Audit Report (Nhật ký 30 phiên làm việc đầy đủ):** [`hw06/AILOG.md`](AILOG.md)
+- **AI Audit Report (Nhật ký 31 phiên làm việc đầy đủ):** [`hw06/AILOG.md`](AILOG.md)
+- **AI Critique (267 từ):** [`hw06/AI_Critique.md`](AI_Critique.md)
 - **Bug Report & GitHub Issues:** [`bug-report.md`](../bug-report.md)
 - **CI/CD Report:** [`hw06/cicd-report.md`](cicd-report.md)
 - **Postman Features & Mock/Monitor:** [`hw06/postman-features.md`](postman-features.md)
