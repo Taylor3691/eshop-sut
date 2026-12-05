@@ -1,0 +1,79 @@
+name: HW06 API Tests (Newman)
+
+on:
+  push:
+    branches:
+      - "hw06/toanhuynh"
+      - "ci-demo"
+  pull_request:
+    branches:
+      - "hw06/toanhuynh"
+      - "main"
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    name: Run EShop HW06 Newman Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install Newman and HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop backend server
+        run: |
+          cd backend
+          node server.js > ../backend.log 2>&1 &
+          echo $! > ../backend.pid
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/products > /dev/null; then
+              echo "EShop backend is ready on http://localhost:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "EShop backend failed to start within 30s:"
+          cat ../backend.log
+          exit 1
+
+      - name: Run Newman API test suite (Pool A, Pool B, Pool C)
+        run: |
+          mkdir -p ci-reports
+          newman run postman/EShop-HW06.postman_collection.json \
+            -e postman/Local.postman_environment.json \
+            --env-var "studentId=23120175" \
+            --folder "00-Setup-Auth" \
+            --folder "Pool-A-Products" \
+            --folder "Pool-B-Order-Detail" \
+            --folder "Pool-C-Admin-Order-Status" \
+            -r cli,htmlextra,json \
+            --reporter-htmlextra-export ci-reports/newman-report.html \
+            --reporter-json-export ci-reports/newman-run.json \
+            --reporter-htmlextra-title "EShop HW06 API Test Report (CI)"
+
+      - name: Stop backend server
+        if: always()
+        run: |
+          if [ -f backend.pid ]; then
+            kill "$(cat backend.pid)" 2>/dev/null || true
+          fi
+
+      - name: Upload Newman HTML & JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-api-test-report
+          path: ci-reports/
+          retention-days: 30
