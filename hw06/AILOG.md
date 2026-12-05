@@ -818,6 +818,33 @@ bạn đã chụp màn hình lưu vào báo cáo chưa
 
 ---
 
+## #31 — Bước 11 — Rà soát hạng mục còn thiếu, viết Main Report và README nộp bài
+
+- **AI tool:** Antigravity (Gemini 4 Neon)
+- **Date & time:** 2026-12-05 14:35
+- **Prompt:**
+
+```
+còn thiếu gì không
+```
+
+```
+viết Main Report, README
+```
+
+```
+log prompt này và commit
+```
+
+- **AI output:**
+  - Rà soát tiến độ theo Mục 14 đề bài và kế hoạch Bước 9–12: xác nhận phần CI/CD (Bước 9) đã đủ 100%, liệt kê các hạng mục bắt buộc còn lại cho Bước 11–12.
+  - Đối chiếu số liệu trực tiếp từ sheet `Test Summary` của `HW06_TestCases.xlsx` (178 ca = 156 AI + 22 HUM; Audit: 89 VALID, 51 INCOMPLETE, 16 INVALID; Thực thi: 105 Pass, 40 Fail, 30 Observation `[EXP]`, 3 Blocked, 0 Not run; 12 GitHub Issues `#247`–`#258`) và `hw06/test-generator/test-generator-pseudocode.md`.
+  - Tạo `hw06/HW06_Report.md` (Main Report đầy đủ 9 mục: thông tin chung, quy trình 7 bước & Test Oracle Policy, bảng Test Summary, chi tiết 3 Pool, bằng chứng Anti-AI-Cheat & 11 tính năng Postman, CI/CD, 12 bug thật, thiết kế AI Test-Generator kèm sơ đồ tự vẽ Excalidraw, khai báo AI & liên kết phụ lục).
+  - Tạo `hw06/README.md` (link repo Public `hw06/toanhuynh` & `ci-demo`, 3 link GitHub Actions runs, bảng tự chấm điểm 4 tiêu chí, bảng Test Summary, danh mục tài liệu nộp và lệnh chạy Newman).
+  - File: `hw06/HW06_Report.md`, `hw06/README.md`, `hw06/AILOG.md`
+
+---
+
 <!--
 MẪU MỤC MỚI (chèn ngay phía trên khối comment này, đánh số tăng dần)
 
