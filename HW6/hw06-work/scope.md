@@ -1,6 +1,6 @@
 # HW06-AI · Phạm vi kiểm thử API
 
-Sinh viên đã chọn bộ ba bên dưới trong phiên Codex ngày 04/12/2026. Cả ba API khác các lựa chọn đã liệt kê trong phiên. Việc đối chiếu với cả nhóm và duyệt phạm vi vẫn đang chờ sinh viên xác nhận.
+Sinh viên đã chọn bộ ba bên dưới ngày 04/12/2026. Đợt rà soát ngày 05/12/2026 xác nhận cả ba method/path có trong đặc tả và phần khai báo route của backend. Bộ ba đã được đối chiếu với các lựa chọn hiện có.
 
 ## Ba API được chọn
 
@@ -11,6 +11,16 @@ Sinh viên đã chọn bộ ba bên dưới trong phiên Codex ngày 04/12/2026.
 | API-C · C | `POST /api/admin/import-products` | FR-16 · Quản trị viên. FR-12 áp dụng cho quyền truy cập. | API spec §6, §6.3 quy định Bearer JWT, quyền admin và JSON có mảng `products` gồm `name`, `price`, `description`, `imageUrl`, `category_id`. README FR-16 quy định validation, rollback toàn bộ và nội dung báo cáo. |
 
 Pool dựa trên [đề HW06, §4–5](<../2026.HW06.API Testing_En.pdf>). [API specification](../../api_specification.md) là nguồn cho method, path và hợp đồng HTTP được mô tả. [README](../../README.md) là oracle cho hành vi nghiệp vụ và bảo mật. [Mã backend](../../backend/server.js) hỗ trợ xác định hành vi cần kiểm chứng khi chạy. [Hướng dẫn của SUT](../../AGENTS.md).
+
+## Đối chiếu lựa chọn API
+
+| Pool | Lựa chọn đã có để đối chiếu | Kết quả |
+| --- | --- | --- |
+| A | FR-01 đăng ký và FR-05 `GET /api/products` | FR-02 `POST /api/login` khác cả hai mục. |
+| B | FR-07 giỏ hàng và FR-11 `GET /api/orders/:id` | FR-08 `POST /api/checkout` khác cả hai mục. |
+| C | FR-17 quản lý coupon và FR-18/FR-10 `PUT /api/admin/orders/:id/status` | FR-16 `POST /api/admin/import-products` khác cả hai mục. Việc đổi trạng thái đơn hàng chỉ bổ trợ kiểm thử checkout. |
+
+Ba endpoint của bộ thứ hai cũng khớp tiêu đề tài liệu phạm vi tại ref Git cục bộ `origin/hw06/toanhuynh`, commit `b2eb445`. Chưa có danh sách đầy đủ các bộ ba của cả nhóm để xác nhận toàn bộ.
 
 ## Coverage dự kiến
 
@@ -59,8 +69,9 @@ Sơ đồ README FR-10 cho phép user hoặc admin hủy ở `pending` và `conf
 
 ## Môi trường và trạng thái bàn giao
 
-- SUT dự kiến là EShop cục bộ tại gốc repo `eshop-sut`. Tài liệu yêu cầu phiên bản 2.0, ngày 14/05/2026. Mã SUT dùng khi lập phạm vi được đối chiếu ở commit `3aecd6963e702b371085bdb9a5c1c62514664f39`, lúc đó thuộc nhánh `hw5/phuc`. SHA này chưa xác nhận cho deployment chạy suite.
-- Deployment dự kiến là backend local `http://localhost:3000` với dữ liệu thử tách riêng. Công cụ dự kiến là Postman + Newman, với báo cáo Newman HTML ở bước chạy. Dùng environment local chứa `baseUrl` và `studentId`. Khi chạy, mọi request, kể cả setup, mang header `X-Student-Id: {{studentId}}`. Dùng MSSV thực khi sinh viên cung cấp và thu bằng chứng từ lần chạy. [Setup guide](../../setup_guide.md) · [Đề §6, §8, §11](<../2026.HW06.API Testing_En.pdf>).
-- Sinh viên đã chọn repo `eshop-sut`, nhánh `hw6/phuc`. Hồ sơ Step 01 nằm tại `HW6/hw06-work/` trong repo. Phạm vi đang chờ sinh viên duyệt và đối chiếu với nhóm. [Đề §12](<../2026.HW06.API Testing_En.pdf>).
-- Hạn nộp theo link nộp bài Moodle của sinh viên. Chưa có link hoặc thời điểm nộp đã xác nhận. Sinh viên cần đọc lại bài giảng API testing, đối chiếu bộ ba với nhóm và tự rà soát đầu ra AI. Bài làm cá nhân, dùng prompt riêng và nộp đúng hạn. [Đề §1–2, §6, §9, §17](<../2026.HW06.API Testing_En.pdf>).
-- [Nhật ký AI Step 01](audit/interactions/2026-12-04-step-01-codex.md).
+- SUT dự kiến là EShop cục bộ tại gốc repo `eshop-sut`. Bản tham chiếu cho kế hoạch là `13e4a5c9d79992b38d73db99f3388a39f5a5fec2`, commit nền `main` của `hw6/phuc`. Đã đối chiếu tài liệu và mã SUT đang dùng với commit này. Tài liệu yêu cầu phiên bản 2.0, ngày 14/05/2026. Ghi SHA thực chạy riêng ở Step 04.
+- Deployment dự kiến là backend local `http://localhost:3000` với SQLite thử nghiệm riêng. Đã kiểm tra máy có Node.js `22.20.0` và npm `11.7.0`. Công cụ dự kiến là Postman + Newman với báo cáo Newman HTML. Dùng environment chứa `baseUrl` và `studentId`. Khi chạy, mọi request, kể cả setup, mang header `X-Student-Id: {{studentId}}` với MSSV thật từ cấu hình được phép. [Setup guide](../../setup_guide.md) · [Đề §6, §8, §11](<../2026.HW06.API Testing_En.pdf>).
+- Hồ sơ Step 01 nằm tại `HW6/hw06-work/` trên nhánh `hw6/phuc`. Commit thiết lập là `9484b2f`. [Đề §12](<../2026.HW06.API Testing_En.pdf>).
+- Agent đã rà đề và tài liệu GitHub hiện có về quản lý test case và bug. Chưa có xác nhận sinh viên đã đọc lại bài giảng API testing. Bài làm cá nhân, dùng prompt riêng và nộp đúng hạn. [Đề §1–2, §6, §9, §17](<../2026.HW06.API Testing_En.pdf>).
+- Hạn nộp chưa xác minh. Trang Moodle FIT-HCMUS yêu cầu đăng nhập và workspace chưa có link hoạt động nộp HW06 của lớp. [Moodle FIT-HCMUS](https://courses.fit.hcmus.edu.vn/login/index.php).
+- [Nhật ký AI thiết lập](audit/interactions/2026-12-04-step-01-codex.md) · [Nhật ký AI rà lại Prompt 01](audit/interactions/2026-12-05-step-01-scope-review.md) · [Checklist hiện tại](checklist.md).

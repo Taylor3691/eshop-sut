@@ -12,13 +12,17 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 ## 01. Chốt phạm vi và thiết lập hồ sơ
 
-- [x] Sinh viên đã chọn đúng ba API backend, mỗi pool A/B/C một API. Bộ ba đã được đối chiếu với các lựa chọn gửi trong cuộc trò chuyện. [Phạm vi](scope.md)
-- [x] Ghi method/path, FR/SEC, nguồn đặc tả, oracle, coverage dự kiến và các điểm hợp đồng cần làm rõ. Ghi luồng FR-10 và các endpoint hỗ trợ việc chuẩn bị dữ liệu hoặc kiểm tra hậu điều kiện. [Phạm vi](scope.md)
-- [x] Ghi bản SUT tham chiếu và môi trường dự kiến `http://localhost:3000`, dùng Postman + Newman, có kế hoạch gắn `X-Student-Id`. [Phạm vi](scope.md)
-- [x] Mở thư mục lưu tương tác AI và ghi các lượt chốt phạm vi đã diễn ra. [Nhật ký Step 01](audit/interactions/2026-12-04-step-01-codex.md)
+- [x] Đọc đề và rà tài liệu quản lý test case, bug report hiện có trong workspace. [Nhật ký rà soát](audit/interactions/2026-12-05-step-01-scope-review.md)
+- [x] Xác nhận đúng một API backend mỗi Pool A/B/C, đối chiếu method/path với API spec và khai báo route của SUT. [Phạm vi](scope.md)
+- [x] Đối chiếu với hai bộ lựa chọn đã biết và kiểm tra bộ có thể đối chiếu từ ref Git cục bộ. Không phát hiện trùng trong các lựa chọn này. [Kết quả đối chiếu](scope.md#đối-chiếu-lựa-chọn-api)
+- [x] Ghi FR/SEC, actor, đầu vào, nguồn oracle, lý do chọn và các điểm hợp đồng cần làm rõ. [Phạm vi](scope.md)
+- [x] Ghi coverage dự kiến, luồng FR-10 và quy tắc hủy. Ghi riêng endpoint setup và kiểm tra hậu điều kiện. [Phạm vi](scope.md)
+- [x] Xác minh bản SUT tham chiếu và Node.js/npm trên máy. Ghi môi trường dự kiến, dữ liệu thử riêng, Postman + Newman và header `X-Student-Id`. [Phạm vi](scope.md)
+- [x] Lưu các lượt tương tác AI có thật, gồm phần thiết lập và rà lại phạm vi. [Nhật ký thiết lập](audit/interactions/2026-12-04-step-01-codex.md) · [Nhật ký rà soát](audit/interactions/2026-12-05-step-01-scope-review.md)
 - [x] Lưu hồ sơ thiết lập trong repo `eshop-sut`, nhánh `hw6/phuc` tách từ `main`. Commit thiết lập `9484b2f`.
-- [ ] Sinh viên đọc lại bài giảng API testing, duyệt hồ sơ phạm vi và xác nhận bộ ba với cả nhóm.
-- [ ] Kiểm tra hạn nộp trên Moodle và ghi thời điểm cụ thể.
+- [ ] Có xác nhận sinh viên đã đọc lại bài giảng API testing theo đề §6.
+- [ ] Đối chiếu với cả nhóm khi có danh sách đầy đủ các bộ ba đã chọn.
+- [ ] Ghi thời điểm nộp từ trang bài tập HW06 sau khi truy cập được. [Moodle FIT-HCMUS](https://courses.fit.hcmus.edu.vn/login/index.php)
 
 ## 02. Sinh test case bằng AI · §6.1
 
