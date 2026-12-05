@@ -1,0 +1,1496 @@
+{
+  "api_id": "API-B",
+  "method": "POST",
+  "path": "/api/checkout",
+  "coverage": {
+    "domain": [
+      "cart-one-line-one-unit",
+      "cart-one-line-many-units",
+      "cart-different-lines",
+      "cart-same-item-added-twice",
+      "address-vietnamese",
+      "address-unit-and-slash",
+      "amount-below",
+      "amount-above",
+      "amount-zero",
+      "amount-negative",
+      "amount-fraction",
+      "amount-string",
+      "amount-null",
+      "amount-missing",
+      "amount-boolean",
+      "amount-array",
+      "amount-object",
+      "amount-large"
+    ],
+    "state": [
+      "first-pending-state",
+      "clear-nonempty-cart",
+      "repopulate-after-checkout",
+      "clear-only-actor-cart",
+      "existing-pending-order-unaffected",
+      "existing-terminal-order-unaffected",
+      "retry-with-auth-after-denial",
+      "stored-total-survives-cart-changes"
+    ],
+    "security": [
+      "no-authorization",
+      "empty-bearer",
+      "non-bearer-scheme",
+      "invalid-jwt-format",
+      "expired-token",
+      "token-not-in-authorization",
+      "order-history-owner-isolation",
+      "owner-from-authenticated-context"
+    ],
+    "schema": [
+      "order-documented-business-fields"
+    ]
+  },
+  "excluded": {},
+  "open_questions": [
+    "FR-08 ưu tiên tổng do backend tính. Với total_amount không hợp lệ, đặc tả chưa chọn giữa bỏ qua và từ chối hay quy định mã lỗi. Case chỉ có oracle về tổng tiền và hiệu ứng khi bị từ chối.",
+    "Chưa có oracle rõ cho giỏ trống. Quan sát riêng trường hợp giỏ trống và gửi lại checkout sau khi giỏ đã được xóa. Không gán pass/fail từ giả định.",
+    "shipping_address thiếu, null, rỗng, sai kiểu, độ dài, chuẩn hóa Unicode/xuống dòng chưa có quy tắc đầy đủ. Không áp mã lỗi hoặc quy tắc chấp nhận từ UI cho API.",
+    "Path/query, Content-Type sai và trường JSON dư nói chung chưa có quy tắc chấp nhận. Các trường do client cung cấp không thay thế user xác thực.",
+    "§4.3 không công bố response JSON của checkout hoặc quy tắc extra fields. Schema case dựa vào dữ liệu đơn quan sát được theo FR-11.",
+    "README FR-10 chưa xác định rõ Admin có được hủy từ shipping hay không. Ghi quan sát ở luồng FR-10 và tránh gán oracle nhánh này."
+  ],
+  "cases": [
+    {
+      "id": "B-001",
+      "technique": "domain",
+      "title": "Tổng giỏ một sản phẩm số lượng một",
+      "targets": [
+        "cart-one-line-one-unit"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Có đơn mới của U với tổng 100000 và giỏ U rỗng."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-002",
+      "technique": "domain",
+      "title": "Nhân đơn giá với số lượng của một sản phẩm",
+      "targets": [
+        "cart-one-line-many-units"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 3
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 300000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Có đơn mới của U với tổng 300000."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-003",
+      "technique": "domain",
+      "title": "Cộng các thành tiền từ nhiều sản phẩm",
+      "targets": [
+        "cart-different-lines"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 2
+          },
+          {
+            "product": "P2",
+            "unitPrice": 50000,
+            "quantity": 3
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 350000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Có đơn mới của U với tổng 350000."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-004",
+      "technique": "domain",
+      "title": "Checkout tính cả hai lượt thêm cùng sản phẩm",
+      "targets": [
+        "cart-same-item-added-twice"
+      ],
+      "requirements": [
+        "FR-07",
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "Thêm P1 hai lượt, mỗi lượt 1. Trước checkout xác nhận tổng số lượng P1 là 2. Ghi riêng nếu bước chuẩn bị không đạt FR-07."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 2
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 200000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Đơn mới có tổng 200000 tính theo số lượng 2 đã xác minh trong giỏ."
+      ],
+      "oracle": [
+        "README.md FR-07 và FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-005",
+      "technique": "domain",
+      "title": "Đặt hàng với địa chỉ tiếng Việt có dấu",
+      "targets": [
+        "address-vietnamese"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-18"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "45 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Có đơn mới với địa chỉ giao hàng tiếng Việt tương ứng và tổng 100000."
+      ],
+      "oracle": [
+        "api_specification.md §4.3",
+        "README.md FR-08 và FR-18"
+      ]
+    },
+    {
+      "id": "B-006",
+      "technique": "domain",
+      "title": "Địa chỉ có số căn hộ và số nhà dạng phân nhánh",
+      "targets": [
+        "address-unit-and-slash"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-18"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "12/3A Nguyen Trai, can 4B",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Đơn mới giữ số nhà 12/3A và căn 4B trong địa chỉ giao hàng."
+      ],
+      "oracle": [
+        "api_specification.md §4.3",
+        "README.md FR-08 và FR-18"
+      ]
+    },
+    {
+      "id": "B-007",
+      "technique": "domain",
+      "title": "Tổng client thấp hơn tổng giỏ một đơn vị",
+      "targets": [
+        "amount-below"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 99999
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-008",
+      "technique": "domain",
+      "title": "Tổng client cao hơn tổng giỏ một đơn vị",
+      "targets": [
+        "amount-above"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100001
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-009",
+      "technique": "domain",
+      "title": "Tổng client bằng 0 với giỏ có giá trị",
+      "targets": [
+        "amount-zero"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 0
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-010",
+      "technique": "domain",
+      "title": "Tổng client âm",
+      "targets": [
+        "amount-negative"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": -1
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-011",
+      "technique": "domain",
+      "title": "Tổng client có phần thập phân",
+      "targets": [
+        "amount-fraction"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000.25
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-012",
+      "technique": "domain",
+      "title": "Tổng client là chuỗi số",
+      "targets": [
+        "amount-string"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": "90000"
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-013",
+      "technique": "domain",
+      "title": "Tổng client là null",
+      "targets": [
+        "amount-null"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": null
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-014",
+      "technique": "domain",
+      "title": "Request không có total_amount",
+      "targets": [
+        "amount-missing"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1"
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-015",
+      "technique": "domain",
+      "title": "Tổng client là boolean",
+      "targets": [
+        "amount-boolean"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": true
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-016",
+      "technique": "domain",
+      "title": "Tổng client là mảng",
+      "targets": [
+        "amount-array"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": [
+            90000
+          ]
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-017",
+      "technique": "domain",
+      "title": "Tổng client là object",
+      "targets": [
+        "amount-object"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": {
+            "value": 90000
+          }
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-018",
+      "technique": "domain",
+      "title": "Tổng client tại giới hạn số nguyên an toàn JSON",
+      "targets": [
+        "amount-large"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 9007199254740991
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc giỏ U và delta ID đơn trong lịch sử U sau request. Tính tổng từ giá × số lượng của giỏ trước checkout."
+      ],
+      "expected": [
+        "Nếu thành công, đơn mới có tổng 100000 tính từ giỏ và giỏ U rỗng. Nếu server từ chối, không tạo đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-019",
+      "technique": "state",
+      "title": "Đơn mới bắt đầu ở pending",
+      "targets": [
+        "first-pending-state"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-10"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Xác định ID đơn mới bằng delta lịch sử U.",
+        "Đọc trạng thái trước mọi thao tác Admin."
+      ],
+      "expected": [
+        "Đơn vừa tạo thuộc U và ở trạng thái pending."
+      ],
+      "oracle": [
+        "README.md FR-08 và FR-10",
+        "api_specification.md §4.3–4.4"
+      ]
+    },
+    {
+      "id": "B-020",
+      "technique": "state",
+      "title": "Checkout thành công chuyển giỏ U sang trống",
+      "targets": [
+        "clear-nonempty-cart"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          },
+          {
+            "product": "P2",
+            "unitPrice": 50000,
+            "quantity": 3
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 250000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Xác nhận đã tạo được đơn mới rồi gọi GET /api/cart của U."
+      ],
+      "expected": [
+        "Giỏ của U không còn các dòng sản phẩm đặt mua."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-021",
+      "technique": "state",
+      "title": "Đặt đơn thứ hai từ giỏ mới, không mang giá trị giỏ cũ",
+      "targets": [
+        "repopulate-after-checkout"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "firstCart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "secondCart": [
+          {
+            "product": "P2",
+            "unitPrice": 50000,
+            "quantity": 3
+          }
+        ],
+        "firstTotal": 100000,
+        "secondTotal": 150000,
+        "address": "123 Le Loi, Quan 1"
+      },
+      "steps": [
+        "Checkout ở giỏ thứ nhất, xác nhận đơn 1 thành công và giỏ trống.",
+        "Thêm các dòng giỏ thứ hai rồi checkout lần hai.",
+        "Đọc hai ID và tổng tiền trong lịch sử U."
+      ],
+      "expected": [
+        "Đơn thứ hai có ID riêng và tổng 150000, không cộng thêm 100000 của giỏ cũ."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-022",
+      "technique": "state",
+      "title": "Checkout U không xóa giỏ V",
+      "targets": [
+        "clear-only-actor-cart"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "Tài khoản V có JWT riêng và giỏ khác. Xác nhận lịch sử và giỏ của cả hai trước request."
+      ],
+      "data": {
+        "cartU": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "cartV": [
+          {
+            "product": "P2",
+            "unitPrice": 50000,
+            "quantity": 3
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Xác nhận đơn mới của U rồi đọc độc lập giỏ U và V."
+      ],
+      "expected": [
+        "Giỏ U rỗng và giỏ V vẫn giữ nguyên sản phẩm, số lượng."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-023",
+      "technique": "state",
+      "title": "Checkout mới không ghi đè đơn pending đã có",
+      "targets": [
+        "existing-pending-order-unaffected"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-10"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "U có một đơn pending khác đã được định danh."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        },
+        "existingStatus": "pending"
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc delta ID và đọc lại đơn pending đã lưu."
+      ],
+      "expected": [
+        "Có ID đơn mới. Trạng thái và tổng của đơn pending cũ giữ nguyên."
+      ],
+      "oracle": [
+        "README.md FR-08 và FR-10",
+        "api_specification.md §4.3–4.4"
+      ]
+    },
+    {
+      "id": "B-024",
+      "technique": "state",
+      "title": "Checkout mới không thay đổi đơn delivered đã có",
+      "targets": [
+        "existing-terminal-order-unaffected"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-10"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "Có đơn cũ của U ở delivered từ fixture Admin đúng luồng."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        },
+        "existingStatus": "delivered"
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "So sánh trạng thái của đơn delivered cũ theo đúng ID với snapshot ban đầu."
+      ],
+      "expected": [
+        "Đơn cũ vẫn delivered. Đơn mới có ID riêng."
+      ],
+      "oracle": [
+        "README.md FR-08 và FR-10",
+        "api_specification.md §4.3–4.4"
+      ]
+    },
+    {
+      "id": "B-025",
+      "technique": "state",
+      "title": "Một lần checkout bị từ chối rồi thử lại có xác thực",
+      "targets": [
+        "retry-with-auth-after-denial"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        },
+        "firstAuthorization": null,
+        "secondAuthorization": "{{U_JWT}}"
+      },
+      "steps": [
+        "Gửi checkout từ client mới không có Authorization.",
+        "Xác nhận chưa có ID đơn mới rồi gửi lại cùng body với JWT hợp lệ.",
+        "Đọc delta ID và giỏ của U sau lần hợp lệ."
+      ],
+      "expected": [
+        "Lần không xác thực không tạo đơn. Sau lần hợp lệ có đúng một đơn mới và giỏ U rỗng."
+      ],
+      "oracle": [
+        "README.md FR-08 và SEC-02",
+        "api_specification.md §4"
+      ]
+    },
+    {
+      "id": "B-026",
+      "technique": "state",
+      "title": "Đơn đã tạo giữ tổng tiền khi giỏ sau đó thay đổi",
+      "targets": [
+        "stored-total-survives-cart-changes"
+      ],
+      "requirements": [
+        "FR-08"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        },
+        "subsequentCart": [
+          {
+            "product": "P2",
+            "unitPrice": 50000,
+            "quantity": 3
+          }
+        ]
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Xác định ID và tổng của đơn vừa tạo.",
+        "Thêm P2 vào giỏ mới, chưa checkout lần tiếp theo.",
+        "Đọc lại tổng của ID đơn đã lưu."
+      ],
+      "expected": [
+        "Tổng đơn trước vẫn 100000 dù giỏ hiện tại có giá trị khác."
+      ],
+      "oracle": [
+        "README.md FR-08",
+        "api_specification.md §4.1–4.4"
+      ]
+    },
+    {
+      "id": "B-027",
+      "technique": "security",
+      "title": "Checkout thiếu Authorization",
+      "targets": [
+        "no-authorization"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "authorization": null,
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi checkout với đúng trạng thái Authorization đã mô tả. Không để client tự thêm token mặc định.",
+        "Dùng JWT hợp lệ trong request hậu kiểm riêng để so sánh lịch sử và giỏ U."
+      ],
+      "expected": [
+        "Checkout bị từ chối, không có ID đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "api_specification.md §4 và §4.3",
+        "README.md FR-08 và SEC-02"
+      ]
+    },
+    {
+      "id": "B-028",
+      "technique": "security",
+      "title": "Bearer có scheme nhưng không có giá trị JWT",
+      "targets": [
+        "empty-bearer"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "authorization": "Bearer",
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi checkout với đúng trạng thái Authorization đã mô tả. Không để client tự thêm token mặc định.",
+        "Dùng JWT hợp lệ trong request hậu kiểm riêng để so sánh lịch sử và giỏ U."
+      ],
+      "expected": [
+        "Checkout bị từ chối, không có ID đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "api_specification.md §4 và §4.3",
+        "README.md FR-08 và SEC-02"
+      ]
+    },
+    {
+      "id": "B-029",
+      "technique": "security",
+      "title": "Checkout dùng scheme khác Bearer",
+      "targets": [
+        "non-bearer-scheme"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "authorization": "Basic dGVzdA==",
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi checkout với đúng trạng thái Authorization đã mô tả. Không để client tự thêm token mặc định.",
+        "Dùng JWT hợp lệ trong request hậu kiểm riêng để so sánh lịch sử và giỏ U."
+      ],
+      "expected": [
+        "Checkout bị từ chối, không có ID đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "api_specification.md §4 và §4.3",
+        "README.md FR-08 và SEC-02"
+      ]
+    },
+    {
+      "id": "B-030",
+      "technique": "security",
+      "title": "JWT không hợp lệ về định dạng",
+      "targets": [
+        "invalid-jwt-format"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "authorization": "Bearer not-a-jwt",
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi checkout với đúng trạng thái Authorization đã mô tả. Không để client tự thêm token mặc định.",
+        "Dùng JWT hợp lệ trong request hậu kiểm riêng để so sánh lịch sử và giỏ U."
+      ],
+      "expected": [
+        "Checkout bị từ chối, không có ID đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "api_specification.md §4 và §4.3",
+        "README.md FR-08 và SEC-02"
+      ]
+    },
+    {
+      "id": "B-031",
+      "technique": "security",
+      "title": "JWT đã hết hạn",
+      "targets": [
+        "expired-token"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "Dùng token do SUT cấp và đã qua exp, đồng thời có JWT hợp lệ riêng làm hậu kiểm."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "authorization": "Bearer {{U_EXPIRED_JWT}}",
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi checkout với đúng trạng thái Authorization đã mô tả. Không để client tự thêm token mặc định.",
+        "Dùng JWT hợp lệ trong request hậu kiểm riêng để so sánh lịch sử và giỏ U."
+      ],
+      "expected": [
+        "Checkout bị từ chối, không có ID đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "api_specification.md §4 và §4.3",
+        "README.md FR-08 và SEC-02"
+      ]
+    },
+    {
+      "id": "B-032",
+      "technique": "security",
+      "title": "JWT không được gửi trong Authorization",
+      "targets": [
+        "token-not-in-authorization"
+      ],
+      "requirements": [
+        "FR-08",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "authorization": null,
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000,
+          "token": "{{U_JWT}}"
+        }
+      },
+      "steps": [
+        "Gửi checkout với đúng trạng thái Authorization đã mô tả. Không để client tự thêm token mặc định.",
+        "Dùng JWT hợp lệ trong request hậu kiểm riêng để so sánh lịch sử và giỏ U."
+      ],
+      "expected": [
+        "Checkout bị từ chối, không có ID đơn mới và giỏ U giữ nguyên."
+      ],
+      "oracle": [
+        "api_specification.md §4 và §4.3",
+        "README.md FR-08 và SEC-02"
+      ]
+    },
+    {
+      "id": "B-033",
+      "technique": "security",
+      "title": "Đơn checkout của U không xuất hiện trong lịch sử V",
+      "targets": [
+        "order-history-owner-isolation"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-11",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "Tài khoản V có JWT riêng và giỏ khác. Xác nhận lịch sử và giỏ của cả hai trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc lịch sử U để lấy ID đơn mới.",
+        "Đọc lịch sử bằng JWT hợp lệ của V."
+      ],
+      "expected": [
+        "Đơn mới xuất hiện trong lịch sử của U. Lịch sử V không chứa ID đó."
+      ],
+      "oracle": [
+        "README.md FR-08, FR-11 và SEC-02",
+        "api_specification.md §4.3–4.4"
+      ]
+    },
+    {
+      "id": "B-034",
+      "technique": "security",
+      "title": "Thông tin chủ đơn bổ sung trong JSON không thay danh tính xác thực",
+      "targets": [
+        "owner-from-authenticated-context"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-11",
+        "SEC-02"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request.",
+        "Tài khoản V có JWT riêng và giỏ khác. Xác nhận lịch sử và giỏ của cả hai trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000,
+          "user_id": "{{V_ID}}"
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "So sánh delta lịch sử của U và V từ hai phiên thử đã xác thực."
+      ],
+      "expected": [
+        "Nếu tạo đơn, đơn thuộc U. Nếu từ chối vì trường dư, không tạo đơn ở cả hai lịch sử. V không nhận đơn do request của U."
+      ],
+      "oracle": [
+        "README.md FR-08, FR-11 và SEC-02",
+        "api_specification.md §4.3–4.4"
+      ]
+    },
+    {
+      "id": "B-035",
+      "technique": "schema",
+      "title": "Đơn mới hiển thị các trường nghiệp vụ của lịch sử",
+      "targets": [
+        "order-documented-business-fields"
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-11"
+      ],
+      "preconditions": [
+        "Dùng tài khoản U có JWT hợp lệ và fixture riêng. Chuẩn bị sản phẩm có đơn giá như dữ liệu, xác nhận giỏ chứa đúng dòng/số lượng. Ghi danh sách ID đơn trước request."
+      ],
+      "data": {
+        "cart": [
+          {
+            "product": "P1",
+            "unitPrice": 100000,
+            "quantity": 1
+          }
+        ],
+        "body": {
+          "shipping_address": "123 Le Loi, Quan 1",
+          "total_amount": 100000
+        }
+      },
+      "steps": [
+        "Gửi POST /api/checkout với JWT của U và đúng JSON đã khai báo.",
+        "Đọc record mới bằng GET /api/orders/my-orders."
+      ],
+      "expected": [
+        "Có thể nhận diện mã đơn, ngày đặt, tổng tiền và trạng thái theo FR-11. Không yêu cầu tên khóa hoặc format ngày cụ thể vì spec chưa mô tả."
+      ],
+      "oracle": [
+        "README.md FR-08 và FR-11",
+        "api_specification.md §4.3–4.4"
+      ]
+    }
+  ],
+  "contract": {
+    "actor": "Tài khoản khách hàng đã xác thực bằng Bearer JWT. Sử dụng khách U và V độc lập.",
+    "request": "API spec §4.3 nêu JSON shipping_address và ví dụ total_amount. Backend phải dùng giỏ để tính tổng theo FR-08. Không có path/query được mô tả.",
+    "response": "§4.3 chưa công bố status hoặc trường JSON chính xác. Dùng delta lịch sử của chủ đơn và giỏ làm oracle hậu điều kiện.",
+    "fixture": "Mỗi case dùng fixture riêng. Dùng POST/GET /api/cart để chuẩn bị và kiểm tra, GET /api/orders/my-orders để đọc đơn mới. Các dòng giỏ có đơn giá/số lượng đã biết."
+  },
+  "sources": [
+    "api_specification.md §4, §4.1–4.6, §6.2",
+    "README.md FR-07, FR-08, FR-10, FR-11, FR-18, SEC-01–SEC-07"
+  ],
+  "rounds": {
+    "contract": "Trích actor, body, JWT và hậu kiểm giỏ/đơn. Dùng FR-08 cho tổng tiền dù §4.3 minh họa total_amount.",
+    "domain": "Tách số lượng/đơn giá từ giỏ, địa chỉ hợp lệ và các dạng total_amount. Giữ oracle bất biến và không suy diễn mã lỗi.",
+    "state": "Kiểm tra khởi tạo pending, giỏ sau checkout, giao dịch kế tiếp và tính độc lập giữa tài khoản/đơn. Đặt luồng FR-10 hỗ trợ vào tệp riêng.",
+    "security": "Kiểm tra Bearer JWT, phiên thử hết hạn, và cách ly danh tính với hai khách thuộc fixture.",
+    "schema": "Kiểm tra phần dữ liệu quan sát được của đơn vừa tạo qua lịch sử theo FR-11. Ghi rõ hợp đồng response checkout chưa đầy đủ.",
+    "coverage": "Đếm chỉ case checkout, giữ ma trận FR/SEC và tách 12 luồng FR-10 bổ trợ ra khỏi 35 case."
+  },
+  "started_ict": "2026-12-05 16:57",
+  "security_map": {
+    "SEC-01": "Lưu mật khẩu nằm ngoài checkout.",
+    "SEC-02": "B-027–B-034 kiểm tra JWT/Bearer, phiên hết hạn và danh tính. B-033–B-034 có hậu kiểm sở hữu theo FR-11.",
+    "SEC-03": "Các chuyển đổi có actor Admin ở bộ FLOW-B; phân quyền Admin kiểm thử trực tiếp bằng API-C.",
+    "SEC-04": "Địa chỉ giao hàng cần hiển thị an toàn ở UI theo FR-18; checkout JSON không chứng minh hành vi DOM.",
+    "SEC-05": "Rà tham số hóa câu truy vấn đọc giỏ/ghi đơn ở tầng mã nguồn. Không tính vào số case API.",
+    "SEC-06": "Thuộc cập nhật hồ sơ, ngoài checkout.",
+    "SEC-07": "Thuộc OTP đặt lại mật khẩu, ngoài checkout."
+  },
+  "recorded_ict": "2026-12-05 16:58"
+}
