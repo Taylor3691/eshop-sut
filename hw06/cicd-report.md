@@ -39,7 +39,9 @@
   - Pool C: Chuẩn hóa `authenticateToken` trả `401` (thay vì `403`) cho token sai/hết hạn/sai scheme/`alg:none`, bổ sung `requireAdmin` (`403`) trên `PUT /api/admin/orders/:id/status`, loại bỏ nhánh chuyển trạng thái sai `canceled → delivered`, kiểm tra `Content-Type: application/json` (`415`) & ID hợp lệ (`400`), không phản chiếu input vào thông báo lỗi, và bổ sung JSON 404 / error-handling middleware cho Express.
 - **Kết quả trên CI:** `success` — **1,066 / 1,066 assertions PASS (0 failed)**; artifact `newman-api-test-report` đã được tải lên đầy đủ.
 - **Link run:** https://github.com/Taylor3691/eshop-sut/actions/runs/47480261045
-- **Ảnh chụp màn hình:** *(Đính kèm ảnh chụp trang GitHub Actions Run #47480261045 vào `reports/ci-run-pass.png` trước khi xuất PDF nộp Moodle.)*
+- **Ảnh chụp màn hình:**
+
+![GitHub Actions Run #47480261045 — All-Passing (1,066/1,066 assertions PASS)](../reports/ci-run-pass.png)
 
 ### 3.2. Sample Commit 2 — Exactly 1 Failing (`674d809`)
 
@@ -49,4 +51,13 @@
   - `1. AssertionError — B-HUM-007 — checkout thiếu địa chỉ — ORDERS JSON Schema (Ajv)` trong `Pool-B-Order-Detail / B-HUM-007 — Schema địa chỉ khi checkout bỏ trường địa chỉ`.
 - **Artifact báo cáo:** `newman-api-test-report` (Artifact ID `15915249809`) được tải lên thành công dù job fail nhờ `if: always()`.
 - **Link run:** https://github.com/Taylor3691/eshop-sut/actions/runs/47480363045
-- **Ảnh chụp màn hình:** *(Đính kèm ảnh chụp trang GitHub Actions Run #47480363045 vào `reports/ci-run-fail.png` trước khi xuất PDF nộp Moodle.)*
+- **Ảnh chụp màn hình:**
+
+![GitHub Actions Run #47480363045 — 1 Failing Test Case (B-HUM-007)](../reports/ci-run-fail.png)
+
+### 3.3. Lượt chạy Baseline trên SUT gốc (`01928ac`)
+
+- **Link run:** https://github.com/Taylor3691/eshop-sut/actions/runs/47480052061
+- **Ảnh chụp màn hình:**
+
+![GitHub Actions Run #47480052061 — Baseline trên SUT gốc (137 failed assertions)](../reports/ci-run-baseline.png)
