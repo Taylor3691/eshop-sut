@@ -11,4 +11,4 @@ Sáu mục `Blocked` và hai mục `Not Run` trong workbook nằm ngoài collect
 ## Step 07 · Thiết kế generator
 
 - Còn chờ quyết định thiết kế và sơ đồ tự vẽ do sinh viên cung cấp. Pseudocode hiện là bản nháp kỹ thuật của Codex để đối chiếu với sơ đồ sau đó. [Pseudocode](../generator/pseudocode.md)
-- Đã quay video demo sinh 8 case Login và xác minh đầu ra Markdown. Video lưu cục bộ theo lựa chọn của người dùng. Mục URL YouTube của phần video khuyến khích còn mở. [Demo](../generator/demo/README.md)
+- Đã đăng video demo sinh 8 case `POST /api/login` và xác minh đầu ra Markdown. YouTube Studio xác nhận video ở chế độ **Không công khai**. [Video YouTube](https://youtu.be/Bbkeu_LAoBE) · [Tài liệu demo](../generator/demo/README.md)

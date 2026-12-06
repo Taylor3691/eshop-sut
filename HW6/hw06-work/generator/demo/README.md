@@ -1,6 +1,8 @@
 # Video demo · EShop API Test Generator
 
-Video cục bộ `hw06-agent-skill-demo.mp4` dài 1 phút 22 giây, quay cửa sổ demo bằng OBS và điều khiển qua computer-use. Bản ghi có nội dung tiếng Việt trên màn hình. Theo lựa chọn của người dùng, tệp MP4 lưu trên máy và được Git bỏ qua.
+Video YouTube dài 1 phút 23 giây và ở chế độ **Không công khai**. [Xem video demo](https://youtu.be/Bbkeu_LAoBE)
+
+Bản ghi có nội dung tiếng Việt trên màn hình, quay cửa sổ demo bằng OBS và điều khiển qua computer-use. Tệp `hw06-agent-skill-demo.mp4` lưu trên máy và được Git bỏ qua.
 
 | Thời điểm | Nội dung |
 | --- | --- |
