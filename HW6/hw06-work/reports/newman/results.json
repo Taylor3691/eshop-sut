@@ -1,0 +1,1157 @@
+{
+  "source": "Newman JSON from an attributable local run; raw file is private",
+  "started_ict": "2026-12-06T18:53:46.643000+07:00",
+  "completed_ict": "2026-12-06T18:54:08.046000+07:00",
+  "hostname_observed": [
+    "127.0.0.1:3000"
+  ],
+  "requests": 602,
+  "requests_with_exact_student_header": 602,
+  "assertions": {
+    "total": 456,
+    "pending": 0,
+    "failed": 44
+  },
+  "assertion_failures": 44,
+  "summary": {
+    "API-A": {
+      "Pass": 11,
+      "Fail": 19,
+      "Observed": 13
+    },
+    "API-B": {
+      "Pass": 7,
+      "Fail": 3,
+      "Observed": 28,
+      "Blocked": 1
+    },
+    "API-C": {
+      "Pass": 9,
+      "Observed": 15,
+      "Blocked": 1,
+      "Fail": 22
+    }
+  },
+  "cases": [
+    {
+      "id": "TC-REGISTER-001",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-002",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-003",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "SPEC",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-004",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "SPEC",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-005",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-006",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-007",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-008",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-009",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-010",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-011",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-012",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-013",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-014",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-015",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-016",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-017",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-018",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-019",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-020",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-021",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-022",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-023",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-024",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-025",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-026",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-027",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-028",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-029",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-030",
+      "api": "API-A",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not equal 200"
+      ]
+    },
+    {
+      "id": "TC-REGISTER-031",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-032",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-033",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-034",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-035",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-036",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-037",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-038",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-039",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-040",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-041",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-042",
+      "api": "API-A",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-REGISTER-043",
+      "api": "API-A",
+      "status": "Observed",
+      "oracle_level": "UNKNOWN",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-001",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "cart-one",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-002",
+      "api": "API-B",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "cart-sum",
+      "assertion_errors": [
+        "expected [ { id: 1, …(3) }, { id: 1, …(3) } ] to have a length of 1 but got 2"
+      ]
+    },
+    {
+      "id": "TC-CART-003",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "cart-two",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-004",
+      "api": "API-B",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "cart-two",
+      "assertion_errors": [
+        "expected [ { id: 1, …(3) }, { id: 1, …(3) } ] to have a length of 1 but got 2"
+      ]
+    },
+    {
+      "id": "TC-CART-005",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-006",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "auth-reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-007",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "auth-reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-008",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "auth-reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-009",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "auth-reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-010",
+      "api": "API-B",
+      "status": "Blocked",
+      "oracle_level": "SPEC",
+      "assertion_plan": "auth-reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-011",
+      "api": "API-B",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "auth-reject",
+      "assertion_errors": [
+        "expected 200 to be within 400..499"
+      ]
+    },
+    {
+      "id": "TC-CART-012",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-013",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-014",
+      "api": "API-B",
+      "status": "Pass",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "cart-one",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-015",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-016",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-017",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-018",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-019",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-020",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-021",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-022",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-023",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-024",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "UNKNOWN",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-025",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-026",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-027",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-028",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-029",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-030",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-031",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-032",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-033",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-034",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-035",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-036",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-037",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-038",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-CART-039",
+      "api": "API-B",
+      "status": "Observed",
+      "oracle_level": "UNKNOWN",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-001",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-002",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-003",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "SPEC",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-004",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "SPEC",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-005",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-006",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-007",
+      "api": "API-C",
+      "status": "Blocked",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-008",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-009",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-010",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-011",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-012",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-013",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-014",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-015",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-016",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-017",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-018",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-019",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-020",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-021",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-022",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-023",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-024",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-025",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-026",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-027",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-028",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-029",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-030",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-031",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-032",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-033",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-034",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-035",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-036",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-037",
+      "api": "API-C",
+      "status": "Pass",
+      "oracle_level": "SPEC",
+      "assertion_plan": "accept",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-038",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-039",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "SPEC",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-040",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-041",
+      "api": "API-C",
+      "status": "Fail",
+      "oracle_level": "INFERENCE",
+      "assertion_plan": "reject",
+      "assertion_errors": [
+        "expected 200 to not be within 200..299"
+      ]
+    },
+    {
+      "id": "TC-COUPON-042",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-043",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-044",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-045",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "ASSUMPTION",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-046",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "UNKNOWN",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    },
+    {
+      "id": "TC-COUPON-047",
+      "api": "API-C",
+      "status": "Observed",
+      "oracle_level": "UNKNOWN",
+      "assertion_plan": "observe",
+      "assertion_errors": []
+    }
+  ]
+}
