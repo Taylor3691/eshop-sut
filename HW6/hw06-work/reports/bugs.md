@@ -1,6 +1,6 @@
 # Lỗi đã đối chiếu từ lượt chạy cục bộ
 
-Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `README.md` FR-01/FR-07/FR-12/FR-17 và `backend/server.js` / `backend/database.js`. Trên SUT gốc có 72 case Fail; đây là số case, không phải 72 lỗi độc lập. Sáu nhóm đầu đã có GitHub Issues và ảnh chụp Postman của biến thể đại diện. Các biến thể khác được nêu đúng phạm vi chứng cứ có sẵn.
+Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `README.md` FR-01/FR-07/FR-12/FR-17 và `backend/server.js` / `backend/database.js`. Trên SUT gốc có 72 case Fail; đây là số case, không phải 72 lỗi độc lập. Tám nhóm dưới đây đã có GitHub Issues và ảnh chụp Postman của biến thể đại diện. Các biến thể khác được nêu đúng phạm vi chứng cứ có sẵn.
 
 ## BUG-01 · Đăng ký chấp nhận dữ liệu bắt buộc không hợp lệ
 
@@ -70,19 +70,21 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 
 ## BUG-07 · Giỏ hàng chấp nhận body không hợp lệ
 
+**GitHub Issue:** [#267 · Body thiếu id](https://github.com/Taylor3691/eshop-sut/issues/267).
+
 - **Case đại diện:** `TC-CART-013`, `015–023`, `025–028`, `030–036`.
 - **Quy tắc chấm:** theo [Scope_API](../../Scope_API.md), người học chọn từ chối body thiếu, sai kiểu hoặc sai miền bằng 4xx và giữ nguyên giỏ.
 - **Thực tế:** handler `POST /api/cart` đẩy nguyên body vào giỏ, nhiều request trả 200. Case kiểm cả mã HTTP và trạng thái giỏ trước/sau. Đây là phát hiện theo quy tắc bổ sung đã ghi rõ, không gán nhầm cho nội dung API spec gốc.
 - **Ảnh Postman:** [TC-CART-015, fixture đạt, HTTP 200 thay vì 4xx](../evidence/postman/BUG-07-cart-invalid-body-200.jpg).
-- **Theo dõi:** GitHub Issue riêng được gắn sau khi đẩy ảnh lên repository.
 
 ## BUG-08 · Response đăng nhập trả trường password của tài khoản mới
+
+**GitHub Issue:** [#268 · Password plaintext trong response](https://github.com/Taylor3691/eshop-sut/issues/268).
 
 - **Case:** `TC-REGISTER-048`.
 - **Tái hiện:** đăng ký tài khoản thử hợp lệ, sau đó đăng nhập; đọc JSON response.
 - **Mong đợi:** response không chứa mật khẩu plaintext đã gửi lúc đăng ký.
 - **Thực tế:** SUT gốc lưu password plaintext vào DB rồi trả cả object `user` khi đăng nhập, nên response chứa password. Case có assertion so trực tiếp với mật khẩu fixture.
 - **Ảnh Postman:** [TC-REGISTER-048, fixture đạt, assertion phát hiện plaintext](../evidence/postman/BUG-08-login-plaintext-test-fail.jpg).
-- **Theo dõi:** GitHub Issue riêng được gắn sau khi đẩy ảnh lên repository.
 
 Hai case JWT hết hạn (`TC-CART-010`, `TC-COUPON-007`) đã Pass. Ảnh hiện có chỉ chứng minh đúng biến thể được hiển thị; không thay cho việc rà thủ công toàn bộ case.

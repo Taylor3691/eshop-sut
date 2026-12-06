@@ -51,5 +51,5 @@
 | Trường | Giá trị |
 | --- | --- |
 | Status gần nhất | Fail |
-| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
-| Related bugs | [BUG-01](../../reports/bugs.md) |
+| Test run | [Newman 06/12/2026](../../../reports/newman/results.json) |
+| Related bugs | [BUG-08](../../../reports/bugs.md#bug-08--response-đăng-nhập-trả-trường-password-của-tài-khoản-mới) · [Issue #268](https://github.com/Taylor3691/eshop-sut/issues/268) |

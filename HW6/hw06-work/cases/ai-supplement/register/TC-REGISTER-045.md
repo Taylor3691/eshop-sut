@@ -52,5 +52,5 @@
 | Trường | Giá trị |
 | --- | --- |
 | Status gần nhất | Pass |
-| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
+| Test run | [Newman 06/12/2026](../../../reports/newman/results.json) |
 | Related bugs | — |

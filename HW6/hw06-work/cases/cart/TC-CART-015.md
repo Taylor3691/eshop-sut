@@ -55,4 +55,4 @@
 | --- | --- |
 | Status gần nhất | Fail |
 | Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
-| Related bugs | [BUG-06](../../reports/bugs.md) |
+| Related bugs | [BUG-07](../../reports/bugs.md#bug-07--giỏ-hàng-chấp-nhận-body-không-hợp-lệ) · [Issue #267](https://github.com/Taylor3691/eshop-sut/issues/267) |

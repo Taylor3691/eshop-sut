@@ -16,4 +16,6 @@ da18dd81 | 2026-12-06T22:53:59+07:00 | HW06: add Postman import and bug screensh
 f94842ee | 2026-12-07T00:03:25+07:00 | Finalize 120 executable API cases and Newman evidence
 1483be97 | 2026-12-07 | HW6/CI-demo: one registration failure in full API CI suite
 2b18b776 | 2026-12-07 | HW6/CI-demo: fix registration and pass full API CI suite
+
+d3f26bf2 | 2026-12-07 | DANH/HW6: add GitHub Actions and Postman screenshots, refresh reports
 Ghi chú: commit cập nhật chính tệp log này không tự liệt kê SHA của nó.

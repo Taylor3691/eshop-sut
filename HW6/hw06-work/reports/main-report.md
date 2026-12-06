@@ -26,7 +26,7 @@ Newman gửi 651 request, tất cả có header `X-Student-Id: 23120117`. Toàn 
 
 ## 4. Lỗi và CI demo
 
-[Báo cáo lỗi](bugs.md) gom các biểu hiện theo nguyên nhân, gắn sáu Issues có ảnh Postman đại diện. [CI/CD report](ci-cd.md) phân biệt SUT gốc và SUT demo đã sửa trên `HW6/CI-demo`. Run đỏ và xanh đều dùng cùng full collection; bản sửa backend chỉ nằm trên nhánh demo.
+[Báo cáo lỗi](bugs.md) gom các biểu hiện theo nguyên nhân, gắn tám Issues có ảnh Postman đại diện. [CI/CD report](ci-cd.md) phân biệt SUT gốc và SUT demo đã sửa trên `HW6/CI-demo`. Run đỏ và xanh đều dùng cùng full collection; bản sửa backend chỉ nằm trên nhánh demo.
 
 ## 5. Công cụ và phần người học cần chốt
 

@@ -54,5 +54,5 @@
 | Trường | Giá trị |
 | --- | --- |
 | Status gần nhất | Fail |
-| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
-| Related bugs | [BUG-06](../../reports/bugs.md) |
+| Test run | [Newman 06/12/2026](../../../reports/newman/results.json) |
+| Related bugs | [BUG-03](../../../reports/bugs.md) · [Issue #263](https://github.com/Taylor3691/eshop-sut/issues/263) |

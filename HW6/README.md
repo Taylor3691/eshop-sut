@@ -12,7 +12,7 @@ Ba API: F01 `POST /api/register`, F07 `POST /api/cart`, F17 `POST /api/admin/cou
 | Pass | 17 | 15 | 16 | 48 |
 | Fail | 23 | 25 | 24 | 72 |
 
-Newman gửi 651 request tới SUT thử cục bộ, tất cả có header MSSV. [HTML](hw06-work/reports/newman/all.html), [JSON tóm tắt](hw06-work/reports/newman/results.json), [báo cáo lỗi](hw06-work/reports/bugs.md), [CI demo](hw06-work/reports/ci-cd.md). Sáu nhóm lỗi đã có GitHub Issues [#261](https://github.com/Taylor3691/eshop-sut/issues/261)–[#266](https://github.com/Taylor3691/eshop-sut/issues/266) với ảnh Postman đại diện. Các case bổ sung chưa được ghi là sinh viên tự viết cho đến khi sinh viên rà và sửa.
+Newman gửi 651 request tới SUT thử cục bộ, tất cả có header MSSV. [HTML](hw06-work/reports/newman/all.html), [JSON tóm tắt](hw06-work/reports/newman/results.json), [báo cáo lỗi](hw06-work/reports/bugs.md), [CI demo](hw06-work/reports/ci-cd.md). Tám nhóm lỗi đã có GitHub Issues [#261](https://github.com/Taylor3691/eshop-sut/issues/261)–[#268](https://github.com/Taylor3691/eshop-sut/issues/268) với ảnh Postman đại diện. Các case bổ sung chưa được ghi là sinh viên tự viết cho đến khi sinh viên rà và sửa.
 
 ## Bảng tự đánh giá
 
