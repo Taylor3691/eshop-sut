@@ -26,7 +26,9 @@ Trong lần chạy toàn suite, 107 test case API có **62 Pass, 36 Fail, 7 Bloc
 - API-A · Các case Fail tập trung vào chuỗi đăng nhập sai và trạng thái khóa tài khoản, ví dụ `TC-LOGIN-020`.
 - API-B · `TC-CHECKOUT-001` ghi nhận còn một dòng trong giỏ sau checkout. `TC-CHECKOUT-023` và `TC-CHECKOUT-024` bị chặn khi điều kiện giỏ hàng của bước trước chưa đạt.
 - API-C · `TC-IMPORT-PRODUCTS-013` ghi nhận một dòng mới khi hậu kiểm yêu cầu lô lỗi không tạo sản phẩm.
-- Các ID còn lại bị chặn do thiếu fixture JWT hết hạn, thiếu vị trí đọc báo cáo import hoặc thiếu oracle quyền hủy của FR-10. Hai ID Not Run và lý do được lưu trong JSON và Excel. Step 05 sẽ phân loại nguyên nhân các assertion lỗi.
+- Các ID còn lại bị chặn do thiếu fixture JWT hết hạn, thiếu vị trí đọc báo cáo import hoặc thiếu oracle quyền hủy của FR-10. Hai ID Not Run và lý do được lưu trong JSON và Excel.
+
+Step 05 đối chiếu 37 case Fail, xác nhận **7 bug SUT duy nhất** và liên kết 7 issue, trong đó có 2 issue mới. [Báo cáo bug và bằng chứng](bugs.md)
 
 ## Tính năng Postman đã dùng
 

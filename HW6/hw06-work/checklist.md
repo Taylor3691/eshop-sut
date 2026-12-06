@@ -71,10 +71,10 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 ## 05. Báo cáo lỗi · §6.5
 
-- [ ] Rà kết quả của cả ba API và phân biệt lỗi SUT với lỗi test, fixture hoặc môi trường.
-- [ ] Ghi mọi lỗi SUT đã xác nhận, kể cả lỗi AI bỏ sót, trong Markdown. Mỗi lỗi có ID case, bước tái hiện, expected/actual, oracle và bằng chứng.
-- [ ] Tạo GitHub Issue cho mỗi lỗi đã xác nhận. Đính kèm ảnh, lưu URL và ảnh issue vào bộ bằng chứng.
-- [ ] Đối chiếu ID và số lỗi giữa Excel, báo cáo và GitHub Issues. Lưu commit báo cáo lỗi.
+- [x] Đối chiếu 37 case Fail và rà lý do 8 Blocked, 2 Not Run theo oracle, request thực và hậu kiểm. [Triage](reports/bugs.md)
+- [x] Ghi 7 lỗi SUT đã xác nhận theo mã bug, nguồn case, steps, expected/actual và bằng chứng. Ghi rõ chưa có case do sinh viên tự viết trong lần chạy. [Báo cáo bug](reports/bugs.md)
+- [x] Đối chiếu issue mở và đóng để tránh trùng. Tạo 2 issue mới theo mẫu trong tài liệu, đính kèm ảnh Newman, liên kết lại 5 issue hiện hữu và lưu ảnh của cả 7 trang issue. [Ảnh bằng chứng](evidence/issues/)
+- [x] Đối chiếu 7 mã bug và URL giữa Excel, báo cáo và GitHub. Lưu commit Step 05. [Workbook](cases/test-cases.xlsx) · [Nhật ký](audit/interactions/2026-12-06-step-05-bug-reporting.md)
 
 ## 06. Tích hợp CI/CD · §6
 
