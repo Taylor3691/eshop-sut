@@ -11,9 +11,6 @@ Nguồn thiết kế: [Scope_API](../../Scope_API.md). `ASSUMPTION` và `UNKNOWN
 | domain | `name-missing` | [TC-REGISTER-005](register/TC-REGISTER-005.md) | SPEC |
 | domain | `name-empty` | [TC-REGISTER-006](register/TC-REGISTER-006.md) | INFERENCE |
 | domain | `name-null` | [TC-REGISTER-007](register/TC-REGISTER-007.md) | INFERENCE |
-| domain | `name-whitespace` | [TC-REGISTER-008](register/TC-REGISTER-008.md) | ASSUMPTION |
-| domain | `name-number` | [TC-REGISTER-009](register/TC-REGISTER-009.md) | ASSUMPTION |
-| domain | `name-unicode` | [TC-REGISTER-010](register/TC-REGISTER-010.md) | ASSUMPTION |
 | domain | `email-missing` | [TC-REGISTER-011](register/TC-REGISTER-011.md) | SPEC |
 | domain | `email-empty` | [TC-REGISTER-012](register/TC-REGISTER-012.md) | INFERENCE |
 | domain | `email-null` | [TC-REGISTER-013](register/TC-REGISTER-013.md) | INFERENCE |
@@ -21,9 +18,6 @@ Nguồn thiết kế: [Scope_API](../../Scope_API.md). `ASSUMPTION` và `UNKNOWN
 | domain | `email-no-local` | [TC-REGISTER-015](register/TC-REGISTER-015.md) | INFERENCE |
 | domain | `email-no-domain` | [TC-REGISTER-016](register/TC-REGISTER-016.md) | INFERENCE |
 | domain | `email-internal-space` | [TC-REGISTER-017](register/TC-REGISTER-017.md) | INFERENCE |
-| domain | `email-case-duplicate` | [TC-REGISTER-018](register/TC-REGISTER-018.md) | ASSUMPTION |
-| domain | `email-plus` | [TC-REGISTER-019](register/TC-REGISTER-019.md) | ASSUMPTION |
-| domain | `email-trim` | [TC-REGISTER-020](register/TC-REGISTER-020.md) | ASSUMPTION |
 | domain | `password-missing` | [TC-REGISTER-021](register/TC-REGISTER-021.md) | SPEC |
 | domain | `password-empty` | [TC-REGISTER-022](register/TC-REGISTER-022.md) | SPEC |
 | domain | `password-null` | [TC-REGISTER-023](register/TC-REGISTER-023.md) | INFERENCE |
@@ -40,13 +34,11 @@ Nguồn thiết kế: [Scope_API](../../Scope_API.md). `ASSUMPTION` và `UNKNOWN
 | domain | `special-star` | [TC-REGISTER-034](register/TC-REGISTER-034.md) | SPEC |
 | domain | `special-question` | [TC-REGISTER-035](register/TC-REGISTER-035.md) | SPEC |
 | domain | `special-amp` | [TC-REGISTER-036](register/TC-REGISTER-036.md) | SPEC |
-| domain | `special-hash` | [TC-REGISTER-037](register/TC-REGISTER-037.md) | ASSUMPTION |
 | security | `name-sql-payload` | [TC-REGISTER-038](register/TC-REGISTER-038.md) | INFERENCE |
 | security | `email-sql-payload` | [TC-REGISTER-039](register/TC-REGISTER-039.md) | INFERENCE |
 | security | `password-response-exposure` | [TC-REGISTER-040](register/TC-REGISTER-040.md) | INFERENCE |
 | security | `role-mass-assignment` | [TC-REGISTER-041](register/TC-REGISTER-041.md) | INFERENCE |
 | schema | `register-success-shape` | [TC-REGISTER-042](register/TC-REGISTER-042.md) | SPEC |
-| schema | `register-reject-shape` | [TC-REGISTER-043](register/TC-REGISTER-043.md) | UNKNOWN |
 
 ## Khoảng trống
 

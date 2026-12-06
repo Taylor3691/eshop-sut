@@ -1,4 +1,4 @@
-# TC-REGISTER-046 · Mật khẩu dài hơn nhiều so với ngưỡng tối thiểu
+# TC-REGISTER-046 · Mật khẩu dài hơn ngưỡng tối thiểu
 
 ## Thông tin test case
 
@@ -10,7 +10,7 @@
 | Loại test | Functional |
 | Kỹ thuật | EP / BVA |
 | Điều kiện cần bao phủ | `password-long-valid` |
-| Oracle | README.md FR-01 · api_specification.md §1.1 · HW6/Scope_API.md · `ASSUMPTION` — **provisional, cần xác nhận oracle** |
+| Oracle | README.md FR-01 · api_specification.md §1.1 · HW6/Scope_API.md · `INFERENCE` |
 | Nguồn case / ID nguồn | AI bổ sung / `AI-SUP-A-003` |
 
 ## Preconditions
@@ -44,12 +44,12 @@
 
 ## Expected result
 
-- Mật khẩu đủ bốn nhóm và dài hơn 8 phải được nhận nếu không có giới hạn trên; cần xác nhận giới hạn tối đa. **[ASSUMPTION]**
+- Mật khẩu đủ bốn nhóm, dài hơn 8 ký tự được chấp nhận. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Not Run |
-| Test run | — |
+| Status gần nhất | Pass |
+| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
 | Related bugs | — |

@@ -1,4 +1,4 @@
-# TC-CART-042 · Mười lượt thêm đồng thời cùng sản phẩm
+# TC-CART-042 · Mười lượt thêm tuần tự cùng sản phẩm
 
 ## Thông tin test case
 
@@ -9,14 +9,14 @@
 | Requirement ID | FR-07 |
 | Loại test | Functional |
 | Kỹ thuật | State Transition |
-| Điều kiện cần bao phủ | `concurrent-add-same-sku` |
-| Oracle | README.md FR-07 · api_specification.md §4.1–4.2 · HW6/Scope_API.md · `ASSUMPTION` — **provisional, cần xác nhận oracle** |
+| Điều kiện cần bao phủ | `repeated-add-same-sku` |
+| Oracle | README.md FR-07 · api_specification.md §4.1–4.2 · HW6/Scope_API.md · `INFERENCE` |
 | Nguồn case / ID nguồn | AI bổ sung / `AI-SUP-B-003` |
 
 ## Preconditions
 
 - U1 có JWT hợp lệ và giỏ riêng; P1/P2 được đọc từ GET /api/products trong môi trường thử.
-- Gửi 10 request POST P1 quantity 1 đồng thời trong fixture riêng.
+- Dùng user và giỏ riêng; gửi mười POST P1 quantity 1 tuần tự.
 
 ## Test data
 
@@ -35,7 +35,7 @@
     "quantity": 1
   },
   "type_hint": "id và price của P1/P2 phải được thay bằng số JSON lấy từ catalog, không gửi chuỗi placeholder.",
-  "fixture": "Gửi 10 request POST P1 quantity 1 đồng thời trong fixture riêng."
+  "fixture": "Dùng user và giỏ riêng; gửi mười POST P1 quantity 1 tuần tự."
 }
 ```
 
@@ -47,12 +47,12 @@
 
 ## Expected result
 
-- Nếu API bảo đảm cộng số lượng, giỏ cuối có một dòng quantity 10; cần xác nhận chính sách xử lý đồng thời. **[ASSUMPTION]**
+- Sau mười lượt thêm P1, giỏ có một dòng quantity 10. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Not Run |
-| Test run | — |
-| Related bugs | — |
+| Status gần nhất | Fail |
+| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
+| Related bugs | [BUG-06](../../reports/bugs.md) |

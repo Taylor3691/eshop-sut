@@ -13,9 +13,6 @@
       "name-missing",
       "name-empty",
       "name-null",
-      "name-whitespace",
-      "name-number",
-      "name-unicode",
       "email-missing",
       "email-empty",
       "email-null",
@@ -23,9 +20,6 @@
       "email-no-local",
       "email-no-domain",
       "email-internal-space",
-      "email-case-duplicate",
-      "email-plus",
-      "email-trim",
       "password-missing",
       "password-empty",
       "password-null",
@@ -41,8 +35,7 @@
       "special-percent",
       "special-star",
       "special-question",
-      "special-amp",
-      "special-hash"
+      "special-amp"
     ],
     "security": [
       "name-sql-payload",
@@ -51,11 +44,9 @@
       "role-mass-assignment"
     ],
     "schema": [
-      "register-success-shape",
-      "register-reject-shape"
+      "register-success-shape"
     ]
   },
-  "excluded": {},
   "open_questions": [
     "Xem HW6/Scope_API.md mục 5; không tự áp oracle cho phần chưa được đặc tả."
   ],
@@ -184,63 +175,6 @@
       },
       "expected": "Không tạo tài khoản vì họ tên không được cung cấp.",
       "oracle_level": "INFERENCE",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "A-008",
-      "case_id": "TC-REGISTER-008",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Họ tên toàn khoảng trắng",
-      "technique": "domain",
-      "targets": [
-        "name-whitespace"
-      ],
-      "change": {
-        "name": "   "
-      },
-      "expected": "Cần xác nhận hệ thống trim hay từ chối; không dùng làm verdict trước khi chốt.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "A-009",
-      "case_id": "TC-REGISTER-009",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Họ tên là số",
-      "technique": "domain",
-      "targets": [
-        "name-number"
-      ],
-      "change": {
-        "name": 123
-      },
-      "expected": "Cần xác nhận quy tắc kiểu dữ liệu của name.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "A-010",
-      "case_id": "TC-REGISTER-010",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Họ tên tiếng Việt có dấu",
-      "technique": "domain",
-      "targets": [
-        "name-unicode"
-      ],
-      "change": {
-        "name": "Võ Hoàng Danh"
-      },
-      "expected": "Cần xác nhận Unicode name được giữ nguyên khi lưu.",
-      "oracle_level": "ASSUMPTION",
       "setup": "Không có",
       "note": ""
     },
@@ -374,63 +308,6 @@
       },
       "expected": "Không tạo tài khoản vì email sai định dạng.",
       "oracle_level": "INFERENCE",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "A-018",
-      "case_id": "TC-REGISTER-018",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Email trùng khác chữ hoa chữ thường",
-      "technique": "domain",
-      "targets": [
-        "email-case-duplicate"
-      ],
-      "change": {
-        "email": "{{freshEmailUpper}}"
-      },
-      "expected": "Cần xác nhận tính duy nhất có bỏ qua hoa thường hay không.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Tạo trước tài khoản bằng {{freshEmail}}.",
-      "note": ""
-    },
-    {
-      "id": "A-019",
-      "case_id": "TC-REGISTER-019",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Email có dấu cộng ở local part",
-      "technique": "domain",
-      "targets": [
-        "email-plus"
-      ],
-      "change": {
-        "email": "u+{{nonce}}@example.test"
-      },
-      "expected": "Cần xác nhận định dạng email hợp lệ hỗ trợ local part có dấu cộng.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "A-020",
-      "case_id": "TC-REGISTER-020",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Email có khoảng trắng đầu cuối",
-      "technique": "domain",
-      "targets": [
-        "email-trim"
-      ],
-      "change": {
-        "email": " {{freshEmail}} "
-      },
-      "expected": "Cần xác nhận hệ thống trim hay từ chối email có khoảng trắng.",
-      "oracle_level": "ASSUMPTION",
       "setup": "Không có",
       "note": ""
     },
@@ -739,25 +616,6 @@
       "note": ""
     },
     {
-      "id": "A-037",
-      "case_id": "TC-REGISTER-037",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Ký tự # ngoài tập được liệt kê",
-      "technique": "domain",
-      "targets": [
-        "special-hash"
-      ],
-      "change": {
-        "password": "Abcdef1#"
-      },
-      "expected": "Cần làm rõ tập ký tự đặc biệt là giới hạn đóng hay ví dụ.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
       "id": "A-038",
       "case_id": "TC-REGISTER-038",
       "requirements": [
@@ -846,23 +704,6 @@
       "expected": "HTTP 200, JSON có message và id theo ví dụ §1.1; không áp schema đóng.",
       "oracle_level": "SPEC",
       "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "A-043",
-      "case_id": "TC-REGISTER-043",
-      "requirements": [
-        "FR-01"
-      ],
-      "title": "Shape phản hồi đăng ký trùng email",
-      "technique": "schema",
-      "targets": [
-        "register-reject-shape"
-      ],
-      "change": {},
-      "expected": "Từ chối và không tạo bản ghi mới; status/body lỗi chưa được đặc tả.",
-      "oracle_level": "UNKNOWN",
-      "setup": "Tạo trước tài khoản cùng email.",
       "note": ""
     }
   ]

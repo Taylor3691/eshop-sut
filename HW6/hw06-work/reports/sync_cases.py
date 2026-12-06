@@ -15,13 +15,13 @@ groups = {
 for item in data["cases"]:
     cid = item["id"]
     folder = "register" if cid.startswith("TC-REGISTER") else "cart" if cid.startswith("TC-CART") else "coupon"
-    p = root / "cases" / folder / f"{cid}.md"
+    p = root / "cases" / ("ai-supplement/" + folder if item.get("source") == "AI-supplement" else folder) / f"{cid}.md"
     original = p.read_bytes().decode("utf-8")
     s = original
     if item["status"] == "Fail" and cid not in groups:
         groups[cid] = "BUG-01" if folder == "register" else "BUG-06"
     s = re.sub(r"(\| Status gần nhất \| ).*?( \|)", rf"\g<1>{item['status']}\g<2>", s)
-    run = "Chưa thực hiện: thiếu JWT hết hạn thật" if item["status"] == "Blocked" else "[Newman 06/12/2026](../../reports/newman/results.json)"
+    run = "[Newman 06/12/2026](../../reports/newman/results.json)"
     s = re.sub(r"(\| Test run \| ).*?( \|)", lambda m: m.group(1) + run + m.group(2), s)
     bug = f"[{groups[cid]}](../../reports/bugs.md)" if cid in groups else "—"
     s = re.sub(r"(\| Related bugs \| ).*?( \|)", lambda m: m.group(1) + bug + m.group(2), s)
@@ -36,6 +36,7 @@ for api in 'ABC':
         columns=reader.fieldnames
         rows=list(reader)
     changed=False
+    rows=[row for row in rows if row['TestCaseId'] in by_id]
     for row in rows:
         x=by_id[row['TestCaseId']]
         before=dict(row)
@@ -43,7 +44,7 @@ for api in 'ABC':
         row['EvidenceLink']='../../reports/newman/results.json' if x['status']!='Blocked' else ''
         row['BugId']=groups.get(x['id'],'')
         changed |= row!=before
-    if changed:
+    if changed or len(rows)!=len(list(csv.DictReader(p.open(encoding='utf-8-sig',newline='')))):
         with p.open('w',newline='',encoding='utf-8-sig') as f:
             writer=csv.DictWriter(f,fieldnames=columns)
             writer.writeheader();writer.writerows(rows)

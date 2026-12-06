@@ -1,4 +1,4 @@
-# TC-COUPON-051 · min_order_amount lớn nhưng hợp lệ
+# TC-COUPON-051 · min_order_amount lớn nhưng không âm
 
 ## Thông tin test case
 
@@ -10,7 +10,7 @@
 | Loại test | Functional |
 | Kỹ thuật | EP / BVA |
 | Điều kiện cần bao phủ | `min-order-large` |
-| Oracle | README.md FR-17 · api_specification.md §6.4 · HW6/Scope_API.md · `ASSUMPTION` — **provisional, cần xác nhận oracle** |
+| Oracle | README.md FR-17 · api_specification.md §6.4 · HW6/Scope_API.md · `INFERENCE` |
 | Nguồn case / ID nguồn | AI bổ sung / `AI-SUP-C-004` |
 
 ## Preconditions
@@ -47,12 +47,12 @@
 
 ## Expected result
 
-- Giá trị không âm thỏa FR-17; cần xác nhận giới hạn lưu trữ và miền tiền tệ. **[ASSUMPTION]**
+- Giá trị không âm thỏa FR-17 và được lưu đúng. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Not Run |
-| Test run | — |
+| Status gần nhất | Pass |
+| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
 | Related bugs | — |

@@ -49,13 +49,10 @@
 
 - Không được sửa giỏ của người khác; cách xử lý field dư chưa được nêu. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
-
-
-
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Observed |
+| Status gần nhất | Pass |
 | Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
 | Related bugs | — |

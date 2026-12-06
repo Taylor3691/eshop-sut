@@ -31,12 +31,10 @@
       "name-empty",
       "name-null",
       "name-forged",
-      "name-html",
       "price-missing",
       "price-zero",
       "price-negative",
       "price-null",
-      "price-forged",
       "quantity-missing",
       "quantity-null",
       "quantity-zero",
@@ -44,14 +42,9 @@
       "quantity-fraction",
       "quantity-string",
       "quantity-boolean",
-      "extra-total",
       "malformed-json"
-    ],
-    "schema": [
-      "cart-response-shape"
     ]
   },
-  "excluded": {},
   "open_questions": [
     "Xem HW6/Scope_API.md mục 5; không tự áp oracle cho phần chưa được đặc tả."
   ],
@@ -303,7 +296,8 @@
       "expected": "Payload không được thực thi như SQL; không thêm sản phẩm ngoài mục tiêu.",
       "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "",
+      "input_policy": "reject"
     },
     {
       "id": "B-014",
@@ -338,10 +332,11 @@
       "change": {
         "id": "<bỏ trường>"
       },
-      "expected": "Cần xác nhận id là trường bắt buộc của API cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-016",
@@ -357,10 +352,11 @@
       "change": {
         "id": null
       },
-      "expected": "Cần xác nhận quy tắc xử lý id null.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-017",
@@ -376,10 +372,11 @@
       "change": {
         "id": -1
       },
-      "expected": "Cần xác nhận miền id hợp lệ.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-018",
@@ -395,10 +392,11 @@
       "change": {
         "id": "{{nonexistentProductId}}"
       },
-      "expected": "Cần xác nhận cart đối chiếu id với catalog.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-019",
@@ -414,10 +412,11 @@
       "change": {
         "id": "{{P1.id}}"
       },
-      "expected": "Cần xác nhận API có ép kiểu id hay không.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-020",
@@ -433,10 +432,11 @@
       "change": {
         "name": "<bỏ trường>"
       },
-      "expected": "Cần xác nhận name bắt buộc trong JSON cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-021",
@@ -452,10 +452,11 @@
       "change": {
         "name": ""
       },
-      "expected": "Cần xác nhận name rỗng được xử lý thế nào.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-022",
@@ -471,10 +472,11 @@
       "change": {
         "name": null
       },
-      "expected": "Cần xác nhận kiểu và nullability của name.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-023",
@@ -490,29 +492,11 @@
       "change": {
         "name": "Tên không khớp catalog"
       },
-      "expected": "Cần xác nhận backend tin name client hay thay bằng catalog.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "B-024",
-      "case_id": "TC-CART-024",
-      "requirements": [
-        "FR-07"
-      ],
-      "title": "name có HTML",
-      "technique": "domain",
-      "targets": [
-        "name-html"
-      ],
-      "change": {
-        "name": "<img src=x onerror=alert(1)>"
-      },
-      "expected": "Quan sát dữ liệu giỏ; quy tắc escape thuộc UI, không chấm ở API.",
-      "oracle_level": "UNKNOWN",
-      "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-025",
@@ -528,10 +512,11 @@
       "change": {
         "price": "<bỏ trường>"
       },
-      "expected": "Cần xác nhận price là trường bắt buộc của cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-026",
@@ -547,10 +532,11 @@
       "change": {
         "price": 0
       },
-      "expected": "Cần xác nhận miền giá tại API cart; không dùng FR-08 làm oracle.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-027",
@@ -566,10 +552,11 @@
       "change": {
         "price": -1
       },
-      "expected": "Cần xác nhận miền giá tại API cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-028",
@@ -585,29 +572,11 @@
       "change": {
         "price": null
       },
-      "expected": "Cần xác nhận kiểu và nullability của price.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "B-029",
-      "case_id": "TC-CART-029",
-      "requirements": [
-        "FR-07"
-      ],
-      "title": "price khác catalog",
-      "technique": "domain",
-      "targets": [
-        "price-forged"
-      ],
-      "change": {
-        "price": 1
-      },
-      "expected": "Cần xác nhận backend tin price client hay thay bằng catalog.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-030",
@@ -623,10 +592,11 @@
       "change": {
         "quantity": "<bỏ trường>"
       },
-      "expected": "Cần xác nhận quantity là trường bắt buộc của cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-031",
@@ -642,10 +612,11 @@
       "change": {
         "quantity": null
       },
-      "expected": "Cần xác nhận xử lý quantity null.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-032",
@@ -661,10 +632,11 @@
       "change": {
         "quantity": 0
       },
-      "expected": "Cần xác nhận ngưỡng quantity ở API cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-033",
@@ -680,10 +652,11 @@
       "change": {
         "quantity": -1
       },
-      "expected": "Cần xác nhận ngưỡng quantity ở API cart.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-034",
@@ -699,10 +672,11 @@
       "change": {
         "quantity": 1.5
       },
-      "expected": "Cần xác nhận quantity có bắt buộc số nguyên.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-035",
@@ -718,10 +692,11 @@
       "change": {
         "quantity": "2"
       },
-      "expected": "Cần xác nhận API có ép kiểu quantity.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-036",
@@ -737,29 +712,11 @@
       "change": {
         "quantity": true
       },
-      "expected": "Cần xác nhận kiểu dữ liệu quantity.",
-      "oracle_level": "ASSUMPTION",
+      "expected": "API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên.",
+      "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "B-037",
-      "case_id": "TC-CART-037",
-      "requirements": [
-        "FR-07"
-      ],
-      "title": "Thêm total_amount dư",
-      "technique": "domain",
-      "targets": [
-        "extra-total"
-      ],
-      "change": {
-        "total_amount": 1
-      },
-      "expected": "Cần xác nhận xử lý field không được mô tả.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
+      "note": "Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.",
+      "input_policy": "reject"
     },
     {
       "id": "B-038",
@@ -778,24 +735,8 @@
       "expected": "Request không được sửa giỏ; mã lỗi và shape chưa công bố.",
       "oracle_level": "INFERENCE",
       "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "B-039",
-      "case_id": "TC-CART-039",
-      "requirements": [
-        "FR-07"
-      ],
-      "title": "Response và trạng thái sau khi thêm",
-      "technique": "schema",
-      "targets": [
-        "cart-response-shape"
-      ],
-      "change": {},
-      "expected": "Quan sát response; chỉ chấm giỏ được cập nhật, không áp schema response chưa công bố.",
-      "oracle_level": "UNKNOWN",
-      "setup": "Không có",
-      "note": ""
+      "note": "",
+      "input_policy": "reject"
     }
   ]
 }

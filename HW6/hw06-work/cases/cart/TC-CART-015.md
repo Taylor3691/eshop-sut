@@ -10,7 +10,7 @@
 | Loại test | Functional |
 | Kỹ thuật | EP / BVA |
 | Điều kiện cần bao phủ | `id-missing` |
-| Oracle | README.md FR-07 · api_specification.md §4.1–4.2 · HW6/Scope_API.md · `ASSUMPTION` — **provisional, cần xác nhận oracle** |
+| Oracle | README.md FR-07 · api_specification.md §4.1–4.2 · HW6/Scope_API.md · `INFERENCE` |
 | Nguồn case / ID nguồn | AI / `B-015` |
 
 ## Preconditions
@@ -45,15 +45,14 @@
 
 ## Expected result
 
-- Cần xác nhận id là trường bắt buộc của API cart. **[ASSUMPTION]**
+- API từ chối dữ liệu thiếu hoặc không hợp lệ bằng HTTP 4xx; giỏ của user giữ nguyên. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
-
-
+- Lưu ý: Quy tắc từ chối dữ liệu thiếu/sai kiểu/sai miền được người học chốt cho bài test F07; API spec chỉ nêu body mẫu.
 
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Observed |
+| Status gần nhất | Fail |
 | Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
-| Related bugs | — |
+| Related bugs | [BUG-06](../../reports/bugs.md) |

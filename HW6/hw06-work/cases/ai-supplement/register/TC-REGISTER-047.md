@@ -1,4 +1,4 @@
-# TC-REGISTER-047 · Mật khẩu có khoảng trắng nhưng đủ bốn nhóm
+# TC-REGISTER-047 · Mật khẩu có hai ký tự đặc biệt được phép
 
 ## Thông tin test case
 
@@ -9,8 +9,8 @@
 | Requirement ID | FR-01 |
 | Loại test | Functional |
 | Kỹ thuật | EP / BVA |
-| Điều kiện cần bao phủ | `password-with-space` |
-| Oracle | README.md FR-01 · api_specification.md §1.1 · HW6/Scope_API.md · `ASSUMPTION` — **provisional, cần xác nhận oracle** |
+| Điều kiện cần bao phủ | `password-two-special` |
+| Oracle | README.md FR-01 · api_specification.md §1.1 · HW6/Scope_API.md · `INFERENCE` |
 | Nguồn case / ID nguồn | AI bổ sung / `AI-SUP-A-004` |
 
 ## Preconditions
@@ -31,7 +31,7 @@
   "body": {
     "name": "Võ Hoàng Danh",
     "email": "{{freshEmail}}",
-    "password": "Abc de1!"
+    "password": "Abcdef1@$"
   }
 }
 ```
@@ -44,12 +44,12 @@
 
 ## Expected result
 
-- Cần xác nhận khoảng trắng có được phép trong mật khẩu hay không. **[ASSUMPTION]**
+- Mật khẩu có @ và $ cùng các nhóm bắt buộc được chấp nhận. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Not Run |
-| Test run | — |
+| Status gần nhất | Pass |
+| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
 | Related bugs | — |

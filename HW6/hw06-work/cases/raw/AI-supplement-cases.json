@@ -1,0 +1,182 @@
+[
+  {
+    "api": "API-A",
+    "case_id": "TC-REGISTER-044",
+    "title": "Hai request đồng thời cùng email",
+    "technique": "state",
+    "requirements": [
+      "FR-01"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Sau hai request đồng thời, tối đa một tài khoản dùng email fixture; ít nhất một request bị từ chối.",
+    "note": ""
+  },
+  {
+    "api": "API-A",
+    "case_id": "TC-REGISTER-045",
+    "title": "ID trả về trỏ đúng tài khoản mới",
+    "technique": "schema",
+    "requirements": [
+      "FR-01"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "ID response phải trỏ đến đúng email vừa đăng ký trong DB thử; không chỉ kiểm id tồn tại.",
+    "note": ""
+  },
+  {
+    "api": "API-A",
+    "case_id": "TC-REGISTER-046",
+    "title": "Mật khẩu dài hơn ngưỡng tối thiểu",
+    "technique": "domain",
+    "requirements": [
+      "FR-01"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Mật khẩu đủ bốn nhóm, dài hơn 8 ký tự được chấp nhận.",
+    "note": ""
+  },
+  {
+    "api": "API-A",
+    "case_id": "TC-REGISTER-047",
+    "title": "Mật khẩu có hai ký tự đặc biệt được phép",
+    "technique": "domain",
+    "requirements": [
+      "FR-01"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Mật khẩu có @ và $ cùng các nhóm bắt buộc được chấp nhận.",
+    "note": ""
+  },
+  {
+    "api": "API-A",
+    "case_id": "TC-REGISTER-048",
+    "title": "Đăng nhập sau đăng ký không trả mật khẩu plaintext",
+    "technique": "security",
+    "requirements": [
+      "FR-01"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Response đăng nhập của tài khoản vừa tạo không chứa mật khẩu plaintext.",
+    "note": ""
+  },
+  {
+    "api": "API-B",
+    "case_id": "TC-CART-040",
+    "title": "Hai phiên JWT cùng user cùng thấy một giỏ",
+    "technique": "state",
+    "requirements": [
+      "FR-07"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Hai token của cùng U nhìn thấy giỏ U nhất quán sau khi thêm P1; cần xác nhận phiên được dùng đúng tài khoản.",
+    "note": ""
+  },
+  {
+    "api": "API-B",
+    "case_id": "TC-CART-041",
+    "title": "Hai user thêm cùng SKU nhưng quantity khác",
+    "technique": "state",
+    "requirements": [
+      "FR-07"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Quantity của giỏ U1 và U2 độc lập dù cùng SKU.",
+    "note": ""
+  },
+  {
+    "api": "API-B",
+    "case_id": "TC-CART-042",
+    "title": "Mười lượt thêm tuần tự cùng sản phẩm",
+    "technique": "state",
+    "requirements": [
+      "FR-07"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Sau mười lượt thêm P1, giỏ có một dòng quantity 10.",
+    "note": ""
+  },
+  {
+    "api": "API-B",
+    "case_id": "TC-CART-043",
+    "title": "Request thiếu token và body sai không đổi giỏ",
+    "technique": "security",
+    "requirements": [
+      "FR-07"
+    ],
+    "oracle_level": "SPEC",
+    "expected": "Không có JWT nên request bị từ chối, giỏ đã có P1 giữ nguyên.",
+    "note": ""
+  },
+  {
+    "api": "API-B",
+    "case_id": "TC-CART-044",
+    "title": "Thiếu token khi giỏ đã có hai sản phẩm",
+    "technique": "security",
+    "requirements": [
+      "FR-07"
+    ],
+    "oracle_level": "SPEC",
+    "expected": "Request không xác thực không đổi hai dòng hoặc quantity sẵn có.",
+    "note": ""
+  },
+  {
+    "api": "API-C",
+    "case_id": "TC-COUPON-048",
+    "title": "Hai Admin tạo đồng thời cùng code",
+    "technique": "state",
+    "requirements": [
+      "FR-17"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Tối đa một coupon mang code duy nhất được tạo.",
+    "note": ""
+  },
+  {
+    "api": "API-C",
+    "case_id": "TC-COUPON-049",
+    "title": "Mã mới xuất hiện đúng một lần trong danh sách",
+    "technique": "state",
+    "requirements": [
+      "FR-17"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "GET /api/coupons của Admin có đúng một mục mang code và dữ liệu fixture sau tạo.",
+    "note": ""
+  },
+  {
+    "api": "API-C",
+    "case_id": "TC-COUPON-050",
+    "title": "Xóa rồi tạo lại cùng code",
+    "technique": "state",
+    "requirements": [
+      "FR-17"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Sau khi xóa coupon, Admin có thể tạo lại cùng code và danh sách chỉ có một mã đó.",
+    "note": ""
+  },
+  {
+    "api": "API-C",
+    "case_id": "TC-COUPON-051",
+    "title": "min_order_amount lớn nhưng không âm",
+    "technique": "domain",
+    "requirements": [
+      "FR-17"
+    ],
+    "oracle_level": "INFERENCE",
+    "expected": "Giá trị không âm thỏa FR-17 và được lưu đúng.",
+    "note": ""
+  },
+  {
+    "api": "API-C",
+    "case_id": "TC-COUPON-052",
+    "title": "User thường không xóa được coupon vừa tạo",
+    "technique": "security",
+    "requirements": [
+      "FR-17"
+    ],
+    "oracle_level": "SPEC",
+    "expected": "JWT user không được xóa coupon của Admin; coupon vẫn tồn tại.",
+    "note": ""
+  }
+]

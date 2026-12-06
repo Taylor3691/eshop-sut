@@ -48,9 +48,6 @@
 
 - Không dùng Bearer JWT nên request bị từ chối. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
-
-
-
 ## Status / Related bugs
 
 | Trường | Giá trị |

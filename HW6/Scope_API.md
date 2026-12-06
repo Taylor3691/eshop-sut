@@ -22,7 +22,7 @@ Mỗi pool chỉ tính **một API trọng tâm**. Request hỗ trợ ở mục 
 | [API_skills.md](../.agents/skills/API_skills.md) | Quy trình sinh theo từng kỹ thuật và định dạng Markdown cho từng case. |
 | `backend/server.js`, `backend/database.js` | Xác định cách khởi động fixture và điểm quan sát khi chạy; **không** dùng hành vi hiện tại của SUT làm oracle. |
 
-Mỗi kỳ vọng khi thiết kế case phải ghi `SPEC` (nguồn nói trực tiếp), `INFERENCE` (suy luận có nguồn), `ASSUMPTION` (cần xác nhận) hoặc `UNKNOWN` (chưa chấm được). Với `ASSUMPTION`, giữ case ở dạng **provisional**; không báo bug chỉ vì SUT khác một giả định chưa được chốt. Không tự áp mã lỗi HTTP hoặc trường response mà đặc tả chưa công bố.
+Mỗi kỳ vọng khi thiết kế case phải ghi `SPEC` (nguồn nói trực tiếp), `INFERENCE` (suy luận có nguồn), `ASSUMPTION` (cần xác nhận) hoặc `UNKNOWN` (chưa chấm được). Với `ASSUMPTION`, giữ case ở dạng **provisional**; không báo bug chỉ vì SUT khác một giả định chưa được chốt. Không tự áp mã lỗi HTTP hoặc trường response mà đặc tả chưa công bố. **Quy tắc F07 được người học chốt khi rà bộ cuối:** `POST /api/cart` phải trả HTTP 4xx và giữ nguyên giỏ nếu body thiếu trường, sai kiểu, sai miền hoặc chứa sản phẩm không hợp lệ. Quy tắc này là quyết định bổ sung cho bài test, không phải câu trong API spec gốc.
 
 ## 3. Coverage dự kiến theo từng API
 

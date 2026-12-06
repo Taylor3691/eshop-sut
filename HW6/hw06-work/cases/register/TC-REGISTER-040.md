@@ -46,9 +46,6 @@
 
 - Response không tiết lộ plaintext password; kiểm DB riêng để đánh giá SEC-01. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
-
-
-
 ## Status / Related bugs
 
 | Trường | Giá trị |

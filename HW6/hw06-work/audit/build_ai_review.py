@@ -19,7 +19,7 @@ def main():
     for letter, spec in SPECS.items():
         rows=[]
         counts=Counter()
-        for n, case in enumerate(spec["cases"],1):
+        for n, case in zip(spec["numbers"], spec["cases"]):
             case_id=f"{spec['prefix']}-{n:03d}"
             level=case["oracle_level"]
             verdict="INCOMPLETE" if level in ("ASSUMPTION","UNKNOWN") else "VALID"
@@ -44,11 +44,16 @@ def main():
             lines.append(f"| [{case_id}](../cases/{spec['folder']}/{case_id}.md) | {level} | {verdict} | {reason} | {fix} |")
         p.write_text("\n".join(lines)+"\n",encoding="utf-8")
         review_file=review_dir/f"API-{letter}-human-review.csv"
-        if not review_file.exists():
-            with review_file.open("w",encoding="utf-8-sig",newline="") as f:
-                w=csv.writer(f)
-                w.writerow(["TestCaseId","HumanReview","ReviewReason","CorrectedCaseId","ActualResult","EvidenceLink","BugId"])
-                for case_id,*_ in rows:w.writerow([case_id,"","","","","",""])
+        columns=["TestCaseId","HumanReview","ReviewReason","CorrectedCaseId","ActualResult","EvidenceLink","BugId"]
+        existing={}
+        if review_file.exists():
+            with review_file.open(encoding="utf-8-sig",newline="") as f:
+                existing={r["TestCaseId"]:r for r in csv.DictReader(f)}
+        with review_file.open("w",encoding="utf-8-sig",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=columns)
+            w.writeheader()
+            for case_id,*_ in rows:
+                w.writerow(existing.get(case_id,{"TestCaseId":case_id}))
         print(letter,dict(counts))
     for letter,spec in SPECS.items():
         p=BASE/"cases"/f"AI-{letter}-human-extension.md"

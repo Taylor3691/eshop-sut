@@ -48,13 +48,10 @@
 
 - Payload không được thực thi như SQL; không thêm sản phẩm ngoài mục tiêu. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
-
-
-
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Observed |
+| Status gần nhất | Fail |
 | Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
-| Related bugs | — |
+| Related bugs | [BUG-06](../../reports/bugs.md) |

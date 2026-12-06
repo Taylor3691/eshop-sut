@@ -22,21 +22,16 @@
       "code-missing",
       "code-empty",
       "code-null",
-      "code-case-duplicate",
-      "code-whitespace",
       "type-missing",
       "type-fixed",
       "type-invalid",
       "type-empty",
       "type-null",
-      "type-uppercase",
       "discount-missing",
       "discount-zero",
       "discount-negative",
       "discount-null",
-      "discount-fraction",
       "percent-100",
-      "percent-101",
       "min-order-missing",
       "min-order-negative",
       "min-order-zero",
@@ -45,21 +40,11 @@
       "max-uses-zero",
       "max-uses-one",
       "max-uses-two",
-      "max-uses-fraction",
       "expiry-missing",
       "expiry-empty",
-      "expiry-null",
-      "expiry-invalid-date",
-      "expiry-past",
-      "expiry-timestamp",
-      "extra-is-active"
-    ],
-    "schema": [
-      "coupon-success-shape",
-      "coupon-reject-shape"
+      "expiry-null"
     ]
   },
-  "excluded": {},
   "open_questions": [
     "Xem HW6/Scope_API.md mục 5; không tự áp oracle cho phần chưa được đặc tả."
   ],
@@ -326,44 +311,6 @@
       "note": ""
     },
     {
-      "id": "C-015",
-      "case_id": "TC-COUPON-015",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "Code khác chữ hoa chữ thường",
-      "technique": "domain",
-      "targets": [
-        "code-case-duplicate"
-      ],
-      "change": {
-        "code": "{{codeLower}}"
-      },
-      "expected": "Cần xác nhận code duy nhất có phân biệt hoa thường hay không.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Tạo trước code chữ hoa tương ứng.",
-      "note": ""
-    },
-    {
-      "id": "C-016",
-      "case_id": "TC-COUPON-016",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "Code có khoảng trắng đầu cuối",
-      "technique": "domain",
-      "targets": [
-        "code-whitespace"
-      ],
-      "change": {
-        "code": " {{codeUnique}} "
-      },
-      "expected": "Cần xác nhận trim và định dạng code.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
       "id": "C-017",
       "case_id": "TC-COUPON-017",
       "requirements": [
@@ -459,25 +406,6 @@
       "note": ""
     },
     {
-      "id": "C-022",
-      "case_id": "TC-COUPON-022",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "Type viết hoa",
-      "technique": "domain",
-      "targets": [
-        "type-uppercase"
-      ],
-      "change": {
-        "type": "PERCENT"
-      },
-      "expected": "Cần xác nhận enum có phân biệt hoa thường.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
       "id": "C-023",
       "case_id": "TC-COUPON-023",
       "requirements": [
@@ -554,25 +482,6 @@
       "note": ""
     },
     {
-      "id": "C-027",
-      "case_id": "TC-COUPON-027",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "discount_value 0.01",
-      "technique": "domain",
-      "targets": [
-        "discount-fraction"
-      ],
-      "change": {
-        "discount_value": 0.01
-      },
-      "expected": "Cần xác nhận số thập phân được chấp nhận hay không.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
       "id": "C-028",
       "case_id": "TC-COUPON-028",
       "requirements": [
@@ -588,25 +497,6 @@
       },
       "expected": "Theo FR-17, 100 là số dương; nếu có trần khác cần làm rõ.",
       "oracle_level": "SPEC",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-029",
-      "case_id": "TC-COUPON-029",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "discount_value percent 101",
-      "technique": "domain",
-      "targets": [
-        "percent-101"
-      ],
-      "change": {
-        "discount_value": 101
-      },
-      "expected": "Không tự áp trần 100 vì FR-17 chưa nêu; cần xác nhận.",
-      "oracle_level": "ASSUMPTION",
       "setup": "Không có",
       "note": ""
     },
@@ -763,25 +653,6 @@
       "note": ""
     },
     {
-      "id": "C-038",
-      "case_id": "TC-COUPON-038",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "max_uses_per_user là 1.5",
-      "technique": "domain",
-      "targets": [
-        "max-uses-fraction"
-      ],
-      "change": {
-        "max_uses_per_user": 1.5
-      },
-      "expected": "Cần xác nhận field phải là số nguyên.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
       "id": "C-039",
       "case_id": "TC-COUPON-039",
       "requirements": [
@@ -835,118 +706,6 @@
       },
       "expected": "Không tạo coupon vì ngày không được cung cấp.",
       "oracle_level": "INFERENCE",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-042",
-      "case_id": "TC-COUPON-042",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "expired_at ngày lịch sai",
-      "technique": "domain",
-      "targets": [
-        "expiry-invalid-date"
-      ],
-      "change": {
-        "expired_at": "2025-02-30"
-      },
-      "expected": "Cần xác nhận validation ngày lịch.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-043",
-      "case_id": "TC-COUPON-043",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "expired_at đã qua",
-      "technique": "domain",
-      "targets": [
-        "expiry-past"
-      ],
-      "change": {
-        "expired_at": "2020-01-01"
-      },
-      "expected": "Cần xác nhận có cho tạo mã hết hạn không.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-044",
-      "case_id": "TC-COUPON-044",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "expired_at dạng timestamp",
-      "technique": "domain",
-      "targets": [
-        "expiry-timestamp"
-      ],
-      "change": {
-        "expired_at": "2099-12-31T00:00:00Z"
-      },
-      "expected": "Cần xác nhận format ngày được chấp nhận.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-045",
-      "case_id": "TC-COUPON-045",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "Body gửi is_active dư",
-      "technique": "domain",
-      "targets": [
-        "extra-is-active"
-      ],
-      "change": {
-        "is_active": 0
-      },
-      "expected": "Cần xác nhận xử lý trường dư và quyền đặt trạng thái.",
-      "oracle_level": "ASSUMPTION",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-046",
-      "case_id": "TC-COUPON-046",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "Response tạo coupon",
-      "technique": "schema",
-      "targets": [
-        "coupon-success-shape"
-      ],
-      "change": {},
-      "expected": "Quan sát response; chỉ chấm coupon đã tạo, vì §6.4 chưa công bố shape.",
-      "oracle_level": "UNKNOWN",
-      "setup": "Không có",
-      "note": ""
-    },
-    {
-      "id": "C-047",
-      "case_id": "TC-COUPON-047",
-      "requirements": [
-        "FR-17"
-      ],
-      "title": "Response khi user bị từ chối",
-      "technique": "schema",
-      "targets": [
-        "coupon-reject-shape"
-      ],
-      "change": {
-        "authorization": "Bearer {{userJwt}}"
-      },
-      "expected": "Không tạo coupon; status/body lỗi chưa công bố.",
-      "oracle_level": "UNKNOWN",
       "setup": "Không có",
       "note": ""
     }

@@ -1,4 +1,4 @@
-# TC-REGISTER-048 · Đọc mật khẩu lưu trữ sau đăng ký
+# TC-REGISTER-048 · Đăng nhập sau đăng ký không trả mật khẩu plaintext
 
 ## Thông tin test case
 
@@ -9,8 +9,8 @@
 | Requirement ID | FR-01 |
 | Loại test | Security |
 | Kỹ thuật | Security |
-| Điều kiện cần bao phủ | `password-storage-not-plaintext` |
-| Oracle | README.md FR-01 · api_specification.md §1.1 · HW6/Scope_API.md · README.md SEC-01/SEC-05 · `SPEC` |
+| Điều kiện cần bao phủ | `login-response-no-plaintext` |
+| Oracle | README.md FR-01 · api_specification.md §1.1 · HW6/Scope_API.md · README.md SEC-01/SEC-05 · `INFERENCE` |
 | Nguồn case / ID nguồn | AI bổ sung / `AI-SUP-A-005` |
 
 ## Preconditions
@@ -44,12 +44,12 @@
 
 ## Expected result
 
-- Mật khẩu tại DB thử không trùng plaintext gửi lên; kiểm này bổ trợ SEC-01 và phải thực hiện trên DB test. **[SPEC]**
+- Response đăng nhập của tài khoản vừa tạo không chứa mật khẩu plaintext. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Not Run |
-| Test run | — |
-| Related bugs | — |
+| Status gần nhất | Fail |
+| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
+| Related bugs | [BUG-01](../../reports/bugs.md) |

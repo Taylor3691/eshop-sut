@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"cases"))
-from build_cases import SPECS  # noqa: E402
+from build_cases import SPECS, SUPPLEMENT  # noqa: E402
 from build_collection import verdict  # noqa: E402
 
 def main(raw_path:Path, output:Path, student_id:str):
@@ -31,14 +31,16 @@ def main(raw_path:Path, output:Path, student_id:str):
     ict=timezone(timedelta(hours=7))
     cases=[]
     for letter,spec in SPECS.items():
-        for n,c in enumerate(spec["cases"],1):
+        all_cases=list(zip(spec["numbers"],spec["cases"], ["AI"]*len(spec["cases"])))
+        all_cases += [(spec["supplement_start"]+i,c,"AI-supplement") for i,c in enumerate(SUPPLEMENT[letter],1)]
+        for n,c,source in all_cases:
             cid=f"{spec['prefix']}-{n:03d}"
             expected=verdict(letter,n,c)
             if cid not in executed:status="Blocked"
             elif cid in failed:status="Fail"
             elif expected=="observe":status="Observed"
             else:status="Pass"
-            cases.append({"id":cid,"api":f"API-{letter}","status":status,"oracle_level":c["oracle_level"],
+            cases.append({"id":cid,"api":f"API-{letter}","source":source,"status":status,"oracle_level":c["oracle_level"],
                           "assertion_plan":expected,"assertion_errors":failed.get(cid,[])})
     summary={api:dict(Counter(x["status"] for x in cases if x["api"]==api)) for api in ("API-A","API-B","API-C")}
     t=run.get("timings",{})

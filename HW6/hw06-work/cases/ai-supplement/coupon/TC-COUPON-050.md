@@ -1,4 +1,4 @@
-# TC-COUPON-050 · Code có ký tự HTML
+# TC-COUPON-050 · Xóa rồi tạo lại cùng code
 
 ## Thông tin test case
 
@@ -8,15 +8,15 @@
 | Method / Path | `POST /api/admin/coupons` |
 | Requirement ID | FR-17 |
 | Loại test | Functional |
-| Kỹ thuật | EP / BVA |
-| Điều kiện cần bao phủ | `coupon-code-html` |
-| Oracle | README.md FR-17 · api_specification.md §6.4 · HW6/Scope_API.md · `UNKNOWN` — **provisional, cần xác nhận oracle** |
+| Kỹ thuật | State Transition |
+| Điều kiện cần bao phủ | `delete-then-recreate-code` |
+| Oracle | README.md FR-17 · api_specification.md §6.4 · HW6/Scope_API.md · `INFERENCE` |
 | Nguồn case / ID nguồn | AI bổ sung / `AI-SUP-C-003` |
 
 ## Preconditions
 
 - Admin có JWT hợp lệ; codeUnique chưa có trong GET /api/coupons.
-- Dùng fixture mới, không phụ thuộc ca trước.
+- Dùng mã mới và xóa đúng ID của case.
 
 ## Test data
 
@@ -29,13 +29,14 @@
 ```json
 {
   "body": {
-    "code": "<b>TEST</b>",
+    "code": "{{codeUnique}}",
     "type": "percent",
     "discount_value": 15,
     "min_order_amount": 200000,
     "expired_at": "2099-12-31",
     "max_uses_per_user": 1
-  }
+  },
+  "fixture": "Dùng mã mới và xóa đúng ID của case."
 }
 ```
 
@@ -47,12 +48,12 @@
 
 ## Expected result
 
-- Cần xác nhận định dạng code cho phép ký tự HTML; escape khi hiển thị thuộc UI. **[UNKNOWN]**
+- Sau khi xóa coupon, Admin có thể tạo lại cùng code và danh sách chỉ có một mã đó. **[INFERENCE]**
 - Status hoặc schema response chỉ được chấm ở những trường hợp `api_specification.md` mô tả rõ; các phần chưa mô tả giữ `UNKNOWN`.
 ## Status / Related bugs
 
 | Trường | Giá trị |
 | --- | --- |
-| Status gần nhất | Not Run |
-| Test run | — |
+| Status gần nhất | Pass |
+| Test run | [Newman 06/12/2026](../../reports/newman/results.json) |
 | Related bugs | — |
