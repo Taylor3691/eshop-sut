@@ -60,10 +60,10 @@ Số liệu dưới đây khớp 100% với sheet `Test Summary` trong [`HW06_Te
 
 | Pool | Endpoint | C-AI | C-HUM | Tổng ca | Audit VALID | Audit INCOMPLETE | Audit INVALID | Pass | Fail | Observation `[EXP]` | Blocked | Not run | Pass Rate | GitHub Issues |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **Pool-A** | `GET /api/products` | 61 | 7 | 68 | 34 | 18 | 9 | 56 | 11 | 1 | 0 | 0 | 82.4% | 5 (`#247`–`#251`) |
+| **Pool-A** | `GET /api/products` | 61 *(65 sinh, 4 gộp)* | 7 | 68 | 34 | 18 | 13 | 56 | 11 | 1 | 0 | 0 | 82.4% | 5 (`#247`–`#251`) |
 | **Pool-B** | `GET /api/orders/:id` | 40 | 8 | 48 | 14 | 21 | 5 | 21 | 13 | 14 | 0 | 0 | 43.8% | 3 (`#252`–`#254`) |
 | **Pool-C** | `PUT /api/admin/orders/:id/status` | 55 | 7 | 62 | 41 | 12 | 2 | 28 | 16 | 15 | 3 | 0 | 47.5% | 4 (`#255`–`#258`) |
-| **TỔNG** | **3 Endpoints** | **156** | **22** | **178** | **89** | **51** | **16** | **105** | **40** | **30** | **3** | **0** | **60.0%** | **12 (`#247`–`#258`)** |
+| **TỔNG** | **3 Endpoints** | **156** *(160 sinh)* | **22** | **178** | **89** | **51** | **20** | **105** | **40** | **30** | **3** | **0** | **60.0%** | **12 (`#247`–`#258`)** |
 
 > **Lưu ý về 3 ca `Blocked` ở Pool C (`C-AI-004`, `C-AI-005`, `C-AI-007`):** Do phụ thuộc biên `orderId = 1` vốn đã được dùng trong lượt `C-AI-001` của cùng phiên chạy liên tục trên DB sạch.
 
@@ -74,7 +74,7 @@ Số liệu dưới đây khớp 100% với sheet `Test Summary` trong [`HW06_Te
 ### 4.1. Pool A — `GET /api/products` (FR-05)
 
 - **Tài liệu chi tiết:** [`pool-a/01-requirements.md`](pool-a/01-requirements.md) → [`02-matrix.md`](pool-a/02-matrix.md) → [`03-testcases-ai.md`](pool-a/03-testcases-ai.md) → [`04b-audit.md`](pool-a/04b-audit.md) → [`05-testcases-final.md`](pool-a/05-testcases-final.md).
-- **Generate & Audit:** AI sinh 61 ca (`A-AI-001..064`, trừ các ca loại/gộp). Qua Human Audit: **34 VALID, 18 INCOMPLETE, 9 INVALID**. Các lỗi chính của AI: thiếu kiểm tra hậu điều kiện (idSet sau ghi trái phép), bỏ qua hoặc làm mềm payload SQLi, và thiếu kiểm tra schema `description`/`imageUrl` khi bỏ trống.
+- **Generate & Audit:** AI sinh 65 ca (`A-AI-001..065`). Qua Human Audit: **34 VALID, 18 INCOMPLETE, 13 INVALID** (9 ca sửa lại; 4 ca schema trùng `A-AI-060`, `061`, `062`, `065` gộp vào `A-AI-059`) → giữ lại **61** ca AI để thực thi. Các lỗi chính của AI: thiếu kiểm tra hậu điều kiện (idSet sau ghi trái phép), bỏ qua hoặc làm mềm payload SQLi, và thiếu kiểm tra schema `description`/`imageUrl` khi bỏ trống.
 - **Extend (7 ca `A-HUM-001..007`):**
   - `A-HUM-001`: Cặp đối chứng dương–âm cùng một từ khóa cho tìm kiếm tên vs mô tả.
   - `A-HUM-002`: SQLi kết hợp payload HTML/XSS (`'<img src=x onerror=alert(1)>`) phát hiện phản hồi lỗi `HTTP 500 text/html` phản chiếu input (**Issue #251**).
@@ -216,6 +216,7 @@ Generator tự động hóa chính quy trình 7 bước đã áp dụng cho 3 Po
 - **CI/CD Report:** [`hw06/cicd-report.md`](cicd-report.md)
 - **Postman Features & Mock/Monitor:** [`hw06/postman-features.md`](postman-features.md)
 - **Test Oracle Policy:** [`hw06/test-oracle-policy.md`](test-oracle-policy.md)
+- **Git Commit Log:** [`hw06/git-commit-log.txt`](git-commit-log.txt)
 - **Excel Test Cases & Test Summary:** [`HW06_TestCases.xlsx`](../HW06_TestCases.xlsx)
 - **Postman Collection & Environment:** [`postman/EShop-HW06.postman_collection.json`](../postman/EShop-HW06.postman_collection.json), [`postman/Local.postman_environment.json`](../postman/Local.postman_environment.json)
 - **Newman HTML Report (chính):** [`reports/newman-report-all.html`](../reports/newman-report-all.html)

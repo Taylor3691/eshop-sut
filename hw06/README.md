@@ -28,20 +28,20 @@
 ## 2. Test Summary Report
 
 - **Số API kiểm thử:** **3** (Pool A: `GET /api/products`, Pool B: `GET /api/orders/:id`, Pool C: `PUT /api/admin/orders/:id/status`).
-- **Tổng số test case:** **178** (**156** AI sinh + **22** tự bổ sung `HUM`).
-- **Kết quả Audit (trên 156 ca AI):** **89 VALID**, **51 INCOMPLETE**, **16 INVALID**.
+- **Tổng số test case:** **178** (**156** ca AI giữ lại sau audit + **22** tự bổ sung `HUM`). AI sinh ban đầu **160** ca (Pool A 65, Pool B 40, Pool C 55); 4 ca schema trùng của Pool A (`A-AI-060`, `061`, `062`, `065`) bị đánh `INVALID` và gộp vào `A-AI-059`.
+- **Kết quả Audit (trên 160 ca AI sinh ban đầu):** **89 VALID**, **51 INCOMPLETE**, **20 INVALID** (16 ca sửa lại + 4 ca gộp).
 - **Kết quả thực thi trên SUT local (`http://localhost:3000`, `X-Student-Id: 23120175`):**
   - **Đã chạy:** **175** ca (3 ca Pool C `Blocked` do phụ thuộc biên `orderId = 1` trong phiên chạy liên tục; `0` ca `Not run`).
   - **Pass:** **105** | **Fail:** **40** | **Observation `[EXP]`:** **30** | **Blocked:** **3**.
   - **Lượt Newman toàn bộ (`reports/newman-report-all.html`):** 231 items, **880 HTTP requests**, **1,062 assertions** (137 fail thuộc bug thật & quan sát exploratory).
 - **Tổng số lỗi thật đã báo cáo (GitHub Issues):** **12** (`#247`–`#258`).
 
-| Pool | Endpoint | AI Generated | Human Added | Total | Executed | Pass | Fail | Observation `[EXP]` | Blocked | Bugs (GitHub Issues) |
+| Pool | Endpoint | AI (giữ lại sau audit) | Human Added | Total | Executed | Pass | Fail | Observation `[EXP]` | Blocked | Bugs (GitHub Issues) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **Pool-A** | `GET /api/products` | 61 | 7 | 68 | 68 | 56 | 11 | 1 | 0 | 5 (`#247`–`#251`) |
+| **Pool-A** | `GET /api/products` | 61 *(65 sinh, 4 gộp)* | 7 | 68 | 68 | 56 | 11 | 1 | 0 | 5 (`#247`–`#251`) |
 | **Pool-B** | `GET /api/orders/:id` | 40 | 8 | 48 | 48 | 21 | 13 | 14 | 0 | 3 (`#252`–`#254`) |
 | **Pool-C** | `PUT /api/admin/orders/:id/status` | 55 | 7 | 62 | 59 | 28 | 16 | 15 | 3 | 4 (`#255`–`#258`) |
-| **TOTAL** | **3 APIs** | **156** | **22** | **178** | **175** | **105** | **40** | **30** | **3** | **12 (`#247`–`#258`)** |
+| **TOTAL** | **3 APIs** | **156** *(160 sinh)* | **22** | **178** | **175** | **105** | **40** | **30** | **3** | **12 (`#247`–`#258`)** |
 
 > **Lưu ý:** Postman Monitor chạy định kỳ trên Postman Mock Server (13 Saved Examples) chỉ kiểm tra contract/schema của các ví dụ, **không** kiểm thử SUT thật và **không** được tính vào bảng Test Summary ở trên.
 
@@ -66,6 +66,7 @@
 | **AI Test-Generator (Diagram + Pseudocode)** | `hw06/test-generator/test-generator-design.png`, `test-generator-design.excalidraw`, `test-generator-pseudocode.md` |
 | **Agent Skill `api-testgen`** | `.claude/skills/api-testgen/` — gọi bằng `/api-testgen <pool: a\|b\|c\|d> <phase: extract\|matrix\|generate\|review\|postman>`; `pools/d.md` là pool phụ dùng cho video demo |
 | **Agent Skill demo video (YouTube)** | [https://youtu.be/ElSueX1ivhM](https://youtu.be/ElSueX1ivhM) — skill `.claude/skills/api-testgen`, demo sinh test cho `POST /api/login` |
+| **Git Commit Log** (text) | `hw06/git-commit-log.txt` |
 | **Chi tiết từng Pool (Generate/Audit/Final)** | `hw06/pool-a/`, `hw06/pool-b/`, `hw06/pool-c/` |
 
 ---
