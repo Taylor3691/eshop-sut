@@ -1,0 +1,16 @@
+# AI Audit Report · nhật ký hiện có
+
+> I use AI tools for the following tasks,
+
+**Công cụ:** Codex. **Vai trò:** đọc đặc tả, sinh case theo từng kỹ thuật, lập ma trận, đề xuất audit, viết collection/scripts, phân tích kết quả Newman, soạn báo cáo và gợi ý sơ đồ. Tất cả nội dung AI tạo cần sinh viên kiểm tra và chỉnh trước khi nộp. Nhật ký dưới đây ghi những tương tác có văn bản prompt trong chat hiện tại; chưa phải bản xuất đầy đủ mọi lần tương tác trước đó.
+
+| Ngày giờ GMT+7 | Prompt người dùng | Đầu ra AI có thể đối chiếu |
+| --- | --- | --- |
+| 06/12/2026, thời điểm chính xác xem lịch sử chat | “HIện tại tôi đã xóa bộ testcase này rồi, bạn hãy thực hiện sử dụng API_skills.md kết hợp với file Scope_API.md để thực hiện tạ lại các bộ testcase theo như yêu cầu 1, lưu ý cần phải thỏa được các yêu cầu về cấu trúc thư mucj và những phần ở trên mà tôi và bạn đã trao đổi. Sau đó thì thực hiện tiếp những phần yêu cầu tiếp theo của HW6.md. Tới phần chụp screenshot mà bạn dự định dùng computeruse thì hãy dừng lại và đợi xác nhận của tôi” | 129 case trong `cases/{register,cart,coupon}`, 15 đề xuất trong `cases/ai-supplement`, coverage, audit AI, collection, Newman HTML, báo cáo. |
+| Xem lịch sử chat để xác nhận ngày giờ | “Bạn hãy cứ bổ sung vào sau đó bạn hãy thông báo về các case đó ở khung kết quả chay để tôi biết vào xem xét và chỉnh sửa lại cho phù hợp nè” | 15 case AI đề xuất, mỗi API 5, có ID và file riêng trong `cases/AI-supplement.md`. |
+
+**Quy trình AI đã dùng:** (1) tách FR/API/SEC và điểm thiếu oracle bằng `Scope_API.md`; (2) sinh từng nhóm domain, state, security, schema theo `.agents/skills/API_skills.md`; (3) kiểm ID, count, coverage; (4) gắn nhãn audit sơ bộ; (5) chuyển case sang collection; (6) chạy Newman thật và phân tích các assertion Fail; (7) ghi rõ phần chưa chạy và phần cần người học xác nhận. Script định dạng không tự chứng minh case đúng.
+
+**Đầu ra cần người học audit:** `audit/AI-A-review.md`, `AI-B-review.md`, `AI-C-review.md` là đánh giá AI; ba CSV trong `cases/human-review/` chờ người học quyết định VALID/INVALID/INCOMPLETE, lý do và sửa. `cases/AI-supplement.md` là gợi ý AI, không ghi là case tự nghĩ của sinh viên. `generator/diagram-draft.md` và `reports/ai-critique-draft.md` cũng là bản AI đề xuất.
+
+**Còn thiếu để hoàn chỉnh phụ lục:** xuất lịch sử chat đầy đủ để ghi ngày giờ, prompt và đầu ra của **mỗi tương tác** theo HW6 §9; sinh viên tự sửa nội dung nhận xét, audit và phần mở rộng. Không điền giờ hoặc đầu ra không có bằng chứng.

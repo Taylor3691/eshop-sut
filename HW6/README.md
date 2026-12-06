@@ -1,0 +1,29 @@
+# HW06 · API Testing · Võ Hoàng Danh (23120117)
+
+Ba API: F01 `POST /api/register`, F07 `POST /api/cart`, F17 `POST /api/admin/coupons`. [Phạm vi](Scope_API.md), [hướng dẫn thư mục](hw06-guide/README.md), [báo cáo chính](hw06-work/reports/main-report.md) và [tiến độ](hw06-work/checklist.md).
+
+## Test summary
+
+| Chỉ số | F01 | F07 | F17 | Tổng |
+| --- | ---: | ---: | ---: | ---: |
+| Case AI sinh | 43 | 39 | 47 | 129 |
+| Case AI gợi ý bổ sung, chờ sinh viên xem xét | 5 | 5 | 5 | 15 |
+| Case đã gửi request | 43 | 38 | 46 | 127 |
+| Pass | 11 | 7 | 9 | 27 |
+| Fail | 19 | 3 | 22 | 44 |
+| Observed, chưa đủ chấm | 13 | 28 | 15 | 56 |
+| Blocked | 0 | 1 | 1 | 2 |
+
+Newman đã gửi 602 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). Có [6 nhóm lỗi](hw06-work/reports/bugs.md) cần bổ sung ảnh và đưa lên GitHub Issues. Không coi `Observed` là Pass.
+
+## Bảng tự đánh giá
+
+| STT | Tiêu chí | Điểm tối đa | Điểm tự đánh giá |
+| ---: | --- | ---: | --- |
+| 1 | API 1: generate, audit, extend, execute, bugs | 30 | Sinh viên điền sau khi hoàn tất |
+| 2 | API 2: generate, audit, extend, execute, bugs | 30 | Sinh viên điền sau khi hoàn tất |
+| 3 | API 3: generate, audit, extend, execute, bugs | 30 | Sinh viên điền sau khi hoàn tất |
+| 4 | Agent Skill và test generator | 10 | Sinh viên điền sau khi hoàn tất |
+| | **Tổng** | **100** | **Chưa chốt** |
+
+Các phần cần sinh viên trực tiếp kiểm tra và hoàn thiện được ghi trong [checklist](hw06-work/checklist.md). Chưa có ZIP nộp Moodle vì các ảnh minh chứng và hai run CI/CD chưa có.

@@ -1,0 +1,7 @@
+2a31d263 | 2026-12-06T19:08:22+07:00 | HW06 step 1: generate API cases for F01 F07 F17
+553ebbb0 | 2026-12-06T19:08:38+07:00 | HW06 step 2: record AI review and human audit sheets
+6ea4c732 | 2026-12-06T19:08:53+07:00 | HW06 step 3: propose supplemental cases for student review
+16dc1d65 | 2026-12-06T19:09:08+07:00 | HW06 step 4: execute Postman collection with Newman
+9d04bca5 | 2026-12-06T19:09:24+07:00 | HW06 step 5: triage API defects from Newman results
+69145fd9 | 2026-12-06T19:09:45+07:00 | HW06: draft generator design and prompt record
+6ad59464 | 2026-12-06T19:09:59+07:00 | HW06: configure full-suite API CI workflow
