@@ -11,6 +11,6 @@ Tài liệu này chỉ đường đến sản phẩm của bài. [Phạm vi](../
 | 5. Bug | `hw06-work/reports/bugs.md` | Chỉ lỗi có oracle và bằng chứng thật; issue có ảnh. |
 | 6. CI/CD | `hw06-work/reports/ci-cd.md` | Có workflow và hai commit/run mẫu, ảnh và link. |
 | 7. Generator | `hw06-work/generator/` | Pseudocode, thiết kế; sơ đồ cuối do sinh viên tự quyết định và tự vẽ. |
-| 8. Nộp | `hw06-work/reports/` | Báo cáo MD/PDF, Excel, AI audit, critique, commit log và ZIP. |
+| 8. Nộp | `hw06-work/reports/` | Báo cáo Markdown, Excel, AI audit, critique và commit log; sinh viên tự xuất PDF và tạo ZIP cuối. |
 
 Không dùng trạng thái trong checklist thay cho bằng chứng. Nếu oracle còn thiếu, đánh dấu `INCOMPLETE`/`Blocked` và nêu rõ điều kiện cần bổ sung.

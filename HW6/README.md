@@ -26,4 +26,4 @@ Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/repor
 | 4 | Agent Skill và test generator | 10 | Sinh viên điền sau khi hoàn tất |
 | | **Tổng** | **100** | **Chưa chốt** |
 
-Các phần cần sinh viên trực tiếp kiểm tra và hoàn thiện được ghi trong [checklist](hw06-work/checklist.md). Chưa có ZIP nộp Moodle vì hai run CI/CD và ảnh CI chưa đủ.
+Các phần cần sinh viên trực tiếp kiểm tra và hoàn thiện được ghi trong [checklist](hw06-work/checklist.md). Các báo cáo nội dung hiện giữ dạng Markdown; sinh viên sẽ tự xuất PDF sau khi chốt bài. Chưa có ZIP nộp Moodle vì hai run CI/CD và ảnh CI chưa đủ.
