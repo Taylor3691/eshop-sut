@@ -8,6 +8,6 @@
 
 **Đầu vào đã đọc:** `HW6.md`, `HW6/Scope_API.md`, `.agents/skills/API_skills.md`, `README.md` (FR-01/07/12/17, SEC-01–07), `api_specification.md` (§1.1, §4.1–4.2, §6.4).
 
-**Đầu ra AI thực tế:** Bộ 43/39/47 case gốc, JSON nguồn, index và coverage; 15 case AI gợi ý để sinh viên rà; ba bản audit sơ bộ do AI đề xuất. Liên kết trong [checklist](../../checklist.md). Số liệu execution, bug và CI chưa được tạo ở lượt sinh case này.
+**Đầu ra AI thực tế:** Bộ 35/35/35 case, JSON nguồn, index và coverage; 15 case AI gợi ý để sinh viên rà; ba bản audit sơ bộ do AI đề xuất. Liên kết trong [checklist](../../checklist.md). Kết quả thực thi và CI được cập nhật ở các báo cáo riêng.
 
 **Giới hạn:** Đây là sản phẩm AI. Không nhận là ca sinh viên tự viết, audit cuối của sinh viên, kết quả chạy hoặc ảnh chứng cứ.

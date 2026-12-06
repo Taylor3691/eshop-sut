@@ -3,16 +3,14 @@
 **Sinh viên:** Võ Hoàng Danh · **MSSV:** 23120117  
 **Phạm vi:** F01 `POST /api/register`, F07 `POST /api/cart`, F17 `POST /api/admin/coupons`.
 
-| Nội dung | F01 | F07 | F17 | Tổng |
+| Chỉ số trên SUT gốc | F01 | F07 | F17 | Tổng |
 | --- | ---: | ---: | ---: | ---: |
-| Case AI sinh | 43 | 39 | 47 | 129 |
-| Case AI gợi ý bổ sung, chờ sinh viên sửa/chọn | 5 | 5 | 5 | 15 |
-| Case trong collection đã chạy | 43 | 39 | 47 | 129 |
-| Pass | 11 | 8 | 10 | 29 |
-| Fail | 19 | 3 | 22 | 44 |
-| Observed, chưa đủ chấm | 13 | 28 | 15 | 56 |
-| Blocked | 0 | 0 | 0 | 0 |
+| Case AI sinh | 35 | 35 | 35 | 105 |
+| Case AI gợi ý bổ sung, chờ sinh viên rà | 5 | 5 | 5 | 15 |
+| Case đã chạy và có kết quả cuối | 40 | 40 | 40 | 120 |
+| Pass | 17 | 15 | 16 | 48 |
+| Fail | 23 | 25 | 24 | 72 |
 
-Lượt Newman ngày 06/12/2026 đã gửi 611 request tới `127.0.0.1:3000`, tất cả có header MSSV thật. [Chi tiết thực thi](execution.md) và [HTML Newman](newman/all.html). Sáu **nhóm lỗi** được đối chiếu trong [bug report](bugs.md) và GitHub Issues [#261](https://github.com/Taylor3691/eshop-sut/issues/261)–[#266](https://github.com/Taylor3691/eshop-sut/issues/266), mỗi issue có ảnh Postman của biến thể được tái hiện; các case Fail không được đếm thành 44 lỗi riêng.
+Newman đã gửi **651 request**, tất cả có `X-Student-Id: 23120117`, tới `127.0.0.1:3000`. [Kết quả từng case](newman/results.json), [HTML đã ẩn JWT](newman/all.html) và [báo cáo thực thi](execution.md) ghi bằng chứng. 72 là số **case Fail**, không phải số lỗi sản phẩm độc lập. [Báo cáo lỗi](bugs.md) phân nhóm nguyên nhân và liên kết các GitHub Issues có ảnh đại diện.
 
-**Giới hạn:** phần audit cuối, năm case do chính sinh viên chọn/viết lại cho từng API, sơ đồ tự thiết kế/tự vẽ và run xanh cùng ảnh CI vẫn cần hoàn tất. Các case `Observed` cần bổ sung assertion hoặc oracle trước khi chốt kết quả.
+Bộ 15 case bổ sung đã chạy nhưng vẫn là đề xuất của AI. Để đáp ứng yêu cầu “sinh viên tự bổ sung”, sinh viên cần tự xem xét, sửa hoặc viết lại ít nhất năm case mỗi API, giải thích khoảng trống AI bỏ sót và xác nhận trong hồ sơ review. Báo cáo CI demo [tại đây](ci-cd.md) tách rõ SUT gốc và SUT đã sửa trên nhánh riêng.

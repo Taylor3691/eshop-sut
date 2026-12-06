@@ -1,9 +1,9 @@
 # AI Critique · bản nháp để sinh viên chỉnh sửa
 
-AI tạo đủ case cho ba API, nhưng vài kỳ vọng thiếu căn cứ. Chẳng hạn đặc tả giỏ hàng chỉ đưa body mẫu, không quy định rõ mọi trường nào bắt buộc hay API phải xử lý giá do client gửi ra sao. Nếu biến mỗi ví dụ thành quy tắc cứng, tôi có thể báo lỗi sai. Một số case cũng cần nhiều bước kiểm tra trạng thái, trong khi collection hiện chỉ gửi request hoặc mới kiểm mã HTTP. Vì vậy 56 case được ghi là “Observed”, không tính là đạt.
+AI giúp tôi dựng nhanh bộ case và collection cho ba API, nhưng ban đầu một số kỳ vọng chưa có căn cứ rõ. Ví dụ, đặc tả giỏ hàng chỉ cho body mẫu, chưa nói hết cách xử lý trường thiếu hoặc sai kiểu. Tôi đã chọn quy tắc 4xx cho nhóm dữ liệu này và ghi riêng trong scope để không nhầm với yêu cầu gốc. Một số case ban đầu chỉ quan sát response mà chưa kiểm trạng thái sau thao tác; tôi phải bổ sung bước đọc lại giỏ, danh sách coupon hoặc tài khoản.
 
-Lượt chạy cho thấy: đăng ký nhận email và mật khẩu không hợp lệ, thêm lại sản phẩm tạo hai dòng giỏ, user thường tạo được coupon của Admin. Tuy nhiên, 44 assertion thất bại không đồng nghĩa 44 lỗi độc lập. Tôi phải xem lại yêu cầu FR, request, phản hồi và mã nguồn để gom các case cùng nguyên nhân. Với case âm tính, mã HTTP 200 chưa đủ chứng minh dữ liệu đã bị thay đổi; cần kiểm trạng thái trước và sau. Hai case token hết hạn ban đầu chưa chạy; tôi tạo JWT đã hết hạn thật, chạy lại và cả hai case đều đạt.
+Khi chạy trên SUT gốc, 120 case cho 48 Pass và 72 Fail. Tôi không thể coi 72 Fail là 72 lỗi riêng. Nhiều case cùng thất bại vì một nguyên nhân, như thiếu validation khi đăng ký, thiếu kiểm quyền Admin hoặc giỏ hàng tạo dòng trùng. Tôi đối chiếu lại FR, API spec, request và mã nguồn trước khi gom lỗi. Hai case token hết hạn cũng cần JWT thực sự hết hạn, có chữ ký đúng; token giả sẽ kiểm một tình huống khác.
 
-Nguyên tắc tôi rút ra là yêu cầu AI ghi rõ nguồn cho từng kỳ vọng, phân biệt điều đặc tả nói với giả định, rồi chạy và kiểm chứng trên SUT. Tôi sẽ tự xem lại 15 case AI gợi ý, chỉnh những case có ích và bổ sung lý do lựa chọn. Báo cáo cuối chỉ ghi điều đã có bằng chứng.
+Bài học của tôi là yêu cầu AI nêu nguồn cho từng oracle, tách quy tắc được đặc tả khỏi quyết định bổ sung, rồi chạy kiểm thử thật và nhìn hậu điều kiện. 15 case bổ sung hiện vẫn là gợi ý AI; tôi cần tự chọn và chỉnh chúng trước khi nhận là phần mình tự làm. Báo cáo chỉ nên ghi kết quả có request, assertion và ảnh đối chiếu được.
 
-*Bản này do AI soạn. Sinh viên cần sửa bằng nhận xét và trải nghiệm của mình trước khi nộp.*
+*Nội dung này do AI soạn; sinh viên cần sửa bằng nhận xét cá nhân trước khi nộp.*

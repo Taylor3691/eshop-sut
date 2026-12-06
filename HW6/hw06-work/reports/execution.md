@@ -1,42 +1,35 @@
-# Thực thi API test trên SUT cục bộ
+# Thực thi API test trên SUT gốc
 
-**Người thực hiện:** Võ Hoàng Danh · **MSSV:** 23120117  
-**Lượt chạy:** 06/12/2026, 20:10:49–20:11:10 (GMT+7)<br>
-**SUT:** bản sao backend tại `127.0.0.1:3000`, SQLite thử nghiệm riêng. Mã nguồn gốc không bị sửa khi chạy.
+**Sinh viên:** Võ Hoàng Danh · **MSSV:** 23120117<br>
+**Lượt chạy:** 06/12/2026, 23:58:19–23:58:37 (GMT+7)<br>
+**SUT:** bản sao backend gốc tại `127.0.0.1:3000`, SQLite thử nghiệm riêng.
 
-Collection có 129 case AI sinh cho ba API. Newman thực hiện 611 HTTP request, gồm cả request chuẩn bị, kiểm tra và dọn dữ liệu. Tệp JSON gốc của Newman được giữ riêng vì chứa dữ liệu xác thực; [báo cáo HTML đã ẩn JWT](newman/all.html) và [tóm tắt đã lọc](newman/results.json) là chứng cứ chia sẻ được. Kiểm tra JSON gốc cho thấy cả **611/611 request** có đúng một header `X-Student-Id: 23120117` và đều tới `127.0.0.1:3000`. Tổng 464 assertion, 44 thất bại.
+Collection có 120 case chính: 35 case AI sinh và 5 case AI gợi ý bổ sung cho mỗi API. Newman gửi 651 request, gồm request chuẩn bị, kiểm tra và dọn dữ liệu. Kiểm JSON gốc xác nhận **651/651 request** có đúng `X-Student-Id: 23120117` và hostname `127.0.0.1:3000`. JSON gốc được giữ riêng vì chứa JWT; [HTML đã ẩn JWT](newman/all.html) và [kết quả đã lọc](newman/results.json) có thể chia sẻ. Tổng 526 assertion, 74 assertion thất bại.
 
-| API | Case trong collection | Pass | Fail | Observed | Blocked |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| F01 · Register | 43 | 11 | 19 | 13 | 0 |
-| F07 · Cart | 39 | 8 | 3 | 28 | 0 |
-| F17 · Coupon | 47 | 10 | 22 | 15 | 0 |
-| **Tổng** | **129** | **29** | **44** | **56** | **0** |
+| API | Case | Pass | Fail |
+| --- | ---: | ---: | ---: |
+| F01 · Register | 40 | 17 | 23 |
+| F07 · Cart | 40 | 15 | 25 |
+| F17 · Coupon | 40 | 16 | 24 |
+| **Tổng** | **120** | **48** | **72** |
 
-`Pass` nghĩa là assertion đã chạy và đạt. `Fail` nghĩa là assertion thất bại; cần đối chiếu oracle trước khi kết luận lỗi sản phẩm. `Observed` nghĩa là request đã chạy nhưng collection chưa có đủ oracle hoặc bước xác minh để chấm Pass/Fail. Hai case JWT hết hạn thật `TC-CART-010` và `TC-COUPON-007` đã chạy và Pass. Không tính `Observed` là Pass.
+Mỗi case trong collection đều có oracle và assertion để chấm Pass/Fail. Hai case JWT hết hạn thật `TC-CART-010` và `TC-COUPON-007` đã chạy và Pass. Quy tắc body không hợp lệ ở F07 là quy tắc bổ sung được người học chọn; xem [Scope_API](../../Scope_API.md). 72 case Fail cần phân nhóm nguyên nhân, không được xem là 72 lỗi độc lập.
 
-Các case F01 và F17 bị từ chối dựa trên ràng buộc FR-01/FR-17 trong README. Collection kiểm mã phản hồi ở lượt chạy này; việc chứng minh **không có side effect** cần đối chiếu DB trước/sau hoặc endpoint đọc dữ liệu. Với F07, collection dùng `GET /api/cart` để kiểm việc cộng số lượng. Các case bổ sung AI đề xuất (15 case) chưa được đưa vào collection và chưa chạy.
+## Ảnh Postman đã có
 
-## Ảnh Postman từ lượt tái hiện
+- [Collection mới: 120 request trong ba folder F01/F07/F17](../evidence/postman/collection-imported-120.jpg).
+- [F07: TC-CART-015, fixture đạt nhưng assertion 4xx thất bại](../evidence/postman/BUG-07-cart-invalid-body-200.jpg).
+- [F17: TC-COUPON-008, fixture đạt nhưng user thường tạo được coupon](../evidence/postman/F17-TC-COUPON-008-test-results.jpg).
+- [F01: TC-REGISTER-048, fixture đạt nhưng response đăng nhập chứa mật khẩu plaintext](../evidence/postman/BUG-08-login-plaintext-test-fail.jpg).
 
-- [F01: pre-request script ghi MSSV trong Console](../evidence/postman/F01-invalid-email-and-header.png).
-- [F01: email sai định dạng được API chấp nhận](../evidence/postman/BUG-01-invalid-email-200.png).
-- F01, email trùng: [lần đăng ký thứ nhất](../evidence/postman/BUG-02-valid-email-first-200.png) và [lần thứ hai](../evidence/postman/BUG-02-valid-email-second-200.png). SQLite thử nghiệm có hai bản ghi cùng email, ID 5 và 6.
-- [F07: thiếu JWT, API trả 401 và Console ghi MSSV](../evidence/postman/F07-no-token-and-header.png).
-- [F07: TC-CART-006 chạy từ collection đã import trong Postman, trả 401](../evidence/postman/F07-imported-TC-CART-006-401.png). Môi trường `HW06 local Danh` đặt `baseUrl` và `studentId`; [ảnh collection](../evidence/postman/collection-imported-129.png) hiển thị ba folder, 129 request. Ảnh Console trong lần chạy này có các request chuẩn bị fixture; kết quả 401 là của request chính.
-- [F17: thiếu JWT, API trả 401 và Console ghi MSSV](../evidence/postman/F17-no-token-and-header.png).
-- F07, thêm lại sản phẩm: [giỏ ban đầu rỗng](../evidence/postman/BUG-03-cart-before-empty.png), [thêm lần 1](../evidence/postman/BUG-03-add-product-first-200.png), [thêm lần 2](../evidence/postman/BUG-03-add-product-second-200.png), [giỏ có hai dòng](../evidence/postman/BUG-03-cart-two-lines-after-duplicate.png).
-- [F07: header `Basic <JWT>` vẫn được chấp nhận](../evidence/postman/BUG-04-basic-scheme-accepted-200.png).
-- F17: [user tạo coupon Admin](../evidence/postman/BUG-05-user-created-admin-coupon-200.png) và [discount âm vẫn được tạo](../evidence/postman/BUG-06-negative-discount-200.png). SQLite thử nghiệm xác nhận hai bản ghi tương ứng ID 6 và 7.
+- [F01: email không hợp lệ và Console MSSV](../evidence/postman/F01-invalid-email-and-header.png); [email sai vẫn được chấp nhận](../evidence/postman/BUG-01-invalid-email-200.png).
+- [F01: email trùng lần đầu](../evidence/postman/BUG-02-valid-email-first-200.png), [lần hai](../evidence/postman/BUG-02-valid-email-second-200.png).
+- [F07: thiếu JWT, 401 và Console MSSV](../evidence/postman/F07-no-token-and-header.png); [case collection F07](../evidence/postman/F07-imported-TC-CART-006-401.png).
+- [F07: giỏ trước khi thêm](../evidence/postman/BUG-03-cart-before-empty.png), [thêm lần một](../evidence/postman/BUG-03-add-product-first-200.png), [lần hai](../evidence/postman/BUG-03-add-product-second-200.png), [hai dòng trong giỏ](../evidence/postman/BUG-03-cart-two-lines-after-duplicate.png); [Basic scheme được chấp nhận](../evidence/postman/BUG-04-basic-scheme-accepted-200.png).
+- [F17: thiếu JWT và Console MSSV](../evidence/postman/F17-no-token-and-header.png); [user tạo coupon Admin](../evidence/postman/BUG-05-user-created-admin-coupon-200.png); [discount âm được tạo](../evidence/postman/BUG-06-negative-discount-200.png).
 
-Các ảnh này là lượt tái hiện riêng trong ứng dụng Postman, không phải ảnh của lượt chạy Newman ở trên. Request giỏ hàng thử trước khi token được chuẩn bị trả `401`; đó là lỗi chuẩn bị fixture, không đưa vào bằng chứng lỗi SUT. Lần thử header Basic bằng pre-request script cũng không được Postman gửi đi; ảnh BUG-04 được chụp sau khi đặt header trực tiếp và xác nhận phản hồi `200`.
-
-## Tính năng Postman/Newman đã dùng
-
-- Collection chia ba folder API, 129 request đặt tên theo ID case. Collection đã được import vào Postman workspace và môi trường `HW06 local Danh` có `baseUrl`, `studentId`; Newman dùng environment riêng với thông tin tài khoản thử.
-- Pre-request scripts tạo fixture, lấy JWT và gắn header; test scripts kiểm phản hồi và trạng thái giỏ. Mọi request phụ do script gửi cũng gắn MSSV.
-- Collection chạy bằng Newman; xuất JSON riêng và HTML chia sẻ. Đã dùng Postman workspace, collection, environment, variables, pre-request scripts, test scripts và Console. Chưa dùng monitor, mock server hoặc data-driven CSV.
+Ảnh là các lượt tái hiện trong Postman, tách khỏi lượt Newman ở bảng trên. Các ảnh chỉ chứng minh biến thể hiển thị, không tự chứng minh mọi biến thể trong cùng nhóm lỗi. [Ảnh F01 có Console ghi MSSV](../evidence/postman/F01-invalid-email-and-header.png) và hai ảnh F07/F17 thiếu JWT cũng thể hiện header trong log request; ba ảnh Test Results mới cho thấy bước xác thực fixture đạt trước assertion lỗi.
 
 ## Cách chạy lại
 
-Khởi động backend trên bản sao dữ liệu thử tại `127.0.0.1:3000`, chạy `node postman/prepare_expired_env.js` để tạo JWT hết hạn trong `.runtime/`, điền MSSV và tài khoản thử vào environment riêng rồi chạy collection bằng Newman. `postman/build_collection.py` sinh lại collection; `postman/summarize_newman.py` tạo tóm tắt từ JSON Newman; `postman/sanitize_newman_html.py` ẩn JWT trước khi chia sẻ HTML. Không commit environment đã điền JWT hoặc mật khẩu.
+Khởi động backend trên bản sao dữ liệu thử tại `127.0.0.1:3000`; chạy `node postman/prepare_expired_env.js` để tạo JWT hết hạn trong `.runtime/`, rồi chạy full collection bằng Newman với environment riêng và `studentId=23120117`. `postman/summarize_newman.py` lọc kết quả JSON và `postman/sanitize_newman_html.py` ẩn JWT trước khi chia sẻ. Không commit JWT, mật khẩu hoặc Newman JSON gốc.
