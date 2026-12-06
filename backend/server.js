@@ -24,7 +24,7 @@ app.post("/api/register", (req, res) => {
   const validEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const validPassword = typeof password === "string" && password.length >= 8 &&
     /[A-Z]/.test(password) && /[a-z]/.test(password) && /[0-9]/.test(password) && /[@$!%*?&]/.test(password);
-  if (!validName || !validEmail || !validPassword || (password.includes("@") && password.includes("$"))) {
+  if (!validName || !validEmail || !validPassword) {
     return res.status(400).json({ error: "Invalid registration data" });
   }
   const salt = crypto.randomBytes(16).toString("hex");
