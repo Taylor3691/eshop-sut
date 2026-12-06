@@ -1,8 +1,10 @@
 # Lỗi đã đối chiếu từ lượt chạy cục bộ
 
-Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `README.md` FR-01/FR-07/FR-12/FR-17 và `backend/server.js` / `backend/database.js`. Đây là **nhóm lỗi để mở GitHub Issues**; đã chụp một phần ảnh nhưng chưa đăng Issues. Số 44 là số case Fail, không phải 44 lỗi độc lập. Mỗi issue cần ảnh chụp thực từ lần tái hiện, liên kết run và mã case.
+Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `README.md` FR-01/FR-07/FR-12/FR-17 và `backend/server.js` / `backend/database.js`. Sáu nhóm lỗi đã có GitHub Issues kèm ảnh chụp Postman của biến thể được tái hiện. Số 44 là số case Fail, không phải 44 lỗi độc lập. Các biến thể ngoài ảnh đại diện cần xác minh hậu điều kiện riêng.
 
 ## BUG-01 · Đăng ký chấp nhận dữ liệu bắt buộc không hợp lệ
+
+**GitHub Issue:** [#261 · Email sai định dạng](https://github.com/Taylor3691/eshop-sut/issues/261).
 
 - **Case:** `TC-REGISTER-005–007`, `011–017`, `021–024`, `027–030` (18 Fail).
 - **Tái hiện:** gửi `POST /api/register` với một trong các biến thể thiếu/rỗng/null của `name`, `email` hoặc `password`, email sai định dạng hay mật khẩu không đạt FR-01.
@@ -13,6 +15,8 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 
 ## BUG-02 · Email trùng vẫn đăng ký thành công
 
+**GitHub Issue:** [#262 · Email trùng](https://github.com/Taylor3691/eshop-sut/issues/262).
+
 - **Case:** `TC-REGISTER-002`.
 - **Tái hiện:** đăng ký hai lần với cùng email trong môi trường thử.
 - **Mong đợi:** lần thứ hai bị từ chối, không có bản ghi thứ hai.
@@ -21,6 +25,8 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 - **Mức độ đề xuất:** High.
 
 ## BUG-03 · Thêm lại sản phẩm tạo dòng giỏ mới
+
+**GitHub Issue:** [#263 · Hai dòng giỏ](https://github.com/Taylor3691/eshop-sut/issues/263).
 
 - **Case:** `TC-CART-002`, `TC-CART-004`.
 - **Tái hiện:** cùng user thêm P1 hai lần, đọc `GET /api/cart`.
@@ -31,6 +37,8 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 
 ## BUG-04 · API giỏ chấp nhận Authorization scheme sai
 
+**GitHub Issue:** [#264 · Basic scheme](https://github.com/Taylor3691/eshop-sut/issues/264).
+
 - **Case:** `TC-CART-011`.
 - **Tái hiện:** gửi token JWT hợp lệ nhưng header `Authorization: Basic <token>`.
 - **Mong đợi:** từ chối vì API spec yêu cầu `Bearer <token>`.
@@ -39,6 +47,8 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 - **Mức độ đề xuất:** Medium.
 
 ## BUG-05 · User thường tạo được coupon Admin
+
+**GitHub Issue:** [#265 · User tạo coupon Admin](https://github.com/Taylor3691/eshop-sut/issues/265).
 
 - **Case:** `TC-COUPON-008`, `TC-COUPON-009`, `TC-COUPON-010` (case 010 cũng liên quan BUG-04).
 - **Tái hiện:** user thường gửi `POST /api/admin/coupons` với JWT hợp lệ; thử thêm `role: admin` trong body.
@@ -49,10 +59,12 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 
 ## BUG-06 · Coupon thiếu trường bắt buộc hoặc giá trị ngoài miền vẫn được tạo
 
+**GitHub Issue:** [#266 · Discount âm](https://github.com/Taylor3691/eshop-sut/issues/266).
+
 - **Case:** `TC-COUPON-012–014`, `017`, `019–021`, `023–026`, `030–031`, `033–035`, `039–041` (19 Fail).
 - **Tái hiện:** gửi một trường coupon bắt buộc thiếu, rỗng, `null` hoặc giá trị sai miền nêu trong FR-17.
 - **Mong đợi:** từ chối và không tạo mã.
-- **Thực tế:** API trả HTTP 200. Handler chèn trường vào SQLite không validate; biểu thức `max_uses_per_user || 1` còn biến `0` thành `1`. Cần ghi body/response đã che dữ liệu riêng và hậu điều kiện cho từng nhóm biến thể trước khi đăng issue.
+- **Thực tế:** API trả HTTP 200. Handler chèn trường vào SQLite không validate; biểu thức `max_uses_per_user || 1` còn biến `0` thành `1`. Issue #266 chứng minh riêng biến thể discount âm; các nhóm biến thể khác cần ghi body/response và hậu điều kiện trước khi kết luận từng lỗi.
 - **Ảnh Postman:** [discount_value = -5 vẫn tạo coupon ID 7](../evidence/postman/BUG-06-negative-discount-200.png). SQLite thử nghiệm lưu giá trị `-5` cho mã `HW6NEGATIVE23120117`; ảnh minh họa riêng biến thể số âm.
 - **Mức độ đề xuất:** High.
 

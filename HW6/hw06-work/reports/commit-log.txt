@@ -8,4 +8,7 @@
 36896d1b | 2026-12-06T19:10:45+07:00 | HW06: assemble reviewable reports and submission guide
 baa39318 | 2026-12-06T19:11:09+07:00 | HW06: finalize substantive commit log
 4f395db4 | 2026-12-06T19:12:28+07:00 | HW06: keep AI critique within 200 to 300 words
+9c1a62bd | 2026-12-06T19:12:47+07:00 | HW06: refresh commit log after critique revision
+78fdf305 | 2026-12-06T20:54:26+07:00 | HW06: verify expired JWT cases and capture Postman evidence
+da18dd81 | 2026-12-06T22:53:59+07:00 | HW06: add Postman import and bug screenshots
 Ghi chú: commit cập nhật chính tệp log này không thể tự liệt kê SHA của nó trong nội dung đã commit.

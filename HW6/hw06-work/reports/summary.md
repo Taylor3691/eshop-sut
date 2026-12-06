@@ -13,6 +13,6 @@
 | Observed, chưa đủ chấm | 13 | 28 | 15 | 56 |
 | Blocked | 0 | 0 | 0 | 0 |
 
-Lượt Newman ngày 06/12/2026 đã gửi 611 request tới `127.0.0.1:3000`, tất cả có header MSSV thật. [Chi tiết thực thi](execution.md) và [HTML Newman](newman/all.html). Sáu **nhóm lỗi** được đối chiếu trong [bug report](bugs.md); các case Fail không được đếm thành 44 lỗi riêng.
+Lượt Newman ngày 06/12/2026 đã gửi 611 request tới `127.0.0.1:3000`, tất cả có header MSSV thật. [Chi tiết thực thi](execution.md) và [HTML Newman](newman/all.html). Sáu **nhóm lỗi** được đối chiếu trong [bug report](bugs.md) và GitHub Issues [#261](https://github.com/Taylor3691/eshop-sut/issues/261)–[#266](https://github.com/Taylor3691/eshop-sut/issues/266), mỗi issue có ảnh Postman của biến thể được tái hiện; các case Fail không được đếm thành 44 lỗi riêng.
 
-**Giới hạn:** phần audit cuối, năm case do chính sinh viên chọn/viết lại cho từng API, sơ đồ tự thiết kế/tự vẽ, ảnh console, ảnh lỗi, GitHub Issues và hai run CI/CD theo đề vẫn cần hoàn tất. Các case `Observed` cần bổ sung assertion hoặc oracle trước khi chốt kết quả.
+**Giới hạn:** phần audit cuối, năm case do chính sinh viên chọn/viết lại cho từng API, sơ đồ tự thiết kế/tự vẽ và run xanh cùng ảnh CI vẫn cần hoàn tất. Các case `Observed` cần bổ sung assertion hoặc oracle trước khi chốt kết quả.

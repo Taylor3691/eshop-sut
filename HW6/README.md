@@ -14,7 +14,7 @@ Ba API: F01 `POST /api/register`, F07 `POST /api/cart`, F17 `POST /api/admin/cou
 | Observed, chưa đủ chấm | 13 | 28 | 15 | 56 |
 | Blocked | 0 | 0 | 0 | 0 |
 
-Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). [Sáu nhóm lỗi](hw06-work/reports/bugs.md) đã có ảnh Postman minh họa cho từng nhóm; cần rà tiếp các biến thể và đưa lên GitHub Issues. Không coi `Observed` là Pass.
+Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). [Sáu nhóm lỗi](hw06-work/reports/bugs.md) đã có ảnh Postman và GitHub Issues [#261](https://github.com/Taylor3691/eshop-sut/issues/261)–[#266](https://github.com/Taylor3691/eshop-sut/issues/266). Cần rà tiếp các biến thể ngoài ảnh đại diện. Không coi `Observed` là Pass.
 
 ## Bảng tự đánh giá
 
@@ -26,4 +26,4 @@ Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/repor
 | 4 | Agent Skill và test generator | 10 | Sinh viên điền sau khi hoàn tất |
 | | **Tổng** | **100** | **Chưa chốt** |
 
-Các phần cần sinh viên trực tiếp kiểm tra và hoàn thiện được ghi trong [checklist](hw06-work/checklist.md). Chưa có ZIP nộp Moodle vì các ảnh minh chứng và hai run CI/CD chưa có.
+Các phần cần sinh viên trực tiếp kiểm tra và hoàn thiện được ghi trong [checklist](hw06-work/checklist.md). Chưa có ZIP nộp Moodle vì hai run CI/CD và ảnh CI chưa đủ.

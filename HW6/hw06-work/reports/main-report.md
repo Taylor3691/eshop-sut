@@ -30,11 +30,11 @@ Collection Postman gồm 129 request chính, ba folder theo API. Pre-request scr
 
 ## 4. Phát hiện lỗi
 
-[Báo cáo lỗi](bugs.md) gom 44 assertion fail thành sáu nhóm: đăng ký nhận dữ liệu không hợp lệ; email trùng; giỏ tạo dòng trùng; sai Authorization scheme vẫn được chấp nhận; user thường tạo coupon Admin; coupon thiếu/sai miền vẫn được tạo. Đã đối chiếu yêu cầu và mã nguồn. Chưa có ảnh chụp, hậu điều kiện đầy đủ cho mọi case và GitHub Issues; chưa gọi phần này là hoàn tất Bước 5.
+[Báo cáo lỗi](bugs.md) gom 44 assertion fail thành sáu nhóm: đăng ký nhận dữ liệu không hợp lệ; email trùng; giỏ tạo dòng trùng; sai Authorization scheme vẫn được chấp nhận; user thường tạo coupon Admin; coupon thiếu/sai miền vẫn được tạo. Đã đối chiếu yêu cầu và mã nguồn. Sáu GitHub Issues [#261](https://github.com/Taylor3691/eshop-sut/issues/261)–[#266](https://github.com/Taylor3691/eshop-sut/issues/266) đã có ảnh Postman cho từng biến thể được tái hiện. Các biến thể khác cần hậu điều kiện riêng trước khi kết luận.
 
 ## 5. Công cụ, generator và CI/CD
 
-Đã dùng Postman collection, environment template, variables, pre-request scripts, test scripts và Newman HTML/JSON reporter. Chưa dùng monitor, mock server hay workspace online. [Sơ đồ Mermaid bản thảo](../generator/diagram-draft.md) và [pseudocode](../generator/pseudocode.md) mô tả thiết kế generator; sơ đồ cuối phải do sinh viên tự thiết kế và vẽ. [CI/CD report](ci-cd.md) ghi cấu hình dự kiến; chưa có hai GitHub Actions run. Vì full suite hiện có 44 fail, không thể trung thực ghi run “tất cả case passed” khi chưa sửa SUT.
+Đã dùng Postman workspace, collection, environment, variables, pre-request scripts, test scripts, Console và Newman HTML/JSON reporter. Chưa dùng monitor hoặc mock server. [Sơ đồ Mermaid bản thảo](../generator/diagram-draft.md) và [pseudocode](../generator/pseudocode.md) mô tả thiết kế generator; sơ đồ cuối phải do sinh viên tự thiết kế và vẽ. [CI/CD report](ci-cd.md) ghi cấu hình và một run đỏ thật; run xanh cùng ảnh CI chưa có. Vì full suite hiện có 44 fail, không thể trung thực ghi run “tất cả case passed” khi chưa sửa SUT.
 
 ## 6. AI Audit và nhận xét
 
@@ -42,4 +42,4 @@ Collection Postman gồm 129 request chính, ba folder theo API. Pre-request scr
 
 ## 7. Việc còn lại để nộp
 
-Sinh viên cần xác nhận bộ ba API không trùng thành viên nhóm; audit từng case và chỉnh case thiếu; tự quyết định/sửa tối thiểu năm case mỗi API; tự vẽ sơ đồ; xác nhận AI Critique và nhật ký AI; chụp ảnh console/header, lỗi và CI; mở GitHub Issues; tạo hai run CI thật; cập nhật commit log sau các thay đổi tiếp theo; xuất ZIP sau khi nội dung cuối được chốt. [Checklist](../checklist.md) theo dõi từng mục.
+Sinh viên cần xác nhận bộ ba API không trùng thành viên nhóm; audit từng case và chỉnh case thiếu; tự quyết định/sửa tối thiểu năm case mỗi API; tự vẽ sơ đồ; xác nhận AI Critique và nhật ký AI. Phần thực thi cần hoàn thiện oracle của các case `Observed`, xác minh thêm các biến thể lỗi và tạo run xanh thật cùng ảnh CI; cập nhật commit log, rồi xuất ZIP khi nội dung cuối được chốt. [Checklist](../checklist.md) theo dõi từng mục.
