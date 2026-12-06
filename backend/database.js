@@ -59,6 +59,7 @@ function initDatabase() {
             shipping_address TEXT,
             phone TEXT
         )`);
+        db.run('CREATE UNIQUE INDEX users_email_lower ON users(lower(email))');
 
         // Create Products Table
         db.run(`CREATE TABLE products (

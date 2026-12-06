@@ -3,7 +3,7 @@ name: HW06 API tests
 on:
   workflow_dispatch:
   push:
-    branches: [DANH/HW6]
+    branches: [HW6/CI-demo]
     paths:
       - 'backend/**'
       - 'HW6/hw06-work/postman/**'

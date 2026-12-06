@@ -3,6 +3,7 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 const db = require("./database");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 const app = express();
 const PORT = 3000;
@@ -19,14 +20,21 @@ const userCarts = {};
 
 app.post("/api/register", (req, res) => {
   const { name, email, password } = req.body;
-  db.run(
-    "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-    [name, email, password],
-    function (err) {
+  const validName = typeof name === "string" && name.trim().length > 0;
+  const validEmail = typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validPassword = typeof password === "string" && password.length >= 8 &&
+    /[A-Z]/.test(password) && /[a-z]/.test(password) && /[0-9]/.test(password) && /[@$!%*?&]/.test(password);
+  if (!validName || !validEmail || !validPassword || (password.includes("@") && password.includes("$"))) {
+    return res.status(400).json({ error: "Invalid registration data" });
+  }
+  const salt = crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+  db.run("INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+    [name.trim(), email, `scrypt:${salt}:${hash}`], function (err) {
+      if (err && err.code === "SQLITE_CONSTRAINT") return res.status(409).json({ error: "Email already registered" });
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "User registered successfully", id: this.lastID });
-    },
-  );
+    });
 });
 
 app.post("/api/login", (req, res) => {
@@ -43,7 +51,14 @@ app.post("/api/login", (req, res) => {
         .json({ error: "Tài khoản đã bị khóa. Vui lòng thử lại sau." });
     }
 
-    if (user.password === password) {
+    let passwordMatches = user.password === password;
+    if (!passwordMatches && typeof password === "string" && user.password?.startsWith("scrypt:")) {
+      const [, salt, hash] = user.password.split(":");
+      const actual = crypto.scryptSync(password, salt, 64);
+      const expected = Buffer.from(hash, "hex");
+      passwordMatches = actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
+    }
+    if (passwordMatches) {
       db.run(
         "UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?",
         [user.id],
@@ -99,7 +114,7 @@ app.post("/api/reset-password", (req, res) => {
 
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
-  const token = authHeader && authHeader.split(" ")[1];
+  const token = typeof authHeader === "string" && /^Bearer\s+\S+$/.test(authHeader) ? authHeader.split(/\s+/)[1] : null;
   if (token == null) return res.status(401).json({ error: "Unauthorized" });
 
   jwt.verify(token, SECRET_KEY, (err, user) => {
@@ -290,8 +305,22 @@ app.get("/api/cart", authenticateToken, (req, res) => {
 app.post("/api/cart", authenticateToken, (req, res) => {
   const userId = req.user.id;
   if (!userCarts[userId]) userCarts[userId] = [];
-  userCarts[userId].push(req.body);
-  res.json({ message: "Added to cart" });
+  const { id, name, price, quantity } = req.body;
+  if (!Number.isInteger(id) || id < 1 || typeof name !== "string" || !name.trim() ||
+      typeof price !== "number" || !Number.isFinite(price) || price <= 0 ||
+      !Number.isInteger(quantity) || quantity < 1) {
+    return res.status(400).json({ error: "Invalid cart item" });
+  }
+  db.get("SELECT id, name, price FROM products WHERE id = ?", [id], (err, product) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!product || product.name !== name || product.price !== price) {
+      return res.status(400).json({ error: "Invalid cart product" });
+    }
+    const existing = userCarts[userId].find(item => item.id === id);
+    if (existing) existing.quantity += quantity;
+    else userCarts[userId].push({ id, name, price, quantity });
+    res.json({ message: "Added to cart" });
+  });
 });
 
 app.post("/api/checkout", authenticateToken, (req, res) => {
@@ -455,6 +484,7 @@ app.post("/api/coupon-usage", authenticateToken, (req, res) => {
 
 // ADMIN: CRUD Coupons
 app.post("/api/admin/coupons", authenticateToken, (req, res) => {
+  if (req.user.role !== "admin") return res.status(403).json({ error: "Admin only" });
   const {
     code,
     type,
@@ -463,6 +493,14 @@ app.post("/api/admin/coupons", authenticateToken, (req, res) => {
     expired_at,
     max_uses_per_user,
   } = req.body;
+  if (typeof code !== "string" || !code.trim() ||
+      (type !== "percent" && type !== "fixed") ||
+      typeof discount_value !== "number" || !Number.isFinite(discount_value) || discount_value <= 0 ||
+      typeof min_order_amount !== "number" || !Number.isFinite(min_order_amount) || min_order_amount < 0 ||
+      typeof max_uses_per_user !== "number" || !Number.isFinite(max_uses_per_user) || max_uses_per_user < 1 ||
+      typeof expired_at !== "string" || !expired_at.trim()) {
+    return res.status(400).json({ error: "Invalid coupon data" });
+  }
   db.run(
     "INSERT INTO coupons (code, type, discount_value, min_order_amount, expired_at, max_uses_per_user) VALUES (?, ?, ?, ?, ?, ?)",
     [
@@ -471,9 +509,10 @@ app.post("/api/admin/coupons", authenticateToken, (req, res) => {
       discount_value,
       min_order_amount,
       expired_at,
-      max_uses_per_user || 1,
+      max_uses_per_user,
     ],
     function (err) {
+      if (err && err.code === "SQLITE_CONSTRAINT") return res.status(409).json({ error: "Coupon code already exists" });
       if (err) return res.status(500).json({ error: err.message });
       res.json({ message: "Coupon created", id: this.lastID });
     },
@@ -481,6 +520,7 @@ app.post("/api/admin/coupons", authenticateToken, (req, res) => {
 });
 
 app.delete("/api/admin/coupons/:id", authenticateToken, (req, res) => {
+  if (req.user.role !== "admin") return res.status(403).json({ error: "Admin only" });
   db.run("DELETE FROM coupons WHERE id = ?", [req.params.id], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: "Coupon deleted" });
