@@ -23,15 +23,19 @@ Các case F01 và F17 bị từ chối dựa trên ràng buộc FR-01/FR-17 tron
 - [F01: email sai định dạng được API chấp nhận](../evidence/postman/BUG-01-invalid-email-200.png).
 - F01, email trùng: [lần đăng ký thứ nhất](../evidence/postman/BUG-02-valid-email-first-200.png) và [lần thứ hai](../evidence/postman/BUG-02-valid-email-second-200.png). SQLite thử nghiệm có hai bản ghi cùng email, ID 5 và 6.
 - [F07: thiếu JWT, API trả 401 và Console ghi MSSV](../evidence/postman/F07-no-token-and-header.png).
+- [F07: TC-CART-006 chạy từ collection đã import trong Postman, trả 401](../evidence/postman/F07-imported-TC-CART-006-401.png). Môi trường `HW06 local Danh` đặt `baseUrl` và `studentId`; [ảnh collection](../evidence/postman/collection-imported-129.png) hiển thị ba folder, 129 request. Ảnh Console trong lần chạy này có các request chuẩn bị fixture; kết quả 401 là của request chính.
 - [F17: thiếu JWT, API trả 401 và Console ghi MSSV](../evidence/postman/F17-no-token-and-header.png).
+- F07, thêm lại sản phẩm: [giỏ ban đầu rỗng](../evidence/postman/BUG-03-cart-before-empty.png), [thêm lần 1](../evidence/postman/BUG-03-add-product-first-200.png), [thêm lần 2](../evidence/postman/BUG-03-add-product-second-200.png), [giỏ có hai dòng](../evidence/postman/BUG-03-cart-two-lines-after-duplicate.png).
+- [F07: header `Basic <JWT>` vẫn được chấp nhận](../evidence/postman/BUG-04-basic-scheme-accepted-200.png).
+- F17: [user tạo coupon Admin](../evidence/postman/BUG-05-user-created-admin-coupon-200.png) và [discount âm vẫn được tạo](../evidence/postman/BUG-06-negative-discount-200.png). SQLite thử nghiệm xác nhận hai bản ghi tương ứng ID 6 và 7.
 
-Các ảnh này là lượt tái hiện riêng trong ứng dụng Postman, không phải ảnh của lượt chạy Newman ở trên. Request giỏ hàng thử trước khi token được chuẩn bị trả `401`; đó là lỗi chuẩn bị fixture, không đưa vào bằng chứng lỗi SUT.
+Các ảnh này là lượt tái hiện riêng trong ứng dụng Postman, không phải ảnh của lượt chạy Newman ở trên. Request giỏ hàng thử trước khi token được chuẩn bị trả `401`; đó là lỗi chuẩn bị fixture, không đưa vào bằng chứng lỗi SUT. Lần thử header Basic bằng pre-request script cũng không được Postman gửi đi; ảnh BUG-04 được chụp sau khi đặt header trực tiếp và xác nhận phản hồi `200`.
 
 ## Tính năng Postman/Newman đã dùng
 
-- Collection chia ba folder API, 129 request đặt tên theo ID case; environment dùng `baseUrl`, `studentId` và thông tin tài khoản thử.
+- Collection chia ba folder API, 129 request đặt tên theo ID case. Collection đã được import vào Postman workspace và môi trường `HW06 local Danh` có `baseUrl`, `studentId`; Newman dùng environment riêng với thông tin tài khoản thử.
 - Pre-request scripts tạo fixture, lấy JWT và gắn header; test scripts kiểm phản hồi và trạng thái giỏ. Mọi request phụ do script gửi cũng gắn MSSV.
-- Collection chạy bằng Newman; xuất JSON riêng và HTML chia sẻ. Chưa dùng Postman workspace online, monitor, mock server hoặc data-driven CSV; không ghi những tính năng đó là đã dùng.
+- Collection chạy bằng Newman; xuất JSON riêng và HTML chia sẻ. Đã dùng Postman workspace, collection, environment, variables, pre-request scripts, test scripts và Console. Chưa dùng monitor, mock server hoặc data-driven CSV.
 
 ## Cách chạy lại
 

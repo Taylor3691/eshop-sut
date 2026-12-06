@@ -14,7 +14,7 @@ Ba API: F01 `POST /api/register`, F07 `POST /api/cart`, F17 `POST /api/admin/cou
 | Observed, chưa đủ chấm | 13 | 28 | 15 | 56 |
 | Blocked | 0 | 0 | 0 | 0 |
 
-Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). Có [6 nhóm lỗi](hw06-work/reports/bugs.md) cần bổ sung ảnh và đưa lên GitHub Issues. Không coi `Observed` là Pass.
+Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). [Sáu nhóm lỗi](hw06-work/reports/bugs.md) đã có ảnh Postman minh họa cho từng nhóm; cần rà tiếp các biến thể và đưa lên GitHub Issues. Không coi `Observed` là Pass.
 
 ## Bảng tự đánh giá
 
