@@ -348,9 +348,11 @@ app.post("/api/checkout", authenticateToken, (req, res) => {
       if (prices.size !== ids.length) return finish(400, { error: "Product not found." });
       const total = items.reduce((sum, item) => sum + prices.get(Number(item.id)) * Number(item.quantity), 0);
       if (!Number.isFinite(total) || total <= 0) return finish(400, { error: "Invalid order total." });
+      // CI demo regression: the shipping-address fixture must detect lost accents.
+      const storedAddress = shipping_address.normalize("NFD").replace(/\p{Mark}/gu, "");
       db.run(
         "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
-        [userId, total, "pending", shipping_address],
+        [userId, total, "pending", storedAddress],
         function (error) {
           if (error) return finish(500, { error: "Cannot create the order." });
           cart.splice(0, items.length);
