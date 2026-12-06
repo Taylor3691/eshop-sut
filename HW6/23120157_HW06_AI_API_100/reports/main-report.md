@@ -2,6 +2,8 @@
 
 **Nguyễn Hữu Phúc · MSSV 23120157**
 
+**Kiểm thử phần mềm - CQ2023/31**
+
 **Báo cáo thực hiện · 06/12/2026 · Nhánh `hw6/phuc`**
 
 Bộ kiểm thử bao phủ ba API backend. AI sinh 107 case chính. Newman ghi 98 case chính có kết quả nghiệp vụ, gồm 62 Pass và 36 Fail. Khi tính thêm 12 luồng FR-10 bổ trợ, kết quả toàn suite là 72 Pass, 37 Fail, 8 Blocked và 2 Not Run. Rà soát kết quả xác nhận 7 lỗi duy nhất. [Test summary Excel](../cases/test-cases.xlsx) · [Kết quả chạy theo ID](newman/results.json) · [Báo cáo lỗi](bugs.md)
@@ -87,7 +89,8 @@ Tài liệu sử dụng gồm đề HW06, AI-02, slides quản lý test case và
 | Mục | Giá trị |
 | --- | --- |
 | Bài tập | HW06-AI · API Testing |
-| Môn | Software Testing · CS423 / CSC13003 theo mẫu AI-02 |
+| Môn | Kiểm thử phần mềm |
+| Lớp | CQ2023/31 |
 | Họ tên | Nguyễn Hữu Phúc |
 | MSSV | 23120157 |
 | AI đã dùng | Có. OpenAI Codex và Agent Skill `eshop-api-test-generator` chạy trong Codex. |

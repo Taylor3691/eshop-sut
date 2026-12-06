@@ -7,7 +7,8 @@
 | Mục | Giá trị |
 | --- | --- |
 | Bài tập | HW06-AI · API Testing |
-| Môn | Software Testing · CS423 / CSC13003 theo mẫu AI-02 |
+| Môn | Kiểm thử phần mềm |
+| Lớp | CQ2023/31 |
 | Họ tên | Nguyễn Hữu Phúc |
 | MSSV | 23120157 |
 | AI đã dùng | Có. OpenAI Codex và Agent Skill `eshop-api-test-generator` chạy trong Codex. |

@@ -2,6 +2,8 @@
 
 **Nguyễn Hữu Phúc · MSSV 23120157**
 
+**Kiểm thử phần mềm - CQ2023/31**
+
 Hồ sơ kiểm thử **3 API** trong EShop và các luồng FR-10 bổ trợ. Nhánh làm bài `hw6/phuc`. [Repo GitHub công khai](https://github.com/Taylor3691/eshop-sut) · [Hồ sơ trên GitHub](https://github.com/Taylor3691/eshop-sut/tree/hw6/phuc/HW6/hw06-work)
 
 ## Kết quả kiểm thử
@@ -25,7 +27,7 @@ Hồ sơ kiểm thử **3 API** trong EShop và các luồng FR-10 bổ trợ. N
 | API-B · Generate, audit, extend, execute, bugs | 30 | 30 | 35 case AI, 31 có kết quả Pass/Fail, 2 bug Checkout và 1 bug FR-10. [Rà kỹ thuật API-B](audit/AI-B-review.md) |
 | API-C · Generate, audit, extend, execute, bugs | 30 | 30 | 37 case AI, 33 có kết quả Pass/Fail, 3 bug. [Rà kỹ thuật API-C](audit/AI-C-review.md) |
 | Agent Skill · AI-driven test generator | 10 | 10 | [Pseudocode](generator/pseudocode.md) · [Video demo](https://youtu.be/Bbkeu_LAoBE) |
-| **Tổng** | **100** | **100** | Tổng tự chấm do sinh viên cung cấp. |
+| **Tổng** | **100** | **100** | 
 
 Điểm thành phần được phân bổ từ tổng tự chấm theo mức tối đa của §15. [Đề §15](https://github.com/Taylor3691/eshop-sut/blob/d11030574953ac3d502f7806e22997aa13923113/HW6/2026.HW06.API%20Testing_En.pdf)
 
