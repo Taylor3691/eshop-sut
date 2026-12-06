@@ -1,0 +1,53 @@
+## HW06 Newman results
+
+Identity mode: `diagnostic-unattributed`
+Newman exit code: `1`
+Verified X-Student-Id: 659/659 requests
+Failed assertions: 54/1421
+
+| Group | Pass | Fail | Blocked | Not Run |
+| --- | ---: | ---: | ---: | ---: |
+| API-A | 30 | 4 | 1 | 0 |
+| API-B | 13 | 18 | 3 | 1 |
+| API-C | 19 | 14 | 3 | 1 |
+| FR-10 | 10 | 1 | 1 | 0 |
+
+### Failed case IDs
+
+- `TC-LOGIN-020` · login accepted
+- `TC-LOGIN-023` · login accepted
+- `TC-LOGIN-025` · login accepted
+- `TC-LOGIN-026` · login accepted
+- `TC-CHECKOUT-001` · cart postcondition · rows=1
+- `TC-CHECKOUT-007` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=99999 · rows=1
+- `TC-CHECKOUT-008` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=100001 · rows=1
+- `TC-CHECKOUT-009` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=0 · rows=1
+- `TC-CHECKOUT-010` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=-1 · rows=1
+- `TC-CHECKOUT-011` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=100000.25 · rows=1
+- `TC-CHECKOUT-012` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=90000 · rows=1
+- `TC-CHECKOUT-013` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=null · rows=1
+- `TC-CHECKOUT-014` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=null · rows=1
+- `TC-CHECKOUT-015` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=1 · rows=1
+- `TC-CHECKOUT-016` · order amount from the fixture cart · cart postcondition · rows=1
+- `TC-CHECKOUT-017` · order amount from the fixture cart · cart postcondition · rows=1
+- `TC-CHECKOUT-018` · order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=9007199254740991 · rows=1
+- `TC-CHECKOUT-020` · cart postcondition · rows=2
+- `TC-CHECKOUT-021` · cart postcondition · rows=1
+- `TC-CHECKOUT-022` · cart postcondition · rows=1
+- `TC-CHECKOUT-025` · cart postcondition · rows=1
+- `TC-CHECKOUT-034` · cart postcondition · rows=1
+- `TC-IMPORT-PRODUCTS-007` · import response class
+- `TC-IMPORT-PRODUCTS-012` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-013` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-014` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-015` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-016` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-017` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-020` · no new IDs from the batch · new rows=1
+- `TC-IMPORT-PRODUCTS-024` · no new IDs from the batch · new rows=2
+- `TC-IMPORT-PRODUCTS-025` · no new IDs from the batch · new rows=3
+- `TC-IMPORT-PRODUCTS-026` · no new IDs from the batch · new rows=3
+- `TC-IMPORT-PRODUCTS-027` · no new IDs from the batch · new rows=2
+- `TC-IMPORT-PRODUCTS-028` · all catalog fields unchanged
+- `TC-IMPORT-PRODUCTS-029` · no rows from failed batch · catalog contains the expected batch · new rows=4
+- `FLOW-B-008` · transition outcome · order state after transition

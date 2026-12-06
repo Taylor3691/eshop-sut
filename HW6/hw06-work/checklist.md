@@ -78,10 +78,11 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 ## 06. Tích hợp CI/CD · §6
 
-- [ ] Tạo workflow chạy suite thực trên SUT với dữ liệu thử và header sinh viên.
-- [ ] Lưu commit và run có tất cả case pass.
-- [ ] Lưu commit và run có đúng một case fail.
-- [ ] Viết báo cáo CI/CD ngắn, kèm cấu hình, link commit, link run và ảnh thật cho cả hai lần chạy.
+- [x] Tạo workflow và chạy toàn bộ collection trên GitHub Actions. Xác minh 659/659 request dùng mã thử trên GitHub và MSSV thật trong run local. [Báo cáo CI/CD](reports/ci-cd.md)
+- [x] Xác minh commit, run, ảnh và artifact đã upload dù Newman trả mã lỗi. [Run GitHub](https://github.com/Taylor3691/eshop-sut/actions/runs/47602434597) · [Ảnh](evidence/ci/github-actions-47602434597.png)
+- [ ] Chạy GitHub Actions với secret MSSV được phép sử dụng trong repo dùng chung.
+- [ ] Lưu commit/run mẫu có tất cả case Pass. Baseline hiện có 37 case Fail.
+- [ ] Lưu commit/run mẫu có đúng một case Fail và bổ sung ảnh của hai run mẫu vào báo cáo. Chờ baseline toàn Pass.
 
 ## 07. Thiết kế AI test generator · §7, §11
 

@@ -1,0 +1,1891 @@
+{
+  "runs": {
+    "all": {
+      "run": "all",
+      "base_urls": [
+        "http://127.0.0.1:3000"
+      ],
+      "newman_exit": 1,
+      "requests": 659,
+      "student_header_verified": 659,
+      "assertions": 1421,
+      "assertions_failed": 54,
+      "started_utc": "2026-12-06T03:15:55.609000+00:00",
+      "ended_utc": "2026-12-06T03:18:36.658000+00:00",
+      "summary": {
+        "API-A": {
+          "Pass": 30,
+          "Fail": 4,
+          "Blocked": 1,
+          "Not Run": 0,
+          "requested_cases": 34
+        },
+        "API-B": {
+          "Pass": 13,
+          "Fail": 18,
+          "Blocked": 3,
+          "Not Run": 1,
+          "requested_cases": 33
+        },
+        "API-C": {
+          "Pass": 19,
+          "Fail": 14,
+          "Blocked": 3,
+          "Not Run": 1,
+          "requested_cases": 33
+        },
+        "FR-10": {
+          "Pass": 10,
+          "Fail": 1,
+          "Blocked": 1,
+          "Not Run": 0,
+          "requested_cases": 11
+        }
+      },
+      "cases": [
+        {
+          "id": "TC-LOGIN-001",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            200
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-002",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-003",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-004",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-005",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-006",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-007",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-008",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-009",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-010",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-011",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-012",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-013",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-014",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-015",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-016",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-017",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-018",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-019",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 3,
+          "http_codes": [
+            200,
+            401,
+            200
+          ],
+          "assertions": 2,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-020",
+          "api": "API-A",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403
+          ],
+          "assertions": 3,
+          "note": "login accepted"
+        },
+        {
+          "id": "TC-LOGIN-021",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 5,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403,
+            403
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-022",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 5,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403,
+            403
+          ],
+          "assertions": 5,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-023",
+          "api": "API-A",
+          "status": "Fail",
+          "requests": 5,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403,
+            403
+          ],
+          "assertions": 4,
+          "note": "login accepted"
+        },
+        {
+          "id": "TC-LOGIN-024",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 7,
+          "http_codes": [
+            200,
+            200,
+            401,
+            401,
+            403,
+            403,
+            200
+          ],
+          "assertions": 5,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-025",
+          "api": "API-A",
+          "status": "Fail",
+          "requests": 7,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403,
+            403,
+            403,
+            403
+          ],
+          "assertions": 6,
+          "note": "login accepted"
+        },
+        {
+          "id": "TC-LOGIN-026",
+          "api": "API-A",
+          "status": "Fail",
+          "requests": 9,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403,
+            403,
+            403,
+            403,
+            403,
+            403
+          ],
+          "assertions": 8,
+          "note": "login accepted"
+        },
+        {
+          "id": "TC-LOGIN-027",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 5,
+          "http_codes": [
+            200,
+            401,
+            401,
+            403,
+            403
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-028",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 6,
+          "http_codes": [
+            200,
+            200,
+            401,
+            401,
+            401,
+            200
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-029",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 3,
+          "http_codes": [
+            200,
+            200,
+            200
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-030",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 3,
+          "http_codes": [
+            200,
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-031",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 3,
+          "http_codes": [
+            200,
+            200,
+            401
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-032",
+          "api": "API-A",
+          "status": "Blocked",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Chưa có fixture JWT đã hết hạn do SUT thử nghiệm cấp."
+        },
+        {
+          "id": "TC-LOGIN-033",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 6,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 2,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-034",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 3,
+          "http_codes": [
+            200,
+            401,
+            401
+          ],
+          "assertions": 2,
+          "note": ""
+        },
+        {
+          "id": "TC-LOGIN-035",
+          "api": "API-A",
+          "status": "Pass",
+          "requests": 2,
+          "http_codes": [
+            200,
+            200
+          ],
+          "assertions": 1,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-001",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-002",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 7,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-003",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-004",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-005",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 7,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-006",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 7,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-007",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=99999 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-008",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=100001 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-009",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=0 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-010",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=-1 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-011",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=100000.25 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-012",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=90000 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-013",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=null · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-014",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=null · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-015",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=1 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-016",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-017",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-018",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "order amount from the fixture cart · cart postcondition · checkout HTTP 200, new orders=1, total=9007199254740991 · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-019",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 7,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-020",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 9,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": "cart postcondition · rows=2"
+        },
+        {
+          "id": "TC-CHECKOUT-021",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 12,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 7,
+          "note": "cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-022",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 13,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 5,
+          "note": "cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-023",
+          "api": "API-B",
+          "status": "Blocked",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 0,
+          "note": "cart postcondition"
+        },
+        {
+          "id": "TC-CHECKOUT-024",
+          "api": "API-B",
+          "status": "Blocked",
+          "requests": 13,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 0,
+          "note": "cart postcondition"
+        },
+        {
+          "id": "TC-CHECKOUT-025",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 10,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            401,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 7,
+          "note": "cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-026",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 9,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 5,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-027",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            401,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-028",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            401,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-029",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            403,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-030",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            403,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-031",
+          "api": "API-B",
+          "status": "Blocked",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Chưa có fixture JWT đã hết hạn do SUT thử nghiệm cấp."
+        },
+        {
+          "id": "TC-CHECKOUT-032",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 8,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            401,
+            200,
+            200
+          ],
+          "assertions": 4,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-033",
+          "api": "API-B",
+          "status": "Pass",
+          "requests": 11,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 5,
+          "note": ""
+        },
+        {
+          "id": "TC-CHECKOUT-034",
+          "api": "API-B",
+          "status": "Fail",
+          "requests": 12,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 6,
+          "note": "cart postcondition · rows=1"
+        },
+        {
+          "id": "TC-CHECKOUT-035",
+          "api": "API-B",
+          "status": "Not Run",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Hậu kiểm lịch sử bổ trợ, không phải schema response của checkout."
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-001",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-002",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-003",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-004",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-005",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-006",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-007",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            500,
+            200
+          ],
+          "assertions": 3,
+          "note": "import response class"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-008",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-009",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-010",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-011",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-012",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-013",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-014",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-015",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-016",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-017",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-018",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-019",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-020",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=1"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-021",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-022",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-023",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-024",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=2"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-025",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=3"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-026",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=3"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-027",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "no new IDs from the batch · new rows=2"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-028",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "all catalog fields unchanged"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-029",
+          "api": "API-C",
+          "status": "Fail",
+          "requests": 6,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 6,
+          "note": "no rows from failed batch · catalog contains the expected batch · new rows=4"
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-030",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            401,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-031",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            403,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-032",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            403,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-033",
+          "api": "API-C",
+          "status": "Blocked",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Chưa có fixture JWT Admin đã hết hạn."
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-034",
+          "api": "API-C",
+          "status": "Not Run",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Case quyền Admin chưa nằm trong nhóm thực thi tự động của lượt này."
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-035",
+          "api": "API-C",
+          "status": "Pass",
+          "requests": 4,
+          "http_codes": [
+            200,
+            200,
+            401,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-036",
+          "api": "API-C",
+          "status": "Blocked",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Chưa xác nhận nơi quan sát số dòng trong báo cáo import."
+        },
+        {
+          "id": "TC-IMPORT-PRODUCTS-037",
+          "api": "API-C",
+          "status": "Blocked",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Chưa xác nhận nơi quan sát báo cáo và quy tắc tập hợp lỗi từng dòng."
+        },
+        {
+          "id": "FLOW-B-001",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 10,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-002",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 12,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-003",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 13,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-004",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 10,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-005",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 12,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-006",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 10,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-007",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 12,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-008",
+          "api": "FR-10",
+          "status": "Fail",
+          "requests": 13,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "assertions": 3,
+          "note": "transition outcome · order state after transition"
+        },
+        {
+          "id": "FLOW-B-009",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 10,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-010",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 14,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-011",
+          "api": "FR-10",
+          "status": "Pass",
+          "requests": 12,
+          "http_codes": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            400,
+            200
+          ],
+          "assertions": 3,
+          "note": ""
+        },
+        {
+          "id": "FLOW-B-012",
+          "api": "FR-10",
+          "status": "Blocked",
+          "requests": 0,
+          "http_codes": [],
+          "assertions": 0,
+          "note": "Chưa xác nhận oracle sở hữu khi hủy đơn trong FR-10."
+        }
+      ],
+      "identity_mode": "attributable-local"
+    }
+  }
+}
