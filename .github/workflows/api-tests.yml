@@ -1,9 +1,9 @@
-name: HW06 Phuc API suite
+name: HW06 Phuc CI demo
 
 on:
   push:
     branches:
-      - hw6/phuc
+      - hw6/phuc-ci-demo
     paths:
       - .github/workflows/api-tests.yml
       - backend/**
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   newman:
-    if: github.ref == 'refs/heads/hw6/phuc'
+    if: github.ref == 'refs/heads/hw6/phuc-ci-demo'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
 
@@ -44,8 +44,7 @@ jobs:
         run: |
           python3 HW6/hw06-work/postman/run_ci.py \
             --newman-cli "$RUNNER_TEMP/hw06-newman/node_modules/newman/bin/newman.js" \
-            --artifacts "$RUNNER_TEMP/hw06-artifacts" \
-            --allow-unattributed
+            --artifacts "$RUNNER_TEMP/hw06-artifacts"
 
       - name: Upload Newman HTML, log, and case results
         if: always()

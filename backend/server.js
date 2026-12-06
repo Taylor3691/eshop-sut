@@ -12,6 +12,7 @@ app.use(cors());
 app.use(bodyParser.json());
 
 const userCarts = {};
+const pendingCheckouts = new Set();
 
 // ==========================================
 // AUTHENTICATION APIS
@@ -30,38 +31,50 @@ app.post("/api/register", (req, res) => {
 });
 
 app.post("/api/login", (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
+  const invalidCredentials = { error: "Invalid email or password" };
+  const locked = { error: "Tài khoản đã bị khóa. Vui lòng thử lại sau." };
+  if (typeof email !== "string" || typeof password !== "string") {
+    return res.status(401).json(invalidCredentials);
+  }
 
   db.get("SELECT * FROM users WHERE email = ?", [email], (err, user) => {
     if (err) return res.status(500).json({ error: err.message });
-    if (!user)
-      return res.status(401).json({ error: "Invalid email or password" });
+    if (!user) return res.status(401).json(invalidCredentials);
 
-    if (user.locked_until && new Date() < new Date(user.locked_until)) {
-      return res
-        .status(403)
-        .json({ error: "Tài khoản đã bị khóa. Vui lòng thử lại sau." });
+    const now = new Date();
+    const nowIso = now.toISOString();
+    if (user.locked_until && user.locked_until > nowIso) {
+      return res.status(403).json(locked);
     }
 
     if (user.password === password) {
-      db.run(
-        "UPDATE users SET login_attempts = 0, locked_until = NULL WHERE id = ?",
-        [user.id],
+      return db.run(
+        `UPDATE users SET login_attempts = 0, locked_until = NULL
+         WHERE id = ? AND (locked_until IS NULL OR locked_until <= ?)`,
+        [user.id, nowIso],
+        function (error) {
+          if (error) return res.status(500).json({ error: "Login could not complete." });
+          if (this.changes === 0) return res.status(403).json(locked);
+          const token = jwt.sign({ id: user.id, role: user.role }, SECRET_KEY);
+          res.json({ message: "Login successful", token, user });
+        },
       );
-      const token = jwt.sign({ id: user.id, role: user.role }, SECRET_KEY);
-      res.json({ message: "Login successful", token, user });
-    } else {
-      const newAttempts = user.login_attempts + 2;
-      let lockedUntil = null;
-      if (newAttempts >= 3) {
-        lockedUntil = new Date(Date.now() + 180000).toISOString();
-      }
-      db.run(
-        "UPDATE users SET login_attempts = ?, locked_until = ? WHERE id = ?",
-        [newAttempts, lockedUntil, user.id],
-      );
-      res.status(401).json({ error: "Invalid email or password" });
     }
+
+    const lockUntil = new Date(now.getTime() + 30000).toISOString();
+    db.run(
+      `UPDATE users
+       SET login_attempts = CASE WHEN locked_until IS NULL THEN login_attempts + 1 ELSE 1 END,
+           locked_until = CASE WHEN locked_until IS NULL AND login_attempts + 1 >= 3 THEN ? END
+       WHERE id = ? AND (locked_until IS NULL OR locked_until <= ?)`,
+      [lockUntil, user.id, nowIso],
+      function (error) {
+        if (error) return res.status(500).json({ error: "Login could not complete." });
+        if (this.changes === 0) return res.status(403).json(locked);
+        res.status(401).json(invalidCredentials);
+      },
+    );
   });
 });
 
@@ -197,47 +210,49 @@ app.delete("/api/products/:id", (req, res) => {
 
 // Import products from CSV (parsed on frontend, sent as JSON array)
 app.post("/api/admin/import-products", authenticateToken, (req, res) => {
-  const { products: rows } = req.body;
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ error: "Forbidden" });
+  }
+  const { products: rows } = req.body || {};
 
   if (!rows || !Array.isArray(rows) || rows.length === 0) {
     return res.status(400).json({ error: "Không có dữ liệu để import" });
   }
 
-  let inserted = 0;
-  let errors = [];
-
-  const stmt = db.prepare(
-    "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
-  );
-
+  const errors = [];
   rows.forEach((row, index) => {
-    if (!row.name) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) {
+      errors.push(`Hàng ${index + 2}: Dòng sản phẩm không hợp lệ`);
+    } else if (typeof row.name !== "string" || !row.name.trim()) {
       errors.push(`Hàng ${index + 2}: Thiếu tên sản phẩm`);
-      return;
+    } else if (!Number.isFinite(row.price) || row.price <= 0) {
+      errors.push(`Hàng ${index + 2}: Giá phải là số dương`);
     }
-    stmt.run(
-      row.name,
-      row.price,
-      row.description || "",
-      row.imageUrl || "",
-      row.category_id || 1,
-      function (err) {
-        if (err) {
-          errors.push(`Hàng ${index + 2}: ${err.message}`);
-        } else {
-          inserted++;
-        }
-      },
-    );
   });
+  if (errors.length) {
+    return res.status(400).json({ message: "Lô import có dòng không hợp lệ", inserted: 0, errors });
+  }
 
-  stmt.finalize(() => {
-    res.json({
-      message: `Import hoàn tất: ${inserted}/${rows.length} sản phẩm được thêm`,
-      inserted,
-      errors,
-    });
-  });
+  // A single INSERT makes the entire validated batch atomic.
+  db.run(
+    `INSERT INTO products (name, price, description, imageUrl, category_id)
+     SELECT json_extract(value, '$.name'), json_extract(value, '$.price'),
+            COALESCE(json_extract(value, '$.description'), ''),
+            COALESCE(json_extract(value, '$.imageUrl'), ''),
+            COALESCE(json_extract(value, '$.category_id'), 1)
+     FROM json_each(?)`,
+    [JSON.stringify(rows)],
+    function (error) {
+      if (error) {
+        return res.status(500).json({ error: "Không thể import lô sản phẩm", inserted: 0 });
+      }
+      res.json({
+        message: `Import hoàn tất: ${this.changes}/${rows.length} sản phẩm được thêm`,
+        inserted: this.changes,
+        errors: [],
+      });
+    },
+  );
 });
 
 app.get("/api/categories", (req, res) => {
@@ -296,14 +311,52 @@ app.post("/api/cart", authenticateToken, (req, res) => {
 
 app.post("/api/checkout", authenticateToken, (req, res) => {
   const userId = req.user.id;
-  const { total_amount, shipping_address } = req.body;
+  const { shipping_address } = req.body || {};
+  const cart = userCarts[userId] || [];
+  const items = cart.slice();
+  if (!items.length || typeof shipping_address !== "string" || !shipping_address.trim()) {
+    return res.status(400).json({ error: "A nonempty cart and shipping address are required." });
+  }
+  if (items.some((item) => {
+    if (!item || typeof item !== "object") return true;
+    const id = Number(item.id);
+    const quantity = Number(item.quantity);
+    return !Number.isSafeInteger(id) || id < 1 || !Number.isSafeInteger(quantity) || quantity < 1;
+  })) {
+    return res.status(400).json({ error: "Invalid cart item." });
+  }
+  if (pendingCheckouts.has(userId)) {
+    return res.status(409).json({ error: "A checkout is already in progress." });
+  }
 
-  db.run(
-    "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
-    [userId, total_amount, "pending", shipping_address],
-    function (err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ message: "Checkout successful", orderId: this.lastID });
+  pendingCheckouts.add(userId);
+  function finish(status, value) {
+    pendingCheckouts.delete(userId);
+    return res.status(status).json(value);
+  }
+  const ids = [...new Set(items.map(({ id }) => Number(id)))];
+  const placeholders = ids.map(() => "?").join(", ");
+  db.all(
+    `SELECT id, price FROM products WHERE id IN (${placeholders})`,
+    ids,
+    (error, products) => {
+      if (error) return finish(500, { error: "Cannot read the catalog." });
+      if (products.some(({ price }) => !Number.isFinite(price) || price <= 0)) {
+        return finish(400, { error: "Invalid catalog price." });
+      }
+      const prices = new Map(products.map(({ id, price }) => [id, price]));
+      if (prices.size !== ids.length) return finish(400, { error: "Product not found." });
+      const total = items.reduce((sum, item) => sum + prices.get(Number(item.id)) * Number(item.quantity), 0);
+      if (!Number.isFinite(total) || total <= 0) return finish(400, { error: "Invalid order total." });
+      db.run(
+        "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
+        [userId, total, "pending", shipping_address],
+        function (error) {
+          if (error) return finish(500, { error: "Cannot create the order." });
+          cart.splice(0, items.length);
+          finish(200, { message: "Checkout successful", orderId: this.lastID });
+        },
+      );
     },
   );
 });
@@ -323,17 +376,18 @@ app.put("/api/orders/:id/cancel", authenticateToken, (req, res) => {
     "SELECT * FROM orders WHERE id = ? AND user_id = ?",
     [req.params.id, req.user.id],
     (err, order) => {
+      if (err) return res.status(500).json({ error: "Cannot read the order." });
       if (!order) return res.status(404).json({ error: "Order not found" });
-
-      // Lẽ ra phải là: if (order.status !== 'pending' && order.status !== 'confirmed')
-      if (order.status === "delivered" || order.status === "canceled") {
+      if (order.status !== "pending" && order.status !== "confirmed") {
         return res.status(400).json({ error: "Cannot cancel this order." });
       }
 
       db.run(
-        "UPDATE orders SET status = ? WHERE id = ?",
-        ["canceled", req.params.id],
+        "UPDATE orders SET status = ? WHERE id = ? AND user_id = ? AND status IN ('pending', 'confirmed')",
+        ["canceled", req.params.id, req.user.id],
         function (err) {
+          if (err) return res.status(500).json({ error: "Cannot update the order." });
+          if (this.changes === 0) return res.status(400).json({ error: "Cannot cancel this order." });
           res.json({ message: "Order canceled successfully" });
         },
       );
