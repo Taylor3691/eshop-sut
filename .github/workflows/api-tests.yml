@@ -1,0 +1,57 @@
+name: HW06 Phuc API suite
+
+on:
+  push:
+    branches:
+      - hw6/phuc
+    paths:
+      - .github/workflows/api-tests.yml
+      - backend/**
+      - HW6/hw06-work/postman/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    if: github.ref == 'refs/heads/hw6/phuc'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.20.0
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend and API testing dependencies
+        run: |
+          npm ci --prefix backend --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/hw06-newman" --no-audit --no-fund --save-exact \
+            newman@6.2.3 newman-reporter-htmlextra@1.23.1
+
+      - name: Run the complete Postman collection
+        env:
+          HW06_STUDENT_ID: ${{ secrets.HW06_PHUC_STUDENT_ID }}
+        run: |
+          python3 HW6/hw06-work/postman/run_ci.py \
+            --newman-cli "$RUNNER_TEMP/hw06-newman/node_modules/newman/bin/newman.js" \
+            --artifacts "$RUNNER_TEMP/hw06-artifacts" \
+            --allow-unattributed
+
+      - name: Upload Newman HTML, log, and case results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hw06-phuc-newman-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hw06-artifacts
+          if-no-files-found: warn
+          retention-days: 30

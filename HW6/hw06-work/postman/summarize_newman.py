@@ -24,6 +24,13 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def case_catalog(collection):
+    return {
+        case["name"].split()[0]: (api["name"], len(case["item"]))
+        for api in collection["item"] for case in api["item"]
+    }
+
+
 def summarize(report, catalog, student_id, exit_code, name):
     run = report["run"]
     planned = {key: item for key, item in catalog.items() if name == "all" or item[0] == name}
@@ -118,10 +125,7 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     collection = load(Path(__file__).parent / "eshop.postman_collection.json")
-    catalog = {
-        case["name"].split()[0]: (api["name"], len(case["item"]))
-        for api in collection["item"] for case in api["item"]
-    }
+    catalog = case_catalog(collection)
     variables = {row["key"]: row["value"] for row in load(args.reports/"private-environment.json")["values"]}
     if variables.get("runMode") != "attributable-local" or not variables.get("studentId"):
         raise ValueError("Use a configured attributable run. Keep technical smoke reports separate.")
