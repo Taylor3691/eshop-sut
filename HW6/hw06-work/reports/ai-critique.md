@@ -1,0 +1,7 @@
+# AI Critique · HW06-AI
+
+**Bản nháp do Codex soạn từ bằng chứng. Phần phản ánh cá nhân chờ sinh viên sửa và xác nhận.**
+
+AI giúp tạo nhanh danh sách test case, nhưng đã đánh giá quá cao độ bao phủ của API Checkout. Case `TC-CHECKOUT-035` được gắn nhãn kiểm thử schema Checkout, trong khi dữ liệu được đối chiếu lấy từ API lịch sử đơn hàng. Lịch sử xác nhận đơn được lưu và cho thấy thông tin đơn, còn cấu trúc phản hồi trực tiếp của Checkout vẫn thiếu căn cứ vì đặc tả §4.3 chưa công bố schema đầy đủ. Audit sơ bộ đánh dấu case này `INVALID` cho mục tiêu schema và đề xuất giữ phần hậu kiểm theo FR-11. Sai sót xuất phát từ việc AI suy rộng mục tiêu coverage khi ghép yêu cầu nghiệp vụ với dữ liệu sẵn có ở một endpoint khác. Ngưỡng 35 case có thể đạt dù một mục tiêu vẫn chưa có phép kiểm phù hợp. Lần chạy thật cũng cho thấy vì sao hậu điều kiện quan trọng: `TC-CHECKOUT-001` nhận HTTP 200, nhưng giỏ hàng vẫn còn sản phẩm sau khi đơn đã được tạo. Bài học có thể rút ra là kiểm tra từng mục tiêu theo ba câu hỏi: yêu cầu nào làm oracle, quan sát nào kiểm chứng được yêu cầu đó, và lần chạy để lại bằng chứng gì? Khi đặc tả thiếu dữ liệu, nên ghi câu hỏi và trạng thái chờ. Người kiểm thử cần tự rà các giả định này trước khi công nhận coverage hoặc đưa case vào bộ chạy chính thức.
+
+[Audit Checkout](../audit/AI-B-review.md) · [Báo cáo chạy](execution.md) · [Báo cáo lỗi](bugs.md) · [Đặc tả HTTP](../../../api_specification.md)

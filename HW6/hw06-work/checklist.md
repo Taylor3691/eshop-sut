@@ -1,6 +1,6 @@
 # Checklist thực hiện HW06-AI
 
-Cập nhật ngày 05/12/2026 trên nhánh `hw6/phuc`. Đánh dấu từng mục khi có tệp, commit, kết quả chạy hoặc xác nhận tương ứng. [Đề HW06](<../2026.HW06.API Testing_En.pdf>) · [Lộ trình](../hw06-guide/ROADMAP.md)
+Cập nhật ngày 06/12/2026 trên nhánh `hw6/phuc`. Đánh dấu từng mục khi có tệp, commit, kết quả chạy hoặc xác nhận tương ứng. [Đề HW06](<../2026.HW06.API Testing_En.pdf>) · [Lộ trình](../hw06-guide/ROADMAP.md)
 
 Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, cập nhật checklist và commit sau mỗi công đoạn. [Prompt chạy toàn bộ](../hw06-guide/prompts/00-run-all.md)
 
@@ -95,11 +95,14 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 ## 08. Audit AI, đóng gói và nộp bài · §9–17
 
-- [ ] Hoàn tất AI Audit Report bằng Markdown và PDF. Khai báo mục đích sử dụng AI và ghi tên công cụ, ngày giờ, prompt và output cho từng tương tác. Bổ sung thông tin còn thiếu nếu tra lại được trong lịch sử thật.
-- [ ] Sinh viên viết AI Critique thành một đoạn 200–300 từ về sai sót hoặc thiếu sót của AI, nguyên nhân và bài học. Xuất Markdown và PDF.
-- [ ] Hoàn tất báo cáo chính bằng Markdown và PDF, kèm phụ lục AI Audit, kết quả theo từng API và tài liệu tham khảo đã dùng.
-- [ ] Tạo README nộp bài có tự chấm theo thang 30/30/30/10 và số API, generated, added, executed, passed, failed, bugs. Đối chiếu với Excel và báo cáo.
-- [ ] Xuất Git commit log dạng text và kiểm tra link repo GitHub công khai có collections, scripts và reports.
-- [ ] Kiểm tra đủ tệp §14. Mở thử PDF, Excel, collection JSON, Newman HTML, ảnh và sơ đồ. Kiểm tra link Issues, CI và bằng chứng header, hostname. Nếu kèm OpenAPI do AI sinh, đính kèm audit tương ứng.
-- [ ] Đóng gói `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip` với điểm ba chữ số từ `000` đến `100`. Mở lại ZIP và nộp bài cá nhân trên Moodle đúng hạn.
+- [x] Tạo AI Audit Report có khai báo §9, prompt và đầu ra theo nhật ký, rồi xuất cả Markdown và PDF. Ghi các lượt chỉ có ngày hoặc tóm tắt. [Markdown](audit/ai-audit-report.md) · [PDF](audit/ai-audit-report.pdf)
+- [ ] Bổ sung các giờ hoặc prompt gốc còn thiếu nếu tìm lại được. Sinh viên điền thông tin, disclosure và chữ ký với nội dung đã tự rà và sửa. [AI Audit Report](audit/ai-audit-report.md)
+- [x] Dự thảo AI Critique một đoạn 200–300 từ dựa trên bằng chứng, xuất Markdown và PDF. [Markdown](reports/ai-critique.md) · [PDF](reports/ai-critique.pdf)
+- [ ] Sinh viên sửa và xác nhận phần AI Critique cá nhân. [Bản nháp](reports/ai-critique.md)
+- [x] Xuất báo cáo chính bằng Markdown và PDF, kèm phụ lục AI Audit, kết quả theo từng API và tài liệu tham khảo. [Markdown](reports/main-report.md) · [PDF](reports/main-report.pdf)
+- [x] Tạo README có rubric 30/30/30/10 và số liệu đối chiếu từ Excel, Newman và bug report. Tổng tự chấm 100 theo yêu cầu đã ghi. [README](README.md)
+- [ ] Sinh viên xác nhận điểm riêng từng tiêu chí rubric. [Bảng tự chấm](README.md#bảng-tự-chấm-15)
+- [x] Xuất Git commit log dạng text và xác minh repo GitHub công khai có collection, scripts và báo cáo thực thi trên nhánh bài làm. [Git log](git-commit-log.txt) · [Repo](https://github.com/Taylor3691/eshop-sut)
+- [x] Đối chiếu từng mục §14. Kiểm tra PDF, Excel, collection JSON, HTML Newman, ảnh hiện có, links Issues và CI. Ghi phần thiếu sơ đồ tự vẽ và các mục chờ. [Mức độ sẵn sàng](reports/submission-readiness.md)
+- [ ] Đóng gói `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip` với điểm ba chữ số từ `000` đến `100`, kiểm tra ZIP và nộp Moodle. Ngoài phạm vi yêu cầu Step 08 hiện tại.
 - [ ] Nếu được chọn bảo vệ, chuẩn bị giải thích phạm vi, cách sửa test case AI, bằng chứng chạy và thiết kế generator trong 5–7 phút.
