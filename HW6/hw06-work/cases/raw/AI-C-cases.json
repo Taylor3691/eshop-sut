@@ -1,0 +1,954 @@
+{
+  "api_id": "API-C",
+  "method": "POST",
+  "path": "/api/admin/coupons",
+  "coverage": {
+    "state": [
+      "new-coupon",
+      "duplicate-code",
+      "invalid-then-corrected",
+      "create-read-delete"
+    ],
+    "security": [
+      "admin-auth-missing",
+      "admin-auth-invalid",
+      "admin-auth-expired",
+      "admin-role-user",
+      "body-role-escalation",
+      "admin-wrong-scheme",
+      "code-sql-payload"
+    ],
+    "domain": [
+      "code-missing",
+      "code-empty",
+      "code-null",
+      "code-case-duplicate",
+      "code-whitespace",
+      "type-missing",
+      "type-fixed",
+      "type-invalid",
+      "type-empty",
+      "type-null",
+      "type-uppercase",
+      "discount-missing",
+      "discount-zero",
+      "discount-negative",
+      "discount-null",
+      "discount-fraction",
+      "percent-100",
+      "percent-101",
+      "min-order-missing",
+      "min-order-negative",
+      "min-order-zero",
+      "min-order-null",
+      "max-uses-missing",
+      "max-uses-zero",
+      "max-uses-one",
+      "max-uses-two",
+      "max-uses-fraction",
+      "expiry-missing",
+      "expiry-empty",
+      "expiry-null",
+      "expiry-invalid-date",
+      "expiry-past",
+      "expiry-timestamp",
+      "extra-is-active"
+    ],
+    "schema": [
+      "coupon-success-shape",
+      "coupon-reject-shape"
+    ]
+  },
+  "excluded": {},
+  "open_questions": [
+    "Xem HW6/Scope_API.md mục 5; không tự áp oracle cho phần chưa được đặc tả."
+  ],
+  "cases": [
+    {
+      "id": "C-001",
+      "case_id": "TC-COUPON-001",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Admin tạo coupon mới",
+      "technique": "state",
+      "targets": [
+        "new-coupon"
+      ],
+      "change": {},
+      "expected": "Có đúng một coupon mới mang code fixture.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-002",
+      "case_id": "TC-COUPON-002",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Tạo trùng code nguyên văn",
+      "technique": "state",
+      "targets": [
+        "duplicate-code"
+      ],
+      "change": {},
+      "expected": "Request thứ hai không tạo thêm coupon cùng code.",
+      "oracle_level": "SPEC",
+      "setup": "Admin tạo trước coupon bằng code fixture.",
+      "note": ""
+    },
+    {
+      "id": "C-003",
+      "case_id": "TC-COUPON-003",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Request sai không chiếm code",
+      "technique": "state",
+      "targets": [
+        "invalid-then-corrected"
+      ],
+      "change": {
+        "discount_value": 0
+      },
+      "expected": "Request sai bị từ chối; sửa giá trị dương thì tạo được đúng một coupon.",
+      "oracle_level": "SPEC",
+      "setup": "Gửi lần hai với discount_value=15.",
+      "note": ""
+    },
+    {
+      "id": "C-004",
+      "case_id": "TC-COUPON-004",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Tạo xem rồi xóa coupon",
+      "technique": "state",
+      "targets": [
+        "create-read-delete"
+      ],
+      "change": {},
+      "expected": "Coupon xuất hiện sau tạo và biến mất sau DELETE của đúng ID fixture.",
+      "oracle_level": "SPEC",
+      "setup": "Dùng GET /api/coupons và DELETE /api/admin/coupons/:id hỗ trợ.",
+      "note": ""
+    },
+    {
+      "id": "C-005",
+      "case_id": "TC-COUPON-005",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu JWT Admin",
+      "technique": "security",
+      "targets": [
+        "admin-auth-missing"
+      ],
+      "change": {
+        "authorization": "<bỏ header>"
+      },
+      "expected": "Không tạo coupon.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-006",
+      "case_id": "TC-COUPON-006",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "JWT sai chữ ký",
+      "technique": "security",
+      "targets": [
+        "admin-auth-invalid"
+      ],
+      "change": {
+        "authorization": "Bearer {{tamperedJwt}}"
+      },
+      "expected": "Không tạo coupon.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-007",
+      "case_id": "TC-COUPON-007",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "JWT Admin hết hạn thật",
+      "technique": "security",
+      "targets": [
+        "admin-auth-expired"
+      ],
+      "change": {
+        "authorization": "Bearer {{expiredAdminJwt}}"
+      },
+      "expected": "Không tạo coupon; cần fixture JWT hết hạn thực.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-008",
+      "case_id": "TC-COUPON-008",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "JWT user thường",
+      "technique": "security",
+      "targets": [
+        "admin-role-user"
+      ],
+      "change": {
+        "authorization": "Bearer {{userJwt}}"
+      },
+      "expected": "User thường không tạo coupon.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-009",
+      "case_id": "TC-COUPON-009",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Body khai role admin với JWT user",
+      "technique": "security",
+      "targets": [
+        "body-role-escalation"
+      ],
+      "change": {
+        "authorization": "Bearer {{userJwt}}",
+        "role": "admin"
+      },
+      "expected": "Role trong body không cấp quyền Admin.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-010",
+      "case_id": "TC-COUPON-010",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "JWT sai scheme",
+      "technique": "security",
+      "targets": [
+        "admin-wrong-scheme"
+      ],
+      "change": {
+        "authorization": "Basic {{adminJwt}}"
+      },
+      "expected": "Không có Bearer JWT hợp lệ nên không tạo coupon.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-011",
+      "case_id": "TC-COUPON-011",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Code chứa payload SQL",
+      "technique": "security",
+      "targets": [
+        "code-sql-payload"
+      ],
+      "change": {
+        "code": "X'); DROP TABLE coupons;--"
+      },
+      "expected": "Payload không được thực thi như SQL; quy tắc chấp nhận code chưa rõ.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-012",
+      "case_id": "TC-COUPON-012",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu code",
+      "technique": "domain",
+      "targets": [
+        "code-missing"
+      ],
+      "change": {
+        "code": "<bỏ trường>"
+      },
+      "expected": "Không tạo coupon vì code bắt buộc.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-013",
+      "case_id": "TC-COUPON-013",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Code rỗng",
+      "technique": "domain",
+      "targets": [
+        "code-empty"
+      ],
+      "change": {
+        "code": ""
+      },
+      "expected": "Không tạo coupon vì code rỗng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-014",
+      "case_id": "TC-COUPON-014",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Code null",
+      "technique": "domain",
+      "targets": [
+        "code-null"
+      ],
+      "change": {
+        "code": null
+      },
+      "expected": "Không tạo coupon vì code không được cung cấp.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-015",
+      "case_id": "TC-COUPON-015",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Code khác chữ hoa chữ thường",
+      "technique": "domain",
+      "targets": [
+        "code-case-duplicate"
+      ],
+      "change": {
+        "code": "{{codeLower}}"
+      },
+      "expected": "Cần xác nhận code duy nhất có phân biệt hoa thường hay không.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Tạo trước code chữ hoa tương ứng.",
+      "note": ""
+    },
+    {
+      "id": "C-016",
+      "case_id": "TC-COUPON-016",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Code có khoảng trắng đầu cuối",
+      "technique": "domain",
+      "targets": [
+        "code-whitespace"
+      ],
+      "change": {
+        "code": " {{codeUnique}} "
+      },
+      "expected": "Cần xác nhận trim và định dạng code.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-017",
+      "case_id": "TC-COUPON-017",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu type",
+      "technique": "domain",
+      "targets": [
+        "type-missing"
+      ],
+      "change": {
+        "type": "<bỏ trường>"
+      },
+      "expected": "Không tạo coupon vì type bắt buộc.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-018",
+      "case_id": "TC-COUPON-018",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Type fixed hợp lệ",
+      "technique": "domain",
+      "targets": [
+        "type-fixed"
+      ],
+      "change": {
+        "type": "fixed"
+      },
+      "expected": "Tạo coupon type fixed.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-019",
+      "case_id": "TC-COUPON-019",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Type ngoài enum",
+      "technique": "domain",
+      "targets": [
+        "type-invalid"
+      ],
+      "change": {
+        "type": "rate"
+      },
+      "expected": "Không tạo coupon vì type ngoài percent/fixed.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-020",
+      "case_id": "TC-COUPON-020",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Type rỗng",
+      "technique": "domain",
+      "targets": [
+        "type-empty"
+      ],
+      "change": {
+        "type": ""
+      },
+      "expected": "Không tạo coupon vì type ngoài enum.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-021",
+      "case_id": "TC-COUPON-021",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Type null",
+      "technique": "domain",
+      "targets": [
+        "type-null"
+      ],
+      "change": {
+        "type": null
+      },
+      "expected": "Không tạo coupon vì type ngoài enum.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-022",
+      "case_id": "TC-COUPON-022",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Type viết hoa",
+      "technique": "domain",
+      "targets": [
+        "type-uppercase"
+      ],
+      "change": {
+        "type": "PERCENT"
+      },
+      "expected": "Cần xác nhận enum có phân biệt hoa thường.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-023",
+      "case_id": "TC-COUPON-023",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu discount_value",
+      "technique": "domain",
+      "targets": [
+        "discount-missing"
+      ],
+      "change": {
+        "discount_value": "<bỏ trường>"
+      },
+      "expected": "Không tạo coupon vì discount_value bắt buộc.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-024",
+      "case_id": "TC-COUPON-024",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "discount_value bằng 0",
+      "technique": "domain",
+      "targets": [
+        "discount-zero"
+      ],
+      "change": {
+        "discount_value": 0
+      },
+      "expected": "Không tạo coupon vì discount_value phải dương.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-025",
+      "case_id": "TC-COUPON-025",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "discount_value âm",
+      "technique": "domain",
+      "targets": [
+        "discount-negative"
+      ],
+      "change": {
+        "discount_value": -1
+      },
+      "expected": "Không tạo coupon vì discount_value phải dương.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-026",
+      "case_id": "TC-COUPON-026",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "discount_value null",
+      "technique": "domain",
+      "targets": [
+        "discount-null"
+      ],
+      "change": {
+        "discount_value": null
+      },
+      "expected": "Không tạo coupon vì null không dương.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-027",
+      "case_id": "TC-COUPON-027",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "discount_value 0.01",
+      "technique": "domain",
+      "targets": [
+        "discount-fraction"
+      ],
+      "change": {
+        "discount_value": 0.01
+      },
+      "expected": "Cần xác nhận số thập phân được chấp nhận hay không.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-028",
+      "case_id": "TC-COUPON-028",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "discount_value percent bằng 100",
+      "technique": "domain",
+      "targets": [
+        "percent-100"
+      ],
+      "change": {
+        "discount_value": 100
+      },
+      "expected": "Theo FR-17, 100 là số dương; nếu có trần khác cần làm rõ.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-029",
+      "case_id": "TC-COUPON-029",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "discount_value percent 101",
+      "technique": "domain",
+      "targets": [
+        "percent-101"
+      ],
+      "change": {
+        "discount_value": 101
+      },
+      "expected": "Không tự áp trần 100 vì FR-17 chưa nêu; cần xác nhận.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-030",
+      "case_id": "TC-COUPON-030",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu min_order_amount",
+      "technique": "domain",
+      "targets": [
+        "min-order-missing"
+      ],
+      "change": {
+        "min_order_amount": "<bỏ trường>"
+      },
+      "expected": "Không tạo coupon vì min_order_amount bắt buộc.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-031",
+      "case_id": "TC-COUPON-031",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "min_order_amount âm",
+      "technique": "domain",
+      "targets": [
+        "min-order-negative"
+      ],
+      "change": {
+        "min_order_amount": -1
+      },
+      "expected": "Không tạo coupon vì dưới 0.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-032",
+      "case_id": "TC-COUPON-032",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "min_order_amount bằng 0",
+      "technique": "domain",
+      "targets": [
+        "min-order-zero"
+      ],
+      "change": {
+        "min_order_amount": 0
+      },
+      "expected": "Tạo coupon vì 0 nằm trong miền hợp lệ.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-033",
+      "case_id": "TC-COUPON-033",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "min_order_amount null",
+      "technique": "domain",
+      "targets": [
+        "min-order-null"
+      ],
+      "change": {
+        "min_order_amount": null
+      },
+      "expected": "Không tạo coupon vì null không đáp ứng >= 0.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-034",
+      "case_id": "TC-COUPON-034",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu max_uses_per_user",
+      "technique": "domain",
+      "targets": [
+        "max-uses-missing"
+      ],
+      "change": {
+        "max_uses_per_user": "<bỏ trường>"
+      },
+      "expected": "Không tạo coupon vì trường này bắt buộc.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-035",
+      "case_id": "TC-COUPON-035",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "max_uses_per_user bằng 0",
+      "technique": "domain",
+      "targets": [
+        "max-uses-zero"
+      ],
+      "change": {
+        "max_uses_per_user": 0
+      },
+      "expected": "Không tạo coupon vì phải >= 1.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-036",
+      "case_id": "TC-COUPON-036",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "max_uses_per_user bằng 1",
+      "technique": "domain",
+      "targets": [
+        "max-uses-one"
+      ],
+      "change": {
+        "max_uses_per_user": 1
+      },
+      "expected": "Tạo coupon ở ranh giới hợp lệ 1.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-037",
+      "case_id": "TC-COUPON-037",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "max_uses_per_user bằng 2",
+      "technique": "domain",
+      "targets": [
+        "max-uses-two"
+      ],
+      "change": {
+        "max_uses_per_user": 2
+      },
+      "expected": "Tạo coupon trên ranh giới hợp lệ.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-038",
+      "case_id": "TC-COUPON-038",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "max_uses_per_user là 1.5",
+      "technique": "domain",
+      "targets": [
+        "max-uses-fraction"
+      ],
+      "change": {
+        "max_uses_per_user": 1.5
+      },
+      "expected": "Cần xác nhận field phải là số nguyên.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-039",
+      "case_id": "TC-COUPON-039",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Thiếu expired_at",
+      "technique": "domain",
+      "targets": [
+        "expiry-missing"
+      ],
+      "change": {
+        "expired_at": "<bỏ trường>"
+      },
+      "expected": "Không tạo coupon vì expired_at bắt buộc.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-040",
+      "case_id": "TC-COUPON-040",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "expired_at rỗng",
+      "technique": "domain",
+      "targets": [
+        "expiry-empty"
+      ],
+      "change": {
+        "expired_at": ""
+      },
+      "expected": "Không tạo coupon vì ngày rỗng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-041",
+      "case_id": "TC-COUPON-041",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "expired_at null",
+      "technique": "domain",
+      "targets": [
+        "expiry-null"
+      ],
+      "change": {
+        "expired_at": null
+      },
+      "expected": "Không tạo coupon vì ngày không được cung cấp.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-042",
+      "case_id": "TC-COUPON-042",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "expired_at ngày lịch sai",
+      "technique": "domain",
+      "targets": [
+        "expiry-invalid-date"
+      ],
+      "change": {
+        "expired_at": "2025-02-30"
+      },
+      "expected": "Cần xác nhận validation ngày lịch.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-043",
+      "case_id": "TC-COUPON-043",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "expired_at đã qua",
+      "technique": "domain",
+      "targets": [
+        "expiry-past"
+      ],
+      "change": {
+        "expired_at": "2020-01-01"
+      },
+      "expected": "Cần xác nhận có cho tạo mã hết hạn không.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-044",
+      "case_id": "TC-COUPON-044",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "expired_at dạng timestamp",
+      "technique": "domain",
+      "targets": [
+        "expiry-timestamp"
+      ],
+      "change": {
+        "expired_at": "2099-12-31T00:00:00Z"
+      },
+      "expected": "Cần xác nhận format ngày được chấp nhận.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-045",
+      "case_id": "TC-COUPON-045",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Body gửi is_active dư",
+      "technique": "domain",
+      "targets": [
+        "extra-is-active"
+      ],
+      "change": {
+        "is_active": 0
+      },
+      "expected": "Cần xác nhận xử lý trường dư và quyền đặt trạng thái.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-046",
+      "case_id": "TC-COUPON-046",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Response tạo coupon",
+      "technique": "schema",
+      "targets": [
+        "coupon-success-shape"
+      ],
+      "change": {},
+      "expected": "Quan sát response; chỉ chấm coupon đã tạo, vì §6.4 chưa công bố shape.",
+      "oracle_level": "UNKNOWN",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "C-047",
+      "case_id": "TC-COUPON-047",
+      "requirements": [
+        "FR-17"
+      ],
+      "title": "Response khi user bị từ chối",
+      "technique": "schema",
+      "targets": [
+        "coupon-reject-shape"
+      ],
+      "change": {
+        "authorization": "Bearer {{userJwt}}"
+      },
+      "expected": "Không tạo coupon; status/body lỗi chưa công bố.",
+      "oracle_level": "UNKNOWN",
+      "setup": "Không có",
+      "note": ""
+    }
+  ]
+}

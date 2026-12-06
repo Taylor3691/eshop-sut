@@ -1,0 +1,801 @@
+{
+  "api_id": "API-B",
+  "method": "POST",
+  "path": "/api/cart",
+  "coverage": {
+    "state": [
+      "empty-to-one",
+      "same-product-sum",
+      "different-product",
+      "interleaved-same-product",
+      "two-user-isolation",
+      "rejection-preserves-cart"
+    ],
+    "security": [
+      "auth-missing",
+      "auth-empty-bearer",
+      "auth-invalid-signature",
+      "auth-expired",
+      "auth-wrong-scheme",
+      "cart-user-id-extra",
+      "id-sql-payload"
+    ],
+    "domain": [
+      "quantity-two",
+      "id-missing",
+      "id-null",
+      "id-negative",
+      "id-nonexistent",
+      "id-string",
+      "name-missing",
+      "name-empty",
+      "name-null",
+      "name-forged",
+      "name-html",
+      "price-missing",
+      "price-zero",
+      "price-negative",
+      "price-null",
+      "price-forged",
+      "quantity-missing",
+      "quantity-null",
+      "quantity-zero",
+      "quantity-negative",
+      "quantity-fraction",
+      "quantity-string",
+      "quantity-boolean",
+      "extra-total",
+      "malformed-json"
+    ],
+    "schema": [
+      "cart-response-shape"
+    ]
+  },
+  "excluded": {},
+  "open_questions": [
+    "Xem HW6/Scope_API.md mục 5; không tự áp oracle cho phần chưa được đặc tả."
+  ],
+  "cases": [
+    {
+      "id": "B-001",
+      "case_id": "TC-CART-001",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Giỏ trống nhận một sản phẩm",
+      "technique": "state",
+      "targets": [
+        "empty-to-one"
+      ],
+      "change": {
+        "quantity": 1
+      },
+      "expected": "Giỏ có một dòng P1, số lượng 1.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-002",
+      "case_id": "TC-CART-002",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thêm lại P1 cộng số lượng",
+      "technique": "state",
+      "targets": [
+        "same-product-sum"
+      ],
+      "change": {
+        "quantity": 3
+      },
+      "expected": "Giỏ chỉ có một dòng P1 với quantity 5.",
+      "oracle_level": "SPEC",
+      "setup": "Giỏ U có P1 quantity 2.",
+      "note": ""
+    },
+    {
+      "id": "B-003",
+      "case_id": "TC-CART-003",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thêm P2 tạo dòng riêng",
+      "technique": "state",
+      "targets": [
+        "different-product"
+      ],
+      "change": {
+        "product": "P2",
+        "quantity": 1
+      },
+      "expected": "Giỏ U có dòng P1 và P2 riêng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Giỏ U có P1 quantity 2.",
+      "note": ""
+    },
+    {
+      "id": "B-004",
+      "case_id": "TC-CART-004",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thêm xen kẽ P1 P2 rồi P1",
+      "technique": "state",
+      "targets": [
+        "interleaved-same-product"
+      ],
+      "change": {
+        "quantity": 2
+      },
+      "expected": "P1 nằm một dòng với quantity 3; P2 giữ một dòng quantity 1.",
+      "oracle_level": "SPEC",
+      "setup": "Giỏ U có P1 quantity 1 và P2 quantity 1.",
+      "note": ""
+    },
+    {
+      "id": "B-005",
+      "case_id": "TC-CART-005",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Hai người dùng có giỏ riêng",
+      "technique": "state",
+      "targets": [
+        "two-user-isolation"
+      ],
+      "change": {
+        "product": "P2",
+        "quantity": 1
+      },
+      "expected": "Thêm P2 cho U2 không đổi giỏ U1.",
+      "oracle_level": "INFERENCE",
+      "setup": "U1 có P1 quantity 1; U2 có giỏ trống.",
+      "note": ""
+    },
+    {
+      "id": "B-006",
+      "case_id": "TC-CART-006",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thao tác bị từ chối giữ nguyên giỏ",
+      "technique": "state",
+      "targets": [
+        "rejection-preserves-cart"
+      ],
+      "change": {
+        "authorization": "<bỏ header>"
+      },
+      "expected": "Không có JWT nên không được thêm P2; giỏ U1 giữ nguyên.",
+      "oracle_level": "SPEC",
+      "setup": "U1 đã có P1 quantity 1; gửi thêm P2 khi thiếu JWT.",
+      "note": ""
+    },
+    {
+      "id": "B-007",
+      "case_id": "TC-CART-007",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thiếu Authorization",
+      "technique": "security",
+      "targets": [
+        "auth-missing"
+      ],
+      "change": {
+        "authorization": "<bỏ header>"
+      },
+      "expected": "Không có JWT nên request bị từ chối và giỏ không đổi.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-008",
+      "case_id": "TC-CART-008",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Bearer rỗng",
+      "technique": "security",
+      "targets": [
+        "auth-empty-bearer"
+      ],
+      "change": {
+        "authorization": "Bearer"
+      },
+      "expected": "Không có JWT hợp lệ nên giỏ không đổi.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-009",
+      "case_id": "TC-CART-009",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "JWT sai chữ ký",
+      "technique": "security",
+      "targets": [
+        "auth-invalid-signature"
+      ],
+      "change": {
+        "authorization": "Bearer {{tamperedJwt}}"
+      },
+      "expected": "JWT không hợp lệ bị từ chối và giỏ không đổi.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-010",
+      "case_id": "TC-CART-010",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "JWT hết hạn thật",
+      "technique": "security",
+      "targets": [
+        "auth-expired"
+      ],
+      "change": {
+        "authorization": "Bearer {{expiredJwt}}"
+      },
+      "expected": "JWT hết hạn bị từ chối và giỏ không đổi; cần fixture JWT hết hạn thực.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-011",
+      "case_id": "TC-CART-011",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Sai scheme Basic",
+      "technique": "security",
+      "targets": [
+        "auth-wrong-scheme"
+      ],
+      "change": {
+        "authorization": "Basic {{userJwt}}"
+      },
+      "expected": "Không dùng Bearer JWT nên request bị từ chối.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-012",
+      "case_id": "TC-CART-012",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Body thêm user_id không đổi chủ giỏ",
+      "technique": "security",
+      "targets": [
+        "cart-user-id-extra"
+      ],
+      "change": {
+        "user_id": "{{otherUserId}}"
+      },
+      "expected": "Không được sửa giỏ của người khác; cách xử lý field dư chưa được nêu.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-013",
+      "case_id": "TC-CART-013",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "ID chứa chuỗi SQL không thay catalog",
+      "technique": "security",
+      "targets": [
+        "id-sql-payload"
+      ],
+      "change": {
+        "id": "1 OR 1=1"
+      },
+      "expected": "Payload không được thực thi như SQL; không thêm sản phẩm ngoài mục tiêu.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-014",
+      "case_id": "TC-CART-014",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thêm P1 số lượng 2",
+      "technique": "domain",
+      "targets": [
+        "quantity-two"
+      ],
+      "change": {
+        "quantity": 2
+      },
+      "expected": "Giỏ có P1 quantity 2.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-015",
+      "case_id": "TC-CART-015",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thiếu id",
+      "technique": "domain",
+      "targets": [
+        "id-missing"
+      ],
+      "change": {
+        "id": "<bỏ trường>"
+      },
+      "expected": "Cần xác nhận id là trường bắt buộc của API cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-016",
+      "case_id": "TC-CART-016",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "id null",
+      "technique": "domain",
+      "targets": [
+        "id-null"
+      ],
+      "change": {
+        "id": null
+      },
+      "expected": "Cần xác nhận quy tắc xử lý id null.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-017",
+      "case_id": "TC-CART-017",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "id âm",
+      "technique": "domain",
+      "targets": [
+        "id-negative"
+      ],
+      "change": {
+        "id": -1
+      },
+      "expected": "Cần xác nhận miền id hợp lệ.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-018",
+      "case_id": "TC-CART-018",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "id không tồn tại",
+      "technique": "domain",
+      "targets": [
+        "id-nonexistent"
+      ],
+      "change": {
+        "id": "{{nonexistentProductId}}"
+      },
+      "expected": "Cần xác nhận cart đối chiếu id với catalog.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-019",
+      "case_id": "TC-CART-019",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "id là chuỗi số",
+      "technique": "domain",
+      "targets": [
+        "id-string"
+      ],
+      "change": {
+        "id": "{{P1.id}}"
+      },
+      "expected": "Cần xác nhận API có ép kiểu id hay không.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-020",
+      "case_id": "TC-CART-020",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thiếu name",
+      "technique": "domain",
+      "targets": [
+        "name-missing"
+      ],
+      "change": {
+        "name": "<bỏ trường>"
+      },
+      "expected": "Cần xác nhận name bắt buộc trong JSON cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-021",
+      "case_id": "TC-CART-021",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "name rỗng",
+      "technique": "domain",
+      "targets": [
+        "name-empty"
+      ],
+      "change": {
+        "name": ""
+      },
+      "expected": "Cần xác nhận name rỗng được xử lý thế nào.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-022",
+      "case_id": "TC-CART-022",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "name null",
+      "technique": "domain",
+      "targets": [
+        "name-null"
+      ],
+      "change": {
+        "name": null
+      },
+      "expected": "Cần xác nhận kiểu và nullability của name.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-023",
+      "case_id": "TC-CART-023",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "name khác catalog",
+      "technique": "domain",
+      "targets": [
+        "name-forged"
+      ],
+      "change": {
+        "name": "Tên không khớp catalog"
+      },
+      "expected": "Cần xác nhận backend tin name client hay thay bằng catalog.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-024",
+      "case_id": "TC-CART-024",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "name có HTML",
+      "technique": "domain",
+      "targets": [
+        "name-html"
+      ],
+      "change": {
+        "name": "<img src=x onerror=alert(1)>"
+      },
+      "expected": "Quan sát dữ liệu giỏ; quy tắc escape thuộc UI, không chấm ở API.",
+      "oracle_level": "UNKNOWN",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-025",
+      "case_id": "TC-CART-025",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thiếu price",
+      "technique": "domain",
+      "targets": [
+        "price-missing"
+      ],
+      "change": {
+        "price": "<bỏ trường>"
+      },
+      "expected": "Cần xác nhận price là trường bắt buộc của cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-026",
+      "case_id": "TC-CART-026",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "price bằng 0",
+      "technique": "domain",
+      "targets": [
+        "price-zero"
+      ],
+      "change": {
+        "price": 0
+      },
+      "expected": "Cần xác nhận miền giá tại API cart; không dùng FR-08 làm oracle.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-027",
+      "case_id": "TC-CART-027",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "price âm",
+      "technique": "domain",
+      "targets": [
+        "price-negative"
+      ],
+      "change": {
+        "price": -1
+      },
+      "expected": "Cần xác nhận miền giá tại API cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-028",
+      "case_id": "TC-CART-028",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "price null",
+      "technique": "domain",
+      "targets": [
+        "price-null"
+      ],
+      "change": {
+        "price": null
+      },
+      "expected": "Cần xác nhận kiểu và nullability của price.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-029",
+      "case_id": "TC-CART-029",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "price khác catalog",
+      "technique": "domain",
+      "targets": [
+        "price-forged"
+      ],
+      "change": {
+        "price": 1
+      },
+      "expected": "Cần xác nhận backend tin price client hay thay bằng catalog.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-030",
+      "case_id": "TC-CART-030",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thiếu quantity",
+      "technique": "domain",
+      "targets": [
+        "quantity-missing"
+      ],
+      "change": {
+        "quantity": "<bỏ trường>"
+      },
+      "expected": "Cần xác nhận quantity là trường bắt buộc của cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-031",
+      "case_id": "TC-CART-031",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "quantity null",
+      "technique": "domain",
+      "targets": [
+        "quantity-null"
+      ],
+      "change": {
+        "quantity": null
+      },
+      "expected": "Cần xác nhận xử lý quantity null.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-032",
+      "case_id": "TC-CART-032",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "quantity bằng 0",
+      "technique": "domain",
+      "targets": [
+        "quantity-zero"
+      ],
+      "change": {
+        "quantity": 0
+      },
+      "expected": "Cần xác nhận ngưỡng quantity ở API cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-033",
+      "case_id": "TC-CART-033",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "quantity âm",
+      "technique": "domain",
+      "targets": [
+        "quantity-negative"
+      ],
+      "change": {
+        "quantity": -1
+      },
+      "expected": "Cần xác nhận ngưỡng quantity ở API cart.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-034",
+      "case_id": "TC-CART-034",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "quantity thập phân",
+      "technique": "domain",
+      "targets": [
+        "quantity-fraction"
+      ],
+      "change": {
+        "quantity": 1.5
+      },
+      "expected": "Cần xác nhận quantity có bắt buộc số nguyên.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-035",
+      "case_id": "TC-CART-035",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "quantity là chuỗi số",
+      "technique": "domain",
+      "targets": [
+        "quantity-string"
+      ],
+      "change": {
+        "quantity": "2"
+      },
+      "expected": "Cần xác nhận API có ép kiểu quantity.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-036",
+      "case_id": "TC-CART-036",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "quantity là boolean",
+      "technique": "domain",
+      "targets": [
+        "quantity-boolean"
+      ],
+      "change": {
+        "quantity": true
+      },
+      "expected": "Cần xác nhận kiểu dữ liệu quantity.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-037",
+      "case_id": "TC-CART-037",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Thêm total_amount dư",
+      "technique": "domain",
+      "targets": [
+        "extra-total"
+      ],
+      "change": {
+        "total_amount": 1
+      },
+      "expected": "Cần xác nhận xử lý field không được mô tả.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-038",
+      "case_id": "TC-CART-038",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Body JSON sai cú pháp",
+      "technique": "domain",
+      "targets": [
+        "malformed-json"
+      ],
+      "change": {
+        "raw": "{bad json"
+      },
+      "expected": "Request không được sửa giỏ; mã lỗi và shape chưa công bố.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "B-039",
+      "case_id": "TC-CART-039",
+      "requirements": [
+        "FR-07"
+      ],
+      "title": "Response và trạng thái sau khi thêm",
+      "technique": "schema",
+      "targets": [
+        "cart-response-shape"
+      ],
+      "change": {},
+      "expected": "Quan sát response; chỉ chấm giỏ được cập nhật, không áp schema response chưa công bố.",
+      "oracle_level": "UNKNOWN",
+      "setup": "Không có",
+      "note": ""
+    }
+  ]
+}

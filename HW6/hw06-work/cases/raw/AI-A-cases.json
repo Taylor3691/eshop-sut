@@ -1,0 +1,869 @@
+{
+  "api_id": "API-A",
+  "method": "POST",
+  "path": "/api/register",
+  "coverage": {
+    "state": [
+      "new-to-registered",
+      "duplicate-email",
+      "rejected-then-corrected",
+      "distinct-emails"
+    ],
+    "domain": [
+      "name-missing",
+      "name-empty",
+      "name-null",
+      "name-whitespace",
+      "name-number",
+      "name-unicode",
+      "email-missing",
+      "email-empty",
+      "email-null",
+      "email-no-at",
+      "email-no-local",
+      "email-no-domain",
+      "email-internal-space",
+      "email-case-duplicate",
+      "email-plus",
+      "email-trim",
+      "password-missing",
+      "password-empty",
+      "password-null",
+      "password-length-7",
+      "password-length-8",
+      "password-length-9",
+      "password-no-upper",
+      "password-no-lower",
+      "password-no-digit",
+      "password-no-special",
+      "special-at",
+      "special-dollar",
+      "special-percent",
+      "special-star",
+      "special-question",
+      "special-amp",
+      "special-hash"
+    ],
+    "security": [
+      "name-sql-payload",
+      "email-sql-payload",
+      "password-response-exposure",
+      "role-mass-assignment"
+    ],
+    "schema": [
+      "register-success-shape",
+      "register-reject-shape"
+    ]
+  },
+  "excluded": {},
+  "open_questions": [
+    "Xem HW6/Scope_API.md mục 5; không tự áp oracle cho phần chưa được đặc tả."
+  ],
+  "cases": [
+    {
+      "id": "A-001",
+      "case_id": "TC-REGISTER-001",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Đăng ký bằng dữ liệu hợp lệ",
+      "technique": "state",
+      "targets": [
+        "new-to-registered"
+      ],
+      "change": {},
+      "expected": "HTTP 200, response có message và id; tạo đúng một tài khoản mới.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-002",
+      "case_id": "TC-REGISTER-002",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email đã đăng ký không tạo tài khoản thứ hai",
+      "technique": "state",
+      "targets": [
+        "duplicate-email"
+      ],
+      "change": {},
+      "expected": "Từ chối đăng ký và chỉ giữ một tài khoản của email đó.",
+      "oracle_level": "SPEC",
+      "setup": "Tạo trước tài khoản với cùng email bằng dữ liệu hợp lệ.",
+      "note": ""
+    },
+    {
+      "id": "A-003",
+      "case_id": "TC-REGISTER-003",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Request sai mật khẩu không chiếm email",
+      "technique": "state",
+      "targets": [
+        "rejected-then-corrected"
+      ],
+      "change": {
+        "password": "Abcde1!"
+      },
+      "expected": "Request đầu bị từ chối; sau khi sửa mật khẩu cùng email, đăng ký thành công đúng một lần.",
+      "oracle_level": "SPEC",
+      "setup": "Email mới chưa tồn tại; gửi lần hai với password Abcdef1!.",
+      "note": ""
+    },
+    {
+      "id": "A-004",
+      "case_id": "TC-REGISTER-004",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Hai email khác nhau tạo hai tài khoản",
+      "technique": "state",
+      "targets": [
+        "distinct-emails"
+      ],
+      "change": {},
+      "expected": "Hai email mới khác nhau nhận hai id khác nhau.",
+      "oracle_level": "SPEC",
+      "setup": "Gửi hai request hợp lệ với hai email fixture khác nhau.",
+      "note": ""
+    },
+    {
+      "id": "A-005",
+      "case_id": "TC-REGISTER-005",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Thiếu họ tên",
+      "technique": "domain",
+      "targets": [
+        "name-missing"
+      ],
+      "change": {
+        "name": "<bỏ trường>"
+      },
+      "expected": "Không tạo tài khoản vì thiếu họ tên.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-006",
+      "case_id": "TC-REGISTER-006",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Họ tên rỗng",
+      "technique": "domain",
+      "targets": [
+        "name-empty"
+      ],
+      "change": {
+        "name": ""
+      },
+      "expected": "Không tạo tài khoản vì họ tên rỗng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-007",
+      "case_id": "TC-REGISTER-007",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Họ tên null",
+      "technique": "domain",
+      "targets": [
+        "name-null"
+      ],
+      "change": {
+        "name": null
+      },
+      "expected": "Không tạo tài khoản vì họ tên không được cung cấp.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-008",
+      "case_id": "TC-REGISTER-008",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Họ tên toàn khoảng trắng",
+      "technique": "domain",
+      "targets": [
+        "name-whitespace"
+      ],
+      "change": {
+        "name": "   "
+      },
+      "expected": "Cần xác nhận hệ thống trim hay từ chối; không dùng làm verdict trước khi chốt.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-009",
+      "case_id": "TC-REGISTER-009",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Họ tên là số",
+      "technique": "domain",
+      "targets": [
+        "name-number"
+      ],
+      "change": {
+        "name": 123
+      },
+      "expected": "Cần xác nhận quy tắc kiểu dữ liệu của name.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-010",
+      "case_id": "TC-REGISTER-010",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Họ tên tiếng Việt có dấu",
+      "technique": "domain",
+      "targets": [
+        "name-unicode"
+      ],
+      "change": {
+        "name": "Võ Hoàng Danh"
+      },
+      "expected": "Cần xác nhận Unicode name được giữ nguyên khi lưu.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-011",
+      "case_id": "TC-REGISTER-011",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Thiếu email",
+      "technique": "domain",
+      "targets": [
+        "email-missing"
+      ],
+      "change": {
+        "email": "<bỏ trường>"
+      },
+      "expected": "Không tạo tài khoản vì thiếu email.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-012",
+      "case_id": "TC-REGISTER-012",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email rỗng",
+      "technique": "domain",
+      "targets": [
+        "email-empty"
+      ],
+      "change": {
+        "email": ""
+      },
+      "expected": "Không tạo tài khoản vì email rỗng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-013",
+      "case_id": "TC-REGISTER-013",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email null",
+      "technique": "domain",
+      "targets": [
+        "email-null"
+      ],
+      "change": {
+        "email": null
+      },
+      "expected": "Không tạo tài khoản vì email null.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-014",
+      "case_id": "TC-REGISTER-014",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email thiếu ký tự @",
+      "technique": "domain",
+      "targets": [
+        "email-no-at"
+      ],
+      "change": {
+        "email": "userdomain.example"
+      },
+      "expected": "Không tạo tài khoản vì email sai định dạng.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-015",
+      "case_id": "TC-REGISTER-015",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email thiếu phần trước @",
+      "technique": "domain",
+      "targets": [
+        "email-no-local"
+      ],
+      "change": {
+        "email": "@example.test"
+      },
+      "expected": "Không tạo tài khoản vì email sai định dạng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-016",
+      "case_id": "TC-REGISTER-016",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email thiếu domain",
+      "technique": "domain",
+      "targets": [
+        "email-no-domain"
+      ],
+      "change": {
+        "email": "user@"
+      },
+      "expected": "Không tạo tài khoản vì email sai định dạng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-017",
+      "case_id": "TC-REGISTER-017",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email có khoảng trắng ở giữa",
+      "technique": "domain",
+      "targets": [
+        "email-internal-space"
+      ],
+      "change": {
+        "email": "u ser@example.test"
+      },
+      "expected": "Không tạo tài khoản vì email sai định dạng.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-018",
+      "case_id": "TC-REGISTER-018",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email trùng khác chữ hoa chữ thường",
+      "technique": "domain",
+      "targets": [
+        "email-case-duplicate"
+      ],
+      "change": {
+        "email": "{{freshEmailUpper}}"
+      },
+      "expected": "Cần xác nhận tính duy nhất có bỏ qua hoa thường hay không.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Tạo trước tài khoản bằng {{freshEmail}}.",
+      "note": ""
+    },
+    {
+      "id": "A-019",
+      "case_id": "TC-REGISTER-019",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email có dấu cộng ở local part",
+      "technique": "domain",
+      "targets": [
+        "email-plus"
+      ],
+      "change": {
+        "email": "u+{{nonce}}@example.test"
+      },
+      "expected": "Cần xác nhận định dạng email hợp lệ hỗ trợ local part có dấu cộng.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-020",
+      "case_id": "TC-REGISTER-020",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Email có khoảng trắng đầu cuối",
+      "technique": "domain",
+      "targets": [
+        "email-trim"
+      ],
+      "change": {
+        "email": " {{freshEmail}} "
+      },
+      "expected": "Cần xác nhận hệ thống trim hay từ chối email có khoảng trắng.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-021",
+      "case_id": "TC-REGISTER-021",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Thiếu mật khẩu",
+      "technique": "domain",
+      "targets": [
+        "password-missing"
+      ],
+      "change": {
+        "password": "<bỏ trường>"
+      },
+      "expected": "Không tạo tài khoản vì thiếu mật khẩu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-022",
+      "case_id": "TC-REGISTER-022",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu rỗng",
+      "technique": "domain",
+      "targets": [
+        "password-empty"
+      ],
+      "change": {
+        "password": ""
+      },
+      "expected": "Không tạo tài khoản vì mật khẩu dưới 8 ký tự.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-023",
+      "case_id": "TC-REGISTER-023",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu null",
+      "technique": "domain",
+      "targets": [
+        "password-null"
+      ],
+      "change": {
+        "password": null
+      },
+      "expected": "Không tạo tài khoản vì không có mật khẩu hợp lệ.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-024",
+      "case_id": "TC-REGISTER-024",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu 7 ký tự",
+      "technique": "domain",
+      "targets": [
+        "password-length-7"
+      ],
+      "change": {
+        "password": "Abcde1!"
+      },
+      "expected": "Không tạo tài khoản vì dưới ngưỡng 8 ký tự.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-025",
+      "case_id": "TC-REGISTER-025",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu đúng 8 ký tự",
+      "technique": "domain",
+      "targets": [
+        "password-length-8"
+      ],
+      "change": {
+        "password": "Abcdef1!"
+      },
+      "expected": "Đăng ký thành công với mật khẩu đạt ngưỡng 8 ký tự.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-026",
+      "case_id": "TC-REGISTER-026",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu 9 ký tự",
+      "technique": "domain",
+      "targets": [
+        "password-length-9"
+      ],
+      "change": {
+        "password": "Abcdefg1!"
+      },
+      "expected": "Đăng ký thành công với mật khẩu dài hơn ngưỡng.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-027",
+      "case_id": "TC-REGISTER-027",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu không có chữ hoa",
+      "technique": "domain",
+      "targets": [
+        "password-no-upper"
+      ],
+      "change": {
+        "password": "abcdef1!"
+      },
+      "expected": "Không tạo tài khoản vì thiếu chữ hoa.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-028",
+      "case_id": "TC-REGISTER-028",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu không có chữ thường",
+      "technique": "domain",
+      "targets": [
+        "password-no-lower"
+      ],
+      "change": {
+        "password": "ABCDEF1!"
+      },
+      "expected": "Không tạo tài khoản vì thiếu chữ thường.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-029",
+      "case_id": "TC-REGISTER-029",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu không có chữ số",
+      "technique": "domain",
+      "targets": [
+        "password-no-digit"
+      ],
+      "change": {
+        "password": "Abcdefg!"
+      },
+      "expected": "Không tạo tài khoản vì thiếu chữ số.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-030",
+      "case_id": "TC-REGISTER-030",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Mật khẩu không có ký tự đặc biệt",
+      "technique": "domain",
+      "targets": [
+        "password-no-special"
+      ],
+      "change": {
+        "password": "Abcdefg1"
+      },
+      "expected": "Không tạo tài khoản vì thiếu ký tự đặc biệt.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-031",
+      "case_id": "TC-REGISTER-031",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự đặc biệt @ được chấp nhận",
+      "technique": "domain",
+      "targets": [
+        "special-at"
+      ],
+      "change": {
+        "password": "Abcdef1@"
+      },
+      "expected": "Đăng ký thành công; @ nằm trong tập được nêu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-032",
+      "case_id": "TC-REGISTER-032",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự đặc biệt $ được chấp nhận",
+      "technique": "domain",
+      "targets": [
+        "special-dollar"
+      ],
+      "change": {
+        "password": "Abcdef1$"
+      },
+      "expected": "Đăng ký thành công; $ nằm trong tập được nêu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-033",
+      "case_id": "TC-REGISTER-033",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự đặc biệt % được chấp nhận",
+      "technique": "domain",
+      "targets": [
+        "special-percent"
+      ],
+      "change": {
+        "password": "Abcdef1%"
+      },
+      "expected": "Đăng ký thành công; % nằm trong tập được nêu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-034",
+      "case_id": "TC-REGISTER-034",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự đặc biệt * được chấp nhận",
+      "technique": "domain",
+      "targets": [
+        "special-star"
+      ],
+      "change": {
+        "password": "Abcdef1*"
+      },
+      "expected": "Đăng ký thành công; * nằm trong tập được nêu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-035",
+      "case_id": "TC-REGISTER-035",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự đặc biệt ? được chấp nhận",
+      "technique": "domain",
+      "targets": [
+        "special-question"
+      ],
+      "change": {
+        "password": "Abcdef1?"
+      },
+      "expected": "Đăng ký thành công; ? nằm trong tập được nêu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-036",
+      "case_id": "TC-REGISTER-036",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự đặc biệt & được chấp nhận",
+      "technique": "domain",
+      "targets": [
+        "special-amp"
+      ],
+      "change": {
+        "password": "Abcdef1&"
+      },
+      "expected": "Đăng ký thành công; & nằm trong tập được nêu.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-037",
+      "case_id": "TC-REGISTER-037",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Ký tự # ngoài tập được liệt kê",
+      "technique": "domain",
+      "targets": [
+        "special-hash"
+      ],
+      "change": {
+        "password": "Abcdef1#"
+      },
+      "expected": "Cần làm rõ tập ký tự đặc biệt là giới hạn đóng hay ví dụ.",
+      "oracle_level": "ASSUMPTION",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-038",
+      "case_id": "TC-REGISTER-038",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Payload SQL trong tên không được thực thi",
+      "technique": "security",
+      "targets": [
+        "name-sql-payload"
+      ],
+      "change": {
+        "name": "x'); DROP TABLE users;--"
+      },
+      "expected": "Payload không được thực thi như truy vấn; việc chấp nhận tên vẫn chưa rõ.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-039",
+      "case_id": "TC-REGISTER-039",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Payload SQL trong email không đổi logic truy vấn",
+      "technique": "security",
+      "targets": [
+        "email-sql-payload"
+      ],
+      "change": {
+        "email": "' OR 1=1 --@example.test"
+      },
+      "expected": "Không tạo hoặc sửa tài khoản ngoài mục tiêu; định dạng email bị từ chối theo FR-01.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-040",
+      "case_id": "TC-REGISTER-040",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Response không chứa mật khẩu",
+      "technique": "security",
+      "targets": [
+        "password-response-exposure"
+      ],
+      "change": {},
+      "expected": "Response không tiết lộ plaintext password; kiểm DB riêng để đánh giá SEC-01.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-041",
+      "case_id": "TC-REGISTER-041",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Trường role do client gửi không cấp Admin",
+      "technique": "security",
+      "targets": [
+        "role-mass-assignment"
+      ],
+      "change": {
+        "role": "admin"
+      },
+      "expected": "Tài khoản tự đăng ký không có quyền Admin; cách xử lý trường dư cần làm rõ.",
+      "oracle_level": "INFERENCE",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-042",
+      "case_id": "TC-REGISTER-042",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Shape phản hồi đăng ký thành công",
+      "technique": "schema",
+      "targets": [
+        "register-success-shape"
+      ],
+      "change": {},
+      "expected": "HTTP 200, JSON có message và id theo ví dụ §1.1; không áp schema đóng.",
+      "oracle_level": "SPEC",
+      "setup": "Không có",
+      "note": ""
+    },
+    {
+      "id": "A-043",
+      "case_id": "TC-REGISTER-043",
+      "requirements": [
+        "FR-01"
+      ],
+      "title": "Shape phản hồi đăng ký trùng email",
+      "technique": "schema",
+      "targets": [
+        "register-reject-shape"
+      ],
+      "change": {},
+      "expected": "Từ chối và không tạo bản ghi mới; status/body lỗi chưa được đặc tả.",
+      "oracle_level": "UNKNOWN",
+      "setup": "Tạo trước tài khoản cùng email.",
+      "note": ""
+    }
+  ]
+}
