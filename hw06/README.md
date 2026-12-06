@@ -64,6 +64,8 @@
 | **CI/CD Workflow & Report** | `.github/workflows/api-tests.yml`, `hw06/cicd-report.md`, `reports/ci-run-*.png` |
 | **Bug Report & Ảnh GitHub Issues** | `bug-report.md`, `reports/github-issue-247.jpg` … `258.jpg` |
 | **AI Test-Generator (Diagram + Pseudocode)** | `hw06/test-generator/test-generator-design.png`, `test-generator-design.excalidraw`, `test-generator-pseudocode.md` |
+| **Agent Skill `api-testgen`** | `.claude/skills/api-testgen/` — gọi bằng `/api-testgen <pool: a\|b\|c\|d> <phase: extract\|matrix\|generate\|review\|postman>`; `pools/d.md` là pool phụ dùng cho video demo |
+| **Agent Skill demo video (YouTube)** | [https://youtu.be/ElSueX1ivhM](https://youtu.be/ElSueX1ivhM) — skill `.claude/skills/api-testgen`, demo sinh test cho `POST /api/login` |
 | **Chi tiết từng Pool (Generate/Audit/Final)** | `hw06/pool-a/`, `hw06/pool-b/`, `hw06/pool-c/` |
 
 ---

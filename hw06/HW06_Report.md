@@ -200,6 +200,7 @@ Generator tự động hóa chính quy trình 7 bước đã áp dụng cho 3 Po
 
 - **Sơ đồ kiến trúc (tự vẽ bằng Excalidraw):** [`test-generator/test-generator-design.png`](test-generator/test-generator-design.png) (nguồn: [`test-generator-design.excalidraw`](test-generator/test-generator-design.excalidraw))
 - **Pseudocode đầy đủ:** [`test-generator/test-generator-pseudocode.md`](test-generator/test-generator-pseudocode.md)
+- **Video demo Agent Skill `api-testgen` (YouTube):** [https://youtu.be/ElSueX1ivhM](https://youtu.be/ElSueX1ivhM) — demo sinh test case cho `POST /api/login` bằng skill (phase extract → matrix → generate).
 
 ![Sơ đồ kiến trúc AI-driven API Test Generator (tự vẽ trên Excalidraw)](test-generator/test-generator-design.png)
 
