@@ -37,7 +37,9 @@ Trong lần chạy toàn suite, 107 test case API có **62 Pass, 36 Fail, 7 Bloc
 
 ## Bằng chứng header
 
-Đã đối chiếu **1.190/1.190 request** ở bốn lần chạy với environment tư nhân và kiểm tra mỗi request có đúng một header `X-Student-Id`. Trích nguyên văn các dòng header từ stdout Newman vào `../evidence/header/newman-console.private.log` trên máy làm việc. Git bỏ qua tệp này vì có MSSV. Ảnh console bắt buộc còn thiếu vì công cụ chụp giao diện không khởi động được. Các lần thử harness ban đầu được lưu tách biệt ngoài repo và không tính vào kết quả.
+Đã đối chiếu **1.190/1.190 request** ở bốn lần chạy với environment tư nhân và kiểm tra mỗi request có đúng một header `X-Student-Id`. Trích nguyên văn các dòng header từ stdout Newman vào `../evidence/header/newman-console.private.log` trên máy làm việc. Các lần thử harness ban đầu được lưu tách biệt ngoài repo và không tính vào kết quả.
+
+Ngày 06/12/2026, chụp Chrome DevTools Console khi mở lại trích đoạn nguyên văn của `all.log` từ lần chạy toàn bộ. Ảnh cho thấy `X-Student-Id`, địa chỉ `127.0.0.1:3000` và phản hồi HTTP 200 của hai request thuộc `TC-LOGIN-001`. Ảnh gốc nằm tại `../evidence/header/newman-console.private.jpg`. Git bỏ qua ảnh và log vì hai tệp chứa MSSV. [Newman HTML của lần chạy](newman/all.html)
 
 ## Chạy lại
 

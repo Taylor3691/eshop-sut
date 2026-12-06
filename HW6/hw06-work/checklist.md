@@ -67,7 +67,7 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 - [x] Chạy toàn suite, gồm FR-10. Xác minh địa chỉ `127.0.0.1:3000`, lưu HTML từng API, toàn suite và commit thực thi theo từng API. [HTML toàn suite](reports/newman/all.html) · [Kết quả theo ID](reports/newman/results.json)
 - [x] Cập nhật actual, trạng thái, liên kết bằng chứng và số liệu tổng hợp trong Excel cho đủ 107 case API và 12 luồng FR-10. [Workbook](cases/test-cases.xlsx)
 - [x] Ghi lệnh chạy, tính năng Postman đã dùng, kết quả và nhật ký tương tác AI. [Báo cáo](reports/execution.md) · [Nhật ký](audit/interactions/2026-12-05-step-04-execution.md)
-- [ ] Thu ảnh console thật có header. Công cụ chụp giao diện không khởi động được. Đã lưu dòng header từ stdout Newman ở tệp cục bộ `evidence/header/newman-console.private.log`.
+- [x] Chụp Chrome DevTools Console hiển thị nguyên văn stdout Newman của `TC-LOGIN-001` từ lần chạy toàn bộ. Ảnh cho thấy header ở cả request đăng ký thử và request đăng nhập. [Bằng chứng header](reports/execution.md#bằng-chứng-header)
 
 ## 05. Báo cáo lỗi · §6.5
 

@@ -17,4 +17,6 @@
 | Chạy từng API và toàn suite, đối chiếu host và header trên 1.190 request | [Kết quả theo ID](../../reports/newman/results.json) · [HTML toàn suite](../../reports/newman/all.html) |
 | Đối chiếu 119 ID, cập nhật actual, trạng thái, liên kết bằng chứng và kiểm tra công thức tổng hợp | [Workbook](../../cases/test-cases.xlsx) |
 
-**Bằng chứng còn thiếu** Công cụ chụp giao diện không khởi động được sau hai lần thử. Codex lưu các dòng stdout Newman có header vào `evidence/header/newman-console.private.log` trên máy làm việc. Tệp log được Git bỏ qua vì có MSSV.
+**Ghi nhận lúc chạy** Công cụ chụp giao diện không khởi động được sau hai lần thử. Codex lưu các dòng stdout Newman có header vào `evidence/header/newman-console.private.log` trên máy làm việc.
+
+**Bổ sung ngày 06/12/2026** Người dùng yêu cầu thử chụp lại. Codex dùng công cụ chụp Windows để lưu ảnh Chrome DevTools Console hiển thị nguyên văn trích đoạn của `TC-LOGIN-001` trong stdout của lần chạy toàn bộ. Ảnh `evidence/header/newman-console.private.jpg` ghi nhận header và kết quả HTTP của cả hai request. Ảnh và log được Git bỏ qua vì có MSSV. [Bằng chứng header](../../reports/execution.md#bằng-chứng-header)
