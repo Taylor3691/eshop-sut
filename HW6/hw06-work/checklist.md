@@ -80,9 +80,9 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 
 - [x] Tạo workflow và chạy toàn bộ collection trên GitHub Actions. Xác minh 659/659 request dùng mã thử trên GitHub và MSSV thật trong run local. [Báo cáo CI/CD](reports/ci-cd.md)
 - [x] Xác minh commit, run, ảnh và artifact đã upload dù Newman trả mã lỗi. [Run GitHub](https://github.com/Taylor3691/eshop-sut/actions/runs/47602434597) · [Ảnh](evidence/ci/github-actions-47602434597.png)
-- [ ] Chạy GitHub Actions với secret MSSV được phép sử dụng trong repo dùng chung.
-- [ ] Lưu commit/run mẫu có tất cả case Pass. Baseline hiện có 37 case Fail.
-- [ ] Lưu commit/run mẫu có đúng một case Fail và bổ sung ảnh của hai run mẫu vào báo cáo. Chờ baseline toàn Pass.
+- [x] Hai run trên nhánh demo dùng secret MSSV được cho phép. Đối chiếu header trên 669/669 request mỗi run và xóa secret tạm sau xác minh. [Báo cáo CI/CD](reports/ci-cd.md#hai-run-mẫu-theo-đề)
+- [x] Lưu commit `5c4335b` và run mẫu có cả 111 case trong collection Pass. [Run Pass](https://github.com/Taylor3691/eshop-sut/actions/runs/47604618969) · [Ảnh](evidence/ci/demo-green.png)
+- [x] Lưu commit `31e3a1f` và run mẫu có đúng một case Fail là `TC-CHECKOUT-005`. Bổ sung ảnh, HTML, log và kết quả của cả hai run vào báo cáo. [Run 1 Fail](https://github.com/Taylor3691/eshop-sut/actions/runs/47604656074) · [Ảnh](evidence/ci/demo-red.png)
 
 ## 07. Thiết kế AI test generator · §7, §11
 
