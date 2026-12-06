@@ -1,0 +1,63 @@
+# Git commit log — HW06 API Testing (branch hw06/toanhuynh)
+# Format: hash | date | author | message
+
+2f9bf2ba | 2026-05-15 08:27:44 +0700 | Hanh Tran | Initial commit
+85af3ba8 | 2026-05-15 08:30:35 +0700 | ttbhanh-hcmus | first upload
+13e4a5c9 | 2026-10-06 12:44:26 +0700 | Toan | docs: add agent specs and skills
+f82cac9a | 2026-12-03 16:51:33 +0700 | Toan Huynh | Remove repository agent guidance and domain testing skill
+f088ff14 | 2026-12-03 21:20:15 +0700 | Toan Huynh | hw06(pool-a): requirements for GET /api/products + AI log #01
+5f3cb594 | 2026-12-03 22:27:03 +0700 | Toan Huynh | hw06(pool-a): test matrix for GET /api/products + verification decisions + AI log #02-#03
+d08677ee | 2026-12-03 22:28:01 +0700 | Toan Huynh | hw06: add GET list 200 status to oracle policy + AI log #04
+6b1a960e | 2026-12-03 22:34:05 +0700 | Toan Huynh | hw06(pool-a): AI-generated test cases for GET /api/products + AI log #05
+d5fee30a | 2026-12-03 22:44:39 +0700 | Toan Huynh | hw06(pool-a): AI review of generated test cases + AI log #06
+d200239b | 2026-12-03 22:50:26 +0700 | Toan Huynh | hw06(pool-a): record user decisions on A-AI-026 and G-09 + AI log #07
+c4ea5c68 | 2026-12-03 22:54:12 +0700 | Toan Huynh | hw06(pool-a): audit template for AI test cases + AI log #08
+c9dacc1c | 2026-12-03 23:12:03 +0700 | Toan Huynh | hw06(pool-a): complete audit labels for 65 AI test cases
+4c7e9dad | 2026-12-03 23:12:04 +0700 | Toan Huynh | hw06(pool-a): add 7 human test cases and finalize Pool A suite
+4322bac4 | 2026-12-03 23:35:52 +0700 | Toan Huynh | hw06(pool-a): Postman collection for GET /api/products + AI log #09
+d468879b | 2026-12-04 00:05:58 +0700 | Toan Huynh | hw06(A): execute Postman/Newman and log bugs
+66fedc19 | 2026-12-04 00:13:11 +0700 | Toan Huynh | hw06(A): report supplemental access-control failures
+5a7ff2d0 | 2026-12-04 08:51:44 +0700 | Toan Huynh | hw06(A): run Not run cases, fix env tokens, log bugs
+4afa7ff6 | 2026-12-04 08:52:28 +0700 | Toan Huynh | hw06(A): rerun Pool A with real tokens
+1c4fd866 | 2026-12-04 09:10:41 +0700 | Toan Huynh | hw06(A): link issues #250 #251 and add Postman screenshots
+42961503 | 2026-12-04 09:12:41 +0700 | Toan Huynh | hw06(A): add missing AILOG entry #15
+4e97997c | 2026-12-04 09:24:53 +0700 | Toan Huynh | hw06(A): add Postman screenshots for issues #248 #249
+f0d45ad3 | 2026-12-04 09:42:36 +0700 | Toan Huynh | hw06(A): add GitHub Issues page screenshots (#247-#251) to bug report
+e727f29e | 2026-12-04 13:46:36 +0700 | Toàn Huỳnh | docs(hw06): add Newman evidence screenshots for Pool B issues
+29ef509c | 2026-12-04 11:15:54 +0700 | Toan Huynh | hw06(B): document order details requirements and prompt
+0bdc6a30 | 2026-12-04 11:21:00 +0700 | Toan Huynh | hw06(B): add order details test matrix
+6fe69562 | 2026-12-04 11:43:21 +0700 | Toan Huynh | hw06(B): review and refine order details test matrix
+073c38fd | 2026-12-04 11:50:42 +0700 | Toan Huynh | hw06(B): add order details AI test cases
+8e7d973c | 2026-12-04 11:55:11 +0700 | Toan Huynh | hw06(B): review order details AI test cases
+1a97fd9b | 2026-12-04 13:07:11 +0700 | Toan Huynh | hw06(B): complete audit labels for 40 AI test cases
+430c4963 | 2026-12-04 13:07:11 +0700 | Toan Huynh | hw06(B): add 8 human test cases and finalize Pool B suite
+4f5b4092 | 2026-12-04 13:17:42 +0700 | Toan Huynh | hw06(B): add order details Postman collection and data
+9c1df364 | 2026-12-04 13:28:53 +0700 | Toan Huynh | hw06(B): execute Postman/Newman and log bugs
+c86f611d | 2026-12-04 14:04:22 +0700 | Toan Huynh | hw06(B): add B-HUM-001..005 and JWT fixtures, rerun full 48 Pool B cases
+c3cb07a8 | 2026-12-04 14:10:08 +0700 | Toan Huynh | hw06(B): add GitHub Issues page screenshots (#252-#254) to bug report
+0038bfd9 | 2026-12-04 14:12:09 +0700 | Toan Huynh | hw06(B): log Pool B verification and full 48-case rerun in AILOG
+88c472bd | 2026-12-04 14:25:26 +0700 | Toan Huynh | hw06(C): document order status requirements and prompt
+bcc68a10 | 2026-12-04 14:31:25 +0700 | Toan Huynh | hw06(C): add order status test matrix
+a42e3346 | 2026-12-04 14:33:38 +0700 | Toan Huynh | hw06(C): finalize D1-D7 verification answers and align malformed ID expected
+61a0b2fd | 2026-12-04 14:56:56 +0700 | Toan Huynh | hw06(C): add order status AI test cases
+9d14e7b7 | 2026-12-04 15:05:15 +0700 | Toan Huynh | hw06(C): audit admin order status test cases
+4ad371f8 | 2026-12-04 15:07:52 +0700 | Toan Huynh | hw06(C): add 7 human test cases and finalize Pool C suite
+d865607e | 2026-12-04 15:19:05 +0700 | Toan Huynh | hw06(C): review order status AI test cases
+4e531441 | 2026-12-04 15:19:10 +0700 | Toan Huynh | hw06(C): add order status Postman collection and transition data
+bc91f911 | 2026-12-04 15:38:50 +0700 | Toan Huynh | hw06(C): execute Postman/Newman and log bugs
+4d39de2f | 2026-12-04 15:40:36 +0700 | Toan Huynh | hw06(C): add Newman evidence screenshots for issues #255-#258
+8e16326c | 2026-12-04 16:00:20 +0700 | Toan Huynh | hw06(C): add GitHub Issues page screenshots (#255-#258) to bug report
+3722d65b | 2026-12-04 16:25:50 +0700 | Toan Huynh | hw06: complete step 8 full Newman report, Test Summary, Mock Server and Monitor
+a3ff63a1 | 2026-12-04 16:38:11 +0700 | Toan Huynh | hw06: update Postman Monitor screenshot with completed run summary
+b2eb4455 | 2026-12-04 17:05:16 +0700 | Toan Huynh | hw06: log step 8 in AILOG (#29)
+01928acf | 2026-12-05 11:41:51 +0700 | Toan Huynh | hw06: add GitHub Actions CI workflow for Newman API tests
+fcb5626c | 2026-12-05 11:47:42 +0700 | Toan Huynh | hw06: add CI/CD report with GitHub Actions runs on hw06/toanhuynh and ci-demo
+febb296e | 2026-12-05 11:52:42 +0700 | Toan Huynh | hw06: log step 9 in AILOG (#30)
+2241ff8e | 2026-12-05 12:00:29 +0700 | Toan Huynh | hw06: add GitHub Actions screenshots to CI/CD report and update AILOG (#30)
+d65975b2 | 2026-12-05 14:36:14 +0700 | Toan Huynh | hw06: Add AI-driven API test generator design and pseudocode
+6ffadbd7 | 2026-12-05 14:42:31 +0700 | Toan Huynh | hw06: add Main Report, submission README and log AILOG (#31)
+da457fd2 | 2026-12-05 15:30:41 +0700 | Toan Huynh | hw06: add AI Critique (267 words) and link in report/README
+f604b9fd | 2026-12-06 22:24:44 +0700 | Toan Huynh | hw06: export PDF reports (Main Report, AILOG, AI Critique, CI/CD, Bug Report)
+e1b15732 | 2026-12-07 00:21:31 +0700 | Toan Huynh | hw06: add api-testgen Agent Skill, demo video link and pointer in README/Report
+040fdfbd | 2026-12-07 00:27:34 +0700 | Toan Huynh | hw06: add Excalidraw source of test-generator diagram and full Newman JSON run
+90517e3e | 2026-12-07 00:27:34 +0700 | Toan Huynh | hw06: align Pool A audit counts (65 generated, 13 INVALID, 4 merged) across README, Report, Excel and Critique
