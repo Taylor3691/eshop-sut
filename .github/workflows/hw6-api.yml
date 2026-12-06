@@ -1,0 +1,55 @@
+name: HW06 API tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [DANH/HW6]
+    paths:
+      - 'backend/**'
+      - 'HW6/hw06-work/postman/**'
+      - '.github/workflows/hw6-api.yml'
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install SUT and Newman
+        run: |
+          npm ci --prefix backend
+          npm install --global newman newman-reporter-htmlextra
+      - name: Start isolated SUT
+        run: |
+          mkdir -p "$RUNNER_TEMP/hw6-backend"
+          cp backend/server.js backend/database.js backend/package.json "$RUNNER_TEMP/hw6-backend/"
+          cp -R backend/node_modules "$RUNNER_TEMP/hw6-backend/"
+          cd "$RUNNER_TEMP/hw6-backend"
+          node server.js > "$RUNNER_TEMP/hw6-server.log" 2>&1 &
+          for n in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:3000/api/products > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/hw6-server.log"
+          exit 1
+      - name: Run full API collection
+        run: |
+          mkdir -p hw6-results
+          newman run HW6/hw06-work/postman/eshop.postman_collection.json \
+            --environment HW6/hw06-work/postman/eshop.postman_environment.json \
+            --env-var baseUrl=http://127.0.0.1:3000 \
+            --env-var studentId=23120117 \
+            --env-var adminEmail=admin@eshop.com \
+            --env-var adminPassword='Admin123!' \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export hw6-results/newman.html
+      - name: Upload HTML evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw6-newman-html
+          path: hw6-results/newman.html
+          if-no-files-found: warn
