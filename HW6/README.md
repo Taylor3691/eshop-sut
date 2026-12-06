@@ -8,13 +8,13 @@ Ba API: F01 `POST /api/register`, F07 `POST /api/cart`, F17 `POST /api/admin/cou
 | --- | ---: | ---: | ---: | ---: |
 | Case AI sinh | 43 | 39 | 47 | 129 |
 | Case AI gợi ý bổ sung, chờ sinh viên xem xét | 5 | 5 | 5 | 15 |
-| Case đã gửi request | 43 | 38 | 46 | 127 |
-| Pass | 11 | 7 | 9 | 27 |
+| Case đã gửi request | 43 | 39 | 47 | 129 |
+| Pass | 11 | 8 | 10 | 29 |
 | Fail | 19 | 3 | 22 | 44 |
 | Observed, chưa đủ chấm | 13 | 28 | 15 | 56 |
-| Blocked | 0 | 1 | 1 | 2 |
+| Blocked | 0 | 0 | 0 | 0 |
 
-Newman đã gửi 602 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). Có [6 nhóm lỗi](hw06-work/reports/bugs.md) cần bổ sung ảnh và đưa lên GitHub Issues. Không coi `Observed` là Pass.
+Newman đã gửi 611 request tới SUT thử cục bộ; [HTML](hw06-work/reports/newman/all.html), [kết quả chi tiết](hw06-work/reports/newman/results.json). Có [6 nhóm lỗi](hw06-work/reports/bugs.md) cần bổ sung ảnh và đưa lên GitHub Issues. Không coi `Observed` là Pass.
 
 ## Bảng tự đánh giá
 

@@ -1,4 +1,4 @@
-TestCaseId,HumanReview,ReviewReason,CorrectedCaseId,ActualResult,EvidenceLink,BugId
+﻿TestCaseId,HumanReview,ReviewReason,CorrectedCaseId,ActualResult,EvidenceLink,BugId
 TC-CART-001,,,,Pass,../../reports/newman/results.json,
 TC-CART-002,,,,Fail,../../reports/newman/results.json,BUG-03
 TC-CART-003,,,,Pass,../../reports/newman/results.json,
@@ -8,7 +8,7 @@ TC-CART-006,,,,Pass,../../reports/newman/results.json,
 TC-CART-007,,,,Pass,../../reports/newman/results.json,
 TC-CART-008,,,,Pass,../../reports/newman/results.json,
 TC-CART-009,,,,Pass,../../reports/newman/results.json,
-TC-CART-010,,,,Blocked,,
+TC-CART-010,,,,Pass,../../reports/newman/results.json,
 TC-CART-011,,,,Fail,../../reports/newman/results.json,BUG-04
 TC-CART-012,,,,Observed,../../reports/newman/results.json,
 TC-CART-013,,,,Observed,../../reports/newman/results.json,

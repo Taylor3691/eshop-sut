@@ -1,6 +1,6 @@
 # Lỗi đã đối chiếu từ lượt chạy cục bộ
 
-Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `README.md` FR-01/FR-07/FR-12/FR-17 và `backend/server.js` / `backend/database.js`. Đây là **nhóm lỗi để mở GitHub Issues**; chưa có ảnh nên chưa đăng Issues. Số 44 là số case Fail, không phải 44 lỗi độc lập. Mỗi issue cần ảnh chụp thực từ lần tái hiện, liên kết run và mã case.
+Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `README.md` FR-01/FR-07/FR-12/FR-17 và `backend/server.js` / `backend/database.js`. Đây là **nhóm lỗi để mở GitHub Issues**; đã chụp một phần ảnh nhưng chưa đăng Issues. Số 44 là số case Fail, không phải 44 lỗi độc lập. Mỗi issue cần ảnh chụp thực từ lần tái hiện, liên kết run và mã case.
 
 ## BUG-01 · Đăng ký chấp nhận dữ liệu bắt buộc không hợp lệ
 
@@ -8,6 +8,7 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 - **Tái hiện:** gửi `POST /api/register` với một trong các biến thể thiếu/rỗng/null của `name`, `email` hoặc `password`, email sai định dạng hay mật khẩu không đạt FR-01.
 - **Mong đợi:** từ chối đăng ký; không tạo tài khoản.
 - **Thực tế:** API trả HTTP 200. Handler `register` chèn trực tiếp ba trường vào bảng `users` mà không validate; bảng cho phép `NULL` ở các cột này. Cần chụp thêm hậu điều kiện DB để xác nhận tác động của từng case.
+- **Ảnh Postman:** [email sai định dạng được chấp nhận](../evidence/postman/BUG-01-invalid-email-200.png). SQLite thử nghiệm có 2 dòng với email `sai-dinh-dang` sau hai request; ảnh chỉ minh họa biến thể email sai định dạng.
 - **Mức độ đề xuất:** High.
 
 ## BUG-02 · Email trùng vẫn đăng ký thành công
@@ -15,7 +16,8 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 - **Case:** `TC-REGISTER-002`.
 - **Tái hiện:** đăng ký hai lần với cùng email trong môi trường thử.
 - **Mong đợi:** lần thứ hai bị từ chối, không có bản ghi thứ hai.
-- **Thực tế:** request thứ hai trả HTTP 200. Bảng `users.email` không có ràng buộc `UNIQUE`; handler cũng không kiểm trùng. Cần bổ sung ảnh/đếm DB trước khi mở issue.
+- **Thực tế:** request thứ hai trả HTTP 200. Bảng `users.email` không có ràng buộc `UNIQUE`; handler cũng không kiểm trùng.
+- **Ảnh Postman:** [lần đầu, ID 5](../evidence/postman/BUG-02-valid-email-first-200.png) · [lần hai, ID 6](../evidence/postman/BUG-02-valid-email-second-200.png). SQLite thử nghiệm xác nhận hai dòng ID 5 và 6 cùng email `hw6-duplicate-23120117@example.com`.
 - **Mức độ đề xuất:** High.
 
 ## BUG-03 · Thêm lại sản phẩm tạo dòng giỏ mới
@@ -50,4 +52,4 @@ Nguồn: [kết quả Newman](newman/results.json), [HTML](newman/all.html), `RE
 - **Thực tế:** API trả HTTP 200. Handler chèn trường vào SQLite không validate; biểu thức `max_uses_per_user || 1` còn biến `0` thành `1`. Cần ghi body/response đã che dữ liệu riêng và hậu điều kiện cho từng nhóm biến thể trước khi đăng issue.
 - **Mức độ đề xuất:** High.
 
-**Chưa kết luận:** các case `Observed`, hai case thiếu JWT hết hạn thật, dữ liệu password ở DB (SEC-01) và các giả định chưa được đặc tả. Không lấy các case đó làm issue khi thiếu xác minh.
+**Chưa kết luận:** các case `Observed`, dữ liệu password ở DB (SEC-01) và các giả định chưa được đặc tả. Hai case JWT hết hạn (`TC-CART-010`, `TC-COUPON-007`) đã Pass trong lượt chạy mới. Không lấy các case chưa đủ xác minh làm issue.

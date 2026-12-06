@@ -17,16 +17,16 @@ AI đã gắn nhãn rà sơ bộ cho từng case trong `audit/AI-A-review.md`, `
 
 ## 3. Thực thi và kết quả
 
-Collection Postman gồm 129 request chính, ba folder theo API. Pre-request script tạo fixture/lấy JWT/gắn `X-Student-Id`; test script kiểm phản hồi. Newman chạy 06/12/2026 trên bản sao SUT tại `127.0.0.1:3000`. [Báo cáo thực thi](execution.md) và [HTML Newman](newman/all.html) lưu chứng cứ. JSON gốc được giữ riêng; tóm tắt công khai xác nhận 602/602 request, kể cả request phụ, mang đúng MSSV 23120117.
+Collection Postman gồm 129 request chính, ba folder theo API. Pre-request script tạo fixture/lấy JWT/gắn `X-Student-Id`; test script kiểm phản hồi. Newman chạy 06/12/2026 trên bản sao SUT tại `127.0.0.1:3000`. [Báo cáo thực thi](execution.md) và [HTML Newman đã ẩn JWT](newman/all.html) lưu chứng cứ. JSON gốc được giữ riêng; tóm tắt công khai xác nhận 611/611 request, kể cả request phụ, mang đúng MSSV 23120117. Hai token hết hạn thật được tạo từ khóa của bản SUT thử trong environment riêng, không đưa vào Git.
 
 | API | Case | Pass | Fail | Observed | Blocked |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | F01 | 43 | 11 | 19 | 13 | 0 |
-| F07 | 39 | 7 | 3 | 28 | 1 |
-| F17 | 47 | 9 | 22 | 15 | 1 |
-| **Tổng** | **129** | **27** | **44** | **56** | **2** |
+| F07 | 39 | 8 | 3 | 28 | 0 |
+| F17 | 47 | 10 | 22 | 15 | 0 |
+| **Tổng** | **129** | **29** | **44** | **56** | **0** |
 
-`Observed` chỉ xác nhận request đã chạy; nhiều case cần thêm chuỗi thao tác, kiểm DB hoặc oracle chính thức. `Blocked` là hai case JWT hết hạn thật chưa có fixture. Không tính hai nhóm này là Pass.
+`Observed` chỉ xác nhận request đã chạy; nhiều case cần thêm chuỗi thao tác, kiểm DB hoặc oracle chính thức. Hai case JWT hết hạn đã Pass sau khi bổ sung fixture thật. Không tính `Observed` là Pass.
 
 ## 4. Phát hiện lỗi
 

@@ -209,8 +209,6 @@ def item(letter,n,case):
     spec=SPECS[letter]
     case_id=f"{spec['prefix']}-{n:03d}"
     cfg={"api":letter,"n":n,"id":case_id,"change":case["change"],"verdict":verdict(letter,n,case)}
-    if case["change"].get("authorization") in ("Bearer {{expiredJwt}}","Bearer {{expiredAdminJwt}}"):
-        cfg["verdict"]="observe"
     pre=PRE.replace("__CFG__",json.dumps(cfg,ensure_ascii=False))
     headers=[{"key":"X-Student-Id","value":"{{studentId}}"},{"key":"Content-Type","value":"application/json"}]
     if letter!="A":headers.append({"key":"Authorization","value":"Bearer {{token}}"})

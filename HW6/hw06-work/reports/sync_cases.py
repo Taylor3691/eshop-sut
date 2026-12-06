@@ -16,16 +16,17 @@ for item in data["cases"]:
     cid = item["id"]
     folder = "register" if cid.startswith("TC-REGISTER") else "cart" if cid.startswith("TC-CART") else "coupon"
     p = root / "cases" / folder / f"{cid}.md"
-    s = p.read_text(encoding="utf-8")
+    original = p.read_bytes().decode("utf-8")
+    s = original
     if item["status"] == "Fail" and cid not in groups:
         groups[cid] = "BUG-01" if folder == "register" else "BUG-06"
-    s = s.replace("\n## Status / Related bugs", "\n\n## Status / Related bugs")
     s = re.sub(r"(\| Status gần nhất \| ).*?( \|)", rf"\g<1>{item['status']}\g<2>", s)
     run = "Chưa thực hiện: thiếu JWT hết hạn thật" if item["status"] == "Blocked" else "[Newman 06/12/2026](../../reports/newman/results.json)"
     s = re.sub(r"(\| Test run \| ).*?( \|)", lambda m: m.group(1) + run + m.group(2), s)
     bug = f"[{groups[cid]}](../../reports/bugs.md)" if cid in groups else "—"
     s = re.sub(r"(\| Related bugs \| ).*?( \|)", lambda m: m.group(1) + bug + m.group(2), s)
-    p.write_text(s, encoding="utf-8")
+    if s != original:
+        p.write_bytes(s.encode("utf-8"))
 print(f"Synced {len(data['cases'])} case files")
 by_id = {x['id']: x for x in data['cases']}
 for api in 'ABC':
@@ -34,11 +35,15 @@ for api in 'ABC':
         reader=csv.DictReader(f)
         columns=reader.fieldnames
         rows=list(reader)
+    changed=False
     for row in rows:
         x=by_id[row['TestCaseId']]
+        before=dict(row)
         row['ActualResult']=x['status']
         row['EvidenceLink']='../../reports/newman/results.json' if x['status']!='Blocked' else ''
         row['BugId']=groups.get(x['id'],'')
-    with p.open('w',newline='',encoding='utf-8') as f:
-        writer=csv.DictWriter(f,fieldnames=columns)
-        writer.writeheader();writer.writerows(rows)
+        changed |= row!=before
+    if changed:
+        with p.open('w',newline='',encoding='utf-8-sig') as f:
+            writer=csv.DictWriter(f,fieldnames=columns)
+            writer.writeheader();writer.writerows(rows)

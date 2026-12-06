@@ -1,11 +1,11 @@
-TestCaseId,HumanReview,ReviewReason,CorrectedCaseId,ActualResult,EvidenceLink,BugId
+﻿TestCaseId,HumanReview,ReviewReason,CorrectedCaseId,ActualResult,EvidenceLink,BugId
 TC-COUPON-001,,,,Pass,../../reports/newman/results.json,
 TC-COUPON-002,,,,Pass,../../reports/newman/results.json,
 TC-COUPON-003,,,,Observed,../../reports/newman/results.json,
 TC-COUPON-004,,,,Observed,../../reports/newman/results.json,
 TC-COUPON-005,,,,Pass,../../reports/newman/results.json,
 TC-COUPON-006,,,,Pass,../../reports/newman/results.json,
-TC-COUPON-007,,,,Blocked,,
+TC-COUPON-007,,,,Pass,../../reports/newman/results.json,
 TC-COUPON-008,,,,Fail,../../reports/newman/results.json,BUG-05
 TC-COUPON-009,,,,Fail,../../reports/newman/results.json,BUG-05
 TC-COUPON-010,,,,Fail,../../reports/newman/results.json,"BUG-04, BUG-05"

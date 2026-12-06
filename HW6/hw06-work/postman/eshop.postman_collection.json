@@ -11472,7 +11472,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const cfg={\"api\": \"B\", \"n\": 10, \"id\": \"TC-CART-010\", \"change\": {\"authorization\": \"Bearer {{expiredJwt}}\"}, \"verdict\": \"observe\"};",
+                  "const cfg={\"api\": \"B\", \"n\": 10, \"id\": \"TC-CART-010\", \"change\": {\"authorization\": \"Bearer {{expiredJwt}}\"}, \"verdict\": \"auth-reject\"};",
                   "const base=pm.environment.get('baseUrl'),sid=pm.environment.get('studentId');",
                   "if(!base || !sid) throw new Error('Cần baseUrl và studentId thật');",
                   "if((cfg.api==='B'&&cfg.n===10&&!pm.environment.get('expiredJwt')) ||",
@@ -19505,7 +19505,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const cfg={\"api\": \"C\", \"n\": 7, \"id\": \"TC-COUPON-007\", \"change\": {\"authorization\": \"Bearer {{expiredAdminJwt}}\"}, \"verdict\": \"observe\"};",
+                  "const cfg={\"api\": \"C\", \"n\": 7, \"id\": \"TC-COUPON-007\", \"change\": {\"authorization\": \"Bearer {{expiredAdminJwt}}\"}, \"verdict\": \"reject\"};",
                   "const base=pm.environment.get('baseUrl'),sid=pm.environment.get('studentId');",
                   "if(!base || !sid) throw new Error('Cần baseUrl và studentId thật');",
                   "if((cfg.api==='B'&&cfg.n===10&&!pm.environment.get('expiredJwt')) ||",

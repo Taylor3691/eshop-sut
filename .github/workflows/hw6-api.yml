@@ -38,18 +38,27 @@ jobs:
       - name: Run full API collection
         run: |
           mkdir -p hw6-results
+          HW6_PRIVATE_ENV_OUT="$RUNNER_TEMP/hw6-expired.postman_environment.json" \
+            node HW6/hw06-work/postman/prepare_expired_env.js
           newman run HW6/hw06-work/postman/eshop.postman_collection.json \
-            --environment HW6/hw06-work/postman/eshop.postman_environment.json \
+            --environment "$RUNNER_TEMP/hw6-expired.postman_environment.json" \
             --env-var baseUrl=http://127.0.0.1:3000 \
             --env-var studentId=23120117 \
             --env-var adminEmail=admin@eshop.com \
             --env-var adminPassword='Admin123!' \
             --reporters cli,htmlextra \
             --reporter-htmlextra-export hw6-results/newman.html
+      - name: Remove JWTs from HTML report
+        if: always()
+        run: |
+          if [ -f hw6-results/newman.html ]; then
+            python HW6/hw06-work/postman/sanitize_newman_html.py \
+              hw6-results/newman.html hw6-results/newman-public.html
+          fi
       - name: Upload HTML evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hw6-newman-html
-          path: hw6-results/newman.html
+          path: hw6-results/newman-public.html
           if-no-files-found: warn

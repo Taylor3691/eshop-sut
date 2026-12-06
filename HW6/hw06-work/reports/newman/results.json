@@ -1,14 +1,14 @@
 {
   "source": "Newman JSON from an attributable local run; raw file is private",
-  "started_ict": "2026-12-06T18:53:46.643000+07:00",
-  "completed_ict": "2026-12-06T18:54:08.046000+07:00",
+  "started_ict": "2026-12-06T20:10:49.163000+07:00",
+  "completed_ict": "2026-12-06T20:11:10.803000+07:00",
   "hostname_observed": [
     "127.0.0.1:3000"
   ],
-  "requests": 602,
-  "requests_with_exact_student_header": 602,
+  "requests": 611,
+  "requests_with_exact_student_header": 611,
   "assertions": {
-    "total": 456,
+    "total": 464,
     "pending": 0,
     "failed": 44
   },
@@ -20,15 +20,13 @@
       "Observed": 13
     },
     "API-B": {
-      "Pass": 7,
+      "Pass": 8,
       "Fail": 3,
-      "Observed": 28,
-      "Blocked": 1
+      "Observed": 28
     },
     "API-C": {
-      "Pass": 9,
+      "Pass": 10,
       "Observed": 15,
-      "Blocked": 1,
       "Fail": 22
     }
   },
@@ -494,7 +492,7 @@
     {
       "id": "TC-CART-010",
       "api": "API-B",
-      "status": "Blocked",
+      "status": "Pass",
       "oracle_level": "SPEC",
       "assertion_plan": "auth-reject",
       "assertion_errors": []
@@ -784,7 +782,7 @@
     {
       "id": "TC-COUPON-007",
       "api": "API-C",
-      "status": "Blocked",
+      "status": "Pass",
       "oracle_level": "SPEC",
       "assertion_plan": "reject",
       "assertion_errors": []
