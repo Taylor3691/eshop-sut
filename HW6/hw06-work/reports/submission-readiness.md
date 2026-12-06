@@ -7,3 +7,8 @@
 Sáu mục `Blocked` và hai mục `Not Run` trong workbook nằm ngoài collection thực thi. Tình trạng và oracle còn thiếu được ghi theo case. [Chi tiết triage](bugs.md#case-chưa-có-verdict-nghiệp-vụ)
 
 [Báo cáo CI/CD](ci-cd.md) · [Báo cáo lỗi](bugs.md)
+
+## Step 07 · Thiết kế generator
+
+- Còn chờ quyết định thiết kế và sơ đồ tự vẽ do sinh viên cung cấp. Pseudocode hiện là bản nháp kỹ thuật của Codex để đối chiếu với sơ đồ sau đó. [Pseudocode](../generator/pseudocode.md)
+- Đã quay video demo sinh 8 case Login và xác minh đầu ra Markdown. Video lưu cục bộ theo lựa chọn của người dùng. Mục URL YouTube của phần video khuyến khích còn mở. [Demo](../generator/demo/README.md)

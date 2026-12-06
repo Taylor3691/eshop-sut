@@ -90,7 +90,8 @@ Agent tiếp tục phần độc lập khi một mục thiếu bằng chứng, c
 - [ ] Nộp sơ đồ do sinh viên tự vẽ dạng PNG hoặc Mermaid và pseudocode `.md` hoặc `.py` khớp sơ đồ. Lưu commit thiết kế.
 - [x] Triển khai Agent Skill tái sử dụng và kiểm tra với demo 11 case cho `POST /api/login`. [Skill](generator/agent-skill/eshop-api-test-generator/SKILL.md) · [Demo](generator/demo/api-a-cases.md) · [Nhật ký](audit/interactions/2026-12-05-step-07-agent-skill.md)
 - [x] Có bản nháp pseudocode của triển khai để đối chiếu khi có sơ đồ. [Pseudocode](generator/pseudocode.md)
-- [ ] Lưu link video demo sinh case cho một API nếu nộp phần video khuyến khích.
+- [x] Quay bằng OBS và computer-use, xác minh 8 case `POST /api/login` rồi xuất Markdown ngay trong demo. Lưu video MP4 cục bộ theo lựa chọn của người dùng. [Demo và đầu ra](generator/demo/README.md)
+- [ ] Ghi URL YouTube nếu chọn nộp video qua YouTube. Video hiện được lưu cục bộ.
 
 ## 08. Audit AI, đóng gói và nộp bài · §9–17
 
