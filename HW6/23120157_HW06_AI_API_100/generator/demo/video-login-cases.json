@@ -1,0 +1,264 @@
+{
+  "api_id": "Video demo · API-A",
+  "method": "POST",
+  "path": "/api/login",
+  "coverage": {
+    "domain": [
+      "valid-credentials",
+      "wrong-password",
+      "unknown-email"
+    ],
+    "state": [
+      "below-threshold",
+      "lock-threshold",
+      "lock-expiry"
+    ],
+    "security": [
+      "generic-error"
+    ],
+    "schema": [
+      "success-envelope"
+    ]
+  },
+  "excluded": {},
+  "open_questions": [
+    "API spec §1.2 không quy định mã HTTP và schema cụ thể cho từng nhánh đăng nhập thất bại.",
+    "FR-02 quy định tăng bộ đếm, nhưng API spec không công bố cách đọc bộ đếm trực tiếp. Demo quan sát kết quả tại ngưỡng khóa."
+  ],
+  "cases": [
+    {
+      "id": "VD-001",
+      "technique": "domain",
+      "title": "Tài khoản hợp lệ đăng nhập thành công",
+      "targets": [
+        "valid-credentials"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Tạo U với email và mật khẩu hợp lệ từ fixture, chưa bị khóa."
+      ],
+      "data": {
+        "email": "{{userEmail}}",
+        "password": "{{validPassword}}"
+      },
+      "steps": [
+        "Gửi POST /api/login với thông tin của U."
+      ],
+      "expected": [
+        "HTTP 200, trả token JWT và thông tin U."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-002",
+      "technique": "domain",
+      "title": "Sai mật khẩu không cấp phiên",
+      "targets": [
+        "wrong-password"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Tạo U mới, chưa có lần đăng nhập sai."
+      ],
+      "data": {
+        "email": "{{userEmail}}",
+        "password": "{{wrongPassword}}"
+      },
+      "steps": [
+        "Gửi POST /api/login với email U và mật khẩu sai."
+      ],
+      "expected": [
+        "Đăng nhập bị từ chối, không cấp token."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-003",
+      "technique": "domain",
+      "title": "Email chưa đăng ký không cấp phiên",
+      "targets": [
+        "unknown-email"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Dùng email fixture chưa tồn tại trong SUT thử nghiệm."
+      ],
+      "data": {
+        "email": "{{unregisteredEmail}}",
+        "password": "{{validPassword}}"
+      },
+      "steps": [
+        "Gửi POST /api/login với email chưa đăng ký."
+      ],
+      "expected": [
+        "Đăng nhập bị từ chối, không cấp token."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-004",
+      "technique": "state",
+      "title": "Hai lần sai vẫn còn dưới ngưỡng khóa",
+      "targets": [
+        "below-threshold"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Tạo U mới có bộ đếm bằng 0."
+      ],
+      "data": {
+        "actor": "U",
+        "wrongAttempts": 2
+      },
+      "steps": [
+        "Gửi hai lần đăng nhập sai liên tiếp.",
+        "Gửi ngay một lần với mật khẩu đúng."
+      ],
+      "expected": [
+        "Hai request đầu bị từ chối.",
+        "Request đúng thành công vì chưa đạt ngưỡng ba lần sai."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-005",
+      "technique": "state",
+      "title": "Ba lần sai kích hoạt khóa tạm",
+      "targets": [
+        "lock-threshold"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Tạo U mới độc lập có bộ đếm bằng 0."
+      ],
+      "data": {
+        "actor": "U",
+        "wrongAttempts": 3,
+        "lockDurationSeconds": 30
+      },
+      "steps": [
+        "Gửi ba lần sai mật khẩu liên tiếp.",
+        "Thử mật khẩu đúng trong vòng 30 giây sau lần sai thứ ba."
+      ],
+      "expected": [
+        "Lần dùng mật khẩu đúng trong cửa sổ khóa bị từ chối và không nhận token."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-006",
+      "technique": "state",
+      "title": "Mở khóa sau cửa sổ 30 giây",
+      "targets": [
+        "lock-expiry"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Tạo U mới độc lập có bộ đếm bằng 0."
+      ],
+      "data": {
+        "actor": "U",
+        "wrongAttempts": 3,
+        "waitSeconds": 31
+      },
+      "steps": [
+        "Gửi ba lần sai mật khẩu liên tiếp, ghi thời điểm phản hồi lần cuối.",
+        "Chờ ít nhất 31 giây, rồi gửi mật khẩu đúng."
+      ],
+      "expected": [
+        "Đăng nhập đúng thành công sau khi thời hạn khóa kết thúc."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-007",
+      "technique": "security",
+      "title": "Lỗi xác thực không tiết lộ lý do nhận diện",
+      "targets": [
+        "generic-error"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Chuẩn bị U chưa bị khóa và email fixture chưa đăng ký."
+      ],
+      "data": {
+        "scenarios": [
+          "{{userEmail}} + {{wrongPassword}}",
+          "{{unregisteredEmail}} + {{wrongPassword}}"
+        ]
+      },
+      "steps": [
+        "Gửi một lần sai mật khẩu của U và một lần bằng email chưa đăng ký.",
+        "Kiểm tra thông báo ở hai phản hồi từ chối."
+      ],
+      "expected": [
+        "Thông báo không chỉ rõ email tồn tại, sai mật khẩu hay chi tiết nội bộ."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    },
+    {
+      "id": "VD-008",
+      "technique": "schema",
+      "title": "Phản hồi HTTP 200 có token JWT và dữ liệu người dùng",
+      "targets": [
+        "success-envelope"
+      ],
+      "requirements": [
+        "FR-02"
+      ],
+      "preconditions": [
+        "Tạo U hợp lệ, chưa bị khóa."
+      ],
+      "data": {
+        "email": "{{userEmail}}",
+        "password": "{{validPassword}}"
+      },
+      "steps": [
+        "Đăng nhập bằng fixture hợp lệ.",
+        "Đọc trường token và thông tin người dùng từ phản hồi JSON."
+      ],
+      "expected": [
+        "HTTP 200. token là chuỗi JWT và phản hồi cung cấp thông tin U."
+      ],
+      "oracle": [
+        "api_specification.md §1.2",
+        "README.md FR-02"
+      ]
+    }
+  ]
+}

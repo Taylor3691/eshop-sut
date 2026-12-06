@@ -1,0 +1,31 @@
+---
+title: EShop API Test Generator · Sơ đồ tham khảo do AI soạn
+---
+flowchart TD
+    input(["Đặc tả, endpoint, phạm vi và số case mục tiêu"])
+    analyze["Trích hợp đồng, lập oracle và kế hoạch coverage"]
+    generate["Sinh case theo kỹ thuật áp dụng"]
+    review{"Kỳ vọng có oracle?"}
+    retain["Loại trùng, giữ ID và fixture"]
+    record["Ghi câu hỏi mở và nguồn"]
+    coverage{"Còn thiếu mục tiêu có thể kiểm thử hoặc thiếu case?"}
+    supplement["Sinh thêm một đợt theo khoảng trống"]
+    recheck["Kiểm lại oracle, coverage và số case"]
+    assemble["Đóng gói JSON, coverage và câu hỏi mở"]
+    validate{"Qua kiểm tra cấu trúc, ID và coverage?"}
+    deliver(["Xuất Markdown ghi rõ nguồn AI"])
+    revise(["Báo lỗi để chỉnh theo nguồn"])
+
+    input --> analyze --> generate --> review
+    review -->|"Có"| retain --> coverage
+    review -->|"Thiếu"| record --> coverage
+    coverage -->|"Có"| supplement --> recheck --> assemble
+    coverage -->|"Không"| assemble
+    assemble --> validate
+    validate -->|"Đạt"| deliver
+    validate -->|"Chưa đạt"| revise
+
+    classDef outcome fill:#e2f3ee,stroke:#257665,color:#153c34
+    classDef attention fill:#fff0d8,stroke:#986410,color:#452c0b
+    class deliver outcome
+    class record,revise attention

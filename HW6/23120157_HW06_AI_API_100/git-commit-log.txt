@@ -1,0 +1,45 @@
+HW06-AI ? Git commit log
+Repo: https://github.com/Taylor3691/eshop-sut
+Nh?nh: hw6/phuc
+M?c chung v?i origin/main: 13e4a5c9d79992b38d73db99f3388a39f5a5fec2
+?nh ch?p l?ch s? ??n commit ho?n thi?n b?o c?o Step 08: 48fd5ad8b1672bebf9c953992e8a6ffc31da73e9
+C?t: SHA | th?i ?i?m commit (ISO 8601) | m? t? Git
+
+Nh?nh hw6/phuc, t? c? ??n m?i
+9484b2fa9f44eb1d578d256241e96911376db3e6 | 2026-12-04T10:15:41+07:00 | Add HW6 API testing materials and scope
+724384b5ba2d08d13546e2c913b0b54a2ee87f5a | 2026-12-04T10:45:33+07:00 | Record HW6 API-A contract and checklist
+c2f805e7c99227864d71f3df9755bf73b25da5e0 | 2026-12-04T10:57:18+07:00 | Make HW6 workflow resume and run autonomously
+b22927a985deca6fa0a4c992aee717f36ffb1ef8 | 2026-12-05T08:58:32+07:00 | Add reusable HW6 API test generator skill
+c68d97c87cf5f6eeaa9f4e0fc9dcba710295ce18 | 2026-12-05T09:11:08+07:00 | Add GitHub test case template for HW6
+9fd403a1ee8a357f10234e6c2975f57ea5a025ea | 2026-12-05T09:30:45+07:00 | Verify HW6 scope and complete Step 01 checklist
+70a3cb343b0fd1e6d56a2dd7b765bec17950ef0d | 2026-12-05T16:57:11+07:00 | Generate HW6 API-A test cases
+1e83e7c9bfc675b5720e71eaccbcd08e233f7abb | 2026-12-05T16:59:22+07:00 | Generate HW6 API-B test cases
+9e7b80accc578878396a76ff0857740a3a57d476 | 2026-12-05T17:02:06+07:00 | Generate HW6 API-C test cases
+fa6f0bb4d96f4229d238375c56b6df3e265dae02 | 2026-12-05T17:22:51+07:00 | Render HW6 test cases with repository template
+2dc782f253bfb451e3b4ec1cde11944abf3ddcde | 2026-12-05T17:39:18+07:00 | Audit HW6 API-A generated cases
+89e27db321f394bcbebd82e2931d8c417ba7d784 | 2026-12-05T17:39:18+07:00 | Prepare HW6 API-A student extension intake
+d165db8cade61de1d2a004dfd37c3936e35eb416 | 2026-12-05T17:39:19+07:00 | Audit HW6 API-B generated cases
+09e31662aa85dbf9db57bcb2fe61a8eccd865a9b | 2026-12-05T17:39:19+07:00 | Prepare HW6 API-B student extension intake
+837fe1f449be048aa5c3d9037ae3763a2318e0db | 2026-12-05T17:39:19+07:00 | Audit HW6 API-C generated cases
+67d2df11ee6bc2d2608abff16a6b8976e3a6ec76 | 2026-12-05T17:39:19+07:00 | Prepare HW6 API-C student extension intake
+251f822a3b0a2e3dc8a1bbf34010c318c98532c6 | 2026-12-05T17:39:19+07:00 | Build HW6 audited technical draft workbook
+2c53454e02b337464863eb2992ed6fff20e06c5e | 2026-12-05T17:43:58+07:00 | Add HW6 Step 03 student review guide
+1d8811e8a3e3338ca9eccd93c10f4f013928a72d | 2026-12-05T21:31:59+07:00 | Add labeled HW6 AI extension case drafts
+b3b3e43f79c5f576ffb2028aea414e831e4c6aa7 | 2026-12-05T22:01:02+07:00 | Prepare HW6 Step 04 Postman suite
+1690dcd8cb0584283a42e28e1385b53b061333bc | 2026-12-05T22:01:18+07:00 | Execute HW6 Step 04 API-A with Newman
+6234b9f2585905173bbd291435324aebe0a00e43 | 2026-12-05T22:01:19+07:00 | Execute HW6 Step 04 API-B with Newman
+8666a3acd8e9508ae9ed1c1497e2345420ed6a04 | 2026-12-05T22:01:19+07:00 | Execute HW6 Step 04 API-C with Newman
+1aa1441a1c9567e6d247e8aabb472c260d204bd2 | 2026-12-05T22:01:40+07:00 | Record HW6 Step 04 full suite results and evidence
+db32774948f085f494c9acfda3bf8eab10f94437 | 2026-12-06T09:36:58+07:00 | Refactor code structure for improved readability and maintainability
+1995fd879701db7cace599cd590b0ead56c265f1 | 2026-12-06T09:43:22+07:00 | Record HW6 Newman console screenshot evidence
+e5e84df202dc756fbc35da8f66aea1b285317049 | 2026-12-06T10:08:44+07:00 | Triage HW6 Step 05 bugs and record GitHub issue evidence
+42bb6066a9a8113449a93935cb08cc9f0f62e75a | 2026-12-06T10:16:26+07:00 | Run the HW6 API suite in GitHub Actions
+06a2cee783c881365ce0e23de52d81f3a01be032 | 2026-12-06T10:22:13+07:00 | Record HW6 CI run evidence and sample run blockers
+d11030574953ac3d502f7806e22997aa13923113 | 2026-12-06T10:47:56+07:00 | Complete HW6 CI pass and single-failure demonstrations
+c0a60874d6f7f905ca207b9f1239e2120e3d7072 | 2026-12-06T11:14:49+07:00 | Record the HW6 Agent Skill video demo
+cacc5d82a13664da13bff8a75abbd512e1d2dc30 | 2026-12-06T11:39:19+07:00 | Add the unlisted HW6 Agent Skill demo link
+48fd5ad8b1672bebf9c953992e8a6ffc31da73e9 | 2026-12-06T17:06:09+07:00 | Complete HW6 Step 08 reports and readiness review
+
+Hai commit m?u CI/CD tr?n hw6/phuc-ci-demo
+5c4335b174ddd960874060a6ff64fe760b2d9027 | 2026-12-06T10:42:12+07:00 | HW06 CI demo: establish a passing EShop baseline
+31e3a1fd38e42e8ef83d1632e26f295319089597 | 2026-12-06T10:42:58+07:00 | HW06 CI demo: introduce one checkout address regression
