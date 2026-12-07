@@ -24,7 +24,7 @@ jobs:
       matrix:
         suite: [fr04, fr09, fr15]
     env:
-      HW06_REPORT_DIR: ${{ runner.temp }}/hw06-${{ matrix.suite }}
+      HW06_REPORT_DIR: ${{ github.workspace }}/ci-reports/${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
