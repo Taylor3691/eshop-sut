@@ -1,0 +1,1573 @@
+{
+  "started": "2026-12-06T15-11-44-612Z",
+  "commit": "13e4a5c9d79992b38d73db99f3388a39f5a5fec2",
+  "baseUrl": "http://127.0.0.1:3000",
+  "requestCount": 180,
+  "allRequestsCarryStudentId": true,
+  "totals": {
+    "PASS": 16,
+    "FAIL": 6,
+    "OBSERVED": 18,
+    "BLOCKED": 0
+  },
+  "results": [
+    {
+      "id": "TC-PROFILE-001",
+      "title": "Accept 10 digits",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-002",
+      "title": "Accept 11 digits",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-003",
+      "title": "Decline 9 digits",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-PROFILE-003 | verify | Read back A",
+          "message": "phone: expected '091234567' to deeply equal '0900000000'"
+        }
+      ]
+    },
+    {
+      "id": "TC-PROFILE-004",
+      "title": "Decline 12 digits",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-PROFILE-004 | verify | Read back A",
+          "message": "phone: expected '091234567890' to deeply equal '0900000000'"
+        }
+      ]
+    },
+    {
+      "id": "TC-PROFILE-005",
+      "title": "Require a leading zero",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-PROFILE-005 | verify | Read back A",
+          "message": "phone: expected '1912345678' to deeply equal '0900000000'"
+        }
+      ]
+    },
+    {
+      "id": "TC-PROFILE-006",
+      "title": "Decline a letter in the phone",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-PROFILE-006 | verify | Read back A",
+          "message": "phone: expected '09123a45678' to deeply equal '0900000000'"
+        }
+      ]
+    },
+    {
+      "id": "TC-PROFILE-007",
+      "title": "Require authorization",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 401,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "error": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-008",
+      "title": "Require Bearer scheme",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 401,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "error": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-009",
+      "title": "Require a valid JWT",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 403,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "error": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-010",
+      "title": "Keep profiles independent",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in as B",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline B",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "verify",
+          "label": "Read back B",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-011",
+      "title": "Keep role during an ordinary update",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-012",
+      "title": "Persist the latest update",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-013",
+      "title": "Accept a valid update after invalid phone",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-PROFILE-013 | verify | Read back A",
+          "message": "phone: expected '1912345678' to deeply equal '0900000000'"
+        }
+      ]
+    },
+    {
+      "id": "TC-PROFILE-014",
+      "title": "Persist across sign-ins",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in again as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-015",
+      "title": "Change only name",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-016",
+      "title": "Change only shipping address",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-017",
+      "title": "Change only phone",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-018",
+      "title": "Observe full-width digits",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0９１２３４５６７８",
+            "email": "fr04-18-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-019",
+      "title": "Observe omitted name",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": null,
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0912345678",
+            "email": "fr04-19-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-020",
+      "title": "Observe omitted address",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": null,
+            "phone": "0912345678",
+            "email": "fr04-20-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-021",
+      "title": "Observe omitted phone",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": null,
+            "email": "fr04-21-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-022",
+      "title": "Observe empty object",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": null,
+            "shipping_address": null,
+            "phone": null,
+            "email": "fr04-22-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-023",
+      "title": "Observe empty name",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0912345678",
+            "email": "fr04-23-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-024",
+      "title": "Observe empty address",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "",
+            "phone": "0912345678",
+            "email": "fr04-24-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-025",
+      "title": "Observe empty phone",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "",
+            "email": "fr04-25-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-026",
+      "title": "Observe null name",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": null,
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0912345678",
+            "email": "fr04-26-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-027",
+      "title": "Observe null address",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": null,
+            "phone": "0912345678",
+            "email": "fr04-27-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-028",
+      "title": "Observe null phone",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": null,
+            "email": "fr04-28-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-029",
+      "title": "Observe numeric name",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "123",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0912345678",
+            "email": "fr04-29-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-030",
+      "title": "Observe list-valued address",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "[object Object]",
+            "phone": "0912345678",
+            "email": "fr04-30-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-031",
+      "title": "Observe numeric phone",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "912345678",
+            "email": "fr04-31-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-032",
+      "title": "Observe padded phone",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": " 0912345678 ",
+            "email": "fr04-32-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-033",
+      "title": "Observe phone separator",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0912-345678",
+            "email": "fr04-33-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-034",
+      "title": "Observe extra email",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Read back profile for observation",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "0912345678",
+            "email": "fr04-34-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-035",
+      "title": "Observe response shapes",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Valid input",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "target",
+          "label": "Invalid input",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-036",
+      "title": "Retry identical update",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Retry identical update",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-037",
+      "title": "Interleave two users",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in as B",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline B",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "verify",
+          "label": "Read back B",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update as B",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "verify",
+          "label": "Read back B",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "verify",
+          "label": "Read back B",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-038",
+      "title": "Reject malformed JSON",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 400,
+          "mediaType": "text/html; charset=utf-8",
+          "shape": "non-JSON or empty"
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-039",
+      "title": "Preserve Vietnamese diacritics",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "verify",
+          "label": "Read back A",
+          "httpStatus": 200
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-PROFILE-040",
+      "title": "Observe partial write after invalid phone",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify baseline A",
+          "httpStatus": 200
+        },
+        {
+          "stage": "target",
+          "label": "Update profile",
+          "httpStatus": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "shape": {
+            "message": "string"
+          }
+        },
+        {
+          "stage": "observe",
+          "label": "Check phone and observe other fields",
+          "httpStatus": 200,
+          "profile": {
+            "name": "Nguyen Van A",
+            "shipping_address": "123 Le Loi, Q1, TP.HCM",
+            "phone": "091234567",
+            "email": "fr04-40-a@example.invalid",
+            "role": "user"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-PROFILE-040 | observe | Check phone and observe other fields",
+          "message": "phone: expected '091234567' to deeply equal '0900000000'"
+        }
+      ]
+    }
+  ]
+}
