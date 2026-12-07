@@ -118,6 +118,10 @@ app.get("/api/users/me", authenticateToken, (req, res) => {
 app.put("/api/users/me", authenticateToken, (req, res) => {
   const { name, shipping_address, phone, role } = req.body;
 
+  if (phone != null && (typeof phone !== "string" || !/^0[0-9]{9,10}$/.test(phone))) {
+    return res.status(400).json({ error: "Invalid phone number" });
+  }
+
   let query = "UPDATE users SET name = ?, shipping_address = ?, phone = ?";
   let params = [name, shipping_address, phone];
 
@@ -164,16 +168,35 @@ app.get("/api/products/:id", (req, res) => {
   });
 });
 
-app.post("/api/products", (req, res) => {
+app.post("/api/products", authenticateToken, (req, res) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ error: "Admin access required" });
+  }
+
   const { name, price, description, imageUrl, category_id } = req.body;
-  db.run(
-    "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
-    [name, price, description, imageUrl, category_id],
-    function (err) {
-      if (err) return res.status(500).json({ error: err.message });
-      res.json({ message: "Product created", id: this.lastID });
-    },
-  );
+  if (typeof name !== "string" || !name.trim() || name.length > 255) {
+    return res.status(400).json({ error: "Invalid product name" });
+  }
+  if (!Number.isFinite(price) || price <= 0) {
+    return res.status(400).json({ error: "Price must be positive" });
+  }
+  if (!Number.isInteger(category_id)) {
+    return res.status(400).json({ error: "Invalid category" });
+  }
+
+  db.get("SELECT id FROM categories WHERE id = ?", [category_id], (err, category) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (!category) return res.status(400).json({ error: "Category does not exist" });
+
+    db.run(
+      "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
+      [name, price, description, imageUrl, category_id],
+      function (writeError) {
+        if (writeError) return res.status(500).json({ error: writeError.message });
+        res.json({ message: "Product created", id: this.lastID });
+      },
+    );
+  });
 });
 
 app.put("/api/products/:id", (req, res) => {
@@ -360,82 +383,50 @@ app.get("/api/coupons", authenticateToken, (req, res) => {
 });
 
 // POST apply-coupon
-app.post("/api/apply-coupon", (req, res) => {
-  const { code, total_amount, user_id } = req.body;
-
-  if (!code)
-    return res.status(400).json({ error: "Vui lòng nhập mã giảm giá" });
+app.post("/api/apply-coupon", authenticateToken, (req, res) => {
+  const { code, total_amount } = req.body;
+  if (!code || !Number.isFinite(total_amount)) {
+    return res.status(400).json({ error: "Invalid coupon request" });
+  }
 
   db.get(
     "SELECT * FROM coupons WHERE code = ? AND is_active = 1",
     [code],
     (err, coupon) => {
-      if (!coupon) {
-        return res
-          .status(404)
-          .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
+      if (err) return res.status(500).json({ error: err.message });
+      if (!coupon) return res.status(404).json({ error: "Coupon unavailable" });
+      if (total_amount < coupon.min_order_amount) {
+        return res.status(400).json({ error: "Minimum order amount not met" });
       }
 
-      if (total_amount > coupon.min_order_amount) {
-        const now = new Date();
-        const expiry = new Date(coupon.expired_at);
-        if (expiry < now) {
-          return res.status(400).json({ error: "Mã giảm giá đã hết hạn" });
-        }
+      const now = new Date();
+      const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" }).format(now);
+      const expired = /^\d{4}-\d{2}-\d{2}$/.test(coupon.expired_at)
+        ? coupon.expired_at <= today
+        : new Date(coupon.expired_at) <= now;
+      if (expired) return res.status(400).json({ error: "Coupon expired" });
 
-        if (user_id) {
-          db.get(
-            "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
-            [coupon.id, user_id],
-            (err, result) => {
-              if (result.usage_count >= coupon.max_uses_per_user) {
-                return res.status(400).json({
-                  error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
-                });
-              }
-
-              let discount_amount = 0;
-              if (coupon.type === "percent") {
-                discount_amount = Math.floor(
-                  total_amount * (1 - coupon.discount_value),
-                );
-              } else {
-                discount_amount = coupon.discount_value;
-              }
-
-              const final_amount = total_amount - discount_amount;
-              return res.json({
-                success: true,
-                coupon_id: coupon.id,
-                discount_amount,
-                final_amount,
-                message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
-              });
-            },
-          );
-        } else {
-          let discount_amount = 0;
-          if (coupon.type === "percent") {
-            discount_amount = Math.floor(
-              total_amount * (1 - coupon.discount_value),
-            );
-          } else {
-            discount_amount = coupon.discount_value;
+      db.get(
+        "SELECT COUNT(*) AS usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
+        [coupon.id, req.user.id],
+        (usageError, usage) => {
+          if (usageError) return res.status(500).json({ error: usageError.message });
+          if (usage.usage_count >= coupon.max_uses_per_user) {
+            return res.status(400).json({ error: "Coupon usage limit reached" });
           }
-          const final_amount = total_amount - discount_amount;
-          return res.json({
+
+          const discount_amount = coupon.type === "percent"
+            ? total_amount * coupon.discount_value / 100
+            : coupon.discount_value;
+          res.json({
             success: true,
             coupon_id: coupon.id,
             discount_amount,
-            final_amount,
-            message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
+            final_amount: total_amount - discount_amount,
+            message: "Coupon applied",
           });
-        }
-      } else {
-        return res.status(400).json({
-          error: `Đơn hàng chưa đủ giá trị tối thiểu ${coupon.min_order_amount.toLocaleString()} ₫ để áp dụng mã này`,
-        });
-      }
+        },
+      );
     },
   );
 });
