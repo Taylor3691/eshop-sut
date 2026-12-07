@@ -1,0 +1,14 @@
+{
+  "name": "eshop-hw06-api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup:backend": "node scripts/copy-backend.cjs && npm ci --prefix .local/backend --no-audit --no-fund",
+    "start:backend": "node .local/backend/server.js",
+    "smoke": "node scripts/run-smoke.cjs"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
