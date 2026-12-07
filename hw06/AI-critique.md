@@ -1,0 +1,9 @@
+# AI Critique — HW06 API Testing (Mandatory, 200–300 Words)
+
+- **Sinh viên thực hiện:** Hoàng Ngọc (`23120146`)
+
+---
+
+During HW06, AI accelerated test generation across our three EShop APIs (`FR-03`, `FR-10`, and `FR-14`), yet systematic human auditing exposed four recurring failure patterns. First, AI hallucinated specifications across boundaries: it applied `FR-15` product length limits (255 characters) to `FR-14` categories (`TC-FR14-09`) and invented a nonexistent Admin Dashboard endpoint in `TC-FR10-23` instead of computing revenue from `GET /api/admin/orders`. Second, AI frequently wrote ambiguous dual expectations (`200 / 400`, `200 / 201`) and merged distinct boundaries into single cases, preventing deterministic Newman assertions. Third, AI overlooked cross-endpoint state and security flaws, missing 11 genuine defects discovered through human extensions—including deleted-user JWTs still mutating orders and categories (`TC-FR10-42`, `TC-FR14-41`), password resets failing to unlock locked accounts (`TC-FR03-41`), TOCTOU concurrent writes, and SQLite leading-zero ID coercion (`004`). Fourth, AI-authored Postman scripts introduced execution defects: `TC-FR03-44b` initially produced a false positive because `TC-FR03-44a` had already consumed the shared OTP, while `TC-FR10-21` suffered a false failure due to state pollution from `TC-FR10-20`.
+
+AI missed these issues because LLMs translate isolated endpoint specifications linearly without modeling persistent SQLite state, token lifecycles across endpoints, or runtime execution order. The core collaboration principle I learned is **oracle-anchored human governance**: drive AI through disciplined multi-stage prompts, treat every generated test case and even passing results as untrusted hypotheses, isolate mutable test state rigorously, and always verify findings against real execution artifacts.
