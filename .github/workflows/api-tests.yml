@@ -48,7 +48,7 @@ jobs:
         # Commit 2 (1 Failing Case): hw06/postman/ci-single-fail.postman_collection.json
         run: |
           mkdir -p hw06/reports
-          newman run hw06/postman/ci-smoke-all-pass.postman_collection.json \
+          newman run hw06/postman/ci-single-fail.postman_collection.json \
             -e hw06/postman/local.postman_environment.json \
             -r cli,htmlextra \
             --reporter-htmlextra-export hw06/reports/ci-newman-report.html
