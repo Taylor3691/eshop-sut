@@ -1,0 +1,6 @@
+case_id,payload_name,expected_status,description
+BVA-FR14-01,,400,Empty category name
+BVA-FR14-02,   ,400,Whitespace-only category name
+BVA-FR14-03,A,200,Minimum valid 1-char name
+BVA-FR14-04,<script>alert(1)</script>,400,Stored XSS payload
+BVA-FR14-05,Phụ kiện BVA,200,Valid Vietnamese Unicode name

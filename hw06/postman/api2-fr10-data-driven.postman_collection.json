@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "HW06 - EShop API 2 (FR-10 Data-Driven BVA) - 23120146",
+    "description": "Data-driven BVA collection for PUT /api/orders/:id/cancel with hw06/postman/data/fr10-bva.csv",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get(\"student_id\") || \"23120146\";",
+          "pm.request.headers.upsert({",
+          "  key: \"X-Student-Id\",",
+          "  value: studentId",
+          "});",
+          "console.log(\"X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup - Login for Data-Driven BVA",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.set(\"userToken\", pm.response.json().token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@eshop.com\",\n  \"password\": \"Test1234!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Data-Driven BVA - {{case_id}} {{description}}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expected = Number(pm.iterationData.get(\"expected_status\"));",
+              "pm.test(`${pm.iterationData.get(\"case_id\")}: expected HTTP ${expected}`, () => {",
+              "  pm.response.to.have.status(expected);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{order_id}}/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "{{order_id}}",
+            "cancel"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

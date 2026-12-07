@@ -1,0 +1,69 @@
+name: EShop HW06 API Tests (Newman CI)
+
+on:
+  push:
+    branches: [main, master, "hw06/ngoc"]
+  pull_request:
+    branches: [main, master, "hw06/ngoc"]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Install Newman & HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop backend server
+        working-directory: backend
+        run: |
+          nohup node server.js > ../backend-ci.log 2>&1 &
+          echo $! > ../backend-ci.pid
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/products > /dev/null; then
+              echo "EShop backend is ready on http://localhost:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend failed to start within 30s"
+          cat ../backend-ci.log
+          exit 1
+
+      - name: Run Newman API Test Suite
+        # Commit 1 (All-Passing): hw06/postman/ci-smoke-all-pass.postman_collection.json
+        # Commit 2 (1 Failing Case): hw06/postman/ci-single-fail.postman_collection.json
+        run: |
+          mkdir -p hw06/reports
+          newman run hw06/postman/ci-smoke-all-pass.postman_collection.json \
+            -e hw06/postman/local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export hw06/reports/ci-newman-report.html
+
+      - name: Upload Newman HTML Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-ci-html-report
+          path: hw06/reports/ci-newman-report.html
+          retention-days: 30
+
+      - name: Stop EShop backend server
+        if: always()
+        run: |
+          if [ -f backend-ci.pid ]; then
+            kill $(cat backend-ci.pid) || true
+          fi

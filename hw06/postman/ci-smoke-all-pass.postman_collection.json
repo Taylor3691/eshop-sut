@@ -1,0 +1,353 @@
+{
+  "info": {
+    "name": "HW06 - CI Smoke Regression (All-Passing) - 23120146",
+    "description": "Compact CI/CD regression collection covering API 1 (FR-03), API 2 (FR-10), and API 3 (FR-14) — designed to pass 100% on a freshly started EShop backend for GitHub Actions Sample Run 1 (All-Passing).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = pm.environment.get(\"student_id\") || \"23120146\";",
+          "pm.request.headers.upsert({",
+          "  key: \"X-Student-Id\",",
+          "  value: studentId",
+          "});",
+          "console.log(\"X-Student-Id:\", pm.request.headers.get(\"X-Student-Id\"));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Setup - Login Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin login returns 200 OK with JWT\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.token).to.be.a(\"string\").and.not.empty;",
+              "  pm.environment.set(\"adminToken\", json.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@eshop.com\", \"password\": \"Admin123!\"}"
+        },
+        "url": "{{baseUrl}}/api/login"
+      }
+    },
+    {
+      "name": "0. Setup - Login Customer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Customer login returns 200 OK with JWT\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.token).to.be.a(\"string\").and.not.empty;",
+              "  pm.environment.set(\"userToken\", json.token);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@eshop.com\", \"password\": \"Test1234!\"}"
+        },
+        "url": "{{baseUrl}}/api/login"
+      }
+    },
+    {
+      "name": "API 1 (FR-03) - Register Isolated CI User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Register CI user returns 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"CI User\", \"email\": \"ci_fr03@eshop.com\", \"password\": \"OldPass1!\"}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      }
+    },
+    {
+      "name": "API 1 (FR-03) - Request OTP (POST /api/forgot-password)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Forgot password returns 200 OK and resetToken\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.resetToken).to.be.a(\"string\").and.not.empty;",
+              "  pm.environment.set(\"ciOtp\", json.resetToken);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"ci_fr03@eshop.com\"}"
+        },
+        "url": "{{baseUrl}}/api/forgot-password"
+      }
+    },
+    {
+      "name": "API 1 (FR-03) - Reset Password with Valid OTP",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Reset password succeeds with 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"ci_fr03@eshop.com\", \"resetToken\": \"{{ciOtp}}\", \"newPassword\": \"NewPass1!\"}"
+        },
+        "url": "{{baseUrl}}/api/reset-password"
+      }
+    },
+    {
+      "name": "API 1 (FR-03) - Replay Consumed OTP Rejected (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Consumed OTP rejected with 400 Bad Request\", function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"ci_fr03@eshop.com\", \"resetToken\": \"{{ciOtp}}\", \"newPassword\": \"AnotherPass1!\"}"
+        },
+        "url": "{{baseUrl}}/api/reset-password"
+      }
+    },
+    {
+      "name": "API 2 (FR-10) - Create Order for Cancel Test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Checkout creates pending order (200 OK)\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.orderId).to.be.a(\"number\");",
+              "  pm.environment.set(\"ciOrderId\", json.orderId);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"total_amount\": 250000, \"shipping_address\": \"123 Le Loi, Q1, TP.HCM\"}"
+        },
+        "url": "{{baseUrl}}/api/checkout"
+      }
+    },
+    {
+      "name": "API 2 (FR-10) - Cancel Pending Order (pending -> canceled)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cancel pending order returns 200 OK\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/orders/{{ciOrderId}}/cancel"
+      }
+    },
+    {
+      "name": "API 2 (FR-10) - Re-cancel Final State Rejected (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Re-canceling already canceled order returns 400\", function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{userToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/api/orders/{{ciOrderId}}/cancel"
+      }
+    },
+    {
+      "name": "API 3 (FR-14) - Unauthenticated POST Category Rejected (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing JWT rejected with 401 Unauthorized\", function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"NoAuth CI Cat\"}"
+        },
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "API 3 (FR-14) - Admin Create Category (POST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin creates category (200 OK)\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.id).to.be.a(\"number\").and.above(0);",
+              "  pm.environment.set(\"ciCatId\", json.id);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"CI Category\"}"
+        },
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "API 3 (FR-14) - Admin Delete Category (DELETE)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin deletes CI category (200 OK)\", function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/categories/{{ciCatId}}"
+      }
+    }
+  ]
+}

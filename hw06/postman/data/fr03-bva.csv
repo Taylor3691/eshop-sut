@@ -1,0 +1,7 @@
+case_id,endpoint,email,resetToken,newPassword,expected_status,description
+BVA-01,/api/forgot-password,null,,,400,Email is null (split from TC-FR03-07)
+BVA-02,/api/forgot-password,invalid-email,,,400,Email missing @ symbol
+BVA-03,/api/forgot-password,   ,,,400,Email whitespace only
+BVA-04,/api/reset-password,test@eshop.com,1234567,NewPassword123!,400,OTP 7 digits upper boundary (split from TC-FR03-15)
+BVA-05,/api/reset-password,test@eshop.com,12345,NewPassword123!,400,OTP 5 digits lower boundary
+BVA-06,/api/reset-password,test@eshop.com,,NewPassword123!,400,Empty OTP string (split from TC-FR03-16)

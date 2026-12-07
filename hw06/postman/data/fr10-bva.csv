@@ -1,0 +1,6 @@
+case_id,order_id,expected_status,description
+BVA-FR10-01,0,404,Boundary zero ID
+BVA-FR10-02,-1,404,Negative ID
+BVA-FR10-03,1.5,404,Decimal float ID
+BVA-FR10-04,abc,400,Non-numeric string ID
+BVA-FR10-05,999999999999999,404,Very large integer ID
