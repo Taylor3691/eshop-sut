@@ -7,7 +7,8 @@
     "start:backend": "node .local/backend/server.js",
     "smoke": "node scripts/run-smoke.cjs",
     "fr04": "node scripts/run-fr04.cjs",
-    "fr15": "node scripts/run-fr15.cjs"
+    "fr15": "node scripts/run-fr15.cjs",
+    "fr09": "node scripts/run-fr09.cjs"
   },
   "devDependencies": {
     "newman": "6.2.3",

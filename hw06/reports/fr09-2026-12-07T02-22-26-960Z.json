@@ -1,0 +1,1925 @@
+{
+  "started": "2026-12-07T02:22:26.960Z",
+  "evaluationDate": "2026-12-07",
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "commit": "13e4a5c9d79992b38d73db99f3388a39f5a5fec2",
+  "baseUrl": "http://127.0.0.1:3000",
+  "requestCount": 95,
+  "allRequestsCarryStudentId": true,
+  "assertions": {
+    "total": 94,
+    "pending": 0,
+    "failed": 7
+  },
+  "totals": {
+    "PASS": 18,
+    "FAIL": 7,
+    "OBSERVED": 15,
+    "BLOCKED": 0
+  },
+  "couponFixtures": [
+    {
+      "code": "BIGBUY",
+      "type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 500000,
+      "expired_at": "2099-12-31",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "DATE10-NEXT",
+      "type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "expired_at": "2026-12-08",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "DATE10-PREV",
+      "type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "expired_at": "2026-12-06",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "DATE10-TODAY",
+      "type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "expired_at": "2026-12-07",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "EQUAL100",
+      "type": "fixed",
+      "discount_value": 100000,
+      "min_order_amount": 100000,
+      "expired_at": "2027-01-06",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "EXPIRED",
+      "type": "percent",
+      "discount_value": 20,
+      "min_order_amount": 100000,
+      "expired_at": "2020-01-01",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "INACTIVE10",
+      "type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "expired_at": "2027-01-06",
+      "is_active": 0,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "OVER150",
+      "type": "fixed",
+      "discount_value": 150000,
+      "min_order_amount": 100000,
+      "expired_at": "2027-01-06",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "SAVE10",
+      "type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "expired_at": "2099-12-31",
+      "is_active": 1,
+      "max_uses_per_user": 1
+    },
+    {
+      "code": "VIP100",
+      "type": "fixed",
+      "discount_value": 100000,
+      "min_order_amount": 300000,
+      "expired_at": "2099-12-31",
+      "is_active": 1,
+      "max_uses_per_user": 2
+    }
+  ],
+  "results": [
+    {
+      "id": "TC-COUPON-001",
+      "title": "Calculate the percentage discount",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-COUPON-001 | target | Apply coupon",
+          "type": "AssertionError",
+          "message": "discount_amount: expected -5400000 to deeply equal 60000"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-002",
+      "title": "Calculate the fixed discount",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 2,
+            "discount_amount": 50000,
+            "final_amount": 550000
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-003",
+      "title": "Require an existing coupon",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 404,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-004",
+      "title": "Require an active coupon",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 404,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-005",
+      "title": "Require a coupon code",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Vui lòng nhập mã giảm giá"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-006",
+      "title": "SAVE10 below minimum",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-007",
+      "title": "SAVE10 at minimum",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-COUPON-007 | target | Apply coupon",
+          "type": "AssertionError",
+          "message": "expected 400 to be within 200..299"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-008",
+      "title": "SAVE10 above minimum",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -2700009,
+            "final_amount": 3000010
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-009",
+      "title": "BIGBUY below minimum",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 500,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-010",
+      "title": "BIGBUY at minimum",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 500,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-COUPON-010 | target | Apply coupon",
+          "type": "AssertionError",
+          "message": "expected 400 to be within 200..299"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-011",
+      "title": "BIGBUY above minimum",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 2,
+            "discount_amount": 50000,
+            "final_amount": 450001
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-012",
+      "title": "Expiry yesterday",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá đã hết hạn"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-013",
+      "title": "Expiry on evaluation date",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá đã hết hạn"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-014",
+      "title": "Expiry tomorrow",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 8,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-015",
+      "title": "Require authenticated access",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-COUPON-015 | target | Apply coupon",
+          "type": "AssertionError",
+          "message": "Response supplies a usable discount: expected true to equal false"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-016",
+      "title": "Require a valid JWT",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-COUPON-016 | target | Apply coupon",
+          "type": "AssertionError",
+          "message": "Response supplies a usable discount: expected true to equal false"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-017",
+      "title": "Enforce the single-use limit",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Bạn đã sử dụng mã này 1 lần (đã đạt giới hạn)"
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "SAVE10",
+            "user": "A",
+            "count": 1
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-018",
+      "title": "Allow one use below the limit",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 3,
+            "discount_amount": 100000,
+            "final_amount": 500000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 1
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-019",
+      "title": "Decline at the two-use limit",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Bạn đã sử dụng mã này 2 lần (đã đạt giới hạn)"
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 2
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 2
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-020",
+      "title": "Decline an above-limit count",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Bạn đã sử dụng mã này 2 lần (đã đạt giới hạn)"
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 3
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 3
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-021",
+      "title": "Keep availability per user",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in as B",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply as B",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Bạn đã sử dụng mã này 2 lần (đã đạt giới hạn)"
+          }
+        },
+        {
+          "stage": "target",
+          "label": "Apply as A",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 3,
+            "discount_amount": 100000,
+            "final_amount": 500000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "B",
+            "count": 2
+          },
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 0
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply as B",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "B",
+                "count": 2
+              },
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          },
+          {
+            "step": "Apply as A",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "B",
+                "count": 2
+              },
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-022",
+      "title": "Keep availability per coupon",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply exhausted VIP100",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Bạn đã sử dụng mã này 2 lần (đã đạt giới hạn)"
+          }
+        },
+        {
+          "stage": "target",
+          "label": "Apply unused SAVE10",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 2
+          },
+          {
+            "code": "SAVE10",
+            "user": "A",
+            "count": 0
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply exhausted VIP100",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 2
+              },
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          },
+          {
+            "step": "Apply unused SAVE10",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 2
+              },
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "failures": [
+        {
+          "request": "TC-COUPON-022 | target | Apply unused SAVE10",
+          "type": "AssertionError",
+          "message": "discount_amount: expected -5400000 to deeply equal 60000"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-023",
+      "title": "Decline when two rules fail",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 404,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-024",
+      "title": "Decline malformed JSON",
+      "status": "PASS",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "text/html; charset=utf-8",
+          "responseShape": "non-JSON or empty",
+          "values": {}
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-025",
+      "title": "Fixed discount equal to total",
+      "status": "FAIL",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 100,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "request": "TC-COUPON-025 | target | Apply coupon",
+          "type": "AssertionError",
+          "message": "expected 400 to be within 200..299"
+        }
+      ]
+    },
+    {
+      "id": "TC-COUPON-026",
+      "title": "Observe lowercase code",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 404,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-027",
+      "title": "Observe padded code",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 404,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-028",
+      "title": "Observe numeric-string total",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-029",
+      "title": "Observe omitted total",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify cart subtotal",
+          "method": "GET",
+          "path": "/api/cart",
+          "status": 200,
+          "cartSubtotal": 0
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-030",
+      "title": "Observe nonnumeric total",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-031",
+      "title": "Observe omitted user ID",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "SAVE10",
+            "user": "A",
+            "count": 0
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-032",
+      "title": "Observe null user ID",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "SAVE10",
+            "user": "A",
+            "count": 0
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-033",
+      "title": "Observe fractional discount rounding",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -2999997,
+            "final_amount": 3333330
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-034",
+      "title": "Observe whether quotes consume a use",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "First quote",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        },
+        {
+          "stage": "target",
+          "label": "Second quote",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "SAVE10",
+            "user": "A",
+            "count": 0
+          }
+        ],
+        "after": [
+          {
+            "step": "First quote",
+            "counts": [
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          },
+          {
+            "step": "Second quote",
+            "counts": [
+              {
+                "code": "SAVE10",
+                "user": "A",
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-035",
+      "title": "Observe response shapes",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in as B",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Applied response",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 1,
+            "discount_amount": -5400000,
+            "final_amount": 6000000
+          }
+        },
+        {
+          "stage": "target",
+          "label": "Unknown-code response",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 404,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-036",
+      "title": "Observe null total",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify cart subtotal",
+          "method": "GET",
+          "path": "/api/cart",
+          "status": 200,
+          "cartSubtotal": 0
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-037",
+      "title": "Observe mismatched body user ID",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in as B",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Bạn đã sử dụng mã này 2 lần (đã đạt giới hạn)"
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 0
+          },
+          {
+            "code": "VIP100",
+            "user": "B",
+            "count": 2
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply coupon",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 0
+              },
+              {
+                "code": "VIP100",
+                "user": "B",
+                "count": 2
+              }
+            ]
+          }
+        ]
+      },
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-038",
+      "title": "Observe mismatch between cart and body totals",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Add fixture product to cart",
+          "method": "POST",
+          "path": "/api/cart",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Verify cart subtotal",
+          "method": "GET",
+          "path": "/api/cart",
+          "status": 200,
+          "cartSubtotal": 600000
+        },
+        {
+          "stage": "target",
+          "label": "Apply coupon",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 300,000 ₫ để áp dụng mã này"
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-039",
+      "title": "Observe potential negative final amount",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "setup",
+          "label": "Sign in as B",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "target",
+          "label": "Planned input at minimum",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 400,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "error": "string"
+          },
+          "values": {
+            "error": "Đơn hàng chưa đủ giá trị tối thiểu 100,000 ₫ để áp dụng mã này"
+          }
+        },
+        {
+          "stage": "target",
+          "label": "Diagnostic input above minimum",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 10,
+            "discount_amount": 150000,
+            "final_amount": -49999
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "id": "TC-COUPON-040",
+      "title": "Observe simultaneous quotes at a usage boundary",
+      "status": "OBSERVED",
+      "requests": [
+        {
+          "stage": "setup",
+          "label": "Sign in as A",
+          "method": "POST",
+          "path": "/api/login",
+          "status": 200
+        },
+        {
+          "stage": "parallel",
+          "label": "Apply twice with one use remaining",
+          "method": "GET",
+          "path": "/api/cart",
+          "status": 200,
+          "cartSubtotal": 0
+        },
+        {
+          "stage": "parallel",
+          "label": "Apply twice with one use remaining",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 3,
+            "discount_amount": 100000,
+            "final_amount": 500000
+          }
+        },
+        {
+          "stage": "parallel",
+          "label": "Apply twice with one use remaining",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "success": "boolean",
+            "coupon_id": "number",
+            "discount_amount": "number",
+            "final_amount": "number",
+            "message": "string"
+          },
+          "values": {
+            "success": true,
+            "coupon_id": 3,
+            "discount_amount": 100000,
+            "final_amount": 500000
+          }
+        }
+      ],
+      "usage": {
+        "before": [
+          {
+            "code": "VIP100",
+            "user": "A",
+            "count": 1
+          }
+        ],
+        "after": [
+          {
+            "step": "Apply twice with one use remaining",
+            "counts": [
+              {
+                "code": "VIP100",
+                "user": "A",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      },
+      "parallel": {
+        "overlap": true,
+        "events": [
+          {
+            "label": "Quote A",
+            "dispatchedAt": 1796610156168,
+            "dispatchedOrder": 1,
+            "completedAt": 1796610156184,
+            "completedOrder": 3,
+            "status": 200
+          },
+          {
+            "label": "Quote B",
+            "dispatchedAt": 1796610156168,
+            "dispatchedOrder": 2,
+            "completedAt": 1796610156185,
+            "completedOrder": 4,
+            "status": 200
+          }
+        ]
+      },
+      "failures": []
+    }
+  ]
+}
