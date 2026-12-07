@@ -1,13 +1,13 @@
 const { spawn } = require('node:child_process');
 const { existsSync, readFileSync, writeFileSync } = require('node:fs');
 const { createServer } = require('node:net');
-const { join } = require('node:path');
+const { join, resolve } = require('node:path');
 const newman = require('newman');
 
 const root = join(__dirname, '..');
 const local = join(root, '.local');
 const backend = join(local, 'backend');
-const reports = join(root, 'reports');
+const reports = process.env.HW06_REPORT_DIR ? resolve(process.env.HW06_REPORT_DIR) : join(root, 'reports');
 const environment = join(root, 'postman', 'local.postman_environment.json');
 
 function readStudentId() {

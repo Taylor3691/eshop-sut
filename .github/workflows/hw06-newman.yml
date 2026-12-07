@@ -1,0 +1,50 @@
+name: HW06 Newman CI (vt-Toan)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - vt-Toan/hw06-api-testing
+      - vt-Toan/hw06-ci-verification
+    paths:
+      - 'backend/**'
+      - 'hw06/**'
+      - '.github/workflows/hw06-newman.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    name: Newman ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [fr04, fr09, fr15]
+    env:
+      HW06_REPORT_DIR: ${{ runner.temp }}/hw06-${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Newman dependencies
+        run: npm --prefix hw06 ci
+      - name: Prepare isolated backend
+        run: npm --prefix hw06 run setup:backend
+      - name: Run Newman ${{ matrix.suite }}
+        env:
+          HW06_STUDENT_ID: ${{ secrets.HW06_STUDENT_ID_VT_TOAN }}
+        run: npm --prefix hw06 run ${{ matrix.suite }}
+      - name: Record case totals
+        if: always()
+        run: node hw06/scripts/ci-summary.cjs
+      - name: Upload Newman reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-${{ matrix.suite }}-newman
+          path: ${{ env.HW06_REPORT_DIR }}/
+          if-no-files-found: error
