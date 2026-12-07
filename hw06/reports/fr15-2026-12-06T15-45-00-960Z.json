@@ -1,0 +1,4870 @@
+{
+  "started": "2026-12-06T15-45-00-960Z",
+  "commit": "13e4a5c9d79992b38d73db99f3388a39f5a5fec2",
+  "baseUrl": "http://127.0.0.1:3000",
+  "requestCount": 311,
+  "newmanDirectRequestCount": 40,
+  "scriptRequestCount": 271,
+  "allRequestsCarryStudentId": true,
+  "assertions": {
+    "total": 118,
+    "pending": 0,
+    "failed": 21
+  },
+  "totals": {
+    "PASS": 10,
+    "FAIL": 17,
+    "OBSERVED": 13,
+    "BLOCKED": 0
+  },
+  "newmanFailures": [
+    {
+      "case": "TC-PRODUCT-002 Require the name key",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-003 Require a name value",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-004 Reject an empty name",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-009 Reject a 256-character name",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-010 Require the price key",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-011 Require a price value",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-012 Reject a negative price",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-013 Reject zero price",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-015 Reject a nonnumeric price",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-016 Require the category key",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-017 Require a category value",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-018 Require an existing category",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-020 Require authentication",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-020 Require authentication",
+      "message": "expected 200 to be within 400..499"
+    },
+    {
+      "case": "TC-PRODUCT-021 Require a valid JWT",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-021 Require a valid JWT",
+      "message": "expected 200 to be within 400..499"
+    },
+    {
+      "case": "TC-PRODUCT-022 Require the admin role",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-022 Require the admin role",
+      "message": "expected 200 to be within 400..499"
+    },
+    {
+      "case": "TC-PRODUCT-036 Reject a stale category ID",
+      "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+    },
+    {
+      "case": "TC-PRODUCT-036 Reject a stale category ID",
+      "message": "expected 200 to be within 400..499"
+    },
+    {
+      "case": "TC-PRODUCT-037 Preserve existing product after rejection",
+      "message": "expected [ { id: 1, …(5) }, …(6) ] to deeply equal [ { id: 1, …(5) }, …(5) ]"
+    }
+  ],
+  "results": [
+    {
+      "id": "TC-PRODUCT-001",
+      "title": "Create a valid product",
+      "requests": [
+        {
+          "label": "Sign in as admin",
+          "method": "POST",
+          "path": "/api/login",
+          "started": 1796571901583,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571901607,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "token": "string",
+            "user": "object"
+          }
+        },
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571901608,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571901612,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571901613,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571901619,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571901619,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571901629,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/6",
+          "started": 1796571901630,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571901644,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571901645,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571901660,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 6",
+          "method": "DELETE",
+          "path": "/api/products/6",
+          "started": 1796571901660,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571901678,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571901678,
+          "dispatchOrder": 15,
+          "studentHeaderAttached": true,
+          "completed": 1796571901692,
+          "completionOrder": 16,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 6,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-002",
+      "title": "Require the name key",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571901786,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571901800,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571901801,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571901817,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571901817,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571901832,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571901836,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571901847,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 7",
+          "method": "DELETE",
+          "path": "/api/products/7",
+          "started": 1796571901847,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571901865,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571901865,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571901878,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 7,
+            "name": null,
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-003",
+      "title": "Require a name value",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571901970,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571901985,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571901985,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571902004,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902004,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571902017,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902018,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571902033,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 8",
+          "method": "DELETE",
+          "path": "/api/products/8",
+          "started": 1796571902034,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571902051,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902051,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571902064,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 8,
+            "name": null,
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-004",
+      "title": "Reject an empty name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571902141,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571902157,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571902157,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571902176,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902177,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571902189,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902190,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571902205,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 9",
+          "method": "DELETE",
+          "path": "/api/products/9",
+          "started": 1796571902205,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571902209,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902210,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571902219,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 9,
+            "name": "",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-005",
+      "title": "Accept a one-character name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571902311,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571902327,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571902328,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571902347,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902348,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571902359,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/10",
+          "started": 1796571902360,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571902374,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902375,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571902389,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 10",
+          "method": "DELETE",
+          "path": "/api/products/10",
+          "started": 1796571902390,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571902408,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902409,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571902421,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 10,
+            "name": "Q",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-006",
+      "title": "Accept a two-character name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571902514,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571902529,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571902529,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571902549,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902549,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571902560,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/11",
+          "started": 1796571902561,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571902576,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902576,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571902592,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 11",
+          "method": "DELETE",
+          "path": "/api/products/11",
+          "started": 1796571902592,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571902597,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902598,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571902606,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 11,
+            "name": "QZ",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-007",
+      "title": "Accept a 254-character name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571902700,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571902716,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571902716,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571902735,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902735,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571902748,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/12",
+          "started": 1796571902749,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571902763,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902764,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571902779,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 12",
+          "method": "DELETE",
+          "path": "/api/products/12",
+          "started": 1796571902779,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571902798,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902798,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571902810,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 12,
+            "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-008",
+      "title": "Accept a 255-character name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571902902,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571902918,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571902918,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571902937,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902937,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571902950,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/13",
+          "started": 1796571902951,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571902966,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571902966,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571902981,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 13",
+          "method": "DELETE",
+          "path": "/api/products/13",
+          "started": 1796571902982,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571902999,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903000,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571903013,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 13,
+            "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-009",
+      "title": "Reject a 256-character name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571903109,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571903124,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571903124,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571903143,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903143,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571903155,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903156,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571903172,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 14",
+          "method": "DELETE",
+          "path": "/api/products/14",
+          "started": 1796571903172,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571903190,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903190,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571903203,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 14,
+            "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-010",
+      "title": "Require the price key",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571903296,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571903299,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571903300,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571903317,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903317,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571903328,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903329,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571903344,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 15",
+          "method": "DELETE",
+          "path": "/api/products/15",
+          "started": 1796571903344,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571903362,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903362,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571903375,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 15,
+            "name": "FR15 Sample Product",
+            "price": null,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-011",
+      "title": "Require a price value",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571903466,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571903481,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571903482,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571903500,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903500,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571903513,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903514,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571903517,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 16",
+          "method": "DELETE",
+          "path": "/api/products/16",
+          "started": 1796571903517,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571903530,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903530,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571903543,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 16,
+            "name": "FR15 Sample Product",
+            "price": null,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-012",
+      "title": "Reject a negative price",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571903637,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571903654,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571903654,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571903672,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903672,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571903685,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903686,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571903701,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 17",
+          "method": "DELETE",
+          "path": "/api/products/17",
+          "started": 1796571903701,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571903719,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903719,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571903732,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 17,
+            "name": "FR15 Sample Product",
+            "price": -1,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-013",
+      "title": "Reject zero price",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571903824,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571903840,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571903840,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571903860,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903860,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571903872,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903873,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571903887,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 18",
+          "method": "DELETE",
+          "path": "/api/products/18",
+          "started": 1796571903887,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571903905,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571903906,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571903918,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 18,
+            "name": "FR15 Sample Product",
+            "price": 0,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-014",
+      "title": "Accept a positive price of one",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571904012,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571904029,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571904029,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571904048,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904048,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571904060,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/19",
+          "started": 1796571904061,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571904075,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904076,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571904091,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 19",
+          "method": "DELETE",
+          "path": "/api/products/19",
+          "started": 1796571904091,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571904108,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904108,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571904121,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 19,
+            "name": "FR15 Sample Product",
+            "price": 1,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-015",
+      "title": "Reject a nonnumeric price",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571904215,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571904230,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571904230,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571904247,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904247,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571904261,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904262,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571904277,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 20",
+          "method": "DELETE",
+          "path": "/api/products/20",
+          "started": 1796571904277,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571904295,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904295,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571904307,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 20,
+            "name": "FR15 Sample Product",
+            "price": "free",
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-016",
+      "title": "Require the category key",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571904401,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571904416,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571904416,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571904434,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904435,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571904447,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904448,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571904463,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 21",
+          "method": "DELETE",
+          "path": "/api/products/21",
+          "started": 1796571904464,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571904482,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904482,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571904494,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 21,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": null,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-017",
+      "title": "Require a category value",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571904572,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571904588,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571904588,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571904607,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904607,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571904620,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904621,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571904636,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 22",
+          "method": "DELETE",
+          "path": "/api/products/22",
+          "started": 1796571904636,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571904654,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904654,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571904667,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 22,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": null,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-018",
+      "title": "Require an existing category",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571904759,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571904775,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571904776,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571904794,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904794,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571904805,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904806,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571904821,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 23",
+          "method": "DELETE",
+          "path": "/api/products/23",
+          "started": 1796571904821,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571904838,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904838,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571904852,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 23,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 10003,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-019",
+      "title": "Save the selected category",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571904944,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571904960,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571904960,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571904978,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571904978,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571904990,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/24",
+          "started": 1796571904990,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571905006,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905007,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571905023,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 24",
+          "method": "DELETE",
+          "path": "/api/products/24",
+          "started": 1796571905023,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571905041,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905041,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571905054,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 24,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 2,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-020",
+      "title": "Require authentication",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571905147,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571905163,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571905163,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571905183,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905183,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571905194,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905195,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571905209,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 25",
+          "method": "DELETE",
+          "path": "/api/products/25",
+          "started": 1796571905210,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571905228,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905228,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571905241,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 25,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        },
+        {
+          "label": "Response rejects the request",
+          "message": "expected 200 to be within 400..499"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-021",
+      "title": "Require a valid JWT",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571905336,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571905351,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571905352,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571905370,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905370,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571905383,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905384,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571905399,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 26",
+          "method": "DELETE",
+          "path": "/api/products/26",
+          "started": 1796571905399,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571905417,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905417,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571905429,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 26,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        },
+        {
+          "label": "Response rejects the request",
+          "message": "expected 200 to be within 400..499"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-022",
+      "title": "Require the admin role",
+      "requests": [
+        {
+          "label": "Sign in as customer",
+          "method": "POST",
+          "path": "/api/login",
+          "started": 1796571905525,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571905540,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "token": "string",
+            "user": "object"
+          }
+        },
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571905541,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571905555,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571905555,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571905559,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905559,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571905569,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905570,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571905586,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 27",
+          "method": "DELETE",
+          "path": "/api/products/27",
+          "started": 1796571905586,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571905604,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905604,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571905617,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 27,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        },
+        {
+          "label": "Response rejects the request",
+          "message": "expected 200 to be within 400..499"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-023",
+      "title": "Reject malformed JSON",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571905711,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571905728,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target malformed create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571905728,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571905745,
+          "completionOrder": 4,
+          "status": 400,
+          "mediaType": "text/html; charset=utf-8",
+          "responseShape": "non-JSON or empty"
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905746,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571905758,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905759,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571905775,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905775,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571905788,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": []
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-024",
+      "title": "Observe a whitespace-only name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571905881,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571905896,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571905897,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571905915,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905915,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571905928,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905929,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571905945,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 28",
+          "method": "DELETE",
+          "path": "/api/products/28",
+          "started": 1796571905945,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571905964,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571905964,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571905976,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 28,
+            "name": "   ",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-025",
+      "title": "Observe a numeric name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571906069,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571906086,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571906086,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571906104,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906104,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571906117,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906117,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571906133,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 29",
+          "method": "DELETE",
+          "path": "/api/products/29",
+          "started": 1796571906134,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571906152,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906152,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571906164,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 29,
+            "name": "123",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-026",
+      "title": "Observe Unicode name length",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571906242,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571906257,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571906258,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571906276,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906276,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571906288,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906288,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571906305,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 30",
+          "method": "DELETE",
+          "path": "/api/products/30",
+          "started": 1796571906305,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571906322,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906322,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571906335,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 30,
+            "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAé",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-027",
+      "title": "Observe numeric-string price",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571906429,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571906444,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571906445,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571906461,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906461,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571906475,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906475,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571906491,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 31",
+          "method": "DELETE",
+          "path": "/api/products/31",
+          "started": 1796571906491,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571906509,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906510,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571906522,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 31,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-028",
+      "title": "Observe fractional price",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571906617,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571906632,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571906632,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571906652,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906652,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571906664,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906665,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571906679,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 32",
+          "method": "DELETE",
+          "path": "/api/products/32",
+          "started": 1796571906679,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571906697,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906698,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571906710,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 32,
+            "name": "FR15 Sample Product",
+            "price": 0.5,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-029",
+      "title": "Observe string category ID",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571906803,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571906819,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571906819,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571906838,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906838,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571906851,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906851,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571906866,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 33",
+          "method": "DELETE",
+          "path": "/api/products/33",
+          "started": 1796571906866,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571906883,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571906883,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571906897,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 33,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-030",
+      "title": "Observe omitted description",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571906989,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571907005,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571907005,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571907024,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907024,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571907036,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907036,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571907052,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 34",
+          "method": "DELETE",
+          "path": "/api/products/34",
+          "started": 1796571907053,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571907070,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907070,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571907083,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 34,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": null,
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-031",
+      "title": "Observe numeric description",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571907178,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571907194,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571907194,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571907212,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907212,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571907224,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907224,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571907239,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 35",
+          "method": "DELETE",
+          "path": "/api/products/35",
+          "started": 1796571907239,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571907258,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907258,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571907271,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 35,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "123",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-032",
+      "title": "Observe omitted image URL",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571907365,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571907381,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571907382,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571907400,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907400,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571907412,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907413,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571907430,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 36",
+          "method": "DELETE",
+          "path": "/api/products/36",
+          "started": 1796571907430,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571907446,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907447,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571907459,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 36,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": null
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-033",
+      "title": "Observe malformed image URL",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571907552,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571907568,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571907568,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571907587,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907587,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571907600,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907600,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571907615,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 37",
+          "method": "DELETE",
+          "path": "/api/products/37",
+          "started": 1796571907615,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571907634,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907634,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571907646,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 37,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "not a URL"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-034",
+      "title": "Observe a duplicate name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571907724,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571907739,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Create initial product",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571907739,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571907759,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back fixture catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907759,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571907771,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read existing product before second create",
+          "method": "GET",
+          "path": "/api/products/38",
+          "started": 1796571907772,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571907787,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571907787,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571907805,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907805,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571907818,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read existing product after second create",
+          "method": "GET",
+          "path": "/api/products/38",
+          "started": 1796571907819,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571907833,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907833,
+          "dispatchOrder": 15,
+          "studentHeaderAttached": true,
+          "completed": 1796571907849,
+          "completionOrder": 16,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 38",
+          "method": "DELETE",
+          "path": "/api/products/38",
+          "started": 1796571907849,
+          "dispatchOrder": 17,
+          "studentHeaderAttached": true,
+          "completed": 1796571907866,
+          "completionOrder": 18,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Clean up product 39",
+          "method": "DELETE",
+          "path": "/api/products/39",
+          "started": 1796571907866,
+          "dispatchOrder": 19,
+          "studentHeaderAttached": true,
+          "completed": 1796571907881,
+          "completionOrder": 20,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571907882,
+          "dispatchOrder": 21,
+          "studentHeaderAttached": true,
+          "completed": 1796571907895,
+          "completionOrder": 22,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 39,
+            "name": "FR15 Sample Product",
+            "price": 200000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ],
+        "existingProductUnchanged": true
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-035",
+      "title": "Observe valid and invalid response shapes",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571907988,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571908005,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Valid input response",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908005,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571908023,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Observe catalog after valid input",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908023,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571908036,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 40",
+          "method": "DELETE",
+          "path": "/api/products/40",
+          "started": 1796571908037,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571908055,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908055,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571908066,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Invalid input response",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908066,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571908085,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908085,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571908098,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908098,
+          "dispatchOrder": 15,
+          "studentHeaderAttached": true,
+          "completed": 1796571908114,
+          "completionOrder": 16,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 41",
+          "method": "DELETE",
+          "path": "/api/products/41",
+          "started": 1796571908114,
+          "dispatchOrder": 17,
+          "studentHeaderAttached": true,
+          "completed": 1796571908132,
+          "completionOrder": 18,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908132,
+          "dispatchOrder": 19,
+          "studentHeaderAttached": true,
+          "completed": 1796571908145,
+          "completionOrder": 20,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "validAdded": [
+          {
+            "id": 40,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ],
+        "added": [
+          {
+            "id": 41,
+            "name": "FR15 Sample Product",
+            "price": 0,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    },
+    {
+      "id": "TC-PRODUCT-036",
+      "title": "Reject a stale category ID",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571908238,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571908254,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Create disposable category",
+          "method": "POST",
+          "path": "/api/categories",
+          "started": 1796571908254,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571908274,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Confirm category exists",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571908274,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571908285,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Delete disposable category",
+          "method": "DELETE",
+          "path": "/api/categories/4",
+          "started": 1796571908285,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571908304,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Confirm category was removed",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571908304,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571908315,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908316,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571908334,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908334,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571908347,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908348,
+          "dispatchOrder": 15,
+          "studentHeaderAttached": true,
+          "completed": 1796571908363,
+          "completionOrder": 16,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 42",
+          "method": "DELETE",
+          "path": "/api/products/42",
+          "started": 1796571908364,
+          "dispatchOrder": 17,
+          "studentHeaderAttached": true,
+          "completed": 1796571908383,
+          "completionOrder": 18,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908383,
+          "dispatchOrder": 19,
+          "studentHeaderAttached": true,
+          "completed": 1796571908395,
+          "completionOrder": 20,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 42,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 4,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(5) ] to deeply equal [ { id: 1, …(5) }, …(4) ]"
+        },
+        {
+          "label": "Response rejects the request",
+          "message": "expected 200 to be within 400..499"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-037",
+      "title": "Preserve existing product after rejection",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571908488,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571908504,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Create initial product",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908504,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571908522,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back fixture catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908523,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571908536,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read existing product before second create",
+          "method": "GET",
+          "path": "/api/products/43",
+          "started": 1796571908536,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571908550,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908551,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571908568,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908569,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571908582,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read existing product after second create",
+          "method": "GET",
+          "path": "/api/products/43",
+          "started": 1796571908583,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571908598,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908598,
+          "dispatchOrder": 15,
+          "studentHeaderAttached": true,
+          "completed": 1796571908614,
+          "completionOrder": 16,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 43",
+          "method": "DELETE",
+          "path": "/api/products/43",
+          "started": 1796571908614,
+          "dispatchOrder": 17,
+          "studentHeaderAttached": true,
+          "completed": 1796571908632,
+          "completionOrder": 18,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Clean up product 44",
+          "method": "DELETE",
+          "path": "/api/products/44",
+          "started": 1796571908632,
+          "dispatchOrder": 19,
+          "studentHeaderAttached": true,
+          "completed": 1796571908636,
+          "completionOrder": 20,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908636,
+          "dispatchOrder": 21,
+          "studentHeaderAttached": true,
+          "completed": 1796571908643,
+          "completionOrder": 22,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 44,
+            "name": "FR15 Existing Fixture",
+            "price": 0,
+            "category_id": 2,
+            "description": "FR15 rejected create description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ],
+        "existingProductUnchanged": true
+      },
+      "failures": [
+        {
+          "label": "Rejected create leaves catalog unchanged",
+          "message": "expected [ { id: 1, …(5) }, …(6) ] to deeply equal [ { id: 1, …(5) }, …(5) ]"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "id": "TC-PRODUCT-038",
+      "title": "Save a Vietnamese product name",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571908738,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571908754,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908755,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571908772,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908772,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571908785,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read created product detail",
+          "method": "GET",
+          "path": "/api/products/45",
+          "started": 1796571908786,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571908800,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908801,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571908817,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 45",
+          "method": "DELETE",
+          "path": "/api/products/45",
+          "started": 1796571908817,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571908834,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908834,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571908848,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 45,
+            "name": "Ấm đun nước điện",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-039",
+      "title": "Create two distinct products concurrently",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571908941,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571908958,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Concurrent create A",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908958,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571908964,
+          "completionOrder": 5,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Concurrent create B",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571908958,
+          "dispatchOrder": 4,
+          "studentHeaderAttached": true,
+          "completed": 1796571908970,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back both concurrently created products",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571908970,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571908974,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read detail for FR15 Concurrent A",
+          "method": "GET",
+          "path": "/api/products/46",
+          "started": 1796571908975,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571908989,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "string",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read detail for FR15 Concurrent B",
+          "method": "GET",
+          "path": "/api/products/47",
+          "started": 1796571908990,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571909005,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "id": "number",
+            "name": "string",
+            "price": "number",
+            "description": "string",
+            "imageUrl": "string",
+            "category_id": "number"
+          }
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571909005,
+          "dispatchOrder": 13,
+          "studentHeaderAttached": true,
+          "completed": 1796571909021,
+          "completionOrder": 14,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 46",
+          "method": "DELETE",
+          "path": "/api/products/46",
+          "started": 1796571909022,
+          "dispatchOrder": 15,
+          "studentHeaderAttached": true,
+          "completed": 1796571909038,
+          "completionOrder": 16,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Clean up product 47",
+          "method": "DELETE",
+          "path": "/api/products/47",
+          "started": 1796571909038,
+          "dispatchOrder": 17,
+          "studentHeaderAttached": true,
+          "completed": 1796571909046,
+          "completionOrder": 18,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571909046,
+          "dispatchOrder": 19,
+          "studentHeaderAttached": true,
+          "completed": 1796571909051,
+          "completionOrder": 20,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "clientOverlap": true,
+        "added": [
+          {
+            "id": 46,
+            "name": "FR15 Concurrent A",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          },
+          {
+            "id": 47,
+            "name": "FR15 Concurrent B",
+            "price": 200000,
+            "category_id": 2,
+            "description": "FR15 product fixture description",
+            "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+          }
+        ]
+      },
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "id": "TC-PRODUCT-040",
+      "title": "Observe explicitly empty image URL",
+      "requests": [
+        {
+          "label": "Read allowed categories",
+          "method": "GET",
+          "path": "/api/categories",
+          "started": 1796571909145,
+          "dispatchOrder": 1,
+          "studentHeaderAttached": true,
+          "completed": 1796571909149,
+          "completionOrder": 2,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Target product create",
+          "method": "POST",
+          "path": "/api/products",
+          "started": 1796571909149,
+          "dispatchOrder": 3,
+          "studentHeaderAttached": true,
+          "completed": 1796571909164,
+          "completionOrder": 4,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string",
+            "id": "number"
+          }
+        },
+        {
+          "label": "Read back catalog after target",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571909164,
+          "dispatchOrder": 5,
+          "studentHeaderAttached": true,
+          "completed": 1796571909177,
+          "completionOrder": 6,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Read catalog for cleanup",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571909178,
+          "dispatchOrder": 7,
+          "studentHeaderAttached": true,
+          "completed": 1796571909193,
+          "completionOrder": 8,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        },
+        {
+          "label": "Clean up product 48",
+          "method": "DELETE",
+          "path": "/api/products/48",
+          "started": 1796571909193,
+          "dispatchOrder": 9,
+          "studentHeaderAttached": true,
+          "completed": 1796571909211,
+          "completionOrder": 10,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": {
+            "message": "string"
+          }
+        },
+        {
+          "label": "Verify restored catalog",
+          "method": "GET",
+          "path": "/api/products",
+          "started": 1796571909211,
+          "dispatchOrder": 11,
+          "studentHeaderAttached": true,
+          "completed": 1796571909224,
+          "completionOrder": 12,
+          "status": 200,
+          "mediaType": "application/json; charset=utf-8",
+          "responseShape": "array"
+        }
+      ],
+      "observations": {
+        "added": [
+          {
+            "id": 48,
+            "name": "FR15 Sample Product",
+            "price": 100000,
+            "category_id": 1,
+            "description": "FR15 product fixture description",
+            "imageUrl": ""
+          }
+        ]
+      },
+      "failures": [],
+      "status": "OBSERVED"
+    }
+  ]
+}

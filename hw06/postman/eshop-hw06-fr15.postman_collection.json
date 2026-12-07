@@ -1,0 +1,1054 @@
+{
+  "info": {
+    "name": "EShop HW06",
+    "description": "Starter collection for FR-04, FR-09, and FR-15. The initial smoke check verifies the local backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const studentId = String(pm.environment.get('studentId') || '').trim();",
+          "if (!studentId) {",
+          "  console.error('Set studentId in the EShop HW06 Local environment.');",
+          "  pm.execution.skipRequest();",
+          "}",
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: studentId });",
+          "console.log('X-Student-Id: ' + studentId);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Environment smoke check",
+      "item": [
+        {
+          "name": "Seeded product catalog is reachable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Catalog responds with HTTP 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Catalog contains seeded products', function () {",
+                  "  pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "FR-15 product creation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const scenario = JSON.parse(pm.variables.get('fr15Scenario'));",
+              "const studentId = String(pm.environment.get('studentId') || '').trim();",
+              "const baseUrl = pm.environment.get('baseUrl');",
+              "const result = { id: scenario.id, title: scenario.title, requests: [], observations: {}, failures: [] };",
+              "const catalogPath = '/api/products';",
+              "const categoryPath = '/api/categories';",
+              "const fields = ['id', 'name', 'price', 'category_id', 'description', 'imageUrl'];",
+              "let eventOrder = 0;",
+              "",
+              "function requireFixture(condition, message) {",
+              "  if (!condition) throw new Error(message);",
+              "}",
+              "",
+              "function check(label, verify) {",
+              "  pm.test(`${scenario.id} | ${label}`, () => {",
+              "    try { verify(); } catch (error) {",
+              "      result.failures.push({ label, message: error.message });",
+              "      throw error;",
+              "    }",
+              "  });",
+              "}",
+              "",
+              "function json(response) {",
+              "  try { return response.json(); } catch { return undefined; }",
+              "}",
+              "",
+              "function shape(value) {",
+              "  if (value === undefined) return 'non-JSON or empty';",
+              "  if (value === null) return 'null';",
+              "  if (Array.isArray(value)) return 'array';",
+              "  if (typeof value !== 'object') return typeof value;",
+              "  return Object.fromEntries(Object.entries(value).map(([key, field]) => [key,",
+              "    field === null ? 'null' : Array.isArray(field) ? 'array' : typeof field]));",
+              "}",
+              "",
+              "function send(label, method, path, { auth = 'admin', body, raw } = {}) {",
+              "  requireFixture(Boolean(studentId), 'Student ID is required for supporting requests.');",
+              "  const header = { 'X-Student-Id': studentId };",
+              "  if (auth === 'invalid') header.Authorization = 'Bearer not-a-jwt';",
+              "  if (auth === 'admin' || auth === 'customer') {",
+              "    const token = pm.collectionVariables.get(`fr15_${auth}_token`);",
+              "    requireFixture(Boolean(token), `The ${auth} fixture token is missing.`);",
+              "    header.Authorization = `Bearer ${token}`;",
+              "  }",
+              "  const request = { url: baseUrl + path, method, header };",
+              "  if (body !== undefined || raw !== undefined) {",
+              "    header['Content-Type'] = 'application/json';",
+              "    request.body = { mode: 'raw', raw: raw ?? JSON.stringify(body) };",
+              "  }",
+              "  const evidence = { label, method, path, started: Date.now(), dispatchOrder: ++eventOrder, studentHeaderAttached: header['X-Student-Id'] === studentId };",
+              "  result.requests.push(evidence);",
+              "  return new Promise((resolve, reject) => {",
+              "    pm.sendRequest(request, (error, response) => {",
+              "      evidence.completed = Date.now();",
+              "      evidence.completionOrder = ++eventOrder;",
+              "      if (error || !response) {",
+              "        reject(new Error(`${label}: request did not receive an HTTP response.`));",
+              "        return;",
+              "      }",
+              "      evidence.status = response.code;",
+              "      evidence.mediaType = response.headers.get('Content-Type');",
+              "      evidence.responseShape = shape(json(response));",
+              "      resolve(response);",
+              "    });",
+              "  });",
+              "}",
+              "",
+              "async function signIn(role) {",
+              "  const key = `fr15_${role}_token`;",
+              "  if (pm.collectionVariables.get(key)) return;",
+              "  const response = await send(`Sign in as ${role}`, 'POST', '/api/login', { auth: 'none', body: {",
+              "    email: pm.environment.get(`fr15_${role}_email`), password: pm.environment.get(`fr15_${role}_password`)",
+              "  } });",
+              "  const token = json(response)?.token;",
+              "  requireFixture(response.code === 200 && Boolean(token), `Could not sign in as the seeded ${role}.`);",
+              "  pm.collectionVariables.set(key, token);",
+              "}",
+              "",
+              "function products(response) {",
+              "  const data = json(response);",
+              "  requireFixture(response.code === 200 && Array.isArray(data) && data.every((row) => Number.isInteger(row.id)),",
+              "    'Catalog readback did not return a product list with numeric IDs.');",
+              "  return data.map((row) => Object.fromEntries(fields.filter((field) => Object.hasOwn(row, field)).map((field) => [field, row[field]])))",
+              "    .sort((left, right) => left.id - right.id);",
+              "}",
+              "",
+              "async function catalog(label) {",
+              "  return products(await send(label, 'GET', catalogPath, { auth: 'none' }));",
+              "}",
+              "",
+              "async function categories(label) {",
+              "  const response = await send(label, 'GET', categoryPath, { auth: 'none' });",
+              "  const data = json(response);",
+              "  requireFixture(response.code === 200 && Array.isArray(data), 'Category readback failed.');",
+              "  return data;",
+              "}",
+              "",
+              "function difference(previous, current) {",
+              "  const ids = new Set(previous.map(({ id }) => id));",
+              "  return current.filter(({ id }) => !ids.has(id));",
+              "}",
+              "",
+              "async function restore(baseline, current) {",
+              "  for (const { id } of difference(baseline, current)) {",
+              "    const response = await send(`Clean up product ${id}`, 'DELETE', `${catalogPath}/${id}`);",
+              "    requireFixture(response.code >= 200 && response.code < 300, `Cleanup failed for fixture product ${id}.`);",
+              "  }",
+              "  const restored = await catalog('Verify restored catalog');",
+              "  requireFixture(JSON.stringify(restored) === JSON.stringify(baseline), 'Catalog cleanup did not restore the case baseline.');",
+              "}",
+              "",
+              "async function create(body, label = 'Target product create', auth = 'admin') {",
+              "  return send(label, 'POST', catalogPath, { auth, body });",
+              "}",
+              "",
+              "async function detail(id, label) {",
+              "  const response = await send(label, 'GET', `${catalogPath}/${id}`, { auth: 'none' });",
+              "  const row = json(response);",
+              "  requireFixture(response.code === 200 && row?.id === id, 'Product detail readback failed.');",
+              "  return row;",
+              "}",
+              "",
+              "function checkProduct(row, body) {",
+              "  check('Product name matches', () => pm.expect(row.name?.normalize('NFC')).to.eql(body.name.normalize('NFC')));",
+              "  check('Numeric price matches', () => {",
+              "    pm.expect(row.price).not.to.equal(null);",
+              "    pm.expect(Number(row.price)).to.eql(body.price);",
+              "  });",
+              "  check('Category matches', () => pm.expect(row.category_id).to.eql(body.category_id));",
+              "}",
+              "",
+              "async function fixtureProduct(body, baseline, label) {",
+              "  await create(body, label);",
+              "  const current = await catalog('Read back fixture catalog');",
+              "  const added = difference(baseline, current);",
+              "  requireFixture(added.length === 1 && added[0].name === body.name, 'Expected fixture product was not established.');",
+              "  return { id: added[0].id, catalog: current };",
+              "}",
+              "",
+              "async function runScenario(baseline, control, ids) {",
+              "  const body = { ...control, ...scenario.patch };",
+              "  if (scenario.omit) delete body[scenario.omit];",
+              "  if (scenario.number === 18) body.category_id = Math.max(...ids) + 10000;",
+              "  if (scenario.number === 19) body.category_id = ids[1];",
+              "  if (scenario.number === 29) body.category_id = String(ids[0]);",
+              "",
+              "  let response;",
+              "  let checkpoint = baseline;",
+              "  let fixtureBefore;",
+              "  if (scenario.mode === 'stale') {",
+              "    const name = 'FR15 Temporary Category';",
+              "    await send('Create disposable category', 'POST', categoryPath, { body: { name } });",
+              "    const temporary = (await categories('Confirm category exists')).find((category) => category.name === name);",
+              "    requireFixture(Number.isInteger(temporary?.id), 'Disposable category was not created.');",
+              "    await send('Delete disposable category', 'DELETE', `${categoryPath}/${temporary.id}`);",
+              "    requireFixture(!(await categories('Confirm category was removed')).some(({ id }) => id === temporary.id), 'Disposable category was not removed.');",
+              "    body.category_id = temporary.id;",
+              "  }",
+              "  if (scenario.mode === 'duplicate' || scenario.mode === 'preserve') {",
+              "    const fixtureBody = scenario.mode === 'duplicate' ? control : { ...control, name: 'FR15 Existing Fixture' };",
+              "    const fixture = await fixtureProduct(fixtureBody, baseline, 'Create initial product');",
+              "    checkpoint = fixture.catalog;",
+              "    fixtureBefore = await detail(fixture.id, 'Read existing product before second create');",
+              "    Object.assign(body, scenario.mode === 'duplicate' ? { price: 200000 } : {",
+              "      name: fixtureBody.name, price: 0, category_id: ids[1], description: 'FR15 rejected create description'",
+              "    });",
+              "  }",
+              "  if (scenario.mode === 'schema') {",
+              "    await create(control, 'Valid input response');",
+              "    const validCatalog = await catalog('Observe catalog after valid input');",
+              "    result.observations.validAdded = difference(baseline, validCatalog);",
+              "    await restore(baseline, validCatalog);",
+              "    body.price = 0;",
+              "  }",
+              "",
+              "  if (scenario.mode === 'concurrent') {",
+              "    const first = { ...control, name: 'FR15 Concurrent A' };",
+              "    const second = { ...control, name: 'FR15 Concurrent B', price: 200000, category_id: ids[1] };",
+              "    const pending = [create(first, 'Concurrent create A'), create(second, 'Concurrent create B')];",
+              "    const settled = await Promise.allSettled(pending);",
+              "    requireFixture(settled.every(({ status }) => status === 'fulfilled'), 'A concurrent request did not complete.');",
+              "    const sends = result.requests.filter(({ label }) => label.startsWith('Concurrent create'));",
+              "    result.observations.clientOverlap = Math.max(...sends.map(({ dispatchOrder }) => dispatchOrder)) <",
+              "      Math.min(...sends.map(({ completionOrder }) => completionOrder));",
+              "    requireFixture(result.observations.clientOverlap, 'Client overlap was not established.');",
+              "    check('Both concurrent POST responses report success', () => settled.forEach(({ value }) => pm.expect(value.code).to.be.within(200, 299)));",
+              "    const current = await catalog('Read back both concurrently created products');",
+              "    const added = difference(baseline, current);",
+              "    result.observations.added = added;",
+              "    check('Exactly two distinct products were added', () => pm.expect(added.length).to.eql(2));",
+              "    for (const input of [first, second]) {",
+              "      const row = added.find(({ name }) => name === input.name);",
+              "      check(`Readback locates ${input.name}`, () => pm.expect(Boolean(row)).to.equal(true));",
+              "      if (row) checkProduct(await detail(row.id, `Read detail for ${input.name}`), input);",
+              "    }",
+              "    return;",
+              "  }",
+              "",
+              "  if (scenario.mode === 'malformed') {",
+              "    response = await send('Target malformed create', 'POST', catalogPath, { raw: JSON.stringify(body).slice(0, -1) });",
+              "  } else {",
+              "    response = await create(body, scenario.mode === 'schema' ? 'Invalid input response' : 'Target product create', scenario.auth);",
+              "  }",
+              "  const current = await catalog('Read back catalog after target');",
+              "  const added = difference(checkpoint, current);",
+              "  result.observations.added = added;",
+              "",
+              "  if (scenario.mode === 'create') {",
+              "    check('Create response reports success', () => pm.expect(response.code).to.be.within(200, 299));",
+              "    check('Exactly one new product was added', () => pm.expect(added.length).to.eql(1));",
+              "    if (added.length === 1) checkProduct(await detail(added[0].id, 'Read created product detail'), body);",
+              "  }",
+              "  if (['reject', 'denied', 'malformed', 'stale', 'preserve'].includes(scenario.mode)) {",
+              "    check('Rejected create leaves catalog unchanged', () => pm.expect(current).to.eql(checkpoint));",
+              "  }",
+              "  if (['denied', 'malformed', 'stale'].includes(scenario.mode)) {",
+              "    check('Response rejects the request', () => pm.expect(response.code).to.be.within(400, 499));",
+              "  }",
+              "  if (fixtureBefore) {",
+              "    const fixtureAfter = await detail(fixtureBefore.id, 'Read existing product after second create');",
+              "    result.observations.existingProductUnchanged = JSON.stringify(fixtureBefore) === JSON.stringify(fixtureAfter);",
+              "    if (scenario.mode === 'preserve') check('Existing product remains unchanged', () => pm.expect(fixtureAfter).to.eql(fixtureBefore));",
+              "  }",
+              "  if (scenario.number === 28) {",
+              "    for (const row of added) check('Saved fractional test price remains positive', () => pm.expect(Number(row.price)).to.be.above(0));",
+              "  }",
+              "  if (scenario.number === 40) {",
+              "    for (const row of added) checkProduct(row, control);",
+              "  }",
+              "}",
+              "",
+              "async function execute() {",
+              "  let baseline;",
+              "  try {",
+              "    baseline = products(pm.response);",
+              "    const controlBaseline = pm.collectionVariables.get('fr15_seed_catalog');",
+              "    requireFixture(!controlBaseline || JSON.stringify(baseline) === controlBaseline, 'Catalog differs from the initial seed baseline.');",
+              "    pm.collectionVariables.set('fr15_seed_catalog', JSON.stringify(baseline));",
+              "    await signIn('admin');",
+              "    if (scenario.auth === 'customer') await signIn('customer');",
+              "    const ids = (await categories('Read allowed categories')).map(({ id }) => id).filter(Number.isInteger);",
+              "    requireFixture(ids.length >= 2, 'Expected two seeded categories.');",
+              "    const imageUrl = baseline.find((item) => typeof item.imageUrl === 'string' && item.imageUrl)?.imageUrl;",
+              "    requireFixture(Boolean(imageUrl), 'Expected a seeded product with an image URL.');",
+              "    const control = { name: 'FR15 Sample Product', price: 100000, category_id: ids[0], description: 'FR15 product fixture description', imageUrl };",
+              "    await runScenario(baseline, control, ids);",
+              "  } catch (error) {",
+              "    result.blocker = error.message;",
+              "    check('Case fixture and run complete', () => { throw error; });",
+              "  } finally {",
+              "    if (baseline && pm.collectionVariables.get('fr15_admin_token')) {",
+              "      try { await restore(baseline, await catalog('Read catalog for cleanup')); } catch (error) {",
+              "        result.cleanupError = error.message;",
+              "        check('Restore isolated catalog', () => { throw error; });",
+              "      }",
+              "    }",
+              "    const observed = ['observe', 'duplicate', 'schema'].includes(scenario.mode);",
+              "    result.status = result.blocker || result.cleanupError ? 'BLOCKED' : result.failures.length ? 'FAIL' : observed ? 'OBSERVED' : 'PASS';",
+              "    check(`Completed case as ${result.status}`, () => pm.expect(result.requests.length).to.be.above(0));",
+              "    console.log('FR15_RESULT', JSON.stringify(result));",
+              "  }",
+              "}",
+              "",
+              "execute();",
+              ""
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "TC-PRODUCT-001 Create a valid product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":1,\\\"id\\\":\\\"TC-PRODUCT-001\\\",\\\"title\\\":\\\"Create a valid product\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-002 Require the name key",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":2,\\\"id\\\":\\\"TC-PRODUCT-002\\\",\\\"title\\\":\\\"Require the name key\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{},\\\"omit\\\":\\\"name\\\",\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-003 Require a name value",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":3,\\\"id\\\":\\\"TC-PRODUCT-003\\\",\\\"title\\\":\\\"Require a name value\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"name\\\":null},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-004 Reject an empty name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":4,\\\"id\\\":\\\"TC-PRODUCT-004\\\",\\\"title\\\":\\\"Reject an empty name\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"name\\\":\\\"\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-005 Accept a one-character name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":5,\\\"id\\\":\\\"TC-PRODUCT-005\\\",\\\"title\\\":\\\"Accept a one-character name\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{\\\"name\\\":\\\"Q\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-006 Accept a two-character name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":6,\\\"id\\\":\\\"TC-PRODUCT-006\\\",\\\"title\\\":\\\"Accept a two-character name\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{\\\"name\\\":\\\"QZ\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-007 Accept a 254-character name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":7,\\\"id\\\":\\\"TC-PRODUCT-007\\\",\\\"title\\\":\\\"Accept a 254-character name\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{\\\"name\\\":\\\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-008 Accept a 255-character name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":8,\\\"id\\\":\\\"TC-PRODUCT-008\\\",\\\"title\\\":\\\"Accept a 255-character name\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{\\\"name\\\":\\\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-009 Reject a 256-character name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":9,\\\"id\\\":\\\"TC-PRODUCT-009\\\",\\\"title\\\":\\\"Reject a 256-character name\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"name\\\":\\\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-010 Require the price key",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":10,\\\"id\\\":\\\"TC-PRODUCT-010\\\",\\\"title\\\":\\\"Require the price key\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{},\\\"omit\\\":\\\"price\\\",\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-011 Require a price value",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":11,\\\"id\\\":\\\"TC-PRODUCT-011\\\",\\\"title\\\":\\\"Require a price value\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"price\\\":null},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-012 Reject a negative price",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":12,\\\"id\\\":\\\"TC-PRODUCT-012\\\",\\\"title\\\":\\\"Reject a negative price\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"price\\\":-1},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-013 Reject zero price",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":13,\\\"id\\\":\\\"TC-PRODUCT-013\\\",\\\"title\\\":\\\"Reject zero price\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"price\\\":0},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-014 Accept a positive price of one",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":14,\\\"id\\\":\\\"TC-PRODUCT-014\\\",\\\"title\\\":\\\"Accept a positive price of one\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{\\\"price\\\":1},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-015 Reject a nonnumeric price",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":15,\\\"id\\\":\\\"TC-PRODUCT-015\\\",\\\"title\\\":\\\"Reject a nonnumeric price\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"price\\\":\\\"free\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-016 Require the category key",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":16,\\\"id\\\":\\\"TC-PRODUCT-016\\\",\\\"title\\\":\\\"Require the category key\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{},\\\"omit\\\":\\\"category_id\\\",\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-017 Require a category value",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":17,\\\"id\\\":\\\"TC-PRODUCT-017\\\",\\\"title\\\":\\\"Require a category value\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{\\\"category_id\\\":null},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-018 Require an existing category",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":18,\\\"id\\\":\\\"TC-PRODUCT-018\\\",\\\"title\\\":\\\"Require an existing category\\\",\\\"mode\\\":\\\"reject\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-019 Save the selected category",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":19,\\\"id\\\":\\\"TC-PRODUCT-019\\\",\\\"title\\\":\\\"Save the selected category\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-020 Require authentication",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":20,\\\"id\\\":\\\"TC-PRODUCT-020\\\",\\\"title\\\":\\\"Require authentication\\\",\\\"mode\\\":\\\"denied\\\",\\\"patch\\\":{},\\\"omit\\\":null,\\\"auth\\\":\\\"none\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-021 Require a valid JWT",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":21,\\\"id\\\":\\\"TC-PRODUCT-021\\\",\\\"title\\\":\\\"Require a valid JWT\\\",\\\"mode\\\":\\\"denied\\\",\\\"patch\\\":{},\\\"omit\\\":null,\\\"auth\\\":\\\"invalid\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-022 Require the admin role",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":22,\\\"id\\\":\\\"TC-PRODUCT-022\\\",\\\"title\\\":\\\"Require the admin role\\\",\\\"mode\\\":\\\"denied\\\",\\\"patch\\\":{},\\\"omit\\\":null,\\\"auth\\\":\\\"customer\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-023 Reject malformed JSON",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":23,\\\"id\\\":\\\"TC-PRODUCT-023\\\",\\\"title\\\":\\\"Reject malformed JSON\\\",\\\"mode\\\":\\\"malformed\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-024 Observe a whitespace-only name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":24,\\\"id\\\":\\\"TC-PRODUCT-024\\\",\\\"title\\\":\\\"Observe a whitespace-only name\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"name\\\":\\\"   \\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-025 Observe a numeric name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":25,\\\"id\\\":\\\"TC-PRODUCT-025\\\",\\\"title\\\":\\\"Observe a numeric name\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"name\\\":123},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-026 Observe Unicode name length",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":26,\\\"id\\\":\\\"TC-PRODUCT-026\\\",\\\"title\\\":\\\"Observe Unicode name length\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"name\\\":\\\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAé\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-027 Observe numeric-string price",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":27,\\\"id\\\":\\\"TC-PRODUCT-027\\\",\\\"title\\\":\\\"Observe numeric-string price\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"price\\\":\\\"100000\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-028 Observe fractional price",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":28,\\\"id\\\":\\\"TC-PRODUCT-028\\\",\\\"title\\\":\\\"Observe fractional price\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"price\\\":0.5},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-029 Observe string category ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":29,\\\"id\\\":\\\"TC-PRODUCT-029\\\",\\\"title\\\":\\\"Observe string category ID\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-030 Observe omitted description",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":30,\\\"id\\\":\\\"TC-PRODUCT-030\\\",\\\"title\\\":\\\"Observe omitted description\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{},\\\"omit\\\":\\\"description\\\",\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-031 Observe numeric description",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":31,\\\"id\\\":\\\"TC-PRODUCT-031\\\",\\\"title\\\":\\\"Observe numeric description\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"description\\\":123},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-032 Observe omitted image URL",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":32,\\\"id\\\":\\\"TC-PRODUCT-032\\\",\\\"title\\\":\\\"Observe omitted image URL\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{},\\\"omit\\\":\\\"imageUrl\\\",\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-033 Observe malformed image URL",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":33,\\\"id\\\":\\\"TC-PRODUCT-033\\\",\\\"title\\\":\\\"Observe malformed image URL\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"imageUrl\\\":\\\"not a URL\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-034 Observe a duplicate name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":34,\\\"id\\\":\\\"TC-PRODUCT-034\\\",\\\"title\\\":\\\"Observe a duplicate name\\\",\\\"mode\\\":\\\"duplicate\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-035 Observe valid and invalid response shapes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":35,\\\"id\\\":\\\"TC-PRODUCT-035\\\",\\\"title\\\":\\\"Observe valid and invalid response shapes\\\",\\\"mode\\\":\\\"schema\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-036 Reject a stale category ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":36,\\\"id\\\":\\\"TC-PRODUCT-036\\\",\\\"title\\\":\\\"Reject a stale category ID\\\",\\\"mode\\\":\\\"stale\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-037 Preserve existing product after rejection",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":37,\\\"id\\\":\\\"TC-PRODUCT-037\\\",\\\"title\\\":\\\"Preserve existing product after rejection\\\",\\\"mode\\\":\\\"preserve\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-038 Save a Vietnamese product name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":38,\\\"id\\\":\\\"TC-PRODUCT-038\\\",\\\"title\\\":\\\"Save a Vietnamese product name\\\",\\\"mode\\\":\\\"create\\\",\\\"patch\\\":{\\\"name\\\":\\\"Ấm đun nước điện\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-039 Create two distinct products concurrently",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":39,\\\"id\\\":\\\"TC-PRODUCT-039\\\",\\\"title\\\":\\\"Create two distinct products concurrently\\\",\\\"mode\\\":\\\"concurrent\\\",\\\"patch\\\":{},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-PRODUCT-040 Observe explicitly empty image URL",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('fr15Scenario', \"{\\\"number\\\":40,\\\"id\\\":\\\"TC-PRODUCT-040\\\",\\\"title\\\":\\\"Observe explicitly empty image URL\\\",\\\"mode\\\":\\\"observe\\\",\\\"patch\\\":{\\\"imageUrl\\\":\\\"\\\"},\\\"auth\\\":\\\"admin\\\"}\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

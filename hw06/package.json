@@ -6,7 +6,8 @@
     "setup:backend": "node scripts/copy-backend.cjs && npm ci --prefix .local/backend --no-audit --no-fund",
     "start:backend": "node .local/backend/server.js",
     "smoke": "node scripts/run-smoke.cjs",
-    "fr04": "node scripts/run-fr04.cjs"
+    "fr04": "node scripts/run-fr04.cjs",
+    "fr15": "node scripts/run-fr15.cjs"
   },
   "devDependencies": {
     "newman": "6.2.3",
