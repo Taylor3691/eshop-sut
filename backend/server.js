@@ -177,7 +177,7 @@ app.post("/api/products", authenticateToken, (req, res) => {
   if (typeof name !== "string" || !name.trim() || name.length > 255) {
     return res.status(400).json({ error: "Invalid product name" });
   }
-  if (!Number.isFinite(price) || price <= 0) {
+  if (!Number.isFinite(price) || price <= 1) {
     return res.status(400).json({ error: "Price must be positive" });
   }
   if (!Number.isInteger(category_id)) {
