@@ -1,0 +1,36 @@
+name: HW06 Newman API tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'backend/**'
+      - 'hw06/**'
+      - '.github/workflows/hw06-newman.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [fr04, fr09, fr15]
+    env:
+      HW06_STUDENT_ID: ${{ secrets.HW06_STUDENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm --prefix hw06 ci
+      - run: npm --prefix hw06 run setup:backend
+      - run: npm --prefix hw06 run ${{ matrix.suite }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hw06-${{ matrix.suite }}-newman
+          path: hw06/reports/
+          if-no-files-found: warn
