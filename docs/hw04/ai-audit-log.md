@@ -641,3 +641,20 @@ Giữ cấu trúc baseOrder + phần khác đi. Không sửa gì ngoài file nà
   - Đã đối chiếu `backend/server.js`: thiếu token → 401, token sai → 403, nên dùng tập [401, 403] là đúng với yêu cầu "bị từ chối" của test case.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/19-fr11-s2-fix-data.md`
+
+## #20 — FR-11 S3 Page Object ProfilePage
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:56
+- **Prompt:**
+
+```text
+Đọc frontend-web/src/pages/Profile.jsx. Viết ProfilePage.ts cho phần "Lịch sử đơn hàng".
+Nhãn trạng thái tiếng Việt lấy từ Profile.jsx, không tự đoán. Không dùng class CSS và waitForTimeout.
+```
+
+- **AI output:**
+  - Tạo `automation/pages/ProfilePage.ts`: heading "Lịch sử đơn hàng", bảng, dòng đơn (lọc theo ô `#<id>`), ô ngày/tiền/trạng thái theo vị trí cột, nút "Hủy đơn", empty state, `h1Headings`; `gotoAndWaitForOrders()` chờ response `GET /api/orders/my-orders`, rồi chờ dòng đầu hoặc message rỗng (vì trang render message rỗng trong lúc chờ). Nhãn trạng thái chép từ map trong `Profile.jsx`.
+  - Ghi nhận (để xem S6 có bắt được không): (1) map nhãn nằm trong Page Object trùng với `statusLabel` trong file dữ liệu → `orderStatus(id, status)` dùng nhãn của POM chứ không phải expected trong data; (2) ô theo `nth(1..3)` phụ thuộc thứ tự cột; (3) vùng lịch sử = `historyHeading.locator('..')`.
+  - Quyết định sau khi tự review: **Giữ**, đánh giá lại ở S6.
+  - File: `docs/hw04/ai-outputs/20-fr11-s3-pom.md`

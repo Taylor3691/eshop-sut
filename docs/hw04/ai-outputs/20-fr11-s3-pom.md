@@ -1,0 +1,3 @@
+Đã tạo [ProfilePage.ts](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/pages/ProfilePage.ts) cho phần **Lịch sử đơn hàng**. Page Object có locator cho bảng, từng đơn theo mã, ngày đặt, tổng tiền, nhãn trạng thái, nút hủy và trạng thái rỗng. Locator dựa trên vai trò và nội dung hiển thị, không dùng class CSS hay `waitForTimeout`.
+
+Đã xác nhận cả năm nhãn tiếng Việt khớp với `Profile.jsx` và module TypeScript nạp được. Chưa xác minh trên trình duyệt vì sandbox chặn Chromium và yêu cầu chạy ngoài sandbox không được duyệt.
