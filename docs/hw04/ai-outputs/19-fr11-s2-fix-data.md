@@ -1,0 +1,3 @@
+Đã cập nhật [fr11-orders.json](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/data/fr11-orders.json) với `title` tiếng Việt cho đủ 15 case, `statusLabel` khớp với `Profile.jsx` và regex `chưa có đơn hàng` với cờ `i` cho TC-02. TC-25 và TC-26 dùng `apiStatusIn: [401, 403]`, còn TC-27 dùng `apiStatus: 200`.
+
+Đã kiểm tra JSON, đối chiếu cả năm nhãn và xác nhận regex khớp thông báo trong `Profile.jsx`. Cấu trúc `baseOrder` cùng các trường ghi đè được giữ nguyên. Chỉ sửa file fixture.

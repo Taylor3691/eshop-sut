@@ -1,0 +1,191 @@
+{
+  "baseOrder": {
+    "id": 1,
+    "user_id": 2,
+    "status": "pending",
+    "created_at": "2026-10-15 10:00:00",
+    "total_amount": 30000000
+  },
+  "baseVisibleOrder": {
+    "id": 1,
+    "date": "15/10/2026",
+    "total": "30.000.000 ₫",
+    "status": "pending",
+    "statusLabel": "Chờ xác nhận",
+    "statusHasColor": true
+  },
+  "uiDefaults": {
+    "path": "/profile",
+    "signedInUserId": 2
+  },
+  "apiDefaults": {
+    "method": "GET",
+    "path": "/api/orders/my-orders"
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Hiển thị đầy đủ thông tin của một đơn hàng",
+      "surface": "ui",
+      "ordersToInsert": [{}],
+      "expected": {
+        "visibleOrders": [{}],
+        "h1Count": 1
+      }
+    },
+    {
+      "id": "TC-02",
+      "title": "Hiển thị trạng thái rỗng khi chưa có đơn hàng",
+      "surface": "ui",
+      "ordersToInsert": [],
+      "expected": {
+        "visibleOrders": [],
+        "ordersTableVisible": false,
+        "emptyState": {
+          "iconVisible": true,
+          "messagePattern": "chưa có đơn hàng",
+          "messageFlags": "i"
+        }
+      }
+    },
+    {
+      "id": "TC-03",
+      "title": "Hiển thị đầy đủ thông tin của cả hai đơn hàng",
+      "surface": "ui",
+      "ordersToInsert": [{}, { "id": 2 }],
+      "expected": {
+        "visibleOrders": [{}, { "id": 2 }]
+      }
+    },
+    {
+      "id": "TC-04",
+      "title": "Ẩn đơn hàng của người dùng khác",
+      "surface": "ui",
+      "ordersToInsert": [{}, { "id": 2, "user_id": 1 }],
+      "expected": {
+        "visibleOrders": [{}],
+        "hiddenOrderIds": [2]
+      }
+    },
+    {
+      "id": "TC-08",
+      "title": "Hiển thị trạng thái Đã xác nhận",
+      "surface": "ui",
+      "ordersToInsert": [{ "status": "confirmed" }],
+      "expected": {
+        "visibleOrders": [{ "status": "confirmed", "statusLabel": "Đã xác nhận", "statusColorDistinct": true }]
+      }
+    },
+    {
+      "id": "TC-09",
+      "title": "Hiển thị trạng thái Đang giao",
+      "surface": "ui",
+      "ordersToInsert": [{ "status": "shipping" }],
+      "expected": {
+        "visibleOrders": [{ "status": "shipping", "statusLabel": "Đang giao", "statusColorDistinct": true }]
+      }
+    },
+    {
+      "id": "TC-10",
+      "title": "Hiển thị đơn Đã giao trong lịch sử",
+      "surface": "ui",
+      "ordersToInsert": [{ "status": "delivered" }],
+      "expected": {
+        "visibleOrders": [{ "status": "delivered", "statusLabel": "Đã giao", "statusColorDistinct": true }]
+      }
+    },
+    {
+      "id": "TC-11",
+      "title": "Hiển thị đơn Đã hủy trong lịch sử",
+      "surface": "ui",
+      "ordersToInsert": [{ "status": "canceled" }],
+      "expected": {
+        "visibleOrders": [{ "status": "canceled", "statusLabel": "Đã hủy", "statusColorDistinct": true }]
+      }
+    },
+    {
+      "id": "TC-15",
+      "title": "Hiển thị 999 ₫ dưới ngưỡng phân cách hàng nghìn",
+      "surface": "ui",
+      "ordersToInsert": [{ "total_amount": 999 }],
+      "expected": {
+        "visibleOrders": [{ "total": "999 ₫" }]
+      }
+    },
+    {
+      "id": "TC-16",
+      "title": "Hiển thị 1.000 ₫ với dấu phân cách hàng nghìn",
+      "surface": "ui",
+      "ordersToInsert": [{ "total_amount": 1000 }],
+      "expected": {
+        "visibleOrders": [{ "total": "1.000 ₫" }]
+      }
+    },
+    {
+      "id": "TC-24",
+      "title": "Ẩn thông tin đơn hàng khi chưa đăng nhập",
+      "surface": "ui",
+      "signedInUserId": null,
+      "ordersToInsert": [{}],
+      "expected": {
+        "hiddenOrderIds": [1],
+        "hiddenOrderTotals": ["30.000.000 ₫"]
+      }
+    },
+    {
+      "id": "TC-25",
+      "title": "Từ chối yêu cầu API khi thiếu token",
+      "surface": "api",
+      "ordersToInsert": [{}],
+      "request": {
+        "headers": {}
+      },
+      "expected": {
+        "apiStatusIn": [401, 403],
+        "absentOrderIds": [1]
+      }
+    },
+    {
+      "id": "TC-26",
+      "title": "Từ chối yêu cầu API khi token sai định dạng",
+      "surface": "api",
+      "ordersToInsert": [{}],
+      "request": {
+        "headers": { "Authorization": "Bearer not-a-jwt" }
+      },
+      "expected": {
+        "apiStatusIn": [401, 403],
+        "absentOrderIds": [1]
+      }
+    },
+    {
+      "id": "TC-27",
+      "title": "Giữ nguyên danh sách đơn khi gửi tham số người dùng khác",
+      "surface": "api",
+      "ordersToInsert": [{}],
+      "request": {
+        "tokenUserId": 2,
+        "query": { "user_id": "1" }
+      },
+      "expected": {
+        "apiStatus": 200,
+        "orders": [{ "id": 1, "user_id": 2 }],
+        "sameOrdersAsWithoutQuery": true
+      }
+    },
+    {
+      "id": "TC-28",
+      "title": "Di chuyển tiêu điểm bằng Tab từ trên xuống dưới và trái sang phải",
+      "surface": "ui",
+      "ordersToInsert": [{}, { "id": 2 }],
+      "expected": {
+        "focusableCancelButtonOrderIds": [1, 2],
+        "tabOrder": {
+          "startFrom": "pageStart",
+          "acrossRows": "topToBottom",
+          "withinRow": "leftToRight"
+        }
+      }
+    }
+  ]
+}

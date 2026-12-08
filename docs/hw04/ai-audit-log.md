@@ -602,3 +602,42 @@ Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào
   - Thiếu nhỏ: chưa ghi mức độ nghiêm trọng/môi trường (OS, phiên bản Playwright) — bổ sung khi tạo GitHub Issue.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/17-fr05-s7-bug.md`
+
+## #18 — FR-11 S2 File dữ liệu đơn hàng
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:54
+- **Prompt:**
+
+```text
+Viết data/fr11-orders.json: mỗi test case gồm các đơn cần chèn thẳng vào DB (không đi qua checkout)
+và kết quả mong đợi. Khai báo một đơn chuẩn dùng chung, mỗi test case chỉ ghi phần khác đi.
+```
+
+- **AI output:**
+  - Tạo `automation/data/fr11-orders.json`: `baseOrder` (id 1, user 2, pending, 2026-10-15, 30.000.000) + `baseVisibleOrder`; mỗi case chỉ ghi phần khác trong `ordersToInsert`, có `surface` ui/api. TC-04 có `hiddenOrderIds`, TC-25 thiếu header.
+  - **Sai (lặp lại lỗi của FR-05):** expected vẫn mô tả bằng lời/boolean — `statusLabelLanguage: "vi"`, `statusLabelDiffersFromCode: true`, `messageMeaning: "Người dùng chưa có đơn hàng"`, `rejected: true` (không có mã HTTP) → spec không assert được. Thiếu `title`.
+  - Quyết định sau khi tự review: **Sửa** — prompt #19.
+  - File: `docs/hw04/ai-outputs/18-fr11-s2-data.md`
+
+## #19 — FR-11 S2 (prompt sửa) Expected cụ thể
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:56
+- **Prompt:**
+
+```text
+Expected trong fr11-orders.json còn mô tả bằng lời/boolean nên spec không assert được. Sửa:
+1. Nhãn trạng thái: thay statusLabelLanguage/statusLabelDiffersFromCode bằng "statusLabel" là chữ cụ thể, lấy từ map nhãn trong
+   frontend-web/src/pages/Profile.jsx (spec README chỉ yêu cầu "tiếng Việt rõ ràng", không chốt chữ).
+2. Empty state TC-02: thay messageMeaning bằng "messagePattern" (regex, cờ i) cho message thân thiện, kiểu "chưa có đơn hàng".
+3. API bị từ chối: thay "rejected": true bằng "apiStatusIn": [401, 403]. TC-27 dùng "apiStatus": 200.
+4. Thêm "title" tiếng Việt cho mỗi case để làm tên test.
+Giữ cấu trúc baseOrder + phần khác đi. Không sửa gì ngoài file này.
+```
+
+- **AI output:**
+  - Thay bằng `statusLabel` cụ thể (Chờ xác nhận / Đã xác nhận / Đang giao / Đã giao / Đã hủy — lấy từ map trong `Profile.jsx`), `messagePattern: "chưa có đơn hàng"` cờ `i`, `apiStatusIn: [401, 403]` cho TC-25/26, `apiStatus: 200` cho TC-27, thêm `title`.
+  - Đã đối chiếu `backend/server.js`: thiếu token → 401, token sai → 403, nên dùng tập [401, 403] là đúng với yêu cầu "bị từ chối" của test case.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/19-fr11-s2-fix-data.md`
