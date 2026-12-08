@@ -534,3 +534,71 @@ Phải có test đơn của user khác không được hiện và test gọi API
   - Nhận xét: expected "màu khác bốn trạng thái kia" (TC-08…11) cần so sánh computed style — khả thi nhưng phải lấy màu từ cả 5 trạng thái. TC-28 (thứ tự Tab) cần so tọa độ bounding box.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/15-fr11-s1-select.md`
+
+## #17 — FR-05 S7 Bug report TC-03
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:53
+- **Prompt:**
+
+```text
+Viết bug report cho test TC-03 fail:
+
+```
+  2) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp ──────────────────
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      80 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      81 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 82 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      83 |         if (hasIllustration) {
+      84 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      85 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:82:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      82 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      83 |         if (hasIllustration) {
+-
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp ───────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-06 — Tìm tiếng Việt có dấu ────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa ─────────────────────────
+```
+
+Kết quả giống nhau trên chromium, firefox, webkit. Screenshot đã chép vào docs/hw04/bugs/BUG-FR05-TC03-<chromium|firefox|webkit>.png.
+Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào docs/hw04/bugs/BUG-FR05-TC03.md.
+```
+
+- **AI output:**
+  - Tạo `docs/hw04/bugs/BUG-FR05-TC03.md`: bước tái hiện, expected theo FR-05 + FR-24, actual, bảng 3 trình duyệt kèm screenshot (người điều phối chạy lại TC-03 trên từng trình duyệt và chép ảnh `test-failed-1.png` vào `docs/hw04/bugs/`).
+  - Đã xem ảnh Chromium: chỉ có dòng "Kết quả tìm kiếm cho: zzzz-khong-co", vùng dưới trống — khớp mô tả. Link tương đối tới test case và README đúng.
+  - Thiếu nhỏ: chưa ghi mức độ nghiêm trọng/môi trường (OS, phiên bản Playwright) — bổ sung khi tạo GitHub Issue.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/17-fr05-s7-bug.md`
