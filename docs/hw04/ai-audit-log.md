@@ -1173,3 +1173,35 @@ Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào
   - Thiếu nhỏ: chưa nêu rằng UI báo "✅ Import hoàn tất: 1/1" (thấy rõ trong screenshot) dù dữ liệu sai — người dùng không có tín hiệu lỗi. Bổ sung khi tạo GitHub Issue.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/35-fr16-s7-bug.md`
+
+## #36 — AI Critique – đếm số từ
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:28
+- **Prompt:**
+
+```text
+Đếm số từ phần thân của docs/hw04/ai-critique.md (không tính dòng tiêu đề "# AI Critique – HW04").
+Đếm theo khoảng trắng, chỉ trả về con số và cách đếm. Không sửa file.
+```
+
+- **AI output:**
+  - AI Critique do người thực hiện tự viết; chỉ nhờ Codex đếm từ. Kết quả: **313 từ** (tách theo khoảng trắng, bỏ dòng tiêu đề) — vượt giới hạn 300.
+  - Quyết định sau khi tự review: tự rút gọn critique, nhờ đếm lại (#37).
+  - File: `docs/hw04/ai-outputs/36-critique-wordcount.md`
+
+## #37 — AI Critique – đếm lại số từ
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:29
+- **Prompt:**
+
+```text
+Tôi đã rút gọn docs/hw04/ai-critique.md. Đếm lại số từ phần thân (không tính dòng tiêu đề), cùng cách đếm như trước.
+Chỉ trả về con số. Không sửa file.
+```
+
+- **AI output:**
+  - Đếm lại sau khi rút gọn: **284 từ** — nằm trong khoảng 200–300.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/37-critique-wordcount2.md`

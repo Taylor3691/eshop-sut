@@ -1,0 +1,1 @@
+313 — Bỏ dòng `# AI Critique – HW04`, rồi tách phần còn lại theo ký tự khoảng trắng và đếm các mục.
