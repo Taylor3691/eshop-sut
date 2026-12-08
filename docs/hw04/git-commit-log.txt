@@ -1,0 +1,551 @@
+commit 127c256855cddb424e2b6d9ccc22447f4af3bea4
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:50:13 +0700
+
+    docs(hw04): 9-run results, report screenshots, README, checklist
+
+ docs/hw04-plan.md                              |   22 +-
+ docs/hw04/README.md                            |   64 +
+ docs/hw04/ai-audit-log.md                      |   80 +
+ docs/hw04/ai-outputs/40-run-stats.md           |    1 +
+ docs/hw04/report-screenshots/fr05-chromium.png |  Bin 0 -> 153995 bytes
+ docs/hw04/report-screenshots/fr05-firefox.png  |  Bin 0 -> 151566 bytes
+ docs/hw04/report-screenshots/fr05-webkit.png   |  Bin 0 -> 152188 bytes
+ docs/hw04/report-screenshots/fr11-chromium.png |  Bin 0 -> 178675 bytes
+ docs/hw04/report-screenshots/fr11-firefox.png  |  Bin 0 -> 177173 bytes
+ docs/hw04/report-screenshots/fr11-webkit.png   |  Bin 0 -> 177674 bytes
+ docs/hw04/report-screenshots/fr16-chromium.png |  Bin 0 -> 183336 bytes
+ docs/hw04/report-screenshots/fr16-firefox.png  |  Bin 0 -> 182598 bytes
+ docs/hw04/report-screenshots/fr16-webkit.png   |  Bin 0 -> 183899 bytes
+ docs/hw04/run-all-output.txt                   | 7821 ++++++++++++++++++++++++
+ docs/hw04/run-results.md                       |   47 +
+ 15 files changed, 8024 insertions(+), 11 deletions(-)
+
+commit d50d438afeb66381214061a2c9f1b329612d6971
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:34:21 +0700
+
+    test(automation): add tsc typecheck, fix FR-05 spec price typing
+
+ automation/package-lock.json         | 35 ++++++++++++++++++++++++++++++++++-
+ automation/package.json              |  5 ++++-
+ automation/tests/fr05-search.spec.ts |  3 ++-
+ automation/tsconfig.json             | 11 +++++++++++
+ docs/hw04/ai-audit-log.md            | 19 +++++++++++++++++++
+ docs/hw04/ai-outputs/39-typecheck.md |  5 +++++
+ 6 files changed, 75 insertions(+), 3 deletions(-)
+
+commit 0182a900919e4e7e177a40a68082d59a5fc8d0f3
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:32:45 +0700
+
+    docs(hw04): agent skill for reusable Playwright feature automation
+
+ .../skills/playwright-feature-automation/SKILL.md  | 52 ++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                          | 19 ++++++++
+ docs/hw04/ai-outputs/38-agent-skill.md             |  3 ++
+ 3 files changed, 74 insertions(+)
+
+commit 0a6c3a64829cacf31c3bf2a6d231c19c10d780b4
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:31:09 +0700
+
+    docs(hw04): bug summary, GitHub issue links and screenshots
+
+ docs/hw04/bug-report.md                 |  34 ++++++++++++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR05-TC03-github.png | Bin 0 -> 224586 bytes
+ docs/hw04/bugs/BUG-FR05-TC03.md         |   2 ++
+ docs/hw04/bugs/BUG-FR11-TC02-github.png | Bin 0 -> 218326 bytes
+ docs/hw04/bugs/BUG-FR11-TC02.md         |   2 ++
+ docs/hw04/bugs/BUG-FR16-TC03-github.png | Bin 0 -> 245783 bytes
+ docs/hw04/bugs/BUG-FR16-TC03.md         |   2 ++
+ 7 files changed, 40 insertions(+)
+
+commit 5ed80ded44ba4c4d10dcd94d9f3f8c22ce46ae4d
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:29:29 +0700
+
+    docs(hw04): AI review report, AI critique, not-automated test cases
+
+ docs/hw04/ai-audit-log.md                      | 32 +++++++++++++++++
+ docs/hw04/ai-critique.md                       | 13 +++++++
+ docs/hw04/ai-outputs/36-critique-wordcount.md  |  1 +
+ docs/hw04/ai-outputs/37-critique-wordcount2.md |  1 +
+ docs/hw04/ai-review-report.md                  | 49 ++++++++++++++++++++++++++
+ docs/hw04/not-automated.md                     | 32 +++++++++++++++++
+ 6 files changed, 128 insertions(+)
+
+commit b70b210664ff37839391745cdfb9d6bc211da98c
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:27:10 +0700
+
+    docs(fr16): S7 bug report TC-03 description split at comma
+
+ docs/hw04/ai-audit-log.md                 |  53 ++++++++++++++++++++++++++++++
+ docs/hw04/ai-outputs/35-fr16-s7-bug.md    |   1 +
+ docs/hw04/bugs/BUG-FR16-TC03-chromium.png | Bin 0 -> 57764 bytes
+ docs/hw04/bugs/BUG-FR16-TC03-firefox.png  | Bin 0 -> 69432 bytes
+ docs/hw04/bugs/BUG-FR16-TC03-webkit.png   | Bin 0 -> 83595 bytes
+ docs/hw04/bugs/BUG-FR16-TC03.md           |  42 +++++++++++++++++++++++
+ 6 files changed, 96 insertions(+)
+
+commit def5b94415ed754a955a59919a2dfe62cca5fce2
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:24:01 +0700
+
+    test(fr16): S6 review fixes - strict report/error regex, data flag, +4 cases
+
+ .gitattributes                                 |    1 +
+ automation/data/fr16-cases.json                |  101 ++-
+ automation/data/fr16-csv/tc-17.csv             |    2 +
+ automation/data/fr16-csv/tc-19.csv             |    2 +
+ automation/data/fr16-csv/tc-25.csv             |    2 +
+ automation/data/fr16-csv/tc-26.csv             |    3 +
+ automation/tests/fr16-csv-import.spec.ts       |   24 +-
+ docs/hw04/ai-audit-log.md                      |   41 +
+ docs/hw04/ai-outputs/33-fr16-s6-review.md      |   19 +
+ docs/hw04/ai-outputs/34-fr16-chromium-run2.txt | 1011 ++++++++++++++++++++++++
+ docs/hw04/ai-outputs/34-fr16-s6-fix.md         |    7 +
+ 11 files changed, 1194 insertions(+), 19 deletions(-)
+
+commit 4c061dabe4d1ec00adb39a8ac4c0808786ca5660
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:18:47 +0700
+
+    docs(fr16): S5 chromium run + triage (8 app bugs, 0 script)
+
+ docs/hw04/ai-audit-log.md                      | 136 +++++
+ docs/hw04/ai-outputs/32-fr16-chromium-run1.txt | 699 +++++++++++++++++++++++++
+ docs/hw04/ai-outputs/32-fr16-s5-triage.md      |   9 +
+ 3 files changed, 844 insertions(+)
+
+commit 2255eac727a477488b5805ddc592b902c7bee709
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:18:47 +0700
+
+    test(fr16): S4 data-driven CSV import spec (16 cases)
+
+ automation/helpers/db.ts                 |  42 +++++++--
+ automation/tests/fr16-csv-import.spec.ts | 147 +++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                |  18 ++++
+ docs/hw04/ai-outputs/31-fr16-s4-spec.md  |   7 ++
+ 4 files changed, 207 insertions(+), 7 deletions(-)
+
+commit 0b8da846fde70c13051bbf4219617906f7b151f1
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:14:28 +0700
+
+    test(fr16): S3 AdminProductsPage page object
+
+ automation/pages/AdminProductsPage.ts  | 44 ++++++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md              | 17 +++++++++++++
+ docs/hw04/ai-outputs/30-fr16-s3-pom.md |  5 ++++
+ 3 files changed, 66 insertions(+)
+
+commit 941305de5ec02969c4acd89c36387559552d3033
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:12:52 +0700
+
+    test(fr16): S2 CSV fixtures and cases (16)
+
+ automation/data/fr16-cases.json             | 365 ++++++++++++++++++++++++++++
+ automation/data/fr16-csv/tc-01.csv          |   2 +
+ automation/data/fr16-csv/tc-02.csv          |   3 +
+ automation/data/fr16-csv/tc-03.csv          |   2 +
+ automation/data/fr16-csv/tc-13.txt          |   2 +
+ automation/data/fr16-csv/tc-14.csv          |   2 +
+ automation/data/fr16-csv/tc-15.csv          |   2 +
+ automation/data/fr16-csv/tc-16.csv          |   2 +
+ automation/data/fr16-csv/tc-18.csv          |   2 +
+ automation/data/fr16-csv/tc-20.csv          |   2 +
+ automation/data/fr16-csv/tc-22.csv          |   1 +
+ automation/data/fr16-csv/tc-23.csv          |   3 +
+ automation/data/fr16-csv/tc-27.csv          |   2 +
+ automation/data/fr16-csv/tc-30.csv          |   2 +
+ docs/hw04/ai-audit-log.md                   |  40 +++
+ docs/hw04/ai-outputs/28-fr16-s2-data.md     |   7 +
+ docs/hw04/ai-outputs/29-fr16-s2-fix-data.md |   5 +
+ 17 files changed, 444 insertions(+)
+
+commit f834ff4338a40927d47622d1e7bb27e259859963
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:10:09 +0700
+
+    docs(fr16): S1 select 16 test cases
+
+ docs/hw04/ai-audit-log.md                 | 34 +++++++++++++++++++++++++++++++
+ docs/hw04/ai-outputs/26-fr16-s1-select.md | 19 +++++++++++++++++
+ docs/hw04/ai-outputs/27-fr16-s1-fix.md    | 20 ++++++++++++++++++
+ 3 files changed, 73 insertions(+)
+
+commit 13e605a9212fae7992d7262dbe1ba8839b9d3cf4
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:08:56 +0700
+
+    docs(fr11): S7 bug report TC-02 empty state without icon
+
+ docs/hw04/ai-audit-log.md                 |  53 ++++++++++++++++++++++++++++++
+ docs/hw04/ai-outputs/25-fr11-s7-bug.md    |   1 +
+ docs/hw04/bugs/BUG-FR11-TC02-chromium.png | Bin 0 -> 47689 bytes
+ docs/hw04/bugs/BUG-FR11-TC02-firefox.png  | Bin 0 -> 60814 bytes
+ docs/hw04/bugs/BUG-FR11-TC02-webkit.png   | Bin 0 -> 69047 bytes
+ docs/hw04/bugs/BUG-FR11-TC02.md           |  27 +++++++++++++++
+ 6 files changed, 81 insertions(+)
+
+commit e041735444aaae2757f9dd9141ea0064d5b313e5
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:06:39 +0700
+
+    test(fr11): S6 review fixes - shared fixture, global vi-VN locale, +5 cases
+
+ automation/data/fr11-orders.json               |  50 +++++-
+ automation/helpers/db.ts                       |   4 +-
+ automation/pages/ProfilePage.ts                |  28 ++-
+ automation/playwright.config.ts                |   1 +
+ automation/tests/fr11-order-history.spec.ts    |  66 +++++--
+ docs/hw04/ai-audit-log.md                      |  44 +++++
+ docs/hw04/ai-outputs/23-fr11-s6-review.md      |  18 ++
+ docs/hw04/ai-outputs/24-fr11-chromium-run2.txt | 230 +++++++++++++++++++++++++
+ docs/hw04/ai-outputs/24-fr11-s6-fix.md         |   8 +
+ 9 files changed, 411 insertions(+), 38 deletions(-)
+
+commit fa4ce71d65cf37bc1ba5bba87701ebabd97fb55a
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:02:54 +0700
+
+    docs(fr11): S5 chromium run + triage (3 app bugs, 0 script)
+
+ docs/hw04/ai-audit-log.md                      |  59 +++++++++++
+ docs/hw04/ai-outputs/22-fr11-chromium-run1.txt | 139 +++++++++++++++++++++++++
+ docs/hw04/ai-outputs/22-fr11-s5-triage.md      |   9 ++
+ 3 files changed, 207 insertions(+)
+
+commit 29ac0a72bb24e6583c6caafed96bf96996e78a87
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:02:54 +0700
+
+    test(fr11): S4 data-driven order history spec (15 cases)
+
+ automation/helpers/db.ts                    |  61 ++++++--
+ automation/tests/fr11-order-history.spec.ts | 231 ++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                   |  20 +++
+ docs/hw04/ai-outputs/21-fr11-s4-spec.md     |   5 +
+ 4 files changed, 301 insertions(+), 16 deletions(-)
+
+commit fad5a182227f9249680236bc10f2ce6eca143ca5
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:58:33 +0700
+
+    test(fr11): S3 ProfilePage page object
+
+ automation/pages/ProfilePage.ts        | 94 ++++++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md              | 17 ++++++
+ docs/hw04/ai-outputs/20-fr11-s3-pom.md |  3 ++
+ 3 files changed, 114 insertions(+)
+
+commit e48c1f922ff20eb7edb865c3783c2d763031aa7d
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:56:55 +0700
+
+    test(fr11): S2 order history test data
+
+ automation/data/fr11-orders.json            | 191 ++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                   |  39 ++++++
+ docs/hw04/ai-outputs/18-fr11-s2-data.md     |   5 +
+ docs/hw04/ai-outputs/19-fr11-s2-fix-data.md |   3 +
+ 4 files changed, 238 insertions(+)
+
+commit dca692ac82a70db68ef70583ee4da784f50e8206
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:54:12 +0700
+
+    docs(fr05): S7 bug report TC-03 missing empty state
+
+ docs/hw04/ai-audit-log.md                 |  68 ++++++++++++++++++++++++++++++
+ docs/hw04/ai-outputs/17-fr05-s7-bug.md    |   3 ++
+ docs/hw04/bugs/BUG-FR05-TC03-chromium.png | Bin 0 -> 29264 bytes
+ docs/hw04/bugs/BUG-FR05-TC03-firefox.png  | Bin 0 -> 31807 bytes
+ docs/hw04/bugs/BUG-FR05-TC03-webkit.png   | Bin 0 -> 46150 bytes
+ docs/hw04/bugs/BUG-FR05-TC03.md           |  28 ++++++++++++
+ 6 files changed, 99 insertions(+)
+
+commit e1b9efd7d044cdc1a892d397afa942707795dadc
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:52:26 +0700
+
+    docs(fr11): S1 select 15 test cases
+
+ docs/hw04/ai-audit-log.md                 | 18 ++++++++++++++++++
+ docs/hw04/ai-outputs/15-fr11-s1-select.md | 19 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+
+commit 1bd4e1c6cb11a81b3d38edea2521963eb7fa2a54
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:52:14 +0700
+
+    test(fr05): S7 fix WebKit 304 on repeated empty search; screenshot+trace on failure
+
+ automation/playwright.config.ts               |  2 ++
+ automation/tests/fr05-search.spec.ts          |  8 +++++-
+ docs/hw04/ai-audit-log.md                     | 39 +++++++++++++++++++++++++++
+ docs/hw04/ai-outputs/16-fr05-s7-webkit-304.md |  5 ++++
+ 4 files changed, 53 insertions(+), 1 deletion(-)
+
+commit e79ab227e3cae889c2eb3c73ef42f30655c63384
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:39:26 +0700
+
+    test(fr05): S6 review fixes - stale list checks, hard status, +5 cases
+
+ automation/data/fr05-search.json               |   81 ++
+ automation/tests/fr05-search.spec.ts           |   18 +-
+ docs/hw04/ai-audit-log.md                      |   37 +
+ docs/hw04/ai-outputs/13-fr05-s6-review.md      |   20 +
+ docs/hw04/ai-outputs/14-fr05-chromium-run2.txt | 1113 ++++++++++++++++++++++++
+ docs/hw04/ai-outputs/14-fr05-s6-fix.md         |    5 +
+ 6 files changed, 1269 insertions(+), 5 deletions(-)
+
+commit 5a0ebdc7544c8d01ee3fa0d7a25ab6b6b2f762c1
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:33:18 +0700
+
+    docs(fr05): S5 chromium run + failure triage (13 app bugs, 0 script)
+
+ docs/hw04/ai-audit-log.md                      | 227 ++++++
+ docs/hw04/ai-outputs/12-fr05-chromium-run1.txt | 932 +++++++++++++++++++++++++
+ docs/hw04/ai-outputs/12-fr05-s5-triage.md      |  13 +
+ 3 files changed, 1172 insertions(+)
+
+commit 699ac804b79543307bc99a9f8078352ff795a20f
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:29:22 +0700
+
+    test(fr05): S4 data-driven search spec (15 cases)
+
+ automation/helpers/db.ts                | 11 +++-
+ automation/pages/HomePage.ts            |  6 +++
+ automation/tests/fr05-search.spec.ts    | 95 +++++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md               | 18 +++++++
+ docs/hw04/ai-outputs/11-fr05-s4-spec.md |  3 ++
+ 5 files changed, 131 insertions(+), 2 deletions(-)
+
+commit f5daf757d2fd2a8bfd71ca5390811e579d92c44f
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:27:13 +0700
+
+    test(fr05): S3 HomePage page object
+
+ automation/pages/HomePage.ts               | 77 ++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                  | 37 ++++++++++++++
+ docs/hw04/ai-outputs/09-fr05-s3-pom.md     |  3 ++
+ docs/hw04/ai-outputs/10-fr05-s3-fix-pom.md |  8 ++++
+ 4 files changed, 125 insertions(+)
+
+commit d249b3d802850f65b32e12e778ceba859cb78563
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:24:16 +0700
+
+    test(fr05): S2 search test data (15 cases)
+
+ automation/data/fr05-search.json            | 260 ++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                   |  40 +++++
+ docs/hw04/ai-outputs/07-fr05-s2-data.md     |   3 +
+ docs/hw04/ai-outputs/08-fr05-s2-fix-data.md |   5 +
+ 4 files changed, 308 insertions(+)
+
+commit f36404bfe8e730bb551f04cbc30166ff4ddbc788
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:21:47 +0700
+
+    docs(fr05): S1 select 15 test cases for automation
+
+ docs/hw04/ai-audit-log.md                 | 19 +++++++++++++++++++
+ docs/hw04/ai-outputs/06-fr05-s1-select.md | 21 +++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+
+commit 8534f5bc11f70d7c56d7475342dc266d53a253d3
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:21:05 +0700
+
+    chore(automation): P0.4 run-all.sh for 3 features x 3 browsers
+
+ automation/.gitignore                   |  1 +
+ automation/run-all.sh                   | 20 ++++++++++++++++++++
+ docs/hw04/ai-audit-log.md               | 17 +++++++++++++++++
+ docs/hw04/ai-outputs/05-p0.4-run-all.md |  5 +++++
+ 4 files changed, 43 insertions(+)
+
+commit efde8dc9d55ea469c758b9d55e1d0be371edfbae
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:20:01 +0700
+
+    test(automation): P0.3 login helpers (UI + API)
+
+ automation/helpers/auth.ts            | 48 +++++++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md             | 18 +++++++++++++
+ docs/hw04/ai-outputs/04-p0.3-login.md |  8 ++++++
+ 3 files changed, 74 insertions(+)
+
+commit 84c2be071b2f8465b6c6fd23cd7cf19b20fc3b4b
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:18:18 +0700
+
+    test(automation): P0.2 DB reset fixture (products + orders)
+
+ automation/fixtures.ts                    |  11 +
+ automation/helpers/db.ts                  |  48 ++
+ automation/package-lock.json              | 771 +++++++++++++++++++++++++++++-
+ automation/package.json                   |   3 +-
+ docs/hw04/ai-audit-log.md                 |  36 ++
+ docs/hw04/ai-outputs/02-p0.2-reset-db.md  |   5 +
+ docs/hw04/ai-outputs/03-p0.2-fix-reset.md |   5 +
+ 7 files changed, 877 insertions(+), 2 deletions(-)
+
+commit 4b966001a556bfd00fc82246782ed533f22344c6
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:14:34 +0700
+
+    chore(automation): P0.1 Playwright config for 3 browsers
+
+ automation/.gitignore                  |  2 ++
+ automation/package-lock.json           | 60 ++++++++++++++++++++++++++++++++++
+ automation/package.json                | 12 +++++++
+ automation/playwright.config.ts        | 17 ++++++++++
+ automation/tests/.gitkeep              |  0
+ docs/hw04/ai-audit-log.md              | 18 ++++++++++
+ docs/hw04/ai-outputs/01-p0.1-config.md |  5 +++
+ 7 files changed, 114 insertions(+)
+
+commit ad43d10cb528563f5e5033231af5f02f119f1dfb
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 23:11:37 +0700
+
+    docs(hw04): add plan, AI log template, HW02 test cases for FR-05/11/16
+
+ .gitignore                                |  41 +++++
+ backend/database.sqlite                   | Bin 36864 -> 0 bytes
+ docs/AILOG.template.md                    |  24 +++
+ docs/fr-05/01-input-space-partitioning.md |  78 +++++++++
+ docs/fr-05/02-equivalence-partitioning.md |  97 +++++++++++
+ docs/fr-05/03-boundary-value-analysis.md  |  66 ++++++++
+ docs/fr-05/04-test-cases.md               | 140 ++++++++++++++++
+ docs/fr-05/05-execution-results.md        |  72 ++++++++
+ docs/fr-05/06-ai-gap-analysis.md          |  16 ++
+ docs/fr-11/01-input-space-partitioning.md |  82 +++++++++
+ docs/fr-11/02-equivalence-partitioning.md | 113 +++++++++++++
+ docs/fr-11/03-boundary-value-analysis.md  | 106 ++++++++++++
+ docs/fr-11/04-test-cases.md               | 123 ++++++++++++++
+ docs/fr-11/05-execution-results.md        |  45 +++++
+ docs/fr-11/06-ai-gap-analysis.md          |  32 ++++
+ docs/fr-16/01-input-space-partitioning.md |  65 ++++++++
+ docs/fr-16/02-equivalence-partitioning.md | 123 ++++++++++++++
+ docs/fr-16/03-boundary-value-analysis.md  |  84 ++++++++++
+ docs/fr-16/04-test-cases.md               | 129 ++++++++++++++
+ docs/fr-16/05-execution-results.md        |  48 ++++++
+ docs/fr-16/06-ai-gap-analysis.md          |  25 +++
+ docs/hw04-plan.md                         | 268 ++++++++++++++++++++++++++++++
+ docs/hw04/ai-audit-log.md                 |  12 ++
+ 23 files changed, 1789 insertions(+)
+
+commit e0d0fa63951ee79cfcdc12491d755a9571307d9a
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-08 22:45:50 +0700
+
+    setup
+
+ .agents/skills/domain-testing-bva/SKILL.md | 486 -----------------------------
+ AGENTS.md                                  |  61 ----
+ 2 files changed, 547 deletions(-)
+
+commit 13e4a5c9d79992b38d73db99f3388a39f5a5fec2
+Author: Toan <toan09833@gmail.com>
+Date:   2026-10-06 12:44:26 +0700
+
+    docs: add agent specs and skills
+
+ .agents/skills/domain-testing-bva/SKILL.md | 486 +++++++++++++++++++++++++++++
+ AGENTS.md                                  |  61 ++++
+ 2 files changed, 547 insertions(+)
+
+commit 85af3ba875c88283615e22cb108f13e2fccaf0e9
+Author: ttbhanh-hcmus <ttbhanh@hcmus.edu.vn>
+Date:   2026-05-15 08:30:35 +0700
+
+    first upload
+
+ README.md                                 |  290 +-
+ api_specification.md                      |  214 +
+ backend/database.js                       |  119 +
+ backend/database.sqlite                   |  Bin 0 -> 36864 bytes
+ backend/package-lock.json                 | 1663 ++++++
+ backend/package.json                      |   20 +
+ backend/server.js                         |  572 ++
+ backend/test_profile.js                   |    8 +
+ frontend-admin/.gitignore                 |   24 +
+ frontend-admin/README.md                  |   16 +
+ frontend-admin/eslint.config.js           |   21 +
+ frontend-admin/index.html                 |   13 +
+ frontend-admin/package-lock.json          | 3681 ++++++++++++
+ frontend-admin/package.json               |   32 +
+ frontend-admin/postcss.config.js          |    6 +
+ frontend-admin/public/favicon.svg         |    1 +
+ frontend-admin/public/icons.svg           |   24 +
+ frontend-admin/src/App.css                |  184 +
+ frontend-admin/src/App.jsx                |  922 +++
+ frontend-admin/src/assets/hero.png        |  Bin 0 -> 13057 bytes
+ frontend-admin/src/assets/react.svg       |    1 +
+ frontend-admin/src/assets/vite.svg        |    1 +
+ frontend-admin/src/index.css              |    8 +
+ frontend-admin/src/main.jsx               |   10 +
+ frontend-admin/tailwind.config.js         |   11 +
+ frontend-admin/vite.config.js             |   11 +
+ frontend-mobile/.gitignore                |   41 +
+ frontend-mobile/App.js                    | 1300 +++++
+ frontend-mobile/app.json                  |   29 +
+ frontend-mobile/assets/adaptive-icon.png  |  Bin 0 -> 17547 bytes
+ frontend-mobile/assets/favicon.png        |  Bin 0 -> 1466 bytes
+ frontend-mobile/assets/icon.png           |  Bin 0 -> 22380 bytes
+ frontend-mobile/assets/splash-icon.png    |  Bin 0 -> 17547 bytes
+ frontend-mobile/index.js                  |    8 +
+ frontend-mobile/package-lock.json         | 8773 +++++++++++++++++++++++++++++
+ frontend-mobile/package.json              |   18 +
+ frontend-web/.gitignore                   |   24 +
+ frontend-web/README.md                    |   16 +
+ frontend-web/eslint.config.js             |   21 +
+ frontend-web/index.html                   |   13 +
+ frontend-web/package-lock.json            | 3681 ++++++++++++
+ frontend-web/package.json                 |   32 +
+ frontend-web/postcss.config.js            |    6 +
+ frontend-web/public/favicon.svg           |    1 +
+ frontend-web/public/icons.svg             |   24 +
+ frontend-web/src/App.css                  |  184 +
+ frontend-web/src/App.jsx                  |   71 +
+ frontend-web/src/assets/hero.png          |  Bin 0 -> 13057 bytes
+ frontend-web/src/assets/react.svg         |    1 +
+ frontend-web/src/assets/vite.svg          |    1 +
+ frontend-web/src/context/AuthContext.jsx  |   50 +
+ frontend-web/src/context/CartContext.jsx  |   36 +
+ frontend-web/src/index.css                |   14 +
+ frontend-web/src/main.jsx                 |   10 +
+ frontend-web/src/pages/Cart.jsx           |   79 +
+ frontend-web/src/pages/Checkout.jsx       |  151 +
+ frontend-web/src/pages/ForgotPassword.jsx |  100 +
+ frontend-web/src/pages/Home.jsx           |  116 +
+ frontend-web/src/pages/Login.jsx          |   69 +
+ frontend-web/src/pages/ProductDetail.jsx  |   73 +
+ frontend-web/src/pages/Profile.jsx        |  217 +
+ frontend-web/src/pages/Register.jsx       |   83 +
+ frontend-web/tailwind.config.js           |   11 +
+ frontend-web/vite.config.js               |    7 +
+ run_servers.sh                            |    5 +
+ setup_guide.md                            |  117 +
+ 66 files changed, 23232 insertions(+), 2 deletions(-)
+
+commit 2f9bf2bab45855abf211377a5d5eba10031649e3
+Author: Hanh Tran <ttbhanh@fit.hcmus.edu.vn>
+Date:   2026-05-15 08:27:44 +0700
+
+    Initial commit
+
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
