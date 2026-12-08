@@ -908,3 +908,20 @@ Sửa dữ liệu FR-16:
   - Ghi nhận cho S6: regex của TC-13/TC-15 quá rộng (`csv|cột|định dạng`) — có thể khớp nhầm tiêu đề "Import sản phẩm từ CSV" trên trang → assertion yếu nếu không giới hạn vùng thông báo.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/29-fr16-s2-fix-data.md`
+
+## #30 — FR-16 S3 Page Object AdminProductsPage
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:12
+- **Prompt:**
+
+```text
+Đọc frontend-admin/src/App.jsx. Viết AdminProductsPage.ts gồm đăng nhập, chọn file CSV, nút Import,
+thông báo kết quả. Không dùng class CSS và waitForTimeout, chờ response /api/admin/import-products.
+```
+
+- **AI output:**
+  - Tạo `automation/pages/AdminProductsPage.ts`: `login()` (dùng `loginAdminUI`), `openProducts()`, `selectCsv()` (`setInputFiles`), `submitImport()` chờ `POST /api/admin/import-products` song song với click rồi chờ thông báo; locator thông báo kết quả và danh sách lỗi từng dòng. Không dùng class CSS/`waitForTimeout`.
+  - Ghi nhận rủi ro: (1) `importMessage` lọc theo emoji `✅`/`❌` — phụ thuộc chữ giao diện; (2) `submitImport()` luôn chờ request — với file bị chặn phía client (`.txt`, file chỉ có header → nút `Import 0 sản phẩm` bị disable) sẽ treo tới timeout; (3) panel = `heading.locator('..').locator('..')` phụ thuộc DOM; file input chọn bằng `input[type="file"]` (không có label).
+  - Quyết định sau khi tự review: **Giữ**, để S4/S5 lộ ra hành vi thực tế.
+  - File: `docs/hw04/ai-outputs/30-fr16-s3-pom.md`
