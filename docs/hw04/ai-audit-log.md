@@ -1120,3 +1120,56 @@ Không sửa expected của các case cũ.
   - Người điều phối chạy Chromium: 8 pass / 12 fail — 4 case mới đều fail do lỗi app (giá âm / `abc` vẫn lưu; `split(",")` + `split("\n")` phá `""` và xuống dòng trong trường).
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/34-fr16-s6-fix.md`
+
+## #35 — FR-16 S7 Bug report TC-03
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:25
+- **Prompt:**
+
+```text
+Viết bug report cho test TC-03 fail (mô tả bị cắt ở dấu phẩy):
+
+```
+  1) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-03 — Giữ dấu phẩy trong mô tả bọc nháy kép 
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        Object {
+          "category_id": 1,
+    -     "description": "Mo ta, co phay",
+    -     "imageUrl": "https://placehold.co/300",
+    +     "description": "\"Mo ta",
+    +     "imageUrl": "co phay\"",
+          "name": "SP Import",
+          "price": 100000,
+        },
+      ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+```
+
+Kết quả giống nhau trên chromium, firefox, webkit. Screenshot đã chép vào docs/hw04/bugs/BUG-FR16-TC03-<chromium|firefox|webkit>.png.
+Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào docs/hw04/bugs/BUG-FR16-TC03.md.
+```
+
+- **AI output:**
+  - Tạo `docs/hw04/bugs/BUG-FR16-TC03.md`: bước tái hiện, nội dung file CSV, expected theo FR-16 (RFC 4180), bảng so sánh `description`/`imageUrl` mong đợi – thực tế, nguyên nhân `line.split(",")` (App.jsx:371), bảng 3 trình duyệt + screenshot.
+  - Thiếu nhỏ: chưa nêu rằng UI báo "✅ Import hoàn tất: 1/1" (thấy rõ trong screenshot) dù dữ liệu sai — người dùng không có tín hiệu lỗi. Bổ sung khi tạo GitHub Issue.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/35-fr16-s7-bug.md`

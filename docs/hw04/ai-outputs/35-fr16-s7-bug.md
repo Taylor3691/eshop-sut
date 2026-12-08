@@ -1,0 +1,1 @@
+Đã lưu [BUG-FR16-TC03.md](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/docs/hw04/bugs/BUG-FR16-TC03.md). Báo cáo có bước tái hiện, kết quả mong đợi theo FR-16, dữ liệu thực tế bị tách sai giữa `description` và `imageUrl`, cùng ảnh chụp trên Chromium, Firefox và WebKit. Đã kiểm tra các liên kết trong báo cáo.
