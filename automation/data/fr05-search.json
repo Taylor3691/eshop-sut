@@ -1,0 +1,260 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Tìm theo một phần tên",
+    "keyword": "iPhone",
+    "expected": {
+      "products": [
+        {
+          "name": "iPhone 15 Pro Max",
+          "price": "30.000.000 ₫"
+        }
+      ],
+      "apiStatus": 200,
+      "keywordShownAsText": "iPhone",
+      "loadingState": "visibleWhilePending",
+      "h1Count": 1,
+      "imageAlt": {
+        "pattern": "\\S",
+        "subject": "iPhone 15 Pro Max"
+      }
+    }
+  },
+  {
+    "id": "TC-02",
+    "title": "Tìm theo tên đầy đủ",
+    "keyword": "iPhone 15 Pro Max",
+    "expected": {
+      "products": [
+        {
+          "name": "iPhone 15 Pro Max"
+        }
+      ],
+      "apiStatus": 200
+    }
+  },
+  {
+    "id": "TC-03",
+    "title": "Tìm từ khóa không khớp",
+    "keyword": "zzzz-khong-co",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      }
+    }
+  },
+  {
+    "id": "TC-06",
+    "title": "Tìm tiếng Việt có dấu",
+    "keyword": "Bàn phím",
+    "expected": {
+      "products": [
+        {
+          "name": "Bàn phím cơ Keychron Q1",
+          "price": "4.000.000 ₫"
+        }
+      ],
+      "apiStatus": 200
+    }
+  },
+  {
+    "id": "TC-08",
+    "title": "Để trống từ khóa",
+    "keyword": "",
+    "expected": {
+      "products": [
+        {
+          "name": "iPhone 15 Pro Max",
+          "price": "30.000.000 ₫"
+        },
+        {
+          "name": "Samsung Galaxy S24 Ultra",
+          "price": "28.000.000 ₫"
+        },
+        {
+          "name": "MacBook Pro M3",
+          "price": "45.000.000 ₫"
+        },
+        {
+          "name": "Tai nghe AirPods Pro 2",
+          "price": "6.000.000 ₫"
+        },
+        {
+          "name": "Bàn phím cơ Keychron Q1",
+          "price": "4.000.000 ₫"
+        }
+      ],
+      "apiStatus": 200
+    }
+  },
+  {
+    "id": "TC-09",
+    "title": "Hiển thị nguyên văn thẻ script",
+    "keyword": "<script>",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": "<script>"
+    }
+  },
+  {
+    "id": "TC-10",
+    "title": "Tìm với một ký tự",
+    "keyword": "a",
+    "expected": {
+      "products": [
+        {
+          "name": "iPhone 15 Pro Max"
+        },
+        {
+          "name": "Samsung Galaxy S24 Ultra"
+        },
+        {
+          "name": "MacBook Pro M3"
+        },
+        {
+          "name": "Tai nghe AirPods Pro 2"
+        }
+      ],
+      "apiStatus": 200
+    }
+  },
+  {
+    "id": "TC-13",
+    "title": "Tìm với 255 ký tự",
+    "keyword": {
+      "char": "a",
+      "times": 255
+    },
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      }
+    }
+  },
+  {
+    "id": "TC-28",
+    "title": "Tìm dấu phần trăm",
+    "keyword": "%",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": "%"
+    }
+  },
+  {
+    "id": "TC-29",
+    "title": "Tìm dấu gạch dưới",
+    "keyword": "_",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      }
+    }
+  },
+  {
+    "id": "TC-30",
+    "title": "Tìm dấu nháy đơn",
+    "keyword": "'",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": "'"
+    }
+  },
+  {
+    "id": "TC-31",
+    "title": "Tìm với 256 ký tự",
+    "keyword": {
+      "char": "a",
+      "times": 256
+    },
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": {
+        "char": "a",
+        "times": 256
+      }
+    }
+  },
+  {
+    "id": "TC-47",
+    "title": "Giữ nguyên chuỗi a&b",
+    "keyword": "a&b",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": "a&b"
+    }
+  },
+  {
+    "id": "TC-52",
+    "title": "Hiển thị danh mục rỗng",
+    "keyword": "",
+    "catalogProducts": [],
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      }
+    }
+  },
+  {
+    "id": "TC-53",
+    "title": "Hiển thị danh mục có một sản phẩm",
+    "keyword": "",
+    "catalogProducts": [
+      "iPhone 15 Pro Max"
+    ],
+    "expected": {
+      "products": [
+        {
+          "name": "iPhone 15 Pro Max",
+          "price": "30.000.000 ₫"
+        }
+      ],
+      "apiStatus": 200
+    }
+  }
+]

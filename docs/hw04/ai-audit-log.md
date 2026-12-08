@@ -118,3 +118,43 @@ Phải có ký tự đặc biệt % _ ' và từ khóa dài 255, 256 ký tự. B
   - Nhận xét: cả 15 đều là UI, không chọn nhóm API EXTRA-QUERY (TC-14…45) — hợp lý vì không thuộc miền chức năng. TC-52/53 cần thay đổi bảng `products` trước test → spec phải có bước chuẩn bị DB riêng.
   - Quyết định sau khi tự review: **Giữ** danh sách.
   - File: `docs/hw04/ai-outputs/06-fr05-s1-select.md`
+
+## #07 — FR-05 S2 File dữ liệu
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:21
+- **Prompt:**
+
+```text
+Viết data/fr05-search.json cho các test case đã chọn: từ khóa và kết quả mong đợi.
+Chuỗi dài lưu dạng {char: "a", times: 255}, không viết tay. Giá mong đợi theo spec ("30.000.000 ₫"),
+không theo giao diện hiện tại.
+```
+
+- **AI output:**
+  - Tạo `data/fr05-search.json` (15 phần tử), chuỗi dài dạng `{char, times}`, giá theo spec (`30.000.000 ₫`).
+  - **Thiếu/sai:** (1) đặt ở `data/` gốc repo thay vì trong project `automation/`; (2) expected dạng cờ boolean (`emptyStateMessage: true`, `keywordDisplayedAsText: true`, `sqlError: false`) — không có giá trị cụ thể để assert, spec sẽ phải tự viết expected; (3) không có tên test.
+  - Quyết định sau khi tự review: **Sửa** — prompt sửa #08.
+  - File: `docs/hw04/ai-outputs/07-fr05-s2-data.md`
+
+## #08 — FR-05 S2 (prompt sửa) Dữ liệu cụ thể, đúng thư mục
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:23
+- **Prompt:**
+
+```text
+Sửa file dữ liệu vừa tạo:
+1. Chuyển vào automation/data/fr05-search.json (project Playwright nằm trong automation/), xóa thư mục data/ ở gốc repo.
+2. Mỗi phần tử thêm "title" ngắn tiếng Việt để làm tên test.
+3. Các cờ true/false như emptyStateMessage, keywordDisplayedAsText, sqlError không assert được. Thay bằng giá trị cụ thể:
+   emptyState: { "messagePattern": "<regex message thân thiện, spec không chốt chữ nên dùng regex không phân biệt hoa thường, ví dụ không tìm thấy|không có sản phẩm>", "hasIllustration": true }
+   (FR-24 yêu cầu empty state có icon/hình minh họa), "keywordShownAsText": "<chuỗi phải thấy nguyên văn trên trang>",
+   "apiStatus": 200. Không viết expected dựa theo giao diện hiện tại.
+```
+
+- **AI output:**
+  - Chuyển sang `automation/data/fr05-search.json`, thêm `title`, `apiStatus: 200`, `emptyState { messagePattern, messageFlags: "i", hasIllustration }`, `keywordShownAsText`.
+  - **Sai nhỏ:** TC-31 `keywordShownAsText` bị ghi thành chuỗi 256 chữ `a` viết sẵn, trái quy tắc "chuỗi dài lưu dạng {char, times}". Người điều phối sửa tay thành `{"char": "a", "times": 256}`.
+  - Quyết định sau khi tự review: **Giữ** (sau khi sửa tay TC-31).
+  - File: `docs/hw04/ai-outputs/08-fr05-s2-fix-data.md`

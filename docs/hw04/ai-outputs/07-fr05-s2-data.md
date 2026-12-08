@@ -1,0 +1,3 @@
+Đã tạo [data/fr05-search.json](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/data/fr05-search.json) cho đủ 15 ca đã chọn, gồm từ khóa và kết quả mong đợi. TC-52 và TC-53 có thêm điều kiện dữ liệu ban đầu để phân biệt danh mục có 0 và 1 sản phẩm.
+
+Đã kiểm tra JSON hợp lệ, giữ nguyên `%`, `_`, `'`, lưu hai từ khóa dài bằng `{"char": "a", "times": 255}` và `{"char": "a", "times": 256}`, và dùng giá theo đặc tả như `30.000.000 ₫`.
