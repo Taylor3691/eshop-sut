@@ -1,3 +1,21 @@
+commit 00154662fb9be2325fcded2b025ae0b3c451c39d
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:50:30 +0700
+
+    docs(hw04): update review report prompt counts
+
+ docs/hw04/ai-review-report.md | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+commit d8d7664f7e499f637898fc4837610bc4ed54e0de
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:50:13 +0700
+
+    docs(hw04): export git commit log
+
+ docs/hw04/git-commit-log.txt | 551 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 551 insertions(+)
+
 commit 127c256855cddb424e2b6d9ccc22447f4af3bea4
 Author: Toan Huynh <toanhuynh.apr@gmail.com>
 Date:   2026-12-09 00:50:13 +0700
