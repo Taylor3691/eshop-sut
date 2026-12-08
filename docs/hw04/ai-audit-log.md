@@ -158,3 +158,40 @@ Sửa file dữ liệu vừa tạo:
   - **Sai nhỏ:** TC-31 `keywordShownAsText` bị ghi thành chuỗi 256 chữ `a` viết sẵn, trái quy tắc "chuỗi dài lưu dạng {char, times}". Người điều phối sửa tay thành `{"char": "a", "times": 256}`.
   - Quyết định sau khi tự review: **Giữ** (sau khi sửa tay TC-31).
   - File: `docs/hw04/ai-outputs/08-fr05-s2-fix-data.md`
+
+## #09 — FR-05 S3 Page Object HomePage
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:24
+- **Prompt:**
+
+```text
+Đọc frontend-web/src/pages/Home.jsx. Viết HomePage.ts gồm ô tìm kiếm, nút Tìm, danh sách sản phẩm.
+Dùng getByRole hoặc getByPlaceholder, không dùng class CSS. Không dùng waitForTimeout, chờ response /api/products.
+```
+
+- **AI output:**
+  - Tạo `automation/pages/HomePage.ts`: ô tìm kiếm (`getByPlaceholder('Tìm kiếm...')`), nút Tìm (`getByRole('button')`), tên sản phẩm (`heading level 2`); `goto()`/`search()` chờ request + response `GET /api/products` và trả `Response` để assert status. Không dùng class CSS, không `waitForTimeout`.
+  - **Thiếu:** chỉ có tên sản phẩm; không có giá, ảnh, empty state, dòng "Kết quả tìm kiếm cho:", số `h1` — trong khi file dữ liệu S2 có expected cho các mục này. Nếu để vậy, spec sẽ phải tự viết locator.
+  - Quyết định sau khi tự review: **Sửa** — prompt bổ sung #10.
+  - File: `docs/hw04/ai-outputs/09-fr05-s3-pom.md`
+
+## #10 — FR-05 S3 (prompt sửa) Bổ sung locator card/giá/ảnh/empty state
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:25
+- **Prompt:**
+
+```text
+HomePage.ts mới có tên sản phẩm, chưa đủ cho các expected trong automation/data/fr05-search.json.
+Bổ sung vào Page Object (không để locator trong spec): thẻ sản phẩm (card) và hàm lấy giá, ảnh của từng card theo tên,
+dòng "Kết quả tìm kiếm cho:", vùng empty state (message + hình/icon) và số thẻ h1 trên trang.
+Vẫn dùng getByRole/getByText/getByPlaceholder, không dùng class CSS, không waitForTimeout.
+```
+
+- **AI output:**
+  - Bổ sung `productCards`, `productCard(name)`, `productPrice(name)`, `productImage(name)`, `searchResultLine`, `emptyState(regex)`, `h1Headings`/`getH1Count()`.
+  - Codex chủ động ghi nhận `Home.jsx` chưa có empty state → các assertion empty state sẽ fail (đúng kỳ vọng tìm bug, không phải lỗi script).
+  - Điểm yếu ghi nhận cho S6: card và vùng empty state lấy bằng `locator('..')` (phụ thuộc cấu trúc DOM cha–con); `locator('img, svg')` là selector theo thẻ (không phải class) — chấp nhận.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/10-fr05-s3-fix-pom.md`

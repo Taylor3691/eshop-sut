@@ -1,0 +1,3 @@
+Đã tạo [HomePage.ts](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/pages/HomePage.ts). Ô tìm kiếm dùng `getByPlaceholder`, nút **Tìm** và tên sản phẩm dùng `getByRole`. `goto()` và `search()` trả về phản hồi `GET /api/products` để test kiểm tra HTTP status.
+
+Đã kiểm tra locator và thứ tự chờ bằng trang mô phỏng. Kiểm tra trên Chromium bị chặn vì sandbox từ chối khởi chạy trình duyệt và yêu cầu chạy ngoài sandbox bị từ chối.
