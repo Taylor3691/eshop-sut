@@ -40,18 +40,26 @@ for (const { id, title, keyword, catalogProducts, expected } of searchCases) {
     const home = new HomePage(page);
 
     try {
-      if (catalogProducts !== undefined) {
-        await resetDb(catalogProducts);
-      }
-
       if (expected.loadingState === 'visibleWhilePending') {
         await checkInitialLoading(page, home);
       } else {
         await home.goto();
       }
 
+      if (catalogProducts !== undefined) {
+        await expect.poll(() => home.productCards.count(), {
+          message: 'Danh sách ban đầu phải có nhiều sản phẩm hơn danh mục kiểm thử',
+        }).toBeGreaterThan(expected.products.length);
+        await resetDb(catalogProducts);
+      } else if (searchTerm === '') {
+        await expect(home.productCards, 'Danh sách ban đầu').toHaveCount(expected.products.length);
+        const preliminaryResponse = await home.search('zzzz-khong-co');
+        expect(preliminaryResponse.status(), 'HTTP status của lượt tìm không khớp').toBe(expected.apiStatus);
+        await expect(home.productCards, 'Danh sách rỗng trước khi xóa từ khóa').toHaveCount(0);
+      }
+
       const response = await home.search(searchTerm);
-      expect.soft(response.status(), 'HTTP status của API tìm kiếm').toBe(expected.apiStatus);
+      expect(response.status(), 'HTTP status của API tìm kiếm').toBe(expected.apiStatus);
       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
 
       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);

@@ -129,6 +129,37 @@
     }
   },
   {
+    "id": "TC-11",
+    "title": "Tìm với hai ký tự",
+    "keyword": "aa",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      }
+    }
+  },
+  {
+    "id": "TC-12",
+    "title": "Tìm với 254 ký tự",
+    "keyword": {
+      "char": "a",
+      "times": 254
+    },
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      }
+    }
+  },
+  {
     "id": "TC-13",
     "title": "Tìm với 255 ký tự",
     "keyword": {
@@ -226,6 +257,36 @@
     }
   },
   {
+    "id": "TC-48",
+    "title": "Giữ nguyên chuỗi a#b",
+    "keyword": "a#b",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": "a#b"
+    }
+  },
+  {
+    "id": "TC-49",
+    "title": "Giữ nguyên chuỗi a?b",
+    "keyword": "a?b",
+    "expected": {
+      "products": [],
+      "apiStatus": 200,
+      "emptyState": {
+        "messagePattern": "không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)",
+        "messageFlags": "i",
+        "hasIllustration": true
+      },
+      "keywordShownAsText": "a?b"
+    }
+  },
+  {
     "id": "TC-52",
     "title": "Hiển thị danh mục rỗng",
     "keyword": "",
@@ -252,6 +313,26 @@
         {
           "name": "iPhone 15 Pro Max",
           "price": "30.000.000 ₫"
+        }
+      ],
+      "apiStatus": 200
+    }
+  },
+  {
+    "id": "TC-54",
+    "title": "Hiển thị danh mục có hai sản phẩm",
+    "keyword": "",
+    "catalogProducts": [
+      "iPhone 15 Pro Max",
+      "Samsung Galaxy S24 Ultra"
+    ],
+    "expected": {
+      "products": [
+        {
+          "name": "iPhone 15 Pro Max"
+        },
+        {
+          "name": "Samsung Galaxy S24 Ultra"
         }
       ],
       "apiStatus": 200

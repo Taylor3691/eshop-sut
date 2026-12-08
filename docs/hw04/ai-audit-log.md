@@ -440,3 +440,40 @@ Chỉ sửa lỗi script. Không sửa expected để test pass.
   - Người điều phối đã đối chiếu với `Home.jsx` (`dangerouslySetInnerHTML`, `toLocaleString() VND`, `<h1>Hiển thị … sản phẩm`, `alt=""`, query nối chuỗi không encode) và `server.js` (LIKE nối chuỗi) — phân loại của Codex đúng.
   - Quyết định sau khi tự review: **Giữ** phân loại; không có thay đổi code ở bước này.
   - File: `docs/hw04/ai-outputs/12-fr05-s5-triage.md`
+
+## #13 — FR-05 S6 Review spec
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:33
+- **Prompt:**
+
+```text
+Review fr05-search.spec.ts: chỉ ra selector dễ vỡ, assertion yếu, case còn thiếu. Chỉ liệt kê, chưa sửa.
+```
+
+- **AI output:**
+  - Review liệt kê 4 selector dễ vỡ (card = cha của `h2`, giá/ảnh giả định 1 phần tử/card, empty state = cha của message, phụ thuộc chữ placeholder), 4 assertion yếu (loading kiểm tra song song điều hướng, `alt` chỉ `/\S/`, đếm `h1` theo role, TC-08/52/53 có thể pass nhờ danh sách cũ), case thiếu (TC-11, 12, 48, 49, 50, 51, 54, luồng tìm nhiều lần).
+  - Review của AI **bỏ sót**: mọi assertion kể cả HTTP status đều là `expect.soft` → API lỗi thì test vẫn tiếp tục và báo hàng loạt lỗi UI phái sinh.
+  - Quyết định sau khi tự review: chọn sửa assertion yếu số 4, case thiếu số 1–2 + TC-54, và bổ sung điểm status hard assertion (prompt #14). Không sửa TC-50/51 (layout, đã ghi vào mục không tự động hóa).
+  - File: `docs/hw04/ai-outputs/13-fr05-s6-review.md`
+
+## #14 — FR-05 S6 Sửa các điểm đã chọn
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:34
+- **Prompt:**
+
+```text
+Sửa giúp tôi các điểm sau:
+- Assertion yếu số 4 (TC-08, TC-52, TC-53 có thể pass nhờ danh sách cũ).
+- Case còn thiếu số 1, 2 và TC-54: thêm TC-11, TC-12, TC-48, TC-49, TC-54 vào fr05-search.json (chuỗi dài vẫn dạng {char, times}).
+- Thêm một điểm bạn chưa nêu: status API đang là expect.soft. Đổi thành expect thường, vì API lỗi thì các assertion sau không còn ý nghĩa.
+Không sửa expected của các case cũ.
+```
+
+- **AI output:**
+  - TC-08 tìm từ khóa không khớp trước (danh sách về 0) rồi mới xóa từ khóa; TC-52/53/54 kiểm tra danh sách ban đầu nhiều hơn danh mục kiểm thử (`expect.poll`) rồi mới thu hẹp DB và tìm lại; status API đổi sang `expect` thường. Thêm TC-11, TC-12 (`{char:"a",times:254}`), TC-48, TC-49, TC-54 → 20 test.
+  - Người điều phối chạy lại Chromium: 3 pass (TC-02, TC-10, TC-54), 17 fail — đã kiểm tra từng lỗi đều là lỗi app (giá, empty state, wildcard, SQL 500, encode URL); TC-30 giờ dừng ngay ở status 500 (156 ms) thay vì chờ timeout các assertion UI.
+  - Nhận xét: từ khóa dọn dẹp `zzzz-khong-co` của TC-08 viết cứng trong spec (là dữ liệu chuẩn bị, không phải expected) — chấp nhận.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/14-fr05-s6-fix.md`
