@@ -213,3 +213,230 @@ Dùng ít nhất 3 kiểu assertion: toHaveCount/toHaveText, kiểm tra status A
   - Ghi nhận cho S6: toàn bộ assertion đều là `expect.soft`, kể cả status API — nếu API lỗi test vẫn chạy tiếp các bước sau.
   - Quyết định sau khi tự review: **Giữ**, chạy thử ở S5.
   - File: `docs/hw04/ai-outputs/11-fr05-s4-spec.md`
+
+## #12 — FR-05 S5 Chạy Chromium và phân loại lỗi
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:32
+- **Prompt:**
+
+```text
+Đây là kết quả chạy trên Chromium:
+
+```
+  ✘   1 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-01 — Tìm theo một phần tên (20.2s)
+  ✓   2 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-02 — Tìm theo tên đầy đủ (170ms)
+  ✘   3 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp (10.1s)
+  ✘   4 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-06 — Tìm tiếng Việt có dấu (5.2s)
+  ✘   5 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa (25.2s)
+  ✘   6 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-09 — Hiển thị nguyên văn thẻ script (15.2s)
+  ✓   7 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-10 — Tìm với một ký tự (159ms)
+  ✘   8 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-13 — Tìm với 255 ký tự (10.2s)
+  ✘   9 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-28 — Tìm dấu phần trăm (15.2s)
+  ✘  10 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-29 — Tìm dấu gạch dưới (15.2s)
+  ✘  11 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-30 — Tìm dấu nháy đơn (15.2s)
+  ✘  12 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-31 — Tìm với 256 ký tự (10.2s)
+  ✘  13 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-47 — Giữ nguyên chuỗi a&b (15.2s)
+  ✘  14 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-52 — Hiển thị danh mục rỗng (10.2s)
+  ✘  15 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-53 — Hiển thị danh mục có một sản phẩm (5.2s)
+
+  1) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-01 — Tìm theo một phần tên ───────────────────
+    Error: Hiện loading khi đang tải sản phẩm
+    Locator: getByRole('main').getByRole('progressbar').or(getByRole('main').getByRole('status').filter({ hasText: /đang tải|loading/i })).or(getByRole('main').getByText(/^(?:đang tải|loading)/i)).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Giá của iPhone 15 Pro Max
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "30.000.000 ₫"
+    Received: "30,000,000 VND"
+    Timeout:  5000ms
+    Error: Số heading cấp 1
+    Locator:  getByRole('heading', { includeHidden: true, level: 1 })
+    Expected: 1
+    Received: 2
+    Timeout:  5000ms
+    Error: Alt của ảnh iPhone 15 Pro Max
+    Locator: getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('img').or(getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).locator('img'))
+    Expected pattern: /\S/
+    Received string:  ""
+    Timeout: 5000ms
+  2) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp ──────────────────
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  3) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-06 — Tìm tiếng Việt có dấu ───────────────────
+    Error: Giá của Bàn phím cơ Keychron Q1
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "4.000.000 ₫"
+    Received: "4,000,000 VND"
+    Timeout:  5000ms
+  4) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa ────────────────────────
+    Error: Giá của iPhone 15 Pro Max
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "30.000.000 ₫"
+    Received: "30,000,000 VND"
+    Timeout:  5000ms
+    Error: Giá của Samsung Galaxy S24 Ultra
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Samsung Galaxy S24 Ultra', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "28.000.000 ₫"
+    Received: "28,000,000 VND"
+    Timeout:  5000ms
+    Error: Giá của MacBook Pro M3
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'MacBook Pro M3', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "45.000.000 ₫"
+    Received: "45,000,000 VND"
+    Timeout:  5000ms
+    Error: Giá của Tai nghe AirPods Pro 2
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Tai nghe AirPods Pro 2', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "6.000.000 ₫"
+    Received: "6,000,000 VND"
+    Timeout:  5000ms
+    Error: Giá của Bàn phím cơ Keychron Q1
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "4.000.000 ₫"
+    Received: "4,000,000 VND"
+    Timeout:  5000ms
+  5) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-09 — Hiển thị nguyên văn thẻ script ──────────
+    Error: Từ khóa hiển thị nguyên văn
+    Locator:  getByRole('main').getByText(/^Kết quả tìm kiếm cho:/)
+    Expected: "Kết quả tìm kiếm cho: <script>"
+    Received: "Kết quả tìm kiếm cho:"
+    Timeout:  5000ms
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  6) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-13 — Tìm với 255 ký tự ───────────────────────
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  7) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-28 — Tìm dấu phần trăm ───────────────────────
+    Error: Số thẻ sản phẩm
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+    Expected: 0
+    Received: 5
+    Timeout:  5000ms
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  8) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-29 — Tìm dấu gạch dưới ───────────────────────
+    Error: Số thẻ sản phẩm
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+    Expected: 0
+    Received: 5
+    Timeout:  5000ms
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  9) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-30 — Tìm dấu nháy đơn ────────────────────────
+    Error: HTTP status của API tìm kiếm
+    Expected: 200
+    Received: 500
+    Error: Từ khóa hiển thị nguyên văn
+    Locator: getByRole('main').getByText(/^Kết quả tìm kiếm cho:/)
+    Expected: "Kết quả tìm kiếm cho: '"
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  10) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-31 — Tìm với 256 ký tự ──────────────────────
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  11) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-47 — Giữ nguyên chuỗi a&b ───────────────────
+    Error: Từ khóa gửi đến API
+    Expected: "a&b"
+    Received: "a"
+    Error: Số thẻ sản phẩm
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  12) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-52 — Hiển thị danh mục rỗng ─────────────────
+    Error: Thông báo không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Error: Hình minh họa khi không có kết quả
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+  13) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-53 — Hiển thị danh mục có một sản phẩm ──────
+    Error: Giá của iPhone 15 Pro Max
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "30.000.000 ₫"
+    Received: "30,000,000 VND"
+    Timeout:  5000ms
+```
+
+Test nào fail do script, test nào fail do lỗi app?
+Chỉ sửa lỗi script. Không sửa expected để test pass.
+```
+
+- **AI output:**
+  - Phân loại: 2 pass (TC-02, TC-10), 13 fail **đều do lỗi app**, 0 lỗi script → không sửa script/expected. Các nhóm lỗi app: giá hiển thị `30,000,000 VND` thay vì `30.000.000 ₫`; thiếu loading; 2 thẻ `h1`; `alt` ảnh rỗng; không có empty state (message + hình); `<script>` bị render HTML; `%`/`_` là wildcard (trả 5 sản phẩm); `'` gây HTTP 500 lỗi SQL; `a&b` không được encode nên API nhận `a`.
+  - Người điều phối đã đối chiếu với `Home.jsx` (`dangerouslySetInnerHTML`, `toLocaleString() VND`, `<h1>Hiển thị … sản phẩm`, `alt=""`, query nối chuỗi không encode) và `server.js` (LIKE nối chuỗi) — phân loại của Codex đúng.
+  - Quyết định sau khi tự review: **Giữ** phân loại; không có thay đổi code ở bước này.
+  - File: `docs/hw04/ai-outputs/12-fr05-s5-triage.md`

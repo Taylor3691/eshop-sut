@@ -1,0 +1,932 @@
+
+Running 15 tests using 1 worker
+
+  ✘   1 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-01 — Tìm theo một phần tên (20.2s)
+  ✓   2 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-02 — Tìm theo tên đầy đủ (170ms)
+  ✘   3 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp (10.1s)
+  ✘   4 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-06 — Tìm tiếng Việt có dấu (5.2s)
+  ✘   5 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa (25.2s)
+  ✘   6 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-09 — Hiển thị nguyên văn thẻ script (15.2s)
+  ✓   7 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-10 — Tìm với một ký tự (159ms)
+  ✘   8 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-13 — Tìm với 255 ký tự (10.2s)
+  ✘   9 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-28 — Tìm dấu phần trăm (15.2s)
+  ✘  10 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-29 — Tìm dấu gạch dưới (15.2s)
+  ✘  11 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-30 — Tìm dấu nháy đơn (15.2s)
+  ✘  12 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-31 — Tìm với 256 ký tự (10.2s)
+  ✘  13 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-47 — Giữ nguyên chuỗi a&b (15.2s)
+  ✘  14 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-52 — Hiển thị danh mục rỗng (10.2s)
+  ✘  15 [chromium] › tests/fr05-search.spec.ts:38:3 › TC-53 — Hiển thị danh mục có một sản phẩm (5.2s)
+
+
+  1) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-01 — Tìm theo một phần tên ───────────────────
+
+    Error: Hiện loading khi đang tải sản phẩm
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByRole('progressbar').or(getByRole('main').getByRole('status').filter({ hasText: /đang tải|loading/i })).or(getByRole('main').getByText(/^(?:đang tải|loading)/i)).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hiện loading khi đang tải sản phẩm getByRole('main').getByRole('progressbar').or(getByRole('main').getByRole('status').filter({ hasText: /đang tải|loading/i })).or(getByRole('main').getByText(/^(?:đang tải|loading)/i)).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByRole('progressbar').or(getByRole('main').getByRole('status').filter({ hasText: /đang tải|loading/i })).or(getByRole('main').getByText(/^(?:đang tải|loading)/i)).visible().first()
+        - waiting for "http://localhost:5173/" navigation to finish...
+        - navigated to "http://localhost:5173/"
+
+
+      26 |     await Promise.all([
+      27 |       home.goto(),
+    > 28 |       expect.soft(home.loadingIndicator, 'Hiện loading khi đang tải sản phẩm').toBeVisible()
+         |                                                                                ^
+      29 |         .finally(releaseRequest),
+      30 |     ]);
+      31 |   } finally {
+        at checkInitialLoading (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:28:80)
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:48:9
+
+    Error: Giá của iPhone 15 Pro Max
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "30.000.000 ₫"
+    Received: "30,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của iPhone 15 Pro Max getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">30,000,000 VND</p>
+           - unexpected value "30,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error: Số heading cấp 1
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { includeHidden: true, level: 1 })
+    Expected: 1
+    Received: 2
+    Timeout:  5000ms
+
+    Call log:
+      - Số heading cấp 1 getByRole('heading', { includeHidden: true, level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { includeHidden: true, level: 1 })
+        14 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      79 |
+      80 |       if (expected.h1Count !== undefined) {
+    > 81 |         await expect.soft(home.h1Headings, 'Số heading cấp 1').toHaveCount(expected.h1Count);
+         |                                                                ^
+      82 |       }
+      83 |
+      84 |       if (expected.imageAlt) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:81:64
+
+    Error: Alt của ảnh iPhone 15 Pro Max
+
+    expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('img').or(getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).locator('img'))
+    Expected pattern: /\S/
+    Received string:  ""
+    Timeout: 5000ms
+
+    Call log:
+      - Alt của ảnh iPhone 15 Pro Max getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('img').or(getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).locator('img')) with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('img').or(getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).locator('img'))
+        14 × locator resolved to <img alt="" class="w-full h-48 object-cover mb-4 rounded" src="https://placehold.co/300x300/png?text=iPhone+15"/>
+           - unexpected value ""
+
+
+      85 |         const { subject, pattern } = expected.imageAlt;
+      86 |         await expect.soft(home.productImage(subject), `Alt của ảnh ${subject}`)
+    > 87 |           .toHaveAttribute('alt', new RegExp(pattern));
+         |            ^
+      88 |       }
+      89 |     } finally {
+      90 |       if (catalogProducts !== undefined) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:87:12
+
+    Error Context: test-results/fr05-search-TC-01-—-Tìm-theo-một-phần-tên-chromium/error-context.md
+
+  2) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp ──────────────────
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-03-—-Tìm-từ-khóa-không-khớp-chromium/error-context.md
+
+  3) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-06 — Tìm tiếng Việt có dấu ───────────────────
+
+    Error: Giá của Bàn phím cơ Keychron Q1
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "4.000.000 ₫"
+    Received: "4,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của Bàn phím cơ Keychron Q1 getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">4,000,000 VND</p>
+           - unexpected value "4,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error Context: test-results/fr05-search-TC-06-—-Tìm-tiếng-Việt-có-dấu-chromium/error-context.md
+
+  4) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa ────────────────────────
+
+    Error: Giá của iPhone 15 Pro Max
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "30.000.000 ₫"
+    Received: "30,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của iPhone 15 Pro Max getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">30,000,000 VND</p>
+           - unexpected value "30,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error: Giá của Samsung Galaxy S24 Ultra
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Samsung Galaxy S24 Ultra', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "28.000.000 ₫"
+    Received: "28,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của Samsung Galaxy S24 Ultra getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Samsung Galaxy S24 Ultra', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Samsung Galaxy S24 Ultra', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">28,000,000 VND</p>
+           - unexpected value "28,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error: Giá của MacBook Pro M3
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'MacBook Pro M3', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "45.000.000 ₫"
+    Received: "45,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của MacBook Pro M3 getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'MacBook Pro M3', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'MacBook Pro M3', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">45,000,000 VND</p>
+           - unexpected value "45,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error: Giá của Tai nghe AirPods Pro 2
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Tai nghe AirPods Pro 2', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "6.000.000 ₫"
+    Received: "6,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của Tai nghe AirPods Pro 2 getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Tai nghe AirPods Pro 2', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Tai nghe AirPods Pro 2', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">6,000,000 VND</p>
+           - unexpected value "6,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error: Giá của Bàn phím cơ Keychron Q1
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "4.000.000 ₫"
+    Received: "4,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của Bàn phím cơ Keychron Q1 getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'Bàn phím cơ Keychron Q1', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">4,000,000 VND</p>
+           - unexpected value "4,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error Context: test-results/fr05-search-TC-08-—-Để-trống-từ-khóa-chromium/error-context.md
+
+  5) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-09 — Hiển thị nguyên văn thẻ script ──────────
+
+    Error: Từ khóa hiển thị nguyên văn
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByText(/^Kết quả tìm kiếm cho:/)
+    Expected: "Kết quả tìm kiếm cho: <script>"
+    Received: "Kết quả tìm kiếm cho:"
+    Timeout:  5000ms
+
+    Call log:
+      - Từ khóa hiển thị nguyên văn getByRole('main').getByText(/^Kết quả tìm kiếm cho:/) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/^Kết quả tìm kiếm cho:/)
+        14 × locator resolved to <div class="mb-4 text-gray-600">…</div>
+           - unexpected value "Kết quả tìm kiếm cho:"
+
+
+      66 |         const text = expandKeyword(expected.keywordShownAsText);
+      67 |         await expect.soft(home.searchResultLine, 'Từ khóa hiển thị nguyên văn')
+    > 68 |           .toHaveText(`Kết quả tìm kiếm cho: ${text}`, { useInnerText: true });
+         |            ^
+      69 |       }
+      70 |
+      71 |       if (expected.emptyState) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:68:12
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-09-—-Hiển-thị-nguyên-văn-thẻ-script-chromium/error-context.md
+
+  6) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-13 — Tìm với 255 ký tự ───────────────────────
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-13-—-Tìm-với-255-ký-tự-chromium/error-context.md
+
+  7) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-28 — Tìm dấu phần trăm ───────────────────────
+
+    Error: Số thẻ sản phẩm
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+    Expected: 0
+    Received: 5
+    Timeout:  5000ms
+
+    Call log:
+      - Số thẻ sản phẩm getByRole('main').getByRole('heading', { level: 2 }).locator('..') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+        14 × locator resolved to 5 elements
+           - unexpected value "5"
+
+
+      55 |       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
+      56 |
+    > 57 |       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
+         |                                                               ^
+      58 |       for (const { name, price } of expected.products) {
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:57:63
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-28-—-Tìm-dấu-phần-trăm-chromium/error-context.md
+
+  8) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-29 — Tìm dấu gạch dưới ───────────────────────
+
+    Error: Số thẻ sản phẩm
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+    Expected: 0
+    Received: 5
+    Timeout:  5000ms
+
+    Call log:
+      - Số thẻ sản phẩm getByRole('main').getByRole('heading', { level: 2 }).locator('..') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+        14 × locator resolved to 5 elements
+           - unexpected value "5"
+
+
+      55 |       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
+      56 |
+    > 57 |       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
+         |                                                               ^
+      58 |       for (const { name, price } of expected.products) {
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:57:63
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-29-—-Tìm-dấu-gạch-dưới-chromium/error-context.md
+
+  9) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-30 — Tìm dấu nháy đơn ────────────────────────
+
+    Error: HTTP status của API tìm kiếm
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      52 |
+      53 |       const response = await home.search(searchTerm);
+    > 54 |       expect.soft(response.status(), 'HTTP status của API tìm kiếm').toBe(expected.apiStatus);
+         |                                                                      ^
+      55 |       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
+      56 |
+      57 |       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:54:70
+
+    Error: Từ khóa hiển thị nguyên văn
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('main').getByText(/^Kết quả tìm kiếm cho:/)
+    Expected: "Kết quả tìm kiếm cho: '"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Từ khóa hiển thị nguyên văn getByRole('main').getByText(/^Kết quả tìm kiếm cho:/) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/^Kết quả tìm kiếm cho:/)
+
+
+      66 |         const text = expandKeyword(expected.keywordShownAsText);
+      67 |         await expect.soft(home.searchResultLine, 'Từ khóa hiển thị nguyên văn')
+    > 68 |           .toHaveText(`Kết quả tìm kiếm cho: ${text}`, { useInnerText: true });
+         |            ^
+      69 |       }
+      70 |
+      71 |       if (expected.emptyState) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:68:12
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-30-—-Tìm-dấu-nháy-đơn-chromium/error-context.md
+
+  10) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-31 — Tìm với 256 ký tự ──────────────────────
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-31-—-Tìm-với-256-ký-tự-chromium/error-context.md
+
+  11) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-47 — Giữ nguyên chuỗi a&b ───────────────────
+
+    Error: Từ khóa gửi đến API
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "a&b"
+    Received: "a"
+
+      53 |       const response = await home.search(searchTerm);
+      54 |       expect.soft(response.status(), 'HTTP status của API tìm kiếm').toBe(expected.apiStatus);
+    > 55 |       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
+         |                                                                                              ^
+      56 |
+      57 |       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
+      58 |       for (const { name, price } of expected.products) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:55:94
+
+    Error: Số thẻ sản phẩm
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Số thẻ sản phẩm getByRole('main').getByRole('heading', { level: 2 }).locator('..') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      55 |       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
+      56 |
+    > 57 |       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
+         |                                                               ^
+      58 |       for (const { name, price } of expected.products) {
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:57:63
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-47-—-Giữ-nguyên-chuỗi-a-b-chromium/error-context.md
+
+  12) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-52 — Hiển thị danh mục rỗng ─────────────────
+
+    Error: Thông báo không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Thông báo không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i) with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i)
+
+
+      72 |         const { messagePattern, messageFlags, hasIllustration } = expected.emptyState;
+      73 |         const { message, illustration } = home.emptyState(new RegExp(messagePattern, messageFlags));
+    > 74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+         |                                                                  ^
+      75 |         if (hasIllustration) {
+      76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+      77 |         }
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:74:66
+
+    Error: Hình minh họa khi không có kết quả
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Hình minh họa khi không có kết quả getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first() with timeout 5000ms
+      - waiting for getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').getByRole('img').or(getByRole('main').getByText(/không tìm thấy|(?:không|chưa) có (?:sản phẩm|kết quả)/i).locator('..').locator('img, svg')).visible().first()
+
+
+      74 |         await expect.soft(message, 'Thông báo không có kết quả').toBeVisible();
+      75 |         if (hasIllustration) {
+    > 76 |           await expect.soft(illustration, 'Hình minh họa khi không có kết quả').toBeVisible();
+         |                                                                                 ^
+      77 |         }
+      78 |       }
+      79 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:76:81
+
+    Error Context: test-results/fr05-search-TC-52-—-Hiển-thị-danh-mục-rỗng-chromium/error-context.md
+
+  13) [chromium] › tests/fr05-search.spec.ts:38:3 › TC-53 — Hiển thị danh mục có một sản phẩm ──────
+
+    Error: Giá của iPhone 15 Pro Max
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+    Expected: "30.000.000 ₫"
+    Received: "30,000,000 VND"
+    Timeout:  5000ms
+
+    Call log:
+      - Giá của iPhone 15 Pro Max getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph') with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { level: 2 }).locator('..').filter({ has: getByRole('heading', { name: 'iPhone 15 Pro Max', exact: true, level: 2 }) }).getByRole('paragraph')
+        14 × locator resolved to <p class="text-red-500 font-bold mb-2">30,000,000 VND</p>
+           - unexpected value "30,000,000 VND"
+
+
+      59 |         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
+      60 |         if (price !== undefined) {
+    > 61 |           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);
+         |                                                                         ^
+      62 |         }
+      63 |       }
+      64 |
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:61:73
+
+    Error Context: test-results/fr05-search-TC-53-—-Hiển-thị-danh-mục-có-một-sản-phẩm-chromium/error-context.md
+
+  13 failed
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-01 — Tìm theo một phần tên ────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-03 — Tìm từ khóa không khớp ───────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-06 — Tìm tiếng Việt có dấu ────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa ─────────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-09 — Hiển thị nguyên văn thẻ script ───────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-13 — Tìm với 255 ký tự ────────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-28 — Tìm dấu phần trăm ────────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-29 — Tìm dấu gạch dưới ────────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-30 — Tìm dấu nháy đơn ─────────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-31 — Tìm với 256 ký tự ────────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-47 — Giữ nguyên chuỗi a&b ─────────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-52 — Hiển thị danh mục rỗng ───────────────────
+    [chromium] › tests/fr05-search.spec.ts:38:3 › TC-53 — Hiển thị danh mục có một sản phẩm ────────
+  2 passed (2.9m)
