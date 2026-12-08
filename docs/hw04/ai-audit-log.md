@@ -99,3 +99,22 @@ mỗi lần lưu report vào thư mục riêng reports/<tính năng>-<trình duy
   - Lọc file bằng regex `tests/${feature}[-./]` — đúng với tên spec dự kiến (`fr05-search.spec.ts`...).
   - Quyết định sau khi tự review: **Giữ** (sẽ kiểm chứng khi chạy đủ 9 lượt ở phần chung).
   - File: `docs/hw04/ai-outputs/05-p0.4-run-all.md`
+
+## #06 — FR-05 S1 Chọn test case
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:21
+- **Prompt:**
+
+```text
+Đọc docs/fr-05/04-test-cases.md. Chọn 15 test case nên tự động hóa, trả bảng gồm ID, loại, lý do chọn.
+Phải có ký tự đặc biệt % _ ' và từ khóa dài 255, 256 ký tự. Bỏ các test case có expected
+"chấp nhận A hoặc B". Chưa viết code.
+```
+
+- **AI output:**
+  - Bảng 15 test case: TC-01, 02, 03, 06, 08, 09, 10, 13, 28, 29, 30, 31, 47, 52, 53. Đã loại TC-04, 05, 07, 27 (expected "chấp nhận A hoặc B").
+  - Đã đối chiếu `docs/fr-05/04-test-cases.md`: đủ `%` (TC-28), `_` (TC-29), `'` (TC-30), 255 (TC-13), 256 (TC-31); không chọn nhầm case có "hoặc".
+  - Nhận xét: cả 15 đều là UI, không chọn nhóm API EXTRA-QUERY (TC-14…45) — hợp lý vì không thuộc miền chức năng. TC-52/53 cần thay đổi bảng `products` trước test → spec phải có bước chuẩn bị DB riêng.
+  - Quyết định sau khi tự review: **Giữ** danh sách.
+  - File: `docs/hw04/ai-outputs/06-fr05-s1-select.md`
