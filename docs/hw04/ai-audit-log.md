@@ -28,3 +28,39 @@ một file SQLite. Đặt timezoneId Asia/Ho_Chi_Minh. Chưa viết test.
   - Thiếu: `baseURL`, `screenshot`/`trace` khi fail (cần cho bug report) — sẽ bổ sung ở bước sau. Codex không cài được Firefox/WebKit vì sandbox; người điều phối tự chạy `npx playwright install`.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/01-p0.1-config.md`
+
+## #02 — P0.2 Reset dữ liệu
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:14
+- **Prompt:**
+
+```text
+Đọc backend/database.js. Viết hàm reset DB về 5 sản phẩm seed ban đầu, gọi trước mỗi test.
+Dùng DELETE và INSERT, không chép đè file .sqlite vì backend đang mở file đó.
+```
+
+- **AI output:**
+  - Tạo `backend/product-seed.js` + fixture `automation/fixtures.ts` (auto fixture gọi reset trước mỗi test, DELETE + INSERT trong transaction `BEGIN IMMEDIATE`).
+  - **Sai:** Codex sửa `backend/database.js` (code của hệ thống đang kiểm thử) để tách mảng seed ra module dùng chung. Test không được phép thay đổi SUT. Ngoài ra chỉ reset `products`, chưa reset `orders` (FR-11 sẽ cần).
+  - Quyết định sau khi tự review: **Sửa** — gửi prompt sửa #03.
+  - File: `docs/hw04/ai-outputs/02-p0.2-reset-db.md`
+
+## #03 — P0.2 (prompt sửa) Không sửa backend, reset cả orders
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:16
+- **Prompt:**
+
+```text
+Không được sửa code trong backend/ vì đó là hệ thống đang được kiểm thử. Hoàn tác backend/database.js về như cũ
+và xóa backend/product-seed.js. Chuyển hàm reset vào automation/helpers/db.ts (TypeScript, cài sqlite3 làm
+devDependency của automation/), đường dẫn DB trỏ tới ../backend/database.sqlite. Ngoài products, reset luôn bảng
+orders về rỗng để các test sau không bị đơn cũ ảnh hưởng. Fixture vẫn tự gọi reset trước mỗi test.
+```
+
+- **AI output:**
+  - Hoàn tác `backend/database.js`, xóa `backend/product-seed.js`; hàm `resetDb()` chuyển sang `automation/helpers/db.ts` (sqlite3 là devDependency của automation), reset 5 sản phẩm seed + làm rỗng `orders` + reset `sqlite_sequence`, có ROLLBACK khi lỗi.
+  - Đã kiểm tra `git diff -- backend` rỗng. Seed được chép cứng trong helper (có comment cần đồng bộ với `database.js`) — chấp nhận được vì không được import code SUT có side effect `initDatabase()`.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/03-p0.2-fix-reset.md`
