@@ -678,3 +678,62 @@ Dùng ít nhất 3 kiểu assertion: toHaveText, kiểm tra status API, expect.s
   - Ghi nhận cho S6: (1) spec import `test` từ `@playwright/test` thay vì `../fixtures` → bỏ qua auto-reset DB dùng chung; (2) `test.use({ locale: 'vi-VN' })` chỉ đặt cho FR-11 trong khi FR-05 chạy locale mặc định (en-US) → cùng hàm `toLocaleString()` mà FR-05 fail, FR-11 pass (TC-15/16) — kết quả phụ thuộc locale chứ không phản ánh nhất quán bug định dạng tiền.
   - Quyết định sau khi tự review: **Giữ** tạm, đưa 2 điểm trên vào S6.
   - File: `docs/hw04/ai-outputs/21-fr11-s4-spec.md`
+
+## #22 — FR-11 S5 Chạy Chromium và phân loại lỗi
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:02
+- **Prompt:**
+
+```text
+Đây là kết quả chạy trên Chromium:
+
+```
+  ✘   1 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-01 — Hiển thị đầy đủ thông tin của một đơn hàng (5.4s)
+  ✘   2 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-02 — Hiển thị trạng thái rỗng khi chưa có đơn hàng (5.3s)
+  ✓   3 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-03 — Hiển thị đầy đủ thông tin của cả hai đơn hàng (310ms)
+  ✓   4 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-04 — Ẩn đơn hàng của người dùng khác (264ms)
+  ✓   5 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-08 — Hiển thị trạng thái Đã xác nhận (331ms)
+  ✓   6 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-09 — Hiển thị trạng thái Đang giao (327ms)
+  ✓   7 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-10 — Hiển thị đơn Đã giao trong lịch sử (324ms)
+  ✓   8 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-11 — Hiển thị đơn Đã hủy trong lịch sử (323ms)
+  ✓   9 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-15 — Hiển thị 999 ₫ dưới ngưỡng phân cách hàng nghìn (258ms)
+  ✓  10 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-16 — Hiển thị 1.000 ₫ với dấu phân cách hàng nghìn (264ms)
+  ✓  11 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-24 — Ẩn thông tin đơn hàng khi chưa đăng nhập (125ms)
+  ✓  12 [chromium] › tests/fr11-order-history.spec.ts:227:5 › TC-25 — Từ chối yêu cầu API khi thiếu token (18ms)
+  ✓  13 [chromium] › tests/fr11-order-history.spec.ts:227:5 › TC-26 — Từ chối yêu cầu API khi token sai định dạng (4ms)
+  ✓  14 [chromium] › tests/fr11-order-history.spec.ts:227:5 › TC-27 — Giữ nguyên danh sách đơn khi gửi tham số người dùng khác (5ms)
+  ✘  15 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-28 — Di chuyển tiêu điểm bằng Tab từ trên xuống dưới và trái sang phải (334ms)
+    Error: expect(locator).toHaveCount(expected) failed
+    expect(locator).toBeVisible() failed
+  3 failed
+  12 passed (14.5s)
+
+  1) [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-01 — Hiển thị đầy đủ thông tin của một đơn hàng 
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByRole('heading', { includeHidden: true, level: 1 })
+    Expected: 1
+    Received: 0
+    > 202 |     await expect.soft(profile.h1Headings).toHaveCount(expected.h1Count);
+  2) [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-02 — Hiển thị trạng thái rỗng khi chưa có đơn hàng 
+    Error: Biểu tượng trạng thái rỗng
+    Locator: getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByRole('img').or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').locator('img, svg'))
+    Expected: visible
+    Error: element(s) not found
+    > 198 |       await expect.soft(profile.emptyStateIcon, 'Biểu tượng trạng thái rỗng').toBeVisible();
+  3) [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-28 — Di chuyển tiêu điểm bằng Tab từ trên xuống dưới và trái sang phải 
+    Error: Cập nhật → Hủy đơn
+    Expected: "topToBottom"
+    Received: "bottomToTop"
+    > 132 |           expect.soft(current.y > previous.y ? 'topToBottom' : 'bottomToTop', movement).toBe(expected.acrossRows);
+```
+
+Test nào fail do script, test nào fail do lỗi app?
+Chỉ sửa lỗi script. Không sửa expected để test pass.
+```
+
+- **AI output:**
+  - Phân loại: 3 fail đều do lỗi app — TC-01 trang `/profile` không có `<h1>` (FR-21), TC-02 empty state "Bạn chưa có đơn hàng nào." thiếu icon (FR-24), TC-28 Tab từ "Cập nhật" nhảy lên "Hủy đơn" ở phía trên (FR-21). Không sửa file nào.
+  - Người điều phối đã đối chiếu `docs/fr-11/04-test-cases.md` (TC-01 có yêu cầu "Trang một h1", TC-28 oracle row-major) và kết quả HW02 (BUG-10, 11, 24) — khớp.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/22-fr11-s5-triage.md`

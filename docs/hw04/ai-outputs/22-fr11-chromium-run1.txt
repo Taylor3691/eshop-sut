@@ -1,0 +1,139 @@
+
+Running 15 tests using 1 worker
+
+  ✘   1 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-01 — Hiển thị đầy đủ thông tin của một đơn hàng (5.4s)
+  ✘   2 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-02 — Hiển thị trạng thái rỗng khi chưa có đơn hàng (5.3s)
+  ✓   3 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-03 — Hiển thị đầy đủ thông tin của cả hai đơn hàng (310ms)
+  ✓   4 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-04 — Ẩn đơn hàng của người dùng khác (264ms)
+  ✓   5 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-08 — Hiển thị trạng thái Đã xác nhận (331ms)
+  ✓   6 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-09 — Hiển thị trạng thái Đang giao (327ms)
+  ✓   7 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-10 — Hiển thị đơn Đã giao trong lịch sử (324ms)
+  ✓   8 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-11 — Hiển thị đơn Đã hủy trong lịch sử (323ms)
+  ✓   9 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-15 — Hiển thị 999 ₫ dưới ngưỡng phân cách hàng nghìn (258ms)
+  ✓  10 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-16 — Hiển thị 1.000 ₫ với dấu phân cách hàng nghìn (264ms)
+  ✓  11 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-24 — Ẩn thông tin đơn hàng khi chưa đăng nhập (125ms)
+  ✓  12 [chromium] › tests/fr11-order-history.spec.ts:227:5 › TC-25 — Từ chối yêu cầu API khi thiếu token (18ms)
+  ✓  13 [chromium] › tests/fr11-order-history.spec.ts:227:5 › TC-26 — Từ chối yêu cầu API khi token sai định dạng (4ms)
+  ✓  14 [chromium] › tests/fr11-order-history.spec.ts:227:5 › TC-27 — Giữ nguyên danh sách đơn khi gửi tham số người dùng khác (5ms)
+  ✘  15 [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-28 — Di chuyển tiêu điểm bằng Tab từ trên xuống dưới và trái sang phải (334ms)
+
+
+  1) [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-01 — Hiển thị đầy đủ thông tin của một đơn hàng 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('heading', { includeHidden: true, level: 1 })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "soft toHaveCount" getByRole('heading', { includeHidden: true, level: 1 }) with timeout 5000ms
+      - waiting for getByRole('heading', { includeHidden: true, level: 1 })
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      200 |   }
+      201 |   if (expected.h1Count !== undefined) {
+    > 202 |     await expect.soft(profile.h1Headings).toHaveCount(expected.h1Count);
+          |                                           ^
+      203 |   }
+      204 |   if (expected.tabOrder && expected.focusableCancelButtonOrderIds) {
+      205 |     await checkTabOrder(page, profile, expected.focusableCancelButtonOrderIds, expected.tabOrder);
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:202:43)
+        at withOrders (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:218:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-01-—-3d512--thông-tin-của-một-đơn-hàng-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr11-order-history-TC-01-—-3d512--thông-tin-của-một-đơn-hàng-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-01-—-3d512--thông-tin-của-một-đơn-hàng-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr11-order-history-TC-01-—-3d512--thông-tin-của-một-đơn-hàng-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-02 — Hiển thị trạng thái rỗng khi chưa có đơn hàng 
+
+    Error: Biểu tượng trạng thái rỗng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByRole('img').or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').locator('img, svg'))
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Biểu tượng trạng thái rỗng getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByRole('img').or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').locator('img, svg')) with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByRole('img').or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').locator('img, svg'))
+
+
+      196 |     await expect.soft(profile.emptyStateMessage(pattern)).toHaveText(pattern);
+      197 |     if (iconVisible) {
+    > 198 |       await expect.soft(profile.emptyStateIcon, 'Biểu tượng trạng thái rỗng').toBeVisible();
+          |                                                                               ^
+      199 |     }
+      200 |   }
+      201 |   if (expected.h1Count !== undefined) {
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:198:79)
+        at withOrders (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:218:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-02-—-58058-i-rỗng-khi-chưa-có-đơn-hàng-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr11-order-history-TC-02-—-58058-i-rỗng-khi-chưa-có-đơn-hàng-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-02-—-58058-i-rỗng-khi-chưa-có-đơn-hàng-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr11-order-history-TC-02-—-58058-i-rỗng-khi-chưa-có-đơn-hàng-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-28 — Di chuyển tiêu điểm bằng Tab từ trên xuống dưới và trái sang phải 
+
+    Error: Cập nhật → Hủy đơn
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "topToBottom"
+    Received: "bottomToTop"
+
+      130 |           expect.soft(current.x > previous.x ? 'leftToRight' : 'rightToLeft', movement).toBe(expected.withinRow);
+      131 |         } else {
+    > 132 |           expect.soft(current.y > previous.y ? 'topToBottom' : 'bottomToTop', movement).toBe(expected.acrossRows);
+          |                                                                                         ^
+      133 |         }
+      134 |       }
+      135 |       for (const id of orderIds) {
+        at checkTabOrder (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:132:89)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:205:5)
+        at withOrders (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:218:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-28-—-4ce5e-uống-dưới-và-trái-sang-phải-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr11-order-history-TC-28-—-4ce5e-uống-dưới-và-trái-sang-phải-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-28-—-4ce5e-uống-dưới-và-trái-sang-phải-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr11-order-history-TC-28-—-4ce5e-uống-dưới-và-trái-sang-phải-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-01 — Hiển thị đầy đủ thông tin của một đơn hàng 
+    [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-02 — Hiển thị trạng thái rỗng khi chưa có đơn hàng 
+    [chromium] › tests/fr11-order-history.spec.ts:229:5 › TC-28 — Di chuyển tiêu điểm bằng Tab từ trên xuống dưới và trái sang phải 
+  12 passed (14.5s)
