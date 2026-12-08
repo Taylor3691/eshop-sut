@@ -5,6 +5,7 @@ import { resetDb } from '../helpers/db';
 import { HomePage } from '../pages/HomePage';
 
 type Keyword = string | { char: string; times: number };
+type ExpectedProduct = { name: string; price?: string };
 
 const productsUrl = (url: URL) => url.pathname === '/api/products';
 
@@ -69,7 +70,7 @@ for (const { id, title, keyword, catalogProducts, expected } of searchCases) {
       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
 
       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
-      for (const { name, price } of expected.products) {
+      for (const { name, price } of expected.products as readonly ExpectedProduct[]) {
         await expect.soft(home.productCard(name), `Thẻ sản phẩm ${name}`).toHaveCount(1);
         if (price !== undefined) {
           await expect.soft(home.productPrice(name), `Giá của ${name}`).toHaveText(price);

@@ -1224,3 +1224,22 @@ Không gắn cứng MSSV hay tên tính năng.
   - Nhận xét: còn một câu gắn với repo ("Trong repo này, dùng `automation/data/`…") — chấp nhận vì là quy ước thư mục, không phải MSSV/tên tính năng.
   - Quyết định sau khi tự review: **Giữ**. Demo trên FR-19 do người thực hiện tự quay video.
   - File: `docs/hw04/ai-outputs/38-agent-skill.md`
+
+## #39 — Sửa lỗi kiểu TypeScript, thêm typecheck
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:33
+- **Prompt:**
+
+```text
+Khi kiểm tra kiểu TypeScript, spec FR-05 báo lỗi ở trường `price` (bạn đã ghi nhận ở lượt trước). Playwright không
+type-check khi chạy nên lỗi bị che. Cài typescript làm devDependency của automation/, thêm tsconfig.json và script
+"typecheck": "tsc --noEmit" trong automation/package.json, rồi sửa mọi lỗi kiểu trong tests/, pages/, helpers/.
+Chỉ sửa kiểu, không đổi logic test, không đổi expected trong data/.
+```
+
+- **AI output:**
+  - Thêm `typescript`, `@types/node`, `automation/tsconfig.json` (strict) và script `npm run typecheck`. Lỗi kiểu duy nhất: union type sinh từ JSON làm `price` không tồn tại trên phần tử chỉ có `name` → khai báo `price` là trường tùy chọn trong spec FR-05. Codex xác nhận JS sau biên dịch không đổi.
+  - Người điều phối chạy `npm run typecheck`: pass. Đây là lỗi script thật bị che vì Playwright chỉ transpile, không type-check.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/39-typecheck.md`
