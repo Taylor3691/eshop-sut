@@ -82,3 +82,20 @@ Có cả bản đăng nhập qua giao diện và bản gọi API lấy token.
   - Nhận xét: locator ô Username dùng `getByText(...).locator('..')` vì label không gắn `htmlFor` — hơi phụ thuộc cấu trúc DOM nhưng không dùng class CSS; chấp nhận.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/04-p0.3-login.md`
+
+## #05 — P0.4 Script chạy 9 lượt
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:20
+- **Prompt:**
+
+```text
+Viết script run-all.sh chạy từng tính năng (fr05, fr11, fr16) trên từng trình duyệt,
+mỗi lần lưu report vào thư mục riêng reports/<tính năng>-<trình duyệt>/.
+```
+
+- **AI output:**
+  - Tạo `automation/run-all.sh`: lặp fr05/fr11/fr16 × chromium/firefox/webkit, mỗi lượt đặt `PLAYWRIGHT_HTML_OUTPUT_DIR=reports/<feature>-<browser>`, lượt lỗi vẫn chạy tiếp và trả exit 1 cuối cùng; thêm `/reports/` vào `.gitignore`.
+  - Lọc file bằng regex `tests/${feature}[-./]` — đúng với tên spec dự kiến (`fr05-search.spec.ts`...).
+  - Quyết định sau khi tự review: **Giữ** (sẽ kiểm chứng khi chạy đủ 9 lượt ở phần chung).
+  - File: `docs/hw04/ai-outputs/05-p0.4-run-all.md`
