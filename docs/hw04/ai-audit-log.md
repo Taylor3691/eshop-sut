@@ -516,3 +516,21 @@ Chạy fr05 trên 3 trình duyệt: chromium và firefox 17 fail/3 pass như cũ
   - Bài học: assertion status cứng là đúng, nhưng prompt #14 (do người điều phối thêm) không tính tới cache khác nhau giữa trình duyệt — chỉ lộ ra khi chạy WebKit.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/16-fr05-s7-webkit-304.md`
+
+## #16 — FR-11 S1 Chọn test case
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:49
+- **Prompt:**
+
+```text
+Đọc docs/fr-11/04-test-cases.md. Chọn 15 test case nên tự động hóa, trả bảng gồm ID, loại, lý do chọn.
+Phải có test đơn của user khác không được hiện và test gọi API không có token. Chưa viết code.
+```
+
+- **AI output:**
+  - Bảng 15 test case: TC-01, 02, 03, 04 (đơn user khác), 08, 09, 10, 11, 15, 16, 24, 25 (API không token), 26, 27, 28.
+  - Đã đối chiếu `docs/fr-11/04-test-cases.md`: có đủ 2 case bắt buộc (TC-04, TC-25); thêm TC-26/27 cùng nhóm bảo mật là hợp lý; TC-15/16 là cặp biên 999/1.000 ₫.
+  - Nhận xét: expected "màu khác bốn trạng thái kia" (TC-08…11) cần so sánh computed style — khả thi nhưng phải lấy màu từ cả 5 trạng thái. TC-28 (thứ tự Tab) cần so tọa độ bounding box.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/15-fr11-s1-select.md`
