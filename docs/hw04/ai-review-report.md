@@ -6,11 +6,11 @@ Người thực hiện: 23120175. AI sinh code: Codex CLI (gpt-6.2-sol, reasonin
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng số prompt gửi AI | 35 |
-| Prompt theo kế hoạch (`docs/hw04-plan.md`, P0 + S1–S7) | 25 |
+| Tổng số prompt gửi AI | 40 |
+| Prompt theo kế hoạch (P0, S1–S7 ×3, chọn điểm sửa S6 ×3, tổng hợp số liệu, đếm từ critique, Agent Skill) | 31 |
 | Prompt sửa (do đầu ra AI sai/thiếu) | 6 (#03, #08, #10, #19, #27, #29) |
-| Prompt sửa sau review S6 (chọn điểm cần sửa) | 3 (#14, #24, #34) |
-| Prompt sửa lỗi script phát hiện khi chạy đa trình duyệt | 1 (#15) |
+| Prompt sửa lỗi script phát hiện khi chạy đa trình duyệt / type-check | 2 (#15 WebKit 304, #39 lỗi kiểu TypeScript) |
+| Đếm lại số từ sau khi rút gọn critique | 1 (#37) |
 | Lần AI phân loại sai "lỗi script / lỗi app" ở S5 | 0 / 3 tính năng |
 | Điểm người review phát hiện mà review của AI (S6) bỏ sót | 5 (FR-05 status dùng `expect.soft`; mục 8–11 bên dưới) |
 
@@ -26,13 +26,14 @@ Nguyên nhân chia ba nhóm: **(P)** prompt thiếu thông tin, **(M)** giới h
 | 4 | FR-05 TC-31: chuỗi 256 chữ `a` bị viết sẵn trong `keywordShownAsText` | M | Vi phạm một phần quy tắc "chuỗi dài lưu dạng {char, times}" — AI áp dụng quy tắc cho `keyword` nhưng không cho trường expected mới thêm. | Sửa tay thành `{"char": "a", "times": 256}` (#08). |
 | 5 | FR-05 S3: Page Object chỉ có ô tìm kiếm, nút Tìm, tên sản phẩm | P | Prompt liệt kê đúng 3 thành phần nên AI làm đúng 3, không đối chiếu với file dữ liệu vừa viết (giá, ảnh, empty state, h1). | Prompt sửa #10. |
 | 6 | FR-16 S1: không chọn TC-27 (CRLF) dù kế hoạch S2 cần file CRLF | P, F | Prompt S1 chỉ bắt buộc rollback và token user thường. CRLF là rủi ro đặc thù của parser CSV. | Prompt sửa #27. |
-| 7 | FR-05 TC-08 fail riêng trên WebKit: `Expected 200, Received 304` | F (+ lỗi của người điều phối) | Status assertion cứng do chính người điều phối yêu cầu ở #14. WebKit gửi `If-None-Match` khi gọi lại cùng URL nên backend trả 304 hợp lệ. Chỉ lộ ra khi chạy trình duyệt thứ ba. | Prompt #15: Codex đọc trace, xác định đúng lỗi script, tắt HTTP cache bằng `page.route` cho từ khóa rỗng; expected vẫn 200. |
+| 7 | FR-05 TC-08 fail riêng trên WebKit: `Expected 200, Received 304` | F (+ lỗi của người điều phối) | Status assertion cứng do chính người điều phối yêu cầu ở #14. WebKit gửi `If-None-Match` khi gọi lại cùng URL nên backend trả 304 hợp lệ. Chỉ lộ ra khi chạy trình duyệt thứ ba. | Prompt #15 (đầu ra `16-fr05-s7-webkit-304.md`): Codex đọc trace, xác định đúng lỗi script, tắt HTTP cache bằng `page.route` cho từ khóa rỗng; expected vẫn 200. |
 | 8 | FR-11: `test.use({ locale: 'vi-VN' })` chỉ đặt trong spec FR-11 | M | Lựa chọn cục bộ giúp test FR-11 pass định dạng tiền, nhưng FR-05 chạy locale mặc định nên cùng hàm `toLocaleString()` cho kết quả khác. AI không nhận ra mâu thuẫn giữa hai spec; review S6 của AI cũng bỏ sót. | Prompt #24: đặt `locale: 'vi-VN'` một lần trong `playwright.config.ts`. |
 | 9 | FR-11: import `test` từ `@playwright/test` → bỏ qua fixture reset DB chung | M | Phiên FR-11 không đọc `fixtures.ts`. Review S6 của AI bỏ sót. | Prompt #24. |
 | 10 | FR-11: map nhãn trạng thái nằm trong Page Object, trùng `statusLabel` trong data | M | Expected bị lấy từ Page Object thay vì file dữ liệu. Review S6 bỏ sót. | Prompt #24: POM chỉ trả ô trạng thái. |
 | 11 | FR-16: `if (scenario.id === 'TC-22')` trong spec | M | Rẽ nhánh theo ID test, trái tinh thần data-driven. Review S6 nêu hành vi TC-22 nhưng không nêu việc gắn cứng ID. | Prompt #34: thêm trường `expectImportDisabled` vào JSON. |
 | 12 | Regex báo cáo FR-16 khớp một phần (`1/2` vẫn pass cho TC-02), regex lỗi quá rộng (`csv`, `không hợp lệ`) | M | Model viết regex "khoan dung" để tránh fail giả, đánh đổi bằng assertion yếu. | Chính review S6 của AI phát hiện và chứng minh bằng cách chạy regex; sửa ở #34. |
-| 13 | Codex không mở được trình duyệt (sandbox) nhưng vẫn báo "đã kiểm tra bằng mô phỏng" | M (công cụ) | Giới hạn môi trường sandbox. Câu trả lời dễ khiến người đọc tưởng đã chạy thật. | Người điều phối tự chạy mọi lần Playwright và dán kết quả thật vào prompt S5. |
+| 13 | Lỗi kiểu `price` trong spec FR-05 bị che vì Playwright chỉ transpile, không type-check | M | Union type sinh từ JSON; không ai chạy `tsc` cho tới khi Codex tình cờ báo ở #24. | Prompt #39: thêm `typescript`, `tsconfig.json`, script `npm run typecheck`, sửa kiểu (JS sau biên dịch không đổi). |
+| 14 | Codex không mở được trình duyệt (sandbox) nhưng vẫn báo "đã kiểm tra bằng mô phỏng" | M (công cụ) | Giới hạn môi trường sandbox. Câu trả lời dễ khiến người đọc tưởng đã chạy thật. | Người điều phối tự chạy mọi lần Playwright và dán kết quả thật vào prompt S5. |
 
 ## 3. AI làm tốt
 
