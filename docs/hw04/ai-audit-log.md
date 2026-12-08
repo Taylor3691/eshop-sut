@@ -834,3 +834,37 @@ Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào
   - Trước đó người điều phối đã chạy FR-11 trên Firefox và WebKit: cả hai 15 pass / 5 fail, cùng 5 test như Chromium. Screenshot TC-02 do người điều phối chụp lại từng trình duyệt; đã xem ảnh Firefox — khớp mô tả.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/25-fr11-s7-bug.md`
+
+## #26 — FR-16 S1 Chọn test case
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:08
+- **Prompt:**
+
+```text
+Đọc docs/fr-16/04-test-cases.md. Chọn 15 test case nên tự động hóa, trả bảng gồm ID, loại, lý do chọn.
+Phải có test rollback (dòng 2 lỗi thì dòng 1 cũng không được thêm) và test dùng token của user thường.
+Chưa viết code.
+```
+
+- **AI output:**
+  - Bảng 15 case: TC-01, 02, 03, 10, 11, 12 (token user thường), 13, 14, 15, 16, 18, 20, 22, 23 (rollback), 30.
+  - Có đủ 2 case bắt buộc (TC-12, TC-23). **Thiếu:** không chọn TC-27 (CRLF) trong khi kế hoạch S2 cần file CRLF — lỗi parser `\r` dính vào cột cuối là rủi ro thực tế với file tạo trên Windows.
+  - Quyết định sau khi tự review: **Sửa** — prompt #27 bổ sung TC-27.
+  - File: `docs/hw04/ai-outputs/26-fr16-s1-select.md`
+
+## #27 — FR-16 S1 (prompt sửa) Bổ sung TC-27 CRLF
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:09
+- **Prompt:**
+
+```text
+Danh sách thiếu TC-27 (header và dòng dữ liệu dùng CRLF) — đây là lỗi parser hay gặp khi file tạo trên Windows.
+Thêm TC-27 vào danh sách (tổng 16 case). Trả lại bảng đầy đủ. Chưa viết code.
+```
+
+- **AI output:**
+  - Trả lại bảng 16 case, thêm TC-27 (UI · CSV dùng CRLF); giữ nguyên 15 case cũ.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/27-fr16-s1-fix.md`
