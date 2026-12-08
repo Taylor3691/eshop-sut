@@ -7,8 +7,6 @@ import { readProducts } from '../helpers/db';
 import { AdminProductsPage } from '../pages/AdminProductsPage';
 
 type ImportCase = (typeof fixture.cases)[number];
-type Expected = ImportCase['expected'];
-
 const dataDir = resolve(__dirname, '../data');
 const apiBaseUrl = 'http://localhost:3000';
 
@@ -40,7 +38,7 @@ async function checkApi(request: APIRequestContext, scenario: ImportCase): Promi
   }
 }
 
-async function checkImportMessage(products: AdminProductsPage, expected: Expected): Promise<void> {
+async function checkImportMessage(products: AdminProductsPage, { expected, inputRows }: ImportCase): Promise<void> {
   if (expected.errorPattern) {
     await expect.soft(products.importMessage, 'Thông báo lỗi nhập CSV')
       .toContainText(new RegExp(expected.errorPattern, expected.errorFlags));
@@ -48,15 +46,11 @@ async function checkImportMessage(products: AdminProductsPage, expected: Expecte
 
   if (expected.report) {
     const { successfulRows, failedRows } = expected.report;
-    const successfulCount = new RegExp(
-      '\\b' + successfulRows + '\\s*/\\s*\\d+'
-      + '|\\b' + successfulRows + '\\s*(?:(?:dòng|sản phẩm)\\s+)?(?:thành công|(?:được|đã) thêm)'
-      + '|thành công\\s*[:=]?\\s*' + successfulRows + '\\b',
-      'i',
-    );
-    await expect.soft(products.importMessage, 'Số dòng thành công trên báo cáo').toContainText(successfulCount);
-
     const summary = await products.importMessage.innerText();
+    const counts = summary.match(/(?<![\w/.+-])(\d+)\s*\/\s*(\d+)(?![\w/]|\.\d)/);
+    expect.soft(counts?.slice(1).map(Number), 'Số dòng thành công và tổng số dòng trên báo cáo')
+      .toEqual([successfulRows, inputRows]);
+
     const failedCount = summary.match(/(\d+)\s*(?:dòng\s+)?(?:bị\s+)?(?:lỗi|thất bại)|(?:lỗi|thất bại)\s*[:=]\s*(\d+)/i);
     if (failedCount) {
       expect.soft(Number(failedCount[1] ?? failedCount[2]), 'Số dòng lỗi trên báo cáo').toBe(failedRows);
@@ -86,12 +80,12 @@ async function checkUi(page: Page, scenario: ImportCase): Promise<void> {
   await products.login();
   await products.openProducts();
 
-  if (scenario.id === 'TC-22') {
+  if (scenario.expectImportDisabled) {
     // Observe a transition so a disabled button before CSV parsing cannot satisfy this case.
     await products.selectCsv(resolve(dataDir, 'fr16-csv/tc-01.csv'));
     await expect(products.importButton).toBeEnabled();
     await products.selectCsv(resolve(dataDir, scenario.file));
-    await expect(products.importButton, 'Tệp chỉ có tiêu đề cột').toBeDisabled();
+    await expect(products.importButton, 'Nút Import bị vô hiệu hóa sau khi chọn tệp').toBeDisabled();
     return;
   }
 
@@ -101,7 +95,7 @@ async function checkUi(page: Page, scenario: ImportCase): Promise<void> {
     const enabledImport = products.importButton.and(page.locator(':enabled'));
     await expect(enabledImport.or(products.importMessage).first()).toBeVisible();
     if (await products.importMessage.isVisible()) {
-      await checkImportMessage(products, expected);
+      await checkImportMessage(products, scenario);
       return;
     }
   }
@@ -110,7 +104,7 @@ async function checkUi(page: Page, scenario: ImportCase): Promise<void> {
   if (expected.addedProducts.length > 0) {
     expect.soft(response.ok(), 'Mã HTTP của lượt nhập hợp lệ').toBe(true);
   }
-  await checkImportMessage(products, expected);
+  await checkImportMessage(products, scenario);
 }
 
 async function checkProducts(scenario: ImportCase, run: () => Promise<void>): Promise<void> {

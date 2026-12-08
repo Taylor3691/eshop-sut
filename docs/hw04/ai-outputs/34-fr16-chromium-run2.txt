@@ -1,0 +1,1011 @@
+
+Running 20 tests using 1 worker
+
+  ✓   1 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-01 — Nhập một dòng sản phẩm hợp lệ (476ms)
+  ✓   2 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-02 — Nhập hai dòng sản phẩm hợp lệ (342ms)
+  ✘   3 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-03 — Giữ dấu phẩy trong mô tả bọc nháy kép (336ms)
+  ✓   4 [chromium] › tests/fr16-csv-import.spec.ts:137:5 › TC-10 — Từ chối yêu cầu API khi thiếu token (27ms)
+  ✓   5 [chromium] › tests/fr16-csv-import.spec.ts:137:5 › TC-11 — Từ chối yêu cầu API khi JWT sai định dạng (4ms)
+  ✘   6 [chromium] › tests/fr16-csv-import.spec.ts:137:5 › TC-12 — Từ chối yêu cầu API dùng token của người dùng thường (12ms)
+  ✘   7 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-13 — Từ chối tệp có đuôi .txt (5.4s)
+  ✘   8 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-14 — Từ chối tệp CSV có tiêu đề cột sai (5.3s)
+  ✘   9 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-15 — Báo lỗi khi mô tả có dấu phẩy ngoài nháy kép (5.4s)
+  ✓  10 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-16 — Từ chối dòng có tên sản phẩm rỗng (332ms)
+  ✘  11 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-17 — Từ chối dòng có giá âm (5.3s)
+  ✘  12 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-18 — Từ chối dòng có giá bằng 0 (5.3s)
+  ✘  13 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-19 — Từ chối dòng có giá không phải là số (5.3s)
+  ✘  14 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-20 — Từ chối dòng có giá chứa ký tự không hợp lệ (5.4s)
+  ✓  15 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-22 — Không thêm sản phẩm khi tệp chỉ có tiêu đề cột (281ms)
+  ✘  16 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-23 — Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi (317ms)
+  ✘  17 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-25 — Giữ nháy kép đã thoát trong mô tả (331ms)
+  ✘  18 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-26 — Giữ xuống dòng trong mô tả bọc nháy kép (346ms)
+  ✓  19 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-27 — Nhập tệp CSV dùng xuống dòng CRLF (314ms)
+  ✓  20 [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-30 — Nhập sản phẩm có giá 0,01 (301ms)
+
+
+  1) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-03 — Giữ dấu phẩy trong mô tả bọc nháy kép 
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+        Object {
+          "category_id": 1,
+    -     "description": "Mo ta, co phay",
+    -     "imageUrl": "https://placehold.co/300",
+    +     "description": "\"Mo ta",
+    +     "imageUrl": "co phay\"",
+          "name": "SP Import",
+          "price": 100000,
+        },
+      ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-03-—-Gi-4e363-ẩy-trong-mô-tả-bọc-nháy-kép-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-03-—-Gi-4e363-ẩy-trong-mô-tả-bọc-nháy-kép-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-03-—-Gi-4e363-ẩy-trong-mô-tả-bọc-nháy-kép-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-03-—-Gi-4e363-ẩy-trong-mô-tả-bọc-nháy-kép-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/fr16-csv-import.spec.ts:137:5 › TC-12 — Từ chối yêu cầu API dùng token của người dùng thường 
+
+    Error: Mã HTTP của yêu cầu không có quyền
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [401, 403]
+
+      32 |     data: input.body,
+      33 |   });
+    > 34 |   expect.soft(expected.apiStatusIn, 'Mã HTTP của yêu cầu không có quyền').toContain(response.status());
+         |                                                                           ^
+      35 |   if (expected.errorPattern) {
+      36 |     expect.soft(await response.text(), 'Lý do API từ chối')
+      37 |       .toMatch(new RegExp(expected.errorPattern, expected.errorFlags));
+        at checkApi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:34:75)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Lý do API từ chối
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /quyền|quản trị|admin|access denied|permission|forbidden|unauthori[sz]ed/i
+    Received string:  "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+
+      35 |   if (expected.errorPattern) {
+      36 |     expect.soft(await response.text(), 'Lý do API từ chối')
+    > 37 |       .toMatch(new RegExp(expected.errorPattern, expected.errorFlags));
+         |        ^
+      38 |   }
+      39 | }
+      40 |
+        at checkApi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:37:8)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": 100000}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": 100000,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    Error Context: test-results/fr16-csv-import-TC-12-—-Từ-0c3df-token-của-người-dùng-thường-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-12-—-Từ-0c3df-token-của-người-dùng-thường-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-12-—-Từ-0c3df-token-của-người-dùng-thường-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-13 — Từ chối tệp có đuôi .txt ───────────
+
+    Error: Thông báo lỗi nhập CSV
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })
+    Expected pattern: /(?=[^\r\n]*(?:đuôi|phần mở rộng|định dạng\s+(?:tệp|tập tin|file)|file\s+(?:extension|format|type)))(?=[^\r\n]*(?:sai|không (?:hợp lệ|được hỗ trợ|phải)|chỉ (?:chấp nhận|hỗ trợ)|phải (?:là|có)|invalid|unsupported|only|must))[^\r\n]+|(?:chỉ (?:chấp nhận|hỗ trợ)|phải là|only|must be)\s+(?:(?:tệp|file)\s+)?\.?csv\b/i
+    Received string:  "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+    Timeout: 5000ms
+
+    Call log:
+      - Thông báo lỗi nhập CSV getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })
+        14 × locator resolved to <p>✅ Import hoàn tất: 1/1 sản phẩm được thêm</p>
+           - unexpected value "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+
+
+      42 |   if (expected.errorPattern) {
+      43 |     await expect.soft(products.importMessage, 'Thông báo lỗi nhập CSV')
+    > 44 |       .toContainText(new RegExp(expected.errorPattern, expected.errorFlags));
+         |        ^
+      45 |   }
+      46 |
+      47 |   if (expected.report) {
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:44:8)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": 100000}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": 100000,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-13-—-Từ-chối-tệp-có-đuôi-txt-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-13-—-Từ-chối-tệp-có-đuôi-txt-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-13-—-Từ-chối-tệp-có-đuôi-txt-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-13-—-Từ-chối-tệp-có-đuôi-txt-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-14 — Từ chối tệp CSV có tiêu đề cột sai ─
+
+    Error: Thông báo lỗi nhập CSV
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })
+    Expected pattern: /header|tiêu đề|tên cột|đầu cột|cấu trúc/i
+    Received string:  "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+    Timeout: 5000ms
+
+    Call log:
+      - Thông báo lỗi nhập CSV getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })
+        14 × locator resolved to <p>✅ Import hoàn tất: 1/1 sản phẩm được thêm</p>
+           - unexpected value "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+
+
+      42 |   if (expected.errorPattern) {
+      43 |     await expect.soft(products.importMessage, 'Thông báo lỗi nhập CSV')
+    > 44 |       .toContainText(new RegExp(expected.errorPattern, expected.errorFlags));
+         |        ^
+      45 |   }
+      46 |
+      47 |   if (expected.report) {
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:44:8)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": 100000}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": 100000,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-14-—-Từ-chối-tệp-CSV-có-tiêu-đề-cột-sai-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-14-—-Từ-chối-tệp-CSV-có-tiêu-đề-cột-sai-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-14-—-Từ-chối-tệp-CSV-có-tiêu-đề-cột-sai-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-14-—-Từ-chối-tệp-CSV-có-tiêu-đề-cột-sai-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-15 — Báo lỗi khi mô tả có dấu phẩy ngoài nháy kép 
+
+    Error: Thông báo lỗi nhập CSV
+
+    expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })
+    Expected pattern: /dấu phẩy|nháy kép|số cột|thừa cột|thiếu cột|dấu phân cách|\bquotes?\b|\bdelimiter\b|\bcolumn count\b/i
+    Received string:  "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+    Timeout: 5000ms
+
+    Call log:
+      - Thông báo lỗi nhập CSV getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })
+        14 × locator resolved to <p>✅ Import hoàn tất: 1/1 sản phẩm được thêm</p>
+           - unexpected value "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+
+
+      42 |   if (expected.errorPattern) {
+      43 |     await expect.soft(products.importMessage, 'Thông báo lỗi nhập CSV')
+    > 44 |       .toContainText(new RegExp(expected.errorPattern, expected.errorFlags));
+         |        ^
+      45 |   }
+      46 |
+      47 |   if (expected.report) {
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:44:8)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta", "id": 6, "imageUrl": "co phay", "name": "SP Import", "price": 100000}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta",
+    +     "imageUrl": "co phay",
+    +     "name": "SP Import",
+    +     "price": 100000,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-15-—-Bá-fbf48--có-dấu-phẩy-ngoài-nháy-kép-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-15-—-Bá-fbf48--có-dấu-phẩy-ngoài-nháy-kép-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-15-—-Bá-fbf48--có-dấu-phẩy-ngoài-nháy-kép-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-15-—-Bá-fbf48--có-dấu-phẩy-ngoài-nháy-kép-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-17 — Từ chối dòng có giá âm ─────────────
+
+    Error: Lý do lỗi ở dòng tệp 2
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Lý do lỗi ở dòng tệp 2 getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first() with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+
+
+      71 |       .filter({ hasText: line })
+      72 |       .filter({ hasText: reason });
+    > 73 |     await expect.soft(matchingError.first(), 'Lý do lỗi ở dòng tệp ' + fileLine).toBeVisible();
+         |                                                                                  ^
+      74 |   }
+      75 | }
+      76 |
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:73:82)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": -1}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": -1,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-17-—-Từ-chối-dòng-có-giá-âm-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-17-—-Từ-chối-dòng-có-giá-âm-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-17-—-Từ-chối-dòng-có-giá-âm-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-17-—-Từ-chối-dòng-có-giá-âm-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-18 — Từ chối dòng có giá bằng 0 ─────────
+
+    Error: Lý do lỗi ở dòng tệp 2
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Lý do lỗi ở dòng tệp 2 getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first() with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+
+
+      71 |       .filter({ hasText: line })
+      72 |       .filter({ hasText: reason });
+    > 73 |     await expect.soft(matchingError.first(), 'Lý do lỗi ở dòng tệp ' + fileLine).toBeVisible();
+         |                                                                                  ^
+      74 |   }
+      75 | }
+      76 |
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:73:82)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": 0}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": 0,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-18-—-Từ-chối-dòng-có-giá-bằng-0-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-18-—-Từ-chối-dòng-có-giá-bằng-0-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-18-—-Từ-chối-dòng-có-giá-bằng-0-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-18-—-Từ-chối-dòng-có-giá-bằng-0-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-19 — Từ chối dòng có giá không phải là số 
+
+    Error: Lý do lỗi ở dòng tệp 2
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Lý do lỗi ở dòng tệp 2 getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first() with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+
+
+      71 |       .filter({ hasText: line })
+      72 |       .filter({ hasText: reason });
+    > 73 |     await expect.soft(matchingError.first(), 'Lý do lỗi ở dòng tệp ' + fileLine).toBeVisible();
+         |                                                                                  ^
+      74 |   }
+      75 | }
+      76 |
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:73:82)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": "abc"}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": "abc",
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-19-—-Từ-chối-dòng-có-giá-không-phải-là-số-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-19-—-Từ-chối-dòng-có-giá-không-phải-là-số-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-19-—-Từ-chối-dòng-có-giá-không-phải-là-số-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-19-—-Từ-chối-dòng-có-giá-không-phải-là-số-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-20 — Từ chối dòng có giá chứa ký tự không hợp lệ 
+
+    Error: Lý do lỗi ở dòng tệp 2
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Lý do lỗi ở dòng tệp 2 getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first() with timeout 5000ms
+      - waiting for getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ }).locator('..').getByRole('listitem').or(getByRole('heading', { name: '📂 Import sản phẩm từ CSV', exact: true }).locator('..').locator('..').getByRole('paragraph').filter({ hasText: /^(?:✅|❌)/ })).filter({ hasText: /(?:dòng dữ liệu|data row)\s*#?\s*1\b|(?:dòng|hàng|line|row)(?:\s+trong tệp)?\s*#?\s*2\b/i }).filter({ hasText: /(?=[^\r\n]*(?:\bprice\b|(?:^|[^\wÀ-ỹ])giá(?![\wÀ-ỹ]|\s+trị(?![\wÀ-ỹ]))))(?=[^\r\n]*(?:lỗi|không hợp lệ|lớn hơn\s*0|dương|phải là số|invalid|positive|numeric|greater than\s*0|>\s*0))[^\r\n]+/i }).first()
+
+
+      71 |       .filter({ hasText: line })
+      72 |       .filter({ hasText: reason });
+    > 73 |     await expect.soft(matchingError.first(), 'Lý do lỗi ở dòng tệp ' + fileLine).toBeVisible();
+         |                                                                                  ^
+      74 |   }
+      75 | }
+      76 |
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:73:82)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:9)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": "100@"}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": "100@",
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-20-—-Từ-ca6e5-giá-chứa-ký-tự-không-hợp-lệ-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-20-—-Từ-ca6e5-giá-chứa-ký-tự-không-hợp-lệ-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-20-—-Từ-ca6e5-giá-chứa-ký-tự-không-hợp-lệ-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-20-—-Từ-ca6e5-giá-chứa-ký-tự-không-hợp-lệ-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-23 — Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi 
+
+    Error: Số dòng thành công và tổng số dòng trên báo cáo
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   0,
+    +   1,
+        2,
+      ]
+
+      50 |     const counts = summary.match(/(?<![\w/.+-])(\d+)\s*\/\s*(\d+)(?![\w/]|\.\d)/);
+      51 |     expect.soft(counts?.slice(1).map(Number), 'Số dòng thành công và tổng số dòng trên báo cáo')
+    > 52 |       .toEqual([successfulRows, inputRows]);
+         |        ^
+      53 |
+      54 |     const failedCount = summary.match(/(\d+)\s*(?:dòng\s+)?(?:bị\s+)?(?:lỗi|thất bại)|(?:lỗi|thất bại)\s*[:=]\s*(\d+)/i);
+      55 |     if (failedCount) {
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:52:8)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:3)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 6
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "Mo ta san pham", "id": 6, "imageUrl": "https://placehold.co/300", "name": "SP Import", "price": 100000}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    +     "name": "SP Import",
+    +     "price": 100000,
+    +   },
+    + ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    Error: Sản phẩm phải được hoàn tác
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "SP Import"
+    Received array:     ["iPhone 15 Pro Max", "Samsung Galaxy S24 Ultra", "MacBook Pro M3", "Tai nghe AirPods Pro 2", "Bàn phím cơ Keychron Q1", "SP Import"]
+
+      127 |       .toEqual([...expected.addedProducts].sort(byName));
+      128 |     for (const name of expected.absentProductNames ?? []) {
+    > 129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+          |                                                                                          ^
+      130 |     }
+      131 |   }
+      132 | }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:129:90)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-23-—-Ho-479b7-dòng-dữ-liệu-thứ-hai-bị-lỗi-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-23-—-Ho-479b7-dòng-dữ-liệu-thứ-hai-bị-lỗi-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-23-—-Ho-479b7-dòng-dữ-liệu-thứ-hai-bị-lỗi-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-23-—-Ho-479b7-dòng-dữ-liệu-thứ-hai-bị-lỗi-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-25 — Giữ nháy kép đã thoát trong mô tả ─
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        Object {
+          "category_id": 1,
+    -     "description": "Mo ta \"dep\"",
+    +     "description": "\"Mo ta \"\"dep\"\"\"",
+          "imageUrl": "https://placehold.co/300",
+          "name": "SP Import",
+          "price": 100000,
+        },
+      ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-25-—-Giữ-nháy-kép-đã-thoát-trong-mô-tả-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-25-—-Giữ-nháy-kép-đã-thoát-trong-mô-tả-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-25-—-Giữ-nháy-kép-đã-thoát-trong-mô-tả-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-25-—-Giữ-nháy-kép-đã-thoát-trong-mô-tả-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-26 — Giữ xuống dòng trong mô tả bọc nháy kép 
+
+    Error: Số dòng thành công và tổng số dòng trên báo cáo
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   1,
+    -   1,
+    +   2,
+    +   2,
+      ]
+
+      50 |     const counts = summary.match(/(?<![\w/.+-])(\d+)\s*\/\s*(\d+)(?![\w/]|\.\d)/);
+      51 |     expect.soft(counts?.slice(1).map(Number), 'Số dòng thành công và tổng số dòng trên báo cáo')
+    > 52 |       .toEqual([successfulRows, inputRows]);
+         |        ^
+      53 |
+      54 |     const failedCount = summary.match(/(\d+)\s*(?:dòng\s+)?(?:bị\s+)?(?:lỗi|thất bại)|(?:lỗi|thất bại)\s*[:=]\s*(\d+)/i);
+      55 |     if (failedCount) {
+        at checkImportMessage (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:52:8)
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:107:3)
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:117:5)
+
+    Error: Tổng số sản phẩm trong DB
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 6
+    Received length: 7
+    Received array:  [{"category_id": 1, "description": "Điện thoại cao cấp của Apple", "id": 1, "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15", "name": "iPhone 15 Pro Max", "price": 30000000}, {"category_id": 1, "description": "Màn hình hiển thị xuất sắc, camera siêu zoom", "id": 2, "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24", "name": "Samsung Galaxy S24 Ultra", "price": 28000000}, {"category_id": 2, "description": "Laptop chuyên nghiệp mạnh mẽ", "id": 3, "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro", "name": "MacBook Pro M3", "price": 45000000}, {"category_id": 3, "description": "Chống ồn chủ động xuất sắc", "id": 4, "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro", "name": "Tai nghe AirPods Pro 2", "price": 6000000}, {"category_id": 3, "description": "Gõ cực sướng, thiết kế kim loại", "id": 5, "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1", "name": "Bàn phím cơ Keychron Q1", "price": 4000000}, {"category_id": 1, "description": "\"Dong 1", "id": 6, "imageUrl": "", "name": "SP Import", "price": 100000}, {"category_id": 1, "description": "1", "id": 7, "imageUrl": "", "name": "Dong 2\"", "price": "https://placehold.co/300"}]
+
+      118 |   } finally {
+      119 |     const after = await readProducts();
+    > 120 |     expect.soft(after, 'Tổng số sản phẩm trong DB').toHaveLength(seed.length + expected.addedProducts.length);
+          |                                                     ^
+      121 |     if (expected.seedUnchanged) {
+      122 |       expect.soft(after.filter(product => seedIds.has(product.id)), 'Dữ liệu sản phẩm seed').toEqual(seed);
+      123 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:120:53)
+
+    Error: Dữ liệu sản phẩm được nhập
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 9
+
+      Array [
+        Object {
+          "category_id": 1,
+    -     "description": "Dong 1
+    - Dong 2",
+    -     "imageUrl": "https://placehold.co/300",
+    +     "description": "1",
+    +     "imageUrl": "",
+    +     "name": "Dong 2\"",
+    +     "price": "https://placehold.co/300",
+    +   },
+    +   Object {
+    +     "category_id": 1,
+    +     "description": "\"Dong 1",
+    +     "imageUrl": "",
+          "name": "SP Import",
+          "price": 100000,
+        },
+      ]
+
+      125 |     const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+      126 |     expect.soft(added.sort(byName), 'Dữ liệu sản phẩm được nhập')
+    > 127 |       .toEqual([...expected.addedProducts].sort(byName));
+          |        ^
+      128 |     for (const name of expected.absentProductNames ?? []) {
+      129 |       expect.soft(after.map(product => product.name), 'Sản phẩm phải được hoàn tác').not.toContain(name);
+      130 |     }
+        at checkProducts (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr16-csv-import.spec.ts:127:8)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-26-—-Gi-54af8-ng-trong-mô-tả-bọc-nháy-kép-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr16-csv-import-TC-26-—-Gi-54af8-ng-trong-mô-tả-bọc-nháy-kép-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/fr16-csv-import-TC-26-—-Gi-54af8-ng-trong-mô-tả-bọc-nháy-kép-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/fr16-csv-import-TC-26-—-Gi-54af8-ng-trong-mô-tả-bọc-nháy-kép-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-03 — Giữ dấu phẩy trong mô tả bọc nháy kép 
+    [chromium] › tests/fr16-csv-import.spec.ts:137:5 › TC-12 — Từ chối yêu cầu API dùng token của người dùng thường 
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-13 — Từ chối tệp có đuôi .txt ────────────
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-14 — Từ chối tệp CSV có tiêu đề cột sai ──
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-15 — Báo lỗi khi mô tả có dấu phẩy ngoài nháy kép 
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-17 — Từ chối dòng có giá âm ──────────────
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-18 — Từ chối dòng có giá bằng 0 ──────────
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-19 — Từ chối dòng có giá không phải là số 
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-20 — Từ chối dòng có giá chứa ký tự không hợp lệ 
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-23 — Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi 
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-25 — Giữ nháy kép đã thoát trong mô tả ───
+    [chromium] › tests/fr16-csv-import.spec.ts:139:5 › TC-26 — Giữ xuống dòng trong mô tả bọc nháy kép 
+  8 passed (44.0s)

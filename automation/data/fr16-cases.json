@@ -10,6 +10,7 @@
       "title": "Nhập một dòng sản phẩm hợp lệ",
       "type": "UI",
       "file": "fr16-csv/tc-01.csv",
+      "inputRows": 1,
       "expected": {
         "addedProducts": [
           {
@@ -32,6 +33,7 @@
       "title": "Nhập hai dòng sản phẩm hợp lệ",
       "type": "UI",
       "file": "fr16-csv/tc-02.csv",
+      "inputRows": 2,
       "expected": {
         "addedProducts": [
           {
@@ -61,6 +63,7 @@
       "title": "Giữ dấu phẩy trong mô tả bọc nháy kép",
       "type": "UI",
       "file": "fr16-csv/tc-03.csv",
+      "inputRows": 1,
       "expected": {
         "addedProducts": [
           {
@@ -191,7 +194,7 @@
         "addedProducts": [],
         "seedUnchanged": true,
         "rejected": true,
-        "errorPattern": "csv|định dạng|đuôi|phần mở rộng|file extension",
+        "errorPattern": "(?=[^\\r\\n]*(?:đuôi|phần mở rộng|định dạng\\s+(?:tệp|tập tin|file)|file\\s+(?:extension|format|type)))(?=[^\\r\\n]*(?:sai|không (?:hợp lệ|được hỗ trợ|phải)|chỉ (?:chấp nhận|hỗ trợ)|phải (?:là|có)|invalid|unsupported|only|must))[^\\r\\n]+|(?:chỉ (?:chấp nhận|hỗ trợ)|phải là|only|must be)\\s+(?:(?:tệp|file)\\s+)?\\.?csv\\b",
         "errorFlags": "i"
       }
     },
@@ -217,7 +220,7 @@
         "addedProducts": [],
         "seedUnchanged": true,
         "rejected": true,
-        "errorPattern": "csv|dấu phẩy|nháy|số cột|định dạng|cột|quote|delimiter|column",
+        "errorPattern": "dấu phẩy|nháy kép|số cột|thừa cột|thiếu cột|dấu phân cách|\\bquotes?\\b|\\bdelimiter\\b|\\bcolumn count\\b",
         "errorFlags": "i"
       }
     },
@@ -242,6 +245,26 @@
       }
     },
     {
+      "id": "TC-17",
+      "title": "Từ chối dòng có giá âm",
+      "type": "UI",
+      "file": "fr16-csv/tc-17.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "rowErrors": [
+          {
+            "dataRow": 1,
+            "fileLine": 2,
+            "field": "price",
+            "reasonPattern": "(?=[^\\r\\n]*(?:\\bprice\\b|(?:^|[^\\wÀ-ỹ])giá(?![\\wÀ-ỹ]|\\s+trị(?![\\wÀ-ỹ]))))(?=[^\\r\\n]*(?:lỗi|không hợp lệ|lớn hơn\\s*0|dương|phải là số|invalid|positive|numeric|greater than\\s*0|>\\s*0))[^\\r\\n]+",
+            "reasonFlags": "i"
+          }
+        ]
+      }
+    },
+    {
       "id": "TC-18",
       "title": "Từ chối dòng có giá bằng 0",
       "type": "UI",
@@ -255,7 +278,27 @@
             "dataRow": 1,
             "fileLine": 2,
             "field": "price",
-            "reasonPattern": "giá|price|lớn hơn 0|số dương|không hợp lệ|positive|invalid number",
+            "reasonPattern": "(?=[^\\r\\n]*(?:\\bprice\\b|(?:^|[^\\wÀ-ỹ])giá(?![\\wÀ-ỹ]|\\s+trị(?![\\wÀ-ỹ]))))(?=[^\\r\\n]*(?:lỗi|không hợp lệ|lớn hơn\\s*0|dương|phải là số|invalid|positive|numeric|greater than\\s*0|>\\s*0))[^\\r\\n]+",
+            "reasonFlags": "i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-19",
+      "title": "Từ chối dòng có giá không phải là số",
+      "type": "UI",
+      "file": "fr16-csv/tc-19.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "rowErrors": [
+          {
+            "dataRow": 1,
+            "fileLine": 2,
+            "field": "price",
+            "reasonPattern": "(?=[^\\r\\n]*(?:\\bprice\\b|(?:^|[^\\wÀ-ỹ])giá(?![\\wÀ-ỹ]|\\s+trị(?![\\wÀ-ỹ]))))(?=[^\\r\\n]*(?:lỗi|không hợp lệ|lớn hơn\\s*0|dương|phải là số|invalid|positive|numeric|greater than\\s*0|>\\s*0))[^\\r\\n]+",
             "reasonFlags": "i"
           }
         ]
@@ -275,7 +318,7 @@
             "dataRow": 1,
             "fileLine": 2,
             "field": "price",
-            "reasonPattern": "giá|price|lớn hơn 0|số dương|không hợp lệ|positive|invalid number",
+            "reasonPattern": "(?=[^\\r\\n]*(?:\\bprice\\b|(?:^|[^\\wÀ-ỹ])giá(?![\\wÀ-ỹ]|\\s+trị(?![\\wÀ-ỹ]))))(?=[^\\r\\n]*(?:lỗi|không hợp lệ|lớn hơn\\s*0|dương|phải là số|invalid|positive|numeric|greater than\\s*0|>\\s*0))[^\\r\\n]+",
             "reasonFlags": "i"
           }
         ]
@@ -286,6 +329,7 @@
       "title": "Không thêm sản phẩm khi tệp chỉ có tiêu đề cột",
       "type": "UI",
       "file": "fr16-csv/tc-22.csv",
+      "expectImportDisabled": true,
       "expected": {
         "addedProducts": [],
         "seedUnchanged": true
@@ -296,6 +340,7 @@
       "title": "Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi",
       "type": "UI",
       "file": "fr16-csv/tc-23.csv",
+      "inputRows": 2,
       "expected": {
         "addedProducts": [],
         "seedUnchanged": true,
@@ -318,10 +363,57 @@
       }
     },
     {
+      "id": "TC-25",
+      "title": "Giữ nháy kép đã thoát trong mô tả",
+      "type": "UI",
+      "file": "fr16-csv/tc-25.csv",
+      "inputRows": 1,
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import",
+            "price": 100000,
+            "description": "Mo ta \"dep\"",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 1,
+          "failedRows": 0
+        }
+      }
+    },
+    {
+      "id": "TC-26",
+      "title": "Giữ xuống dòng trong mô tả bọc nháy kép",
+      "type": "UI",
+      "file": "fr16-csv/tc-26.csv",
+      "inputRows": 1,
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import",
+            "price": 100000,
+            "description": "Dong 1\nDong 2",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 1,
+          "failedRows": 0
+        }
+      }
+    },
+    {
       "id": "TC-27",
       "title": "Nhập tệp CSV dùng xuống dòng CRLF",
       "type": "UI",
       "file": "fr16-csv/tc-27.csv",
+      "inputRows": 1,
       "expected": {
         "addedProducts": [
           {
@@ -344,6 +436,7 @@
       "title": "Nhập sản phẩm có giá 0,01",
       "type": "UI",
       "file": "fr16-csv/tc-30.csv",
+      "inputRows": 1,
       "expected": {
         "addedProducts": [
           {

@@ -1079,3 +1079,44 @@ Chỉ sửa lỗi script. Không sửa expected để test pass.
   - Người điều phối đã đối chiếu `frontend-admin/src/App.jsx` (dòng 367–371) và `backend/server.js` (dòng 199–235) — phân loại đúng. Không có thay đổi code.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/32-fr16-s5-triage.md`
+
+## #33 — FR-16 S6 Review spec và CSV
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:18
+- **Prompt:**
+
+```text
+Review fr16-csv-import.spec.ts và các file CSV: chỉ ra lỗi quoting, assertion yếu, case còn thiếu.
+Chỉ liệt kê, chưa sửa.
+```
+
+- **AI output:**
+  - Review liệt kê: quoting (TC-03 đúng, TC-15 cố ý sai, TC-27 CRLF đúng nhưng chưa có `.gitattributes` bảo vệ), assertion yếu (regex báo cáo khớp nhầm `1/2` cho TC-02 — Codex tự chạy regex để chứng minh; regex lỗi chứa từ chung `csv`, `không hợp lệ`; khóa vào emoji; TC-22 phụ thuộc nút bị disable; TC-12 bỏ qua `authorization.account`), case thiếu (TC-04–09, 17, 19, 24–26, 28, 29, 31).
+  - Review của AI **bỏ sót**: rẽ nhánh `if (scenario.id === 'TC-22')` trong spec (nêu hành vi của TC-22 nhưng không chỉ ra việc gắn cứng ID).
+  - Quyết định sau khi tự review: chọn sửa quoting số 3, assertion yếu số 1, 2, thêm TC-17/19/25/26 và điểm AI bỏ sót (prompt #34).
+  - File: `docs/hw04/ai-outputs/33-fr16-s6-review.md`
+
+## #34 — FR-16 S6 Sửa các điểm đã chọn
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:19
+- **Prompt:**
+
+```text
+Sửa giúp tôi các điểm sau:
+- Quoting số 3: thêm .gitattributes để file CSV CRLF (TC-27) giữ nguyên \r\n bất kể cấu hình git.
+- Assertion yếu số 1: kiểm tra báo cáo theo đúng cặp thành công/tổng (ví dụ 2/2), không khớp một phần chuỗi.
+- Assertion yếu số 2: regex lỗi phải gắn với đúng trường (TC-18/20 phải nói về giá, TC-13 phải nói về đuôi/định dạng file),
+  bỏ các từ quá chung như "csv", "không hợp lệ" đứng một mình.
+- Case còn thiếu: thêm TC-17, TC-19, TC-25, TC-26 (file CSV mới + expected theo docs/fr-16/04-test-cases.md).
+- Một điểm bạn chưa nêu: spec có `if (scenario.id === 'TC-22')` — rẽ nhánh theo ID test là trái data-driven.
+  Đưa hành vi đó thành một trường trong fr16-cases.json (ví dụ "expectImportDisabled": true).
+Không sửa expected của các case cũ.
+```
+
+- **AI output:**
+  - Thêm `.gitattributes` (`tc-27.csv -text`, Codex kiểm với `core.autocrlf` true/false/input); báo cáo so cặp thành công/tổng (`2/2`, `0/2`); regex lỗi gắn với trường (giá, đuôi/định dạng file, quoting); `expectImportDisabled` trong JSON thay cho `if (id === 'TC-22')`; thêm TC-17 (`-1`), TC-19 (`abc`), TC-25 (`""` thoát nháy), TC-26 (xuống dòng trong trường) → 20 test. Đã kiểm `od -c` file TC-26: `"Dong 1\nDong 2"` đúng.
+  - Người điều phối chạy Chromium: 8 pass / 12 fail — 4 case mới đều fail do lỗi app (giá âm / `abc` vẫn lưu; `split(",")` + `split("\n")` phá `""` và xuống dòng trong trường).
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/34-fr16-s6-fix.md`
