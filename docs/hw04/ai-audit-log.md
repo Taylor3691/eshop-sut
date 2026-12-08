@@ -64,3 +64,21 @@ orders về rỗng để các test sau không bị đơn cũ ảnh hưởng. Fix
   - Đã kiểm tra `git diff -- backend` rỗng. Seed được chép cứng trong helper (có comment cần đồng bộ với `database.js`) — chấp nhận được vì không được import code SUT có side effect `initDatabase()`.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/03-p0.2-fix-reset.md`
+
+## #04 — P0.3 Hàm đăng nhập UI + API
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:18
+- **Prompt:**
+
+```text
+Viết hàm đăng nhập cho user test@eshop.com và admin admin@eshop.com, mật khẩu xem trong database.js.
+Có cả bản đăng nhập qua giao diện và bản gọi API lấy token.
+```
+
+- **AI output:**
+  - Tạo `automation/helpers/auth.ts`: `loginUserUI`, `loginAdminUI` (qua giao diện), `loginUserAPI`, `loginAdminAPI` (POST `/api/login`, trả JWT, kiểm tra role).
+  - Codex không chạy được trình duyệt trong sandbox nên chưa xác minh bản UI. Người điều phối tự chạy smoke test tạm (không commit) trên 3 trình duyệt: 9/9 pass.
+  - Nhận xét: locator ô Username dùng `getByText(...).locator('..')` vì label không gắn `htmlFor` — hơi phụ thuộc cấu trúc DOM nhưng không dùng class CSS; chấp nhận.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/04-p0.3-login.md`
