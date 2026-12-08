@@ -477,3 +477,42 @@ Không sửa expected của các case cũ.
   - Nhận xét: từ khóa dọn dẹp `zzzz-khong-co` của TC-08 viết cứng trong spec (là dữ liệu chuẩn bị, không phải expected) — chấp nhận.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/14-fr05-s6-fix.md`
+
+## #15 — FR-05 S7 Sửa lỗi script WebKit trả 304
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:50
+- **Prompt:**
+
+```text
+Chạy fr05 trên 3 trình duyệt: chromium và firefox 17 fail/3 pass như cũ. Riêng WebKit, TC-08 fail khác hẳn (407ms):
+
+```
+  4) [webkit] › tests/fr05-search.spec.ts:38:3 › TC-08 — Để trống từ khóa ──────────────────────────
+
+    Error: HTTP status của API tìm kiếm
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 304
+
+      60 |
+      61 |       const response = await home.search(searchTerm);
+    > 62 |       expect(response.status(), 'HTTP status của API tìm kiếm').toBe(expected.apiStatus);
+         |                                                                 ^
+      63 |       expect.soft(new URL(response.url()).searchParams.get('search'), 'Từ khóa gửi đến API').toBe(searchTerm);
+      64 |
+      65 |       await expect.soft(home.productCards, 'Số thẻ sản phẩm').toHaveCount(expected.products.length);
+        at /Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts:62:65
+```
+
+Đây là lỗi script hay lỗi app? Chỉ sửa lỗi script. Không sửa expected để test pass.
+```
+
+- **AI output:**
+  - Codex đọc trace, xác định WebKit gửi `If-None-Match` khi gọi lại cùng URL `/api/products?search=` → backend trả `304 Not Modified` (hành vi cache hợp lệ) → **lỗi script**, phát sinh từ việc đổi status sang hard assertion ở #14. Sửa: với từ khóa rỗng, đăng ký `page.route(... route.continue())` để Playwright tắt HTTP cache; expected vẫn là 200.
+  - Người điều phối chạy lại WebKit cho TC-08/52/53/54: TC-08 giờ fail đúng lý do lỗi app (giá `VND`), TC-54 pass.
+  - Bài học: assertion status cứng là đúng, nhưng prompt #14 (do người điều phối thêm) không tính tới cache khác nhau giữa trình duyệt — chỉ lộ ra khi chạy WebKit.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/16-fr05-s7-webkit-304.md`

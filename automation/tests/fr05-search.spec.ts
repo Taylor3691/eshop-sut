@@ -6,12 +6,13 @@ import { HomePage } from '../pages/HomePage';
 
 type Keyword = string | { char: string; times: number };
 
+const productsUrl = (url: URL) => url.pathname === '/api/products';
+
 function expandKeyword(keyword: Keyword): string {
   return typeof keyword === 'string' ? keyword : keyword.char.repeat(keyword.times);
 }
 
 async function checkInitialLoading(page: Page, home: HomePage): Promise<void> {
-  const productsUrl = (url: URL) => url.pathname === '/api/products';
   let releaseRequest!: () => void;
   const pending = new Promise<void>(resolve => {
     releaseRequest = resolve;
@@ -40,6 +41,11 @@ for (const { id, title, keyword, catalogProducts, expected } of searchCases) {
     const home = new HomePage(page);
 
     try {
+      if (searchTerm === '') {
+        // Playwright routing disables HTTP cache so the repeated URL gets a fresh response.
+        await page.route(productsUrl, route => route.continue());
+      }
+
       if (expected.loadingState === 'visibleWhilePending') {
         await checkInitialLoading(page, home);
       } else {

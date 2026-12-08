@@ -7,6 +7,8 @@ export default defineConfig({
   workers: 1,
   use: {
     timezoneId: 'Asia/Ho_Chi_Minh',
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure',
   },
   reporter: [['html', { title: `Run by: 23120175 | ${runTime}`, open: 'never' }]],
   projects: [
