@@ -14,7 +14,14 @@ const seedProducts = [
   ['Bàn phím cơ Keychron Q1', 4000000, 'Gõ cực sướng, thiết kế kim loại', 'https://placehold.co/300x300/png?text=Keychron+Q1', 3],
 ] as const;
 
-export async function resetDb(): Promise<void> {
+export async function resetDb(catalogProducts?: readonly string[]): Promise<void> {
+  const products = catalogProducts === undefined
+    ? seedProducts
+    : seedProducts.filter(([name]) => catalogProducts.includes(name));
+  if (catalogProducts !== undefined && products.length !== catalogProducts.length) {
+    throw new Error('Catalog setup must contain unique names from the product seed');
+  }
+
   const db = await new Promise<Database>((resolve, reject) => {
     const connection = new Database(dbPath, OPEN_READWRITE, (error) => {
       if (error) reject(error);
@@ -34,7 +41,7 @@ export async function resetDb(): Promise<void> {
         DELETE FROM products;
         DELETE FROM sqlite_sequence WHERE name IN ('orders', 'products');
       `);
-      for (const product of seedProducts) {
+      for (const product of products) {
         await run(insertProduct, product);
       }
       await exec('COMMIT');

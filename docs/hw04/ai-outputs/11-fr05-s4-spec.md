@@ -1,0 +1,3 @@
+Đã viết [fr05-search.spec.ts](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr05-search.spec.ts). Mỗi phần tử JSON tạo một test theo ID và tiêu đề. Spec dùng `toHaveCount`, `toHaveText` và kiểm tra HTTP status; `expect.soft` giúp ghi nhận nhiều lỗi trong cùng một ca.
+
+Playwright liệt kê đủ 15 ca trên mỗi trình duyệt, tổng cộng 45 lượt. Đã kiểm tra thiết lập và khôi phục danh mục trên SQLite tạm. Bộ E2E chưa chạy trên trình duyệt.

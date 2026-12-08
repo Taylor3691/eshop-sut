@@ -195,3 +195,21 @@ Vẫn dùng getByRole/getByText/getByPlaceholder, không dùng class CSS, không
   - Điểm yếu ghi nhận cho S6: card và vùng empty state lấy bằng `locator('..')` (phụ thuộc cấu trúc DOM cha–con); `locator('img, svg')` là selector theo thẻ (không phải class) — chấp nhận.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/10-fr05-s3-fix-pom.md`
+
+## #11 — FR-05 S4 Viết spec
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:27
+- **Prompt:**
+
+```text
+Viết tests/fr05-search.spec.ts, lặp qua fr05-search.json, mỗi phần tử là một test.
+Dùng ít nhất 3 kiểu assertion: toHaveCount/toHaveText, kiểm tra status API, expect.soft.
+```
+
+- **AI output:**
+  - Tạo `automation/tests/fr05-search.spec.ts`: lặp `fr05-search.json`, mỗi phần tử một test `TC-xx — title`; chuỗi dài sinh bằng `char.repeat(times)`. Assertion: `toHaveCount`, `toHaveText`, `toHaveAttribute`, `toBeVisible`, `response.status()` + tham số `search` gửi lên API, tất cả bọc `expect.soft`.
+  - Tự mở rộng: `resetDb(catalogProducts)` để dựng DB 0/1 sản phẩm cho TC-52/53 (có `finally` reset lại); thêm `loadingIndicator` vào Page Object và giữ response bằng `page.route` để bắt trạng thái loading (TC-01) — không dùng `waitForTimeout`.
+  - Ghi nhận cho S6: toàn bộ assertion đều là `expect.soft`, kể cả status API — nếu API lỗi test vẫn chạy tiếp các bước sau.
+  - Quyết định sau khi tự review: **Giữ**, chạy thử ở S5.
+  - File: `docs/hw04/ai-outputs/11-fr05-s4-spec.md`

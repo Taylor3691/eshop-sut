@@ -11,6 +11,7 @@ export class HomePage {
   readonly productNames: Locator;
   readonly productCards: Locator;
   readonly searchResultLine: Locator;
+  readonly loadingIndicator: Locator;
   readonly h1Headings: Locator;
 
   constructor(private readonly page: Page) {
@@ -21,6 +22,11 @@ export class HomePage {
     // The card is the immediate parent of its product heading.
     this.productCards = this.productNames.locator('..');
     this.searchResultLine = this.main.getByText(/^Kết quả tìm kiếm cho:/);
+    this.loadingIndicator = this.main.getByRole('progressbar')
+      .or(this.main.getByRole('status').filter({ hasText: /đang tải|loading/i }))
+      .or(this.main.getByText(/^(?:đang tải|loading)/i))
+      .filter({ visible: true })
+      .first();
     this.h1Headings = page.getByRole('heading', { level: 1, includeHidden: true });
   }
 
