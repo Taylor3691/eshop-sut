@@ -1,19 +1,27 @@
-import { expect, test } from '@playwright/test';
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 import fixture from '../data/fr11-orders.json';
+import { expect, test } from '../fixtures';
 import { loginUserAPI, loginUserUI } from '../helpers/auth';
 import { resetOrders } from '../helpers/db';
-import { orderStatusLabels, ProfilePage } from '../pages/ProfilePage';
-import type { OrderStatus } from '../pages/ProfilePage';
+import { ProfilePage } from '../pages/ProfilePage';
 
 type HistoryCase = (typeof fixture.cases)[number];
 type TabOrder = NonNullable<HistoryCase['expected']['tabOrder']>;
-type VisibleOrderOverride = Partial<typeof fixture.baseVisibleOrder> & { statusColorDistinct?: boolean };
+type VisibleOrderOverride = Omit<Partial<typeof fixture.baseVisibleOrder>, 'date' | 'total'> & {
+  date?: string | null;
+  total?: string | null;
+  statusColorDistinct?: boolean;
+};
 
 const apiUrl = new URL(fixture.apiDefaults.path, 'http://localhost:3000').href;
-const statuses = Object.keys(orderStatusLabels) as OrderStatus[];
+const statusLabels = new Map([[fixture.baseVisibleOrder.status, fixture.baseVisibleOrder.statusLabel]]);
+for (const row of fixture.cases.flatMap<VisibleOrderOverride>(({ expected }) => expected.visibleOrders ?? [])) {
+  if (row.status !== undefined && row.statusLabel !== undefined) {
+    statusLabels.set(row.status, row.statusLabel);
+  }
+}
 
-test.use({ locale: 'vi-VN', viewport: { width: 1280, height: 720 } });
+test.use({ viewport: { width: 1280, height: 720 } });
 
 function readOrders(body: unknown): { id: number; user_id: number }[] | undefined {
   const orders = Array.isArray(body) ? body : (body as { orders?: unknown } | null)?.orders;
@@ -65,25 +73,27 @@ function readStatusColors(label: Locator) {
   });
 }
 
-async function checkDistinctStatusColor(profile: ProfilePage, status: OrderStatus, userId: number): Promise<void> {
-  const comparisonOrders = statuses.map((status, index) => ({
+async function checkDistinctStatusColor(profile: ProfilePage, status: string, userId: number): Promise<void> {
+  const comparisonOrders = [...statusLabels].map(([status, label], index) => ({
     ...fixture.baseOrder,
     id: index + 1,
     user_id: userId,
     status,
+    label,
   }));
   await resetOrders(comparisonOrders);
   await profile.gotoAndWaitForOrders();
   await expect(profile.orderRows).toHaveCount(comparisonOrders.length);
 
-  const colors = await Promise.all(comparisonOrders.map(async order => {
-    const { color, backgroundColor } = await readStatusColors(profile.orderStatus(order.id, order.status));
+  const colors = await Promise.all(comparisonOrders.map(async ({ id, label }) => {
+    const badge = profile.orderStatus(id).getByText(label, { exact: true });
+    const { color, backgroundColor } = await readStatusColors(badge);
     return [color, backgroundColor];
   }));
-  const target = statuses.indexOf(status);
+  const target = comparisonOrders.findIndex(order => order.status === status);
   for (const [index, color] of colors.entries()) {
     if (index !== target) {
-      expect.soft(colors[target], `Màu ${orderStatusLabels[status]} khác màu ${orderStatusLabels[statuses[index]]}`)
+      expect.soft(colors[target], `Màu ${comparisonOrders[target].label} khác màu ${comparisonOrders[index].label}`)
         .not.toEqual(color);
     }
   }
@@ -153,6 +163,10 @@ async function checkUi(page: Page, scenario: HistoryCase): Promise<void> {
   const visibleOrders: VisibleOrderOverride[] | undefined = expected.visibleOrders;
   const profile = new ProfilePage(page);
   const userId = scenario.signedInUserId === undefined ? fixture.uiDefaults.signedInUserId : scenario.signedInUserId;
+  const pageErrors: string[] = [];
+  if (expected.noPageErrors) {
+    page.on('pageerror', error => pageErrors.push(error.message));
+  }
 
   if (userId === null) {
     await profile.goto();
@@ -173,12 +187,23 @@ async function checkUi(page: Page, scenario: HistoryCase): Promise<void> {
   if (visibleOrders) {
     await expect.soft(profile.orderRows, 'Số đơn hiển thị').toHaveCount(visibleOrders.length);
     for (const overrides of visibleOrders) {
-      const { id, date, total, status, statusLabel, statusHasColor } = { ...fixture.baseVisibleOrder, ...overrides };
+      const { id, date, total, statusLabel, statusHasColor } = { ...fixture.baseVisibleOrder, ...overrides };
       await expect(profile.orderRow(id), `Đơn #${id} phải hiển thị`).toBeVisible();
-      await expect.soft(profile.orderDate(id), `Ngày đặt của đơn #${id}`).toHaveText(date);
-      await expect.soft(profile.orderTotal(id), `Tổng tiền của đơn #${id}`).toHaveText(total);
-      const label = profile.orderStatus(id, status as OrderStatus);
-      await expect.soft(label).toHaveText(statusLabel);
+      const dateCell = expect.soft(profile.orderDate(id), `Ngày đặt của đơn #${id}`);
+      if (date === null) {
+        await dateCell.not.toHaveText(/\d{1,4}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{1,4}|\d{1,2}\s+tháng\s+\d{1,2}/iu);
+      } else {
+        await dateCell.toHaveText(date);
+      }
+      const totalCell = expect.soft(profile.orderTotal(id), `Tổng tiền của đơn #${id}`);
+      if (total === null) {
+        await totalCell.not.toHaveText(/^0\s*₫$/u);
+      } else {
+        await totalCell.toHaveText(total);
+      }
+      const statusCell = profile.orderStatus(id);
+      await expect.soft(statusCell).toHaveText(statusLabel);
+      const label = statusCell.getByText(statusLabel, { exact: true });
       if (statusHasColor && await label.isVisible()) {
         const { color, backgroundColor, cellColor } = await readStatusColors(label);
         expect.soft(color !== cellColor || backgroundColor !== 'rgba(0, 0, 0, 0)', `Nhãn của đơn #${id} có màu`)
@@ -195,7 +220,7 @@ async function checkUi(page: Page, scenario: HistoryCase): Promise<void> {
     const pattern = new RegExp(messagePattern, messageFlags);
     await expect.soft(profile.emptyStateMessage(pattern)).toHaveText(pattern);
     if (iconVisible) {
-      await expect.soft(profile.emptyStateIcon, 'Biểu tượng trạng thái rỗng').toBeVisible();
+      await expect.soft(profile.emptyStateIcon(pattern), 'Biểu tượng đi cùng thông báo chưa có đơn hàng').toBeVisible();
     }
   }
   if (expected.h1Count !== undefined) {
@@ -208,7 +233,10 @@ async function checkUi(page: Page, scenario: HistoryCase): Promise<void> {
   // Compare the colors after checking the case with its original DB rows.
   const distinctStatus = visibleOrders?.find(order => order.statusColorDistinct)?.status;
   if (distinctStatus && userId !== null) {
-    await checkDistinctStatusColor(profile, distinctStatus as OrderStatus, userId);
+    await checkDistinctStatusColor(profile, distinctStatus, userId);
+  }
+  if (expected.noPageErrors) {
+    expect.soft(pageErrors, 'Trang không phát sinh lỗi JavaScript').toEqual([]);
   }
 }
 

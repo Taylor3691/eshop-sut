@@ -1,21 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
 
-// Labels from frontend-web/src/pages/Profile.jsx.
-export const orderStatusLabels = {
-  pending: 'Chờ xác nhận',
-  confirmed: 'Đã xác nhận',
-  shipping: 'Đang giao',
-  delivered: 'Đã giao',
-  canceled: 'Đã hủy',
-} as const;
-
-export type OrderStatus = keyof typeof orderStatusLabels;
-
 export class ProfilePage {
   readonly historyHeading: Locator;
   readonly ordersTable: Locator;
   readonly orderRows: Locator;
-  readonly emptyStateIcon: Locator;
   readonly loginPrompt: Locator;
   readonly h1Headings: Locator;
   private readonly history: Locator;
@@ -32,7 +20,6 @@ export class ProfilePage {
     this.orderRows = this.ordersTable.getByRole('row').filter({
       has: page.getByRole('cell'),
     });
-    this.emptyStateIcon = this.history.getByRole('img').or(this.history.locator('img, svg'));
     this.loginPrompt = main.getByText('Vui lòng đăng nhập', { exact: true });
     this.h1Headings = page.getByRole('heading', { level: 1, includeHidden: true });
   }
@@ -69,6 +56,16 @@ export class ProfilePage {
     return this.history.getByText(pattern);
   }
 
+  emptyStateIcon(pattern: RegExp): Locator {
+    const message = this.emptyStateMessage(pattern);
+    const graphics = this.page.getByRole('img').or(this.page.locator('img, svg'));
+    // Exclude the entire history panel when the message has no dedicated wrapper.
+    const wrapper = message.locator('..').filter({
+      hasNot: this.page.getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true }),
+    });
+    return message.locator(graphics).or(wrapper.locator(graphics)).filter({ visible: true });
+  }
+
   orderRow(orderId: number): Locator {
     return this.orderRows.filter({
       has: this.page.getByRole('cell', { name: `#${orderId}`, exact: true }),
@@ -83,9 +80,8 @@ export class ProfilePage {
     return this.orderRow(orderId).getByRole('cell').nth(2);
   }
 
-  orderStatus(orderId: number, status: OrderStatus): Locator {
-    return this.orderRow(orderId).getByRole('cell').nth(3)
-      .getByText(orderStatusLabels[status], { exact: true });
+  orderStatus(orderId: number): Locator {
+    return this.orderRow(orderId).getByRole('cell').nth(3);
   }
 
   cancelButton(orderId: number): Locator {

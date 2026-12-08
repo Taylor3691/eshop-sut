@@ -6,6 +6,7 @@ export default defineConfig({
   testDir: './tests',
   workers: 1,
   use: {
+    locale: 'vi-VN',
     timezoneId: 'Asia/Ho_Chi_Minh',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',

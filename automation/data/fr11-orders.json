@@ -68,6 +68,16 @@
       }
     },
     {
+      "id": "TC-05",
+      "title": "Ẩn đơn hàng của người dùng ID 3",
+      "surface": "ui",
+      "ordersToInsert": [{}, { "id": 2, "user_id": 3 }],
+      "expected": {
+        "visibleOrders": [{}],
+        "hiddenOrderIds": [2]
+      }
+    },
+    {
       "id": "TC-08",
       "title": "Hiển thị trạng thái Đã xác nhận",
       "surface": "ui",
@@ -104,6 +114,24 @@
       }
     },
     {
+      "id": "TC-12",
+      "title": "Hiển thị tổng tiền âm",
+      "surface": "ui",
+      "ordersToInsert": [{ "total_amount": -1 }],
+      "expected": {
+        "visibleOrders": [{ "total": "-1 ₫" }]
+      }
+    },
+    {
+      "id": "TC-13",
+      "title": "Hiển thị tổng tiền bằng không",
+      "surface": "ui",
+      "ordersToInsert": [{ "total_amount": 0 }],
+      "expected": {
+        "visibleOrders": [{ "total": "0 ₫" }]
+      }
+    },
+    {
       "id": "TC-15",
       "title": "Hiển thị 999 ₫ dưới ngưỡng phân cách hàng nghìn",
       "surface": "ui",
@@ -119,6 +147,26 @@
       "ordersToInsert": [{ "total_amount": 1000 }],
       "expected": {
         "visibleOrders": [{ "total": "1.000 ₫" }]
+      }
+    },
+    {
+      "id": "TC-21",
+      "title": "Hiển thị đơn có ngày đặt NULL mà không bịa ngày",
+      "surface": "ui",
+      "ordersToInsert": [{ "created_at": null }],
+      "expected": {
+        "visibleOrders": [{ "date": null }],
+        "noPageErrors": true
+      }
+    },
+    {
+      "id": "TC-22",
+      "title": "Hiển thị đơn có tổng tiền NULL mà không hiện 0 ₫",
+      "surface": "ui",
+      "ordersToInsert": [{ "total_amount": null }],
+      "expected": {
+        "visibleOrders": [{ "total": null }],
+        "noPageErrors": true
       }
     },
     {
@@ -162,7 +210,7 @@
       "id": "TC-27",
       "title": "Giữ nguyên danh sách đơn khi gửi tham số người dùng khác",
       "surface": "api",
-      "ordersToInsert": [{}],
+      "ordersToInsert": [{}, { "id": 2, "user_id": 1 }],
       "request": {
         "tokenUserId": 2,
         "query": { "user_id": "1" }

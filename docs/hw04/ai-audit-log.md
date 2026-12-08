@@ -737,3 +737,47 @@ Chỉ sửa lỗi script. Không sửa expected để test pass.
   - Người điều phối đã đối chiếu `docs/fr-11/04-test-cases.md` (TC-01 có yêu cầu "Trang một h1", TC-28 oracle row-major) và kết quả HW02 (BUG-10, 11, 24) — khớp.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/22-fr11-s5-triage.md`
+
+## #23 — FR-11 S6 Review spec
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:02
+- **Prompt:**
+
+```text
+Review fr11-order-history.spec.ts: chỉ ra selector dễ vỡ, assertion yếu, case còn thiếu. Chỉ liệt kê, chưa sửa.
+```
+
+- **AI output:**
+  - Review liệt kê: selector dễ vỡ (vùng lịch sử = cha của `h2`, cột theo `nth`, tìm `#id` trên toàn trang), assertion yếu (TC-27 fixture chỉ có đơn của user 2 nên API bỏ lọc vẫn pass; TC-25/26 coi body không parse được là rỗng; đếm `h1` theo ARIA; icon TC-02 không gắn với message), case thiếu (TC-05, 06, 07, 12–14, 17–20, 21–23).
+  - Review của AI **bỏ sót 3 điểm** mà người điều phối đã ghi nhận từ S3/S4: spec import `test` từ `@playwright/test` nên bỏ qua fixture reset DB; `locale: 'vi-VN'` chỉ đặt cho FR-11 làm kết quả định dạng tiền không nhất quán với FR-05; map nhãn trạng thái nằm trong Page Object trùng với expected trong data.
+  - Quyết định sau khi tự review: chọn sửa assertion yếu số 1, số 4, thêm TC-05/12/13/21/22 và 3 điểm AI bỏ sót (prompt #24).
+  - File: `docs/hw04/ai-outputs/23-fr11-s6-review.md`
+
+## #24 — FR-11 S6 Sửa các điểm đã chọn
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:03
+- **Prompt:**
+
+```text
+Sửa giúp tôi các điểm sau:
+- Assertion yếu số 1 (TC-27): chèn thêm đơn của user khác để kiểm chứng API thật sự lọc theo chủ đơn.
+- Assertion yếu số 4 (TC-02): gắn icon với chính thông báo rỗng, không lấy img/svg bất kỳ trong vùng lịch sử.
+- Case còn thiếu: thêm TC-05, TC-12, TC-13, TC-21, TC-22 vào fr11-orders.json theo đúng expected trong docs/fr-11/04-test-cases.md.
+- Hai điểm bạn chưa nêu:
+  a) Spec import test từ '@playwright/test' nên bỏ qua fixture reset DB trong automation/fixtures.ts. Đổi sang import từ '../fixtures'.
+  b) test.use({ locale: 'vi-VN' }) chỉ đặt riêng cho FR-11, trong khi FR-05 chạy locale mặc định, nên cùng một hàm
+     toLocaleString() cho kết quả khác nhau giữa hai tính năng. Bỏ dòng này khỏi spec, đặt locale 'vi-VN' một lần trong
+     playwright.config.ts cho mọi project (người dùng mục tiêu là người Việt).
+  c) Map nhãn trạng thái đang nằm trong ProfilePage.ts, trùng với statusLabel trong file dữ liệu. Page Object chỉ trả ô
+     trạng thái; expected nhãn lấy từ file dữ liệu.
+Không sửa expected của các case cũ.
+```
+
+- **AI output:**
+  - TC-27 chèn thêm đơn của user 1; icon TC-02 chỉ tìm trong/ngay quanh message rỗng; thêm TC-05, 12, 13, 21, 22 (chèn `NULL` thật); spec import từ `../fixtures`; `locale: 'vi-VN'` chuyển vào `playwright.config.ts` cho mọi project; `ProfilePage.orderStatusCell(id)` chỉ trả ô, nhãn mong đợi lấy từ JSON → 20 test.
+  - Người điều phối chạy Chromium: 15 pass / 5 fail — TC-01 (không có h1), TC-02 (thiếu icon), TC-28 (Tab order) như cũ + **2 bug mới**: TC-21 ngày `NULL` hiện `1/1/1970`, TC-22 tiền `NULL` hiện `0 ₫`.
+  - Codex báo `tsc` có lỗi kiểu ở trường `price` trong spec FR-05 (union type của JSON) — Playwright không type-check khi chạy nên không ảnh hưởng; ghi nhận, chưa sửa.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/24-fr11-s6-fix.md`

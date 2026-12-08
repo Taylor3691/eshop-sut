@@ -10,8 +10,8 @@ type OrderSeed = {
   id: number;
   user_id: number;
   status: string;
-  created_at: string;
-  total_amount: number;
+  created_at: string | null;
+  total_amount: number | null;
 };
 
 // Keep this snapshot aligned with the product seeds in backend/database.js.
