@@ -40,3 +40,5 @@ Cả ba trình duyệt cho cùng kết quả sai trong DB.
 | Chromium | Tái hiện | [Ảnh Chromium](BUG-FR16-TC03-chromium.png) |
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR16-TC03-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR16-TC03-webkit.png) |
+
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/304

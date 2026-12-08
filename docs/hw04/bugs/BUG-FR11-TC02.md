@@ -25,3 +25,5 @@ Assertion “Biểu tượng đi cùng thông báo chưa có đơn hàng” th�
 | Chromium | Tái hiện | [Ảnh Chromium](BUG-FR11-TC02-chromium.png) |
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR11-TC02-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR11-TC02-webkit.png) |
+
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/303

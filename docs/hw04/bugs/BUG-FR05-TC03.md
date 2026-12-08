@@ -26,3 +26,5 @@ Playwright ghi nhận `element(s) not found` sau 5.000 ms cho mỗi kiểm tra h
 | Chromium | Tái hiện | [Ảnh Chromium](BUG-FR05-TC03-chromium.png) |
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR05-TC03-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR05-TC03-webkit.png) |
+
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/302
