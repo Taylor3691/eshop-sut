@@ -658,3 +658,23 @@ Nhãn trạng thái tiếng Việt lấy từ Profile.jsx, không tự đoán. K
   - Ghi nhận (để xem S6 có bắt được không): (1) map nhãn nằm trong Page Object trùng với `statusLabel` trong file dữ liệu → `orderStatus(id, status)` dùng nhãn của POM chứ không phải expected trong data; (2) ô theo `nth(1..3)` phụ thuộc thứ tự cột; (3) vùng lịch sử = `historyHeading.locator('..')`.
   - Quyết định sau khi tự review: **Giữ**, đánh giá lại ở S6.
   - File: `docs/hw04/ai-outputs/20-fr11-s3-pom.md`
+
+## #21 — FR-11 S4 Viết spec
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-08 23:58
+- **Prompt:**
+
+```text
+Viết tests/fr11-order-history.spec.ts, lặp qua fr11-orders.json, mỗi phần tử là một test.
+Test đơn của user khác phải kiểm tra đơn đó không hiện, không chỉ đếm số dòng.
+Dùng ít nhất 3 kiểu assertion: toHaveText, kiểm tra status API, expect.soft.
+```
+
+- **AI output:**
+  - Tạo `automation/tests/fr11-order-history.spec.ts` (15 test: 12 UI + 3 API) và `resetOrders()` trong `helpers/db.ts` (chèn đơn thẳng vào SQLite, ghép `baseOrder` + phần khác). TC-04 kiểm tra đơn `#1` hiện **và** `#2` của user khác `not.toBeVisible()`, không chỉ đếm dòng. Màu trạng thái: dựng 5 đơn đủ 5 trạng thái rồi so `getComputedStyle`. TC-28: nhấn Tab, so tọa độ bounding box từng phần tử nhận focus.
+  - Assertion: `toHaveText`, `toHaveCount`, `toBeVisible`/`not.toBeVisible`, `toContain`/`toBe` cho status API, `toEqual`, `expect.soft`.
+  - Người điều phối chạy Chromium: 12 pass / 3 fail (TC-01, TC-02, TC-28).
+  - Ghi nhận cho S6: (1) spec import `test` từ `@playwright/test` thay vì `../fixtures` → bỏ qua auto-reset DB dùng chung; (2) `test.use({ locale: 'vi-VN' })` chỉ đặt cho FR-11 trong khi FR-05 chạy locale mặc định (en-US) → cùng hàm `toLocaleString()` mà FR-05 fail, FR-11 pass (TC-15/16) — kết quả phụ thuộc locale chứ không phản ánh nhất quán bug định dạng tiền.
+  - Quyết định sau khi tự review: **Giữ** tạm, đưa 2 điểm trên vào S6.
+  - File: `docs/hw04/ai-outputs/21-fr11-s4-spec.md`

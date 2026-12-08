@@ -4,6 +4,15 @@ import { Database, OPEN_READWRITE } from 'sqlite3';
 
 const dbPath = resolve(__dirname, '../../backend/database.sqlite');
 const insertProduct = 'INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)';
+const insertOrder = 'INSERT INTO orders (id, user_id, status, created_at, total_amount) VALUES (?, ?, ?, ?, ?)';
+
+type OrderSeed = {
+  id: number;
+  user_id: number;
+  status: string;
+  created_at: string;
+  total_amount: number;
+};
 
 // Keep this snapshot aligned with the product seeds in backend/database.js.
 const seedProducts = [
@@ -14,14 +23,12 @@ const seedProducts = [
   ['Bàn phím cơ Keychron Q1', 4000000, 'Gõ cực sướng, thiết kế kim loại', 'https://placehold.co/300x300/png?text=Keychron+Q1', 3],
 ] as const;
 
-export async function resetDb(catalogProducts?: readonly string[]): Promise<void> {
-  const products = catalogProducts === undefined
-    ? seedProducts
-    : seedProducts.filter(([name]) => catalogProducts.includes(name));
-  if (catalogProducts !== undefined && products.length !== catalogProducts.length) {
-    throw new Error('Catalog setup must contain unique names from the product seed');
-  }
-
+async function inTransaction(
+  work: (
+    exec: (sql: string) => Promise<void>,
+    run: (sql: string, params: readonly unknown[]) => Promise<unknown>,
+  ) => Promise<void>,
+): Promise<void> {
   const db = await new Promise<Database>((resolve, reject) => {
     const connection = new Database(dbPath, OPEN_READWRITE, (error) => {
       if (error) reject(error);
@@ -36,14 +43,7 @@ export async function resetDb(catalogProducts?: readonly string[]): Promise<void
     db.configure('busyTimeout', 5000);
     await exec('BEGIN IMMEDIATE');
     try {
-      await exec(`
-        DELETE FROM orders;
-        DELETE FROM products;
-        DELETE FROM sqlite_sequence WHERE name IN ('orders', 'products');
-      `);
-      for (const product of products) {
-        await run(insertProduct, product);
-      }
+      await work(exec, run);
       await exec('COMMIT');
     } catch (error) {
       await exec('ROLLBACK');
@@ -52,4 +52,33 @@ export async function resetDb(catalogProducts?: readonly string[]): Promise<void
   } finally {
     await close();
   }
+}
+
+export async function resetDb(catalogProducts?: readonly string[]): Promise<void> {
+  const products = catalogProducts === undefined
+    ? seedProducts
+    : seedProducts.filter(([name]) => catalogProducts.includes(name));
+  if (catalogProducts !== undefined && products.length !== catalogProducts.length) {
+    throw new Error('Catalog setup must contain unique names from the product seed');
+  }
+
+  await inTransaction(async (exec, run) => {
+    await exec(`
+      DELETE FROM orders;
+      DELETE FROM products;
+      DELETE FROM sqlite_sequence WHERE name IN ('orders', 'products');
+    `);
+    for (const product of products) {
+      await run(insertProduct, product);
+    }
+  });
+}
+
+export async function resetOrders(orders: readonly OrderSeed[]): Promise<void> {
+  await inTransaction(async (exec, run) => {
+    await exec("DELETE FROM orders; DELETE FROM sqlite_sequence WHERE name = 'orders';");
+    for (const { id, user_id, status, created_at, total_amount } of orders) {
+      await run(insertOrder, [id, user_id, status, created_at, total_amount]);
+    }
+  });
 }
