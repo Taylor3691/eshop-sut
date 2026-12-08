@@ -1205,3 +1205,22 @@ Chỉ trả về con số. Không sửa file.
   - Đếm lại sau khi rút gọn: **284 từ** — nằm trong khoảng 200–300.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/37-critique-wordcount2.md`
+
+## #38 — Agent Skill SKILL.md
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:31
+- **Prompt:**
+
+```text
+Từ các bước S1–S7 tôi đã làm (xem docs/hw04-plan.md, docs/hw04/ai-audit-log.md và docs/hw04/ai-review-report.md),
+viết một SKILL.md để áp dụng lại cho tính năng khác. Lưu ở .agents/skills/playwright-feature-automation/SKILL.md.
+Không gắn cứng MSSV hay tên tính năng.
+```
+
+- **AI output:**
+  - Codex đọc kế hoạch, audit log và báo cáo review rồi viết `SKILL.md` (frontmatter `name`/`description`, S1–S7 + phần ghi log/bàn giao). Không chứa MSSV hay tên tính năng; đưa các bài học thực tế vào quy tắc: không sửa SUT, expected phải assert được, chuỗi dài `{char, times}`, kiểm byte CRLF, import `test` từ fixture chung, không rẽ nhánh theo ID, status là assertion thường, kiểm cache/locale khi lỗi chỉ xuất hiện ở một trình duyệt.
+  - Sandbox của Codex chặn ghi vào `.agents/` nên file nằm ở thư mục tạm; người điều phối đã đọc lại toàn bộ và tự chép vào `.agents/skills/playwright-feature-automation/SKILL.md`.
+  - Nhận xét: còn một câu gắn với repo ("Trong repo này, dùng `automation/data/`…") — chấp nhận vì là quy ước thư mục, không phải MSSV/tên tính năng.
+  - Quyết định sau khi tự review: **Giữ**. Demo trên FR-19 do người thực hiện tự quay video.
+  - File: `docs/hw04/ai-outputs/38-agent-skill.md`

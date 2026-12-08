@@ -1,0 +1,3 @@
+Đã viết và kiểm tra [SKILL.md](/private/tmp/playwright-skill-bgz5tt69h6g2x7nh0msyh5/playwright-feature-automation/SKILL.md). Skill tổng hợp đủ S1–S7 từ ba tài liệu, từ chọn test case đến chạy trên Chromium, Firefox, WebKit và lập bug report. Nội dung không gắn cứng MSSV hay tên tính năng.
+
+File hiện nằm trong thư mục tạm. Sandbox chặn ghi vào `.agents`, và yêu cầu cấp quyền ghi bị từ chối, nên chưa lưu được vào `.agents/skills/playwright-feature-automation/SKILL.md`.
