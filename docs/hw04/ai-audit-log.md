@@ -781,3 +781,56 @@ Không sửa expected của các case cũ.
   - Codex báo `tsc` có lỗi kiểu ở trường `price` trong spec FR-05 (union type của JSON) — Playwright không type-check khi chạy nên không ảnh hưởng; ghi nhận, chưa sửa.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/24-fr11-s6-fix.md`
+
+## #25 — FR-11 S7 Bug report TC-02
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:08
+- **Prompt:**
+
+```text
+Viết bug report cho test TC-02 fail (empty state không có icon):
+
+```
+  1) [chromium] › tests/fr11-order-history.spec.ts:257:5 › TC-02 — Hiển thị trạng thái rỗng khi chưa có đơn hàng 
+
+    Error: Biểu tượng đi cùng thông báo chưa có đơn hàng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByText(/chưa có đơn hàng/i).locator(getByRole('img').or(locator('img, svg'))).or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByText(/chưa có đơn hàng/i).locator('..').filter({ hasNot: getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true }) }).locator(getByRole('img').or(locator('img, svg')))).visible()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Biểu tượng đi cùng thông báo chưa có đơn hàng getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByText(/chưa có đơn hàng/i).locator(getByRole('img').or(locator('img, svg'))).or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByText(/chưa có đơn hàng/i).locator('..').filter({ hasNot: getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true }) }).locator(getByRole('img').or(locator('img, svg')))).visible() with timeout 5000ms
+      - waiting for getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByText(/chưa có đơn hàng/i).locator(getByRole('img').or(locator('img, svg'))).or(getByRole('main').getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true, level: 2 }).locator('..').getByText(/chưa có đơn hàng/i).locator('..').filter({ hasNot: getByRole('heading', { name: 'Lịch sử đơn hàng', exact: true }) }).locator(getByRole('img').or(locator('img, svg')))).visible()
+
+
+      221 |     await expect.soft(profile.emptyStateMessage(pattern)).toHaveText(pattern);
+      222 |     if (iconVisible) {
+    > 223 |       await expect.soft(profile.emptyStateIcon(pattern), 'Biểu tượng đi cùng thông báo chưa có đơn hàng').toBeVisible();
+          |                                                                                                           ^
+      224 |     }
+      225 |   }
+      226 |   if (expected.h1Count !== undefined) {
+        at checkUi (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:223:107)
+        at withOrders (/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/automation/tests/fr11-order-history.spec.ts:246:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/fr11-order-history-TC-02-—-58058-i-rỗng-khi-chưa-có-đơn-hàng-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/fr11-order-history-TC-02-—-58058-i-rỗng-khi-chưa-có-đơn-hàng-chromium/error-context.md
+```
+
+Kết quả giống nhau trên chromium, firefox, webkit. Screenshot đã chép vào docs/hw04/bugs/BUG-FR11-TC02-<chromium|firefox|webkit>.png.
+Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào docs/hw04/bugs/BUG-FR11-TC02.md.
+```
+
+- **AI output:**
+  - Tạo `docs/hw04/bugs/BUG-FR11-TC02.md`: bước tái hiện (DB không có đơn, đăng nhập test@eshop.com, mở /profile), expected theo FR-24, actual ("Bạn chưa có đơn hàng nào." không có icon), bảng 3 trình duyệt + screenshot.
+  - Trước đó người điều phối đã chạy FR-11 trên Firefox và WebKit: cả hai 15 pass / 5 fail, cùng 5 test như Chromium. Screenshot TC-02 do người điều phối chụp lại từng trình duyệt; đã xem ảnh Firefox — khớp mô tả.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/25-fr11-s7-bug.md`

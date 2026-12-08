@@ -1,0 +1,1 @@
+Đã lưu bug report tại [BUG-FR11-TC02.md](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/docs/hw04/bugs/BUG-FR11-TC02.md). Báo cáo gồm các bước tái hiện, kết quả mong đợi theo FR-24, kết quả thực tế và ảnh chụp trên Chromium, Firefox, WebKit. Đã kiểm tra cả ba liên kết ảnh.
