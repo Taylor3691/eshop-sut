@@ -868,3 +868,43 @@ Thêm TC-27 vào danh sách (tổng 16 case). Trả lại bảng đầy đủ. C
   - Trả lại bảng 16 case, thêm TC-27 (UI · CSV dùng CRLF); giữ nguyên 15 case cũ.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/27-fr16-s1-fix.md`
+
+## #28 — FR-16 S2 File CSV và dữ liệu
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:10
+- **Prompt:**
+
+```text
+Tạo các file CSV đầu vào trong data/fr16-csv/ và data/fr16-cases.json ghép mỗi file với kết quả mong đợi.
+File có dấu phẩy trong mô tả phải bọc nháy kép ("Mo ta, co phay"). File test CRLF phải dùng xuống dòng \r\n.
+```
+
+- **AI output:**
+  - Tạo 13 file trong `data/fr16-csv/` + `data/fr16-cases.json` (16 case). Đã kiểm tra bằng `od -c`: TC-03 bọc `"Mo ta, co phay"`, TC-15 cố ý không bọc, TC-27 có `\r\n` ở cả header và dòng dữ liệu, TC-23 dòng 2 tên rỗng.
+  - **Sai/thiếu:** (1) lại đặt ở `data/` gốc repo (phiên Codex mới, không nhớ quy ước đã sửa ở FR-05); (2) message lỗi là câu AI tự đặt ("Đuôi tệp không phải .csv", "Header CSV không đúng"…) trong khi README không chốt chữ; (3) API chỉ ghi `rejected: true`; (4) `dataRow` dễ nhầm với số dòng của file (server đếm `index + 2`).
+  - Quyết định sau khi tự review: **Sửa** — prompt #29.
+  - File: `docs/hw04/ai-outputs/28-fr16-s2-data.md`
+
+## #29 — FR-16 S2 (prompt sửa) Thư mục, regex, status API
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:11
+- **Prompt:**
+
+```text
+Sửa dữ liệu FR-16:
+1. Chuyển data/fr16-csv/ và data/fr16-cases.json vào automation/data/ (project Playwright nằm trong automation/,
+   FR-05 và FR-11 đã để ở đó). Xóa thư mục data/ ở gốc repo. Giữ nguyên byte của các file CSV (đặc biệt \r\n của TC-27).
+2. Các "error" như "Đuôi tệp không phải .csv", "Header CSV không đúng" là câu tự đặt, README FR-16 không chốt chữ.
+   Thay bằng "errorPattern" (regex, cờ i) đủ rộng theo ý nghĩa, ví dụ csv|định dạng|đuôi. "reason" trong rowErrors cũng đổi thành regex.
+3. API: thay "rejected": true bằng "apiStatusIn": [401, 403] cho TC-10, TC-11, TC-12.
+4. "dataRow" dễ nhầm với số dòng trong file (header là dòng 1). Ghi rõ cả "fileLine" (TC-23 dòng lỗi là dòng 3 của file).
+5. Thêm "title" tiếng Việt cho mỗi case.
+```
+
+- **AI output:**
+  - Chuyển sang `automation/data/` (SHA-256 13 file khớp, `\r\n` của TC-27 còn nguyên), thêm `title`, `errorPattern`/`reasonPattern` dạng regex cờ `i`, `apiStatusIn: [401, 403]` cho TC-10/11/12, `rowErrors` có cả `dataRow` và `fileLine` (TC-23: dòng 3 của file).
+  - Ghi nhận cho S6: regex của TC-13/TC-15 quá rộng (`csv|cột|định dạng`) — có thể khớp nhầm tiêu đề "Import sản phẩm từ CSV" trên trang → assertion yếu nếu không giới hạn vùng thông báo.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/29-fr16-s2-fix-data.md`

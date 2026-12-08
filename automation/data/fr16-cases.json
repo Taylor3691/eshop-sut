@@ -1,0 +1,365 @@
+{
+  "preconditions": {
+    "resetSeedBeforeEachCase": true,
+    "seedProductCount": 5,
+    "uiAccount": "admin@eshop.com"
+  },
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Nhập một dòng sản phẩm hợp lệ",
+      "type": "UI",
+      "file": "fr16-csv/tc-01.csv",
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import",
+            "price": 100000,
+            "description": "Mo ta san pham",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 1,
+          "failedRows": 0
+        }
+      }
+    },
+    {
+      "id": "TC-02",
+      "title": "Nhập hai dòng sản phẩm hợp lệ",
+      "type": "UI",
+      "file": "fr16-csv/tc-02.csv",
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import A",
+            "price": 100000,
+            "description": "Mo ta san pham",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          },
+          {
+            "name": "SP Import B",
+            "price": 100000,
+            "description": "Mo ta san pham",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 2,
+          "failedRows": 0
+        }
+      }
+    },
+    {
+      "id": "TC-03",
+      "title": "Giữ dấu phẩy trong mô tả bọc nháy kép",
+      "type": "UI",
+      "file": "fr16-csv/tc-03.csv",
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import",
+            "price": 100000,
+            "description": "Mo ta, co phay",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 1,
+          "failedRows": 0
+        }
+      }
+    },
+    {
+      "id": "TC-10",
+      "title": "Từ chối yêu cầu API khi thiếu token",
+      "type": "API",
+      "file": "fr16-csv/tc-01.csv",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/import-products",
+        "authorization": {
+          "mode": "omit"
+        },
+        "body": {
+          "products": [
+            {
+              "name": "SP Import",
+              "price": 100000,
+              "description": "Mo ta san pham",
+              "imageUrl": "https://placehold.co/300",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "apiStatusIn": [
+          401,
+          403
+        ],
+        "errorPattern": "authorization|token|xác thực|đăng nhập|unauthori[sz]ed|forbidden",
+        "errorFlags": "i"
+      }
+    },
+    {
+      "id": "TC-11",
+      "title": "Từ chối yêu cầu API khi JWT sai định dạng",
+      "type": "API",
+      "file": "fr16-csv/tc-01.csv",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/import-products",
+        "authorization": {
+          "mode": "literal",
+          "value": "Bearer not-a-jwt"
+        },
+        "body": {
+          "products": [
+            {
+              "name": "SP Import",
+              "price": 100000,
+              "description": "Mo ta san pham",
+              "imageUrl": "https://placehold.co/300",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "apiStatusIn": [
+          401,
+          403
+        ],
+        "errorPattern": "jwt|token|xác thực|đăng nhập|unauthori[sz]ed|forbidden",
+        "errorFlags": "i"
+      }
+    },
+    {
+      "id": "TC-12",
+      "title": "Từ chối yêu cầu API dùng token của người dùng thường",
+      "type": "API",
+      "file": "fr16-csv/tc-01.csv",
+      "request": {
+        "method": "POST",
+        "path": "/api/admin/import-products",
+        "authorization": {
+          "mode": "userToken",
+          "account": "test@eshop.com"
+        },
+        "body": {
+          "products": [
+            {
+              "name": "SP Import",
+              "price": 100000,
+              "description": "Mo ta san pham",
+              "imageUrl": "https://placehold.co/300",
+              "category_id": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "apiStatusIn": [
+          401,
+          403
+        ],
+        "errorPattern": "quyền|quản trị|admin|access denied|permission|forbidden|unauthori[sz]ed",
+        "errorFlags": "i"
+      }
+    },
+    {
+      "id": "TC-13",
+      "title": "Từ chối tệp có đuôi .txt",
+      "type": "UI",
+      "file": "fr16-csv/tc-13.txt",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "errorPattern": "csv|định dạng|đuôi|phần mở rộng|file extension",
+        "errorFlags": "i"
+      }
+    },
+    {
+      "id": "TC-14",
+      "title": "Từ chối tệp CSV có tiêu đề cột sai",
+      "type": "UI",
+      "file": "fr16-csv/tc-14.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "errorPattern": "header|tiêu đề|tên cột|đầu cột|cấu trúc",
+        "errorFlags": "i"
+      }
+    },
+    {
+      "id": "TC-15",
+      "title": "Báo lỗi khi mô tả có dấu phẩy ngoài nháy kép",
+      "type": "UI",
+      "file": "fr16-csv/tc-15.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "errorPattern": "csv|dấu phẩy|nháy|số cột|định dạng|cột|quote|delimiter|column",
+        "errorFlags": "i"
+      }
+    },
+    {
+      "id": "TC-16",
+      "title": "Từ chối dòng có tên sản phẩm rỗng",
+      "type": "UI",
+      "file": "fr16-csv/tc-16.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "rowErrors": [
+          {
+            "dataRow": 1,
+            "fileLine": 2,
+            "field": "name",
+            "reasonPattern": "tên|name|bắt buộc|để trống|required|empty",
+            "reasonFlags": "i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-18",
+      "title": "Từ chối dòng có giá bằng 0",
+      "type": "UI",
+      "file": "fr16-csv/tc-18.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "rowErrors": [
+          {
+            "dataRow": 1,
+            "fileLine": 2,
+            "field": "price",
+            "reasonPattern": "giá|price|lớn hơn 0|số dương|không hợp lệ|positive|invalid number",
+            "reasonFlags": "i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-20",
+      "title": "Từ chối dòng có giá chứa ký tự không hợp lệ",
+      "type": "UI",
+      "file": "fr16-csv/tc-20.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "rejected": true,
+        "rowErrors": [
+          {
+            "dataRow": 1,
+            "fileLine": 2,
+            "field": "price",
+            "reasonPattern": "giá|price|lớn hơn 0|số dương|không hợp lệ|positive|invalid number",
+            "reasonFlags": "i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-22",
+      "title": "Không thêm sản phẩm khi tệp chỉ có tiêu đề cột",
+      "type": "UI",
+      "file": "fr16-csv/tc-22.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true
+      }
+    },
+    {
+      "id": "TC-23",
+      "title": "Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi",
+      "type": "UI",
+      "file": "fr16-csv/tc-23.csv",
+      "expected": {
+        "addedProducts": [],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 0,
+          "failedRows": 1
+        },
+        "absentProductNames": [
+          "SP Import"
+        ],
+        "rowErrors": [
+          {
+            "dataRow": 2,
+            "fileLine": 3,
+            "field": "name",
+            "reasonPattern": "tên|name|bắt buộc|để trống|required|empty",
+            "reasonFlags": "i"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-27",
+      "title": "Nhập tệp CSV dùng xuống dòng CRLF",
+      "type": "UI",
+      "file": "fr16-csv/tc-27.csv",
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import",
+            "price": 100000,
+            "description": "Mo ta san pham",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 1,
+          "failedRows": 0
+        }
+      }
+    },
+    {
+      "id": "TC-30",
+      "title": "Nhập sản phẩm có giá 0,01",
+      "type": "UI",
+      "file": "fr16-csv/tc-30.csv",
+      "expected": {
+        "addedProducts": [
+          {
+            "name": "SP Import",
+            "price": 0.01,
+            "description": "Mo ta san pham",
+            "imageUrl": "https://placehold.co/300",
+            "category_id": 1
+          }
+        ],
+        "seedUnchanged": true,
+        "report": {
+          "successfulRows": 1,
+          "failedRows": 0
+        }
+      }
+    }
+  ]
+}
