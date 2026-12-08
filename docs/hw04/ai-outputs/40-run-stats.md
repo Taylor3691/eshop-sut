@@ -1,0 +1,1 @@
+Đã lưu bảng pass/fail của 9 lượt chạy theo tính năng và trình duyệt vào [docs/hw04/run-results.md](/Users/toanhuynh/orca/workspaces/eshop-sut/hw04-toanhuynh/docs/hw04/run-results.md). Mọi số liệu trong bảng đều lấy trực tiếp từ output bạn cung cấp.

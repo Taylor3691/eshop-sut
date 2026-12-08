@@ -14,18 +14,18 @@ Nguồn test case: nhánh `hw02/toanhuynh-fr05/11/16/19`, các thư mục `docs/
 
 Checklist nghiệm thu:
 
-- [ ] Mỗi tính năng có ≥ 12 test case tự động.
-- [ ] Dữ liệu test nằm trong file `.json` hoặc `.csv` riêng.
-- [ ] Mỗi tính năng dùng ≥ 3 kiểu assertion.
-- [ ] Chạy trên 3 trình duyệt, tổng ≥ 9 lượt chạy.
-- [ ] Mỗi HTML report ghi `Run by: 23120175` kèm timestamp ISO.
-- [ ] Có báo cáo review: AI sai hoặc thiếu gì, vì sao.
-- [ ] Bug được ghi trong Markdown và trên GitHub Issue, kèm screenshot.
-- [ ] Ghi lại các test case không tự động hóa được.
+- [x] Mỗi tính năng có ≥ 12 test case tự động.
+- [x] Dữ liệu test nằm trong file `.json` hoặc `.csv` riêng.
+- [x] Mỗi tính năng dùng ≥ 3 kiểu assertion.
+- [x] Chạy trên 3 trình duyệt, tổng ≥ 9 lượt chạy.
+- [x] Mỗi HTML report ghi `Run by: 23120175` kèm timestamp ISO.
+- [x] Có báo cáo review: AI sai hoặc thiếu gì, vì sao.
+- [x] Bug được ghi trong Markdown và trên GitHub Issue, kèm screenshot.
+- [x] Ghi lại các test case không tự động hóa được.
 - [ ] Video ≥ 5 phút, tự thuyết minh tiếng Việt, có `whoami` và `hostname`.
-- [ ] ≥ 8 commit có thay đổi file `.spec.ts`.
-- [ ] Có AI Audit Report, AI Critique (200–300 từ), git log `.txt`, README.
-- [ ] (Khuyến khích) Agent Skill kèm video demo.
+- [x] ≥ 8 commit có thay đổi file `.spec.ts`.
+- [x] Có AI Audit Report, AI Critique (200–300 từ), git log `.txt`, README.
+- [x] (Khuyến khích) Agent Skill kèm video demo. *(SKILL.md xong; video demo tự quay)*
 
 ## Cách điều khiển AI
 

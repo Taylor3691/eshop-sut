@@ -1243,3 +1243,83 @@ Chỉ sửa kiểu, không đổi logic test, không đổi expected trong data/
   - Người điều phối chạy `npm run typecheck`: pass. Đây là lỗi script thật bị che vì Playwright chỉ transpile, không type-check.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/39-typecheck.md`
+
+## #40 — Tổng hợp số liệu 9 lần chạy
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:49
+- **Prompt:**
+
+```text
+Đây là kết quả 9 lần chạy:
+
+```
+Running fr05 on chromium → reports/fr05-chromium/
+  17 failed
+  3 passed (3.5m)
+Failed: fr05 on chromium
+Running fr05 on firefox → reports/fr05-firefox/
+  17 failed
+  3 passed (3.8m)
+Failed: fr05 on firefox
+Running fr05 on webkit → reports/fr05-webkit/
+  17 failed
+  3 passed (3.6m)
+Failed: fr05 on webkit
+Running fr11 on chromium → reports/fr11-chromium/
+  5 failed
+  15 passed (26.3s)
+Failed: fr11 on chromium
+Running fr11 on firefox → reports/fr11-firefox/
+  5 failed
+  15 passed (32.3s)
+Failed: fr11 on firefox
+Running fr11 on webkit → reports/fr11-webkit/
+  5 failed
+  15 passed (28.1s)
+Failed: fr11 on webkit
+Running fr16 on chromium → reports/fr16-chromium/
+  12 failed
+  8 passed (44.1s)
+Failed: fr16 on chromium
+Running fr16 on firefox → reports/fr16-firefox/
+  12 failed
+  8 passed (55.3s)
+Failed: fr16 on firefox
+Running fr16 on webkit → reports/fr16-webkit/
+  12 failed
+  8 passed (47.3s)
+Failed: fr16 on webkit
+
+# Tiêu đề report (đọc từ index.html):
+fr05-chromium: Run by: 23120175 | 2026-12-08T17:34:22.555Z
+fr05-firefox: Run by: 23120175 | 2026-12-08T17:37:52.197Z
+fr05-webkit: Run by: 23120175 | 2026-12-08T17:41:37.725Z
+fr11-chromium: Run by: 23120175 | 2026-12-08T17:45:11.585Z
+fr11-firefox: Run by: 23120175 | 2026-12-08T17:45:38.161Z
+fr11-webkit: Run by: 23120175 | 2026-12-08T17:46:10.750Z
+fr16-chromium: Run by: 23120175 | 2026-12-08T17:46:39.123Z
+fr16-firefox: Run by: 23120175 | 2026-12-08T17:47:23.475Z
+fr16-webkit: Run by: 23120175 | 2026-12-08T17:48:19.124Z
+
+# Test fail trong từng lượt:
+fr05-chromium: TC-01 TC-03 TC-06 TC-08 TC-09 TC-11 TC-12 TC-13 TC-28 TC-29 TC-30 TC-31 TC-47 TC-48 TC-49 TC-52 TC-53
+fr05-firefox: TC-01 TC-03 TC-06 TC-08 TC-09 TC-11 TC-12 TC-13 TC-28 TC-29 TC-30 TC-31 TC-47 TC-48 TC-49 TC-52 TC-53
+fr05-webkit: TC-01 TC-03 TC-06 TC-08 TC-09 TC-11 TC-12 TC-13 TC-28 TC-29 TC-30 TC-31 TC-47 TC-48 TC-49 TC-52 TC-53
+fr11-chromium: TC-01 TC-02 TC-21 TC-22 TC-28
+fr11-firefox: TC-01 TC-02 TC-21 TC-22 TC-28
+fr11-webkit: TC-01 TC-02 TC-21 TC-22 TC-28
+fr16-chromium: TC-03 TC-12 TC-13 TC-14 TC-15 TC-17 TC-18 TC-19 TC-20 TC-23 TC-25 TC-26
+fr16-firefox: TC-03 TC-12 TC-13 TC-14 TC-15 TC-17 TC-18 TC-19 TC-20 TC-23 TC-25 TC-26
+fr16-webkit: TC-03 TC-12 TC-13 TC-14 TC-15 TC-17 TC-18 TC-19 TC-20 TC-23 TC-25 TC-26
+```
+
+Lập bảng số test pass/fail theo tính năng và trình duyệt.
+Không tự suy ra số liệu không có trong output. Lưu vào docs/hw04/run-results.md.
+```
+
+- **AI output:**
+  - Codex tạo `docs/hw04/run-results.md` với bảng 9 dòng pass/fail theo tính năng × trình duyệt; số liệu khớp output thật (FR-05 3/17, FR-11 15/5, FR-16 8/12 trên cả 3 trình duyệt), không tự thêm số liệu.
+  - **Thiếu:** chỉ có bảng, bỏ qua phần tiêu đề report và danh sách test fail đã có trong input. Người điều phối bổ sung tay: tổng 180 test (78 pass / 102 fail), 9 dòng `Run by: 23120175 | <ISO>` đọc từ từng `index.html` (kèm ảnh trong `report-screenshots/`), danh sách test fail từng lượt, log đầy đủ `run-all-output.txt`.
+  - Quyết định sau khi tự review: **Giữ** bảng, bổ sung phần còn thiếu.
+  - File: `docs/hw04/ai-outputs/40-run-stats.md`
