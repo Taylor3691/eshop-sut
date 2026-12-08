@@ -925,3 +925,21 @@ thông báo kết quả. Không dùng class CSS và waitForTimeout, chờ respon
   - Ghi nhận rủi ro: (1) `importMessage` lọc theo emoji `✅`/`❌` — phụ thuộc chữ giao diện; (2) `submitImport()` luôn chờ request — với file bị chặn phía client (`.txt`, file chỉ có header → nút `Import 0 sản phẩm` bị disable) sẽ treo tới timeout; (3) panel = `heading.locator('..').locator('..')` phụ thuộc DOM; file input chọn bằng `input[type="file"]` (không có label).
   - Quyết định sau khi tự review: **Giữ**, để S4/S5 lộ ra hành vi thực tế.
   - File: `docs/hw04/ai-outputs/30-fr16-s3-pom.md`
+
+## #31 — FR-16 S4 Viết spec
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:14
+- **Prompt:**
+
+```text
+Viết tests/fr16-csv-import.spec.ts, lặp qua fr16-cases.json, mỗi phần tử là một test.
+Dùng ít nhất 3 kiểu assertion: thông báo trên UI, status API, số sản phẩm trong DB.
+```
+
+- **AI output:**
+  - Tạo `automation/tests/fr16-csv-import.spec.ts` (16 test: 13 UI + 3 API) và `readProducts()` (đọc DB chế độ READONLY). Mỗi test chụp DB trước, chạy, rồi trong `finally` so tổng số sản phẩm, seed không đổi, sản phẩm thêm vào khớp `addedProducts`, TC-23 kiểm `SP Import` (dòng 1) không có trong DB. UI kiểm thông báo, số dòng thành công/lỗi, lý do theo dòng; API kiểm `apiStatusIn`.
+  - Người điều phối chạy Chromium: 8 pass / 8 fail.
+  - Ghi nhận cho S6: (1) `if (scenario.id === 'TC-22')` — rẽ nhánh theo ID test ngay trong spec, trái tinh thần data-driven; (2) regex đếm "thành công/lỗi" dựng trong spec khá phức tạp, dễ khớp nhầm; (3) thông báo lỗi API so trên `response.text()` toàn bộ body.
+  - Quyết định sau khi tự review: **Giữ**, chạy S5.
+  - File: `docs/hw04/ai-outputs/31-fr16-s4-spec.md`
