@@ -943,3 +943,139 @@ Dùng ít nhất 3 kiểu assertion: thông báo trên UI, status API, số sả
   - Ghi nhận cho S6: (1) `if (scenario.id === 'TC-22')` — rẽ nhánh theo ID test ngay trong spec, trái tinh thần data-driven; (2) regex đếm "thành công/lỗi" dựng trong spec khá phức tạp, dễ khớp nhầm; (3) thông báo lỗi API so trên `response.text()` toàn bộ body.
   - Quyết định sau khi tự review: **Giữ**, chạy S5.
   - File: `docs/hw04/ai-outputs/31-fr16-s4-spec.md`
+
+## #32 — FR-16 S5 Chạy Chromium và phân loại lỗi
+
+- **AI tool:** Codex CLI — gpt-6.2-sol (reasoning medium)
+- **Date & time:** 2026-12-09 00:18
+- **Prompt:**
+
+```text
+Đây là kết quả chạy trên Chromium:
+
+```
+  ✓   1 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-01 — Nhập một dòng sản phẩm hợp lệ (436ms)
+  ✓   2 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-02 — Nhập hai dòng sản phẩm hợp lệ (325ms)
+  ✘   3 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-03 — Giữ dấu phẩy trong mô tả bọc nháy kép (320ms)
+  ✓   4 [chromium] › tests/fr16-csv-import.spec.ts:143:5 › TC-10 — Từ chối yêu cầu API khi thiếu token (26ms)
+  ✓   5 [chromium] › tests/fr16-csv-import.spec.ts:143:5 › TC-11 — Từ chối yêu cầu API khi JWT sai định dạng (4ms)
+  ✘   6 [chromium] › tests/fr16-csv-import.spec.ts:143:5 › TC-12 — Từ chối yêu cầu API dùng token của người dùng thường (11ms)
+  ✘   7 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-13 — Từ chối tệp có đuôi .txt (5.4s)
+  ✘   8 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-14 — Từ chối tệp CSV có tiêu đề cột sai (5.4s)
+  ✘   9 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-15 — Báo lỗi khi mô tả có dấu phẩy ngoài nháy kép (5.4s)
+  ✓  10 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-16 — Từ chối dòng có tên sản phẩm rỗng (359ms)
+  ✘  11 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-18 — Từ chối dòng có giá bằng 0 (5.3s)
+  ✘  12 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-20 — Từ chối dòng có giá chứa ký tự không hợp lệ (5.4s)
+  ✓  13 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-22 — Không thêm sản phẩm khi tệp chỉ có tiêu đề cột (284ms)
+  ✘  14 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-23 — Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi (5.4s)
+  ✓  15 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-27 — Nhập tệp CSV dùng xuống dòng CRLF (349ms)
+  ✓  16 [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-30 — Nhập sản phẩm có giá 0,01 (326ms)
+    expect(locator).toContainText(expected) failed
+    expect(locator).toContainText(expected) failed
+    expect(locator).toContainText(expected) failed
+    expect(locator).toBeVisible() failed
+    expect(locator).toBeVisible() failed
+    expect(locator).toContainText(expected) failed
+  8 failed
+  8 passed (36.9s)
+
+  1) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-03 — Giữ dấu phẩy trong mô tả bọc nháy kép 
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 2
+    -     "description": "Mo ta, co phay",
+    -     "imageUrl": "https://placehold.co/300",
+    +     "description": "\"Mo ta",
+    +     "imageUrl": "co phay\"",
+  2) [chromium] › tests/fr16-csv-import.spec.ts:143:5 › TC-12 — Từ chối yêu cầu API dùng token của người dùng thường 
+    Error: Mã HTTP của yêu cầu không có quyền
+    Expected value: 200
+    Received array: [401, 403]
+    Error: Lý do API từ chối
+    Expected pattern: /quyền|quản trị|admin|access denied|permission|forbidden|unauthori[sz]ed/i
+    Received string:  "{\"message\":\"Import hoàn tất: 1/1 sản phẩm được thêm\",\"inserted\":1,\"errors\":[]}"
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+  3) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-13 — Từ chối tệp có đuôi .txt ───────────
+    Error: Thông báo lỗi nhập CSV
+    Expected pattern: /csv|định dạng|đuôi|phần mở rộng|file extension/i
+    Received string:  "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+  4) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-14 — Từ chối tệp CSV có tiêu đề cột sai ─
+    Error: Thông báo lỗi nhập CSV
+    Expected pattern: /header|tiêu đề|tên cột|đầu cột|cấu trúc/i
+    Received string:  "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+  5) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-15 — Báo lỗi khi mô tả có dấu phẩy ngoài nháy kép 
+    Error: Thông báo lỗi nhập CSV
+    Expected pattern: /csv|dấu phẩy|nháy|số cột|định dạng|cột|quote|delimiter|column/i
+    Received string:  "✅ Import hoàn tất: 1/1 sản phẩm được thêm"
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta",
+    +     "imageUrl": "co phay",
+  6) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-18 — Từ chối dòng có giá bằng 0 ─────────
+    Error: Lý do lỗi ở dòng tệp 2
+    Expected: visible
+    Error: element(s) not found
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+  7) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-20 — Từ chối dòng có giá chứa ký tự không hợp lệ 
+    Error: Lý do lỗi ở dòng tệp 2
+    Expected: visible
+    Error: element(s) not found
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+  8) [chromium] › tests/fr16-csv-import.spec.ts:145:5 › TC-23 — Hoàn tác toàn bộ lượt nhập khi dòng dữ liệu thứ hai bị lỗi 
+    Error: Số dòng thành công trên báo cáo
+    Expected pattern: /\b0\s*\/\s*\d+|\b0\s*(?:(?:dòng|sản phẩm)\s+)?(?:thành công|(?:được|đã) thêm)|thành công\s*[:=]?\s*0\b/i
+    Received string:  "✅ Import hoàn tất: 1/2 sản phẩm được thêm"
+    Error: Tổng số sản phẩm trong DB
+    Expected length: 5
+    Received length: 6
+    Error: Dữ liệu sản phẩm được nhập
+    - Expected  - 1
+    +     "description": "Mo ta san pham",
+    +     "imageUrl": "https://placehold.co/300",
+    Error: Sản phẩm phải được hoàn tác
+    Expected value: not "SP Import"
+```
+
+Test nào fail do script, test nào fail do lỗi app?
+Chỉ sửa lỗi script. Không sửa expected để test pass.
+```
+
+- **AI output:**
+  - Phân loại: 8 fail **đều do lỗi app**: TC-03/15 frontend tách cột bằng `split(",")` (mô tả `"Mo ta, co phay"` bị cắt thành `"Mo ta` và `co phay"` lệch sang `imageUrl`); TC-12 API không kiểm quyền admin (user thường nhận 200, DB 5→6); TC-13/14 không kiểm đuôi file và header; TC-18/20 backend không validate giá (`0`, `100@` được lưu); TC-23 không rollback (báo `1/2`, `SP Import` vẫn trong DB).
+  - Người điều phối đã đối chiếu `frontend-admin/src/App.jsx` (dòng 367–371) và `backend/server.js` (dòng 199–235) — phân loại đúng. Không có thay đổi code.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/32-fr16-s5-triage.md`
