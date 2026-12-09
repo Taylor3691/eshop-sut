@@ -41,4 +41,12 @@ Cả ba trình duyệt cho cùng kết quả sai trong DB.
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR16-TC03-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR16-TC03-webkit.png) |
 
+Ảnh trên chỉ thấy thông báo import thành công. Lỗi dữ liệu thấy rõ ở trang chi tiết sản phẩm trên web khách hàng (`http://localhost:5173/product/<id>`, FR-06 hiển thị mô tả): mô tả chỉ còn `"Mo ta`, ảnh sản phẩm bị vỡ vì `imageUrl` là `co phay"`.
+
+| Trình duyệt | Kết quả | Ảnh trang chi tiết sản phẩm |
+| --- | --- | --- |
+| Chromium | Tái hiện | [Ảnh Chromium](BUG-FR16-TC03-detail-chromium.png) |
+| Firefox | Tái hiện | [Ảnh Firefox](BUG-FR16-TC03-detail-firefox.png) |
+| WebKit | Tái hiện | [Ảnh WebKit](BUG-FR16-TC03-detail-webkit.png) |
+
 **GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/304
