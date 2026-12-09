@@ -1365,3 +1365,19 @@ https://drive.google.com/file/d/1h0sYjuk7kPHAsInVxOi2UF3B-eSEbr5j/view
   - Thiếu: video demo Task 2, video demo Agent Skill, README chưa có bảng tự đánh giá / test summary / link video, chưa có bản PDF, chưa có main report gộp, HTML report bị `.gitignore` nên không có trên GitHub.
   - Nên cải thiện: chỉ 3 issue cho ~15 nhóm lỗi (các lỗi bảo mật chưa có issue — đã làm ở #41), audit log chưa ghi prompt gửi Claude Code, số commit spec vừa đúng ngưỡng 8, cần ghi nguồn expected định dạng giá FR-05; `git-commit-log.txt` thiếu commit mới nhất; commit `setup` xóa `AGENTS.md` và skill `domain-testing-bva`.
   - Không sửa file nào ở bước này.
+
+## #43 — README: test summary và bảng tự đánh giá
+
+- **AI tool:** Claude Code — Claude Opus 5.5
+- **Date & time:** 2026-12-09 14:03
+- **Prompt:**
+
+```text
+cập nhật README thêm bảng tự đánh giá và test summary
+```
+
+- **AI output:**
+  - Hỏi lại cách điền điểm tự đánh giá; tôi chọn "theo hiện trạng".
+  - Thêm mục **Test summary report** vào `docs/hw04/README.md`: 3 tính năng, 60 test tự động hóa, 9 lượt chạy trình duyệt, 180 lần thực thi, 78 pass / 102 fail (0 lỗi script), 10 bug có issue #302–#311 + 9 dòng lỗi khác; bảng pass/fail theo tính năng lấy từ `run-results.md`. Link video demo và video Agent Skill để "chưa có".
+  - Thêm **Bảng tự đánh giá** theo mục 15 của đề: Feature A/B/C 25/25/25, Video 0, Agent Skill 5 (chưa có video) → tổng 80.
+  - File: `docs/hw04/README.md`
