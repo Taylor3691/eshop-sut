@@ -96,6 +96,7 @@ npx playwright show-report reports/fr16-webkit   # đổi tên thư mục để 
 
 | Mục | File |
 |---|---|
+| **Báo cáo chính** (automation report + review / gap analysis) | [`report.md`](report.md), [`report.pdf`](report.pdf) |
 | AI Audit Log (mọi prompt, nguyên văn) | [`ai-audit-log.md`](ai-audit-log.md), đầu ra gốc ở [`ai-outputs/`](ai-outputs/) |
 | Báo cáo review AI sai/thiếu gì, vì sao | [`ai-review-report.md`](ai-review-report.md) |
 | AI Critique (284 từ) | [`ai-critique.md`](ai-critique.md) |
