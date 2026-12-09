@@ -37,4 +37,4 @@ Cùng nguyên nhân gốc với [BUG-FR05-TC30](BUG-FR05-TC30.md).
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR05-TC28-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR05-TC28-webkit.png) |
 
-**GitHub Issue:** _(chưa tạo)_
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/307

@@ -53,7 +53,7 @@ Xem [`run-results.md`](run-results.md).
 | AI Audit Log (mọi prompt, nguyên văn) | [`ai-audit-log.md`](ai-audit-log.md), đầu ra gốc ở [`ai-outputs/`](ai-outputs/) |
 | Báo cáo review AI sai/thiếu gì, vì sao | [`ai-review-report.md`](ai-review-report.md) |
 | AI Critique (284 từ) | [`ai-critique.md`](ai-critique.md) |
-| Bug report + GitHub Issue (#302, #303, #304) | [`bug-report.md`](bug-report.md), [`bugs/`](bugs/) |
+| Bug report + GitHub Issue (#302–#311, 10 bug) | [`bug-report.md`](bug-report.md), [`bugs/`](bugs/) |
 | Test case không / chưa tự động hóa | [`not-automated.md`](not-automated.md) |
 | Kết quả 9 lượt chạy | [`run-results.md`](run-results.md) |
 | Git log | [`git-commit-log.txt`](git-commit-log.txt) |

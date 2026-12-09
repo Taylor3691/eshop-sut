@@ -39,4 +39,4 @@ Thẻ `<script>` chèn qua `innerHTML` không chạy, nhưng các payload dùng 
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR05-TC09-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR05-TC09-webkit.png) |
 
-**GitHub Issue:** _(chưa tạo)_
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/305

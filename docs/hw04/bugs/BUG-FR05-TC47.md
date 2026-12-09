@@ -42,4 +42,4 @@ Ghi chú: TC-49 (`a?b`) **không** bị lỗi này. Dấu `?` thứ hai vẫn h�
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR05-TC47-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR05-TC47-webkit.png) |
 
-**GitHub Issue:** _(chưa tạo)_
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/308

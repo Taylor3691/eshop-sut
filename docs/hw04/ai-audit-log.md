@@ -1323,3 +1323,27 @@ Không tự suy ra số liệu không có trong output. Lưu vào docs/hw04/run-
   - **Thiếu:** chỉ có bảng, bỏ qua phần tiêu đề report và danh sách test fail đã có trong input. Người điều phối bổ sung tay: tổng 180 test (78 pass / 102 fail), 9 dòng `Run by: 23120175 | <ISO>` đọc từ từng `index.html` (kèm ảnh trong `report-screenshots/`), danh sách test fail từng lượt, log đầy đủ `run-all-output.txt`.
   - Quyết định sau khi tự review: **Giữ** bảng, bổ sung phần còn thiếu.
   - File: `docs/hw04/ai-outputs/40-run-stats.md`
+
+## #41 — Bổ sung bug report cho lỗi bảo mật và toàn vẹn dữ liệu
+
+- **AI tool:** Claude Code — Claude Opus 5.5
+- **Date & time:** 2026-12-09 13:30
+- **Prompt:**
+
+```text
+Bài phát hiện khoảng 15 nhóm lỗi nhưng chỉ tạo 3 issue, và cả 3 lại là lỗi nhẹ (hai lỗi thiếu hình minh họa empty state). Các lỗi nghiêm trọng hơn vẫn chỉ nằm trong bảng phụ:
+
+FR-05 TC-09: XSS qua dangerouslySetInnerHTML.
+FR-05 TC-30: dấu ' làm API trả HTTP 500, tức lỗi cú pháp SQL và dấu hiệu SQL injection.
+FR-16 TC-12: user thường import được sản phẩm vì API không kiểm quyền admin.
+FR-16 TC-17–20: không validate giá. TC-23: không rollback.
+FR-05 TC-28/29: % và _ bị xử lý như wildcard. TC-47–49: từ khóa không được URL-encode.
+Nên tạo issue cho ít nhất mỗi lỗi bảo mật hoặc toàn vẹn dữ liệu, mỗi issue kèm screenshot.
+```
+
+- **AI output:**
+  - Chạy lại 13 test liên quan trên 3 trình duyệt, đọc code SUT để xác định nguyên nhân, viết 7 bug report `BUG-FR05-TC09/TC30/TC28/TC47`, `BUG-FR16-TC12/TC17/TC23` kèm ảnh từng trình duyệt, tạo GitHub Issue #305–#311 và chụp trang issue.
+  - **Sửa lỗi trong tài liệu cũ:** TC-49 (`a?b`) không bị lỗi URL-encode (chỉ fail empty state) nên bị loại khỏi BUG-FR05-TC47; định dạng giá trong bảng phụ sửa thành `30.000.000 VND`.
+  - XSS được ghi đúng mức: từ khóa chỉ lấy từ ô nhập nên là self-XSS, không nói quá thành reflected XSS.
+  - Quyết định sau khi tự review: **Giữ**.
+  - File: `docs/hw04/ai-outputs/41-extra-bug-reports.md`

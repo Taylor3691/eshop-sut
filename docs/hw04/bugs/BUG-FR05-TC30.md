@@ -45,4 +45,4 @@ Cùng nguyên nhân gốc với [BUG-FR05-TC28](BUG-FR05-TC28.md) (`%`, `_` thà
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR05-TC30-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR05-TC30-webkit.png) |
 
-**GitHub Issue:** _(chưa tạo)_
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/306

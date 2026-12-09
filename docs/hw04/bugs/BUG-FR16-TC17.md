@@ -45,4 +45,4 @@ Nguyên nhân: cả frontend lẫn backend đều không kiểm `price`. Fronten
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR16-TC17-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR16-TC17-webkit.png) |
 
-**GitHub Issue:** _(chưa tạo)_
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/310

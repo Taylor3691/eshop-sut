@@ -9,13 +9,13 @@ Mười bug được viết chi tiết và tạo GitHub Issue: 3 bug đầu từ
 | BUG-FR05-TC03 | FR-05 / TC-03 | Tìm kiếm không có kết quả: không có message và hình minh họa empty state (FR-05, FR-24) | [#302](https://github.com/Taylor3691/eshop-sut/issues/302) | [BUG-FR05-TC03.md](bugs/BUG-FR05-TC03.md) |
 | BUG-FR11-TC02 | FR-11 / TC-02 | Lịch sử đơn hàng trống chỉ có chữ, thiếu icon/hình minh họa (FR-24) | [#303](https://github.com/Taylor3691/eshop-sut/issues/303) | [BUG-FR11-TC02.md](bugs/BUG-FR11-TC02.md) |
 | BUG-FR16-TC03 | FR-16 / TC-03 | Mô tả `"Mo ta, co phay"` bị cắt ở dấu phẩy, phần sau lệch sang `imageUrl`; UI vẫn báo thành công | [#304](https://github.com/Taylor3691/eshop-sut/issues/304) | [BUG-FR16-TC03.md](bugs/BUG-FR16-TC03.md) |
-| BUG-FR05-TC09 | FR-05 / TC-09 | Từ khóa tìm kiếm bị render như HTML qua `dangerouslySetInnerHTML` (SEC-04) | #TBD-09 | [BUG-FR05-TC09.md](bugs/BUG-FR05-TC09.md) |
-| BUG-FR05-TC30 | FR-05 / TC-30 | Dấu `'` làm API trả HTTP 500, lộ lỗi SQL; truy vấn nối chuỗi (SEC-05) | #TBD-30 | [BUG-FR05-TC30.md](bugs/BUG-FR05-TC30.md) |
-| BUG-FR05-TC28 | FR-05 / TC-28, 29 | `%` và `_` bị xử lý như wildcard của `LIKE`, trả về cả 5 sản phẩm | #TBD-28 | [BUG-FR05-TC28.md](bugs/BUG-FR05-TC28.md) |
-| BUG-FR05-TC47 | FR-05 / TC-47, 48 | Từ khóa không được URL-encode: `a&b`, `a#b` bị cắt còn `a` | #TBD-47 | [BUG-FR05-TC47.md](bugs/BUG-FR05-TC47.md) |
-| BUG-FR16-TC12 | FR-16 / TC-12 | API import không kiểm quyền admin: token user thường import được (SEC-03) | #TBD-12 | [BUG-FR16-TC12.md](bugs/BUG-FR16-TC12.md) |
-| BUG-FR16-TC17 | FR-16 / TC-17–20 | Không validate giá: `-1`, `0`, `abc`, `100@` đều được lưu | #TBD-17 | [BUG-FR16-TC17.md](bugs/BUG-FR16-TC17.md) |
-| BUG-FR16-TC23 | FR-16 / TC-23 | Không rollback: dòng lỗi nhưng dòng hợp lệ vẫn được lưu (`1/2`) | #TBD-23 | [BUG-FR16-TC23.md](bugs/BUG-FR16-TC23.md) |
+| BUG-FR05-TC09 | FR-05 / TC-09 | Từ khóa tìm kiếm bị render như HTML qua `dangerouslySetInnerHTML` (SEC-04) | [#305](https://github.com/Taylor3691/eshop-sut/issues/305) | [BUG-FR05-TC09.md](bugs/BUG-FR05-TC09.md) |
+| BUG-FR05-TC30 | FR-05 / TC-30 | Dấu `'` làm API trả HTTP 500, lộ lỗi SQL; truy vấn nối chuỗi (SEC-05) | [#306](https://github.com/Taylor3691/eshop-sut/issues/306) | [BUG-FR05-TC30.md](bugs/BUG-FR05-TC30.md) |
+| BUG-FR05-TC28 | FR-05 / TC-28, 29 | `%` và `_` bị xử lý như wildcard của `LIKE`, trả về cả 5 sản phẩm | [#307](https://github.com/Taylor3691/eshop-sut/issues/307) | [BUG-FR05-TC28.md](bugs/BUG-FR05-TC28.md) |
+| BUG-FR05-TC47 | FR-05 / TC-47, 48 | Từ khóa không được URL-encode: `a&b`, `a#b` bị cắt còn `a` | [#308](https://github.com/Taylor3691/eshop-sut/issues/308) | [BUG-FR05-TC47.md](bugs/BUG-FR05-TC47.md) |
+| BUG-FR16-TC12 | FR-16 / TC-12 | API import không kiểm quyền admin: token user thường import được (SEC-03) | [#309](https://github.com/Taylor3691/eshop-sut/issues/309) | [BUG-FR16-TC12.md](bugs/BUG-FR16-TC12.md) |
+| BUG-FR16-TC17 | FR-16 / TC-17–20 | Không validate giá: `-1`, `0`, `abc`, `100@` đều được lưu | [#310](https://github.com/Taylor3691/eshop-sut/issues/310) | [BUG-FR16-TC17.md](bugs/BUG-FR16-TC17.md) |
+| BUG-FR16-TC23 | FR-16 / TC-23 | Không rollback: dòng lỗi nhưng dòng hợp lệ vẫn được lưu (`1/2`) | [#311](https://github.com/Taylor3691/eshop-sut/issues/311) | [BUG-FR16-TC23.md](bugs/BUG-FR16-TC23.md) |
 
 Ảnh chụp trang issue: `bugs/*-github.png`. Ảnh lỗi trên từng trình duyệt: `bugs/<bug>-<trình duyệt>.png`.
 

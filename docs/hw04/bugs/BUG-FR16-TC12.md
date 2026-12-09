@@ -50,4 +50,4 @@ app.post("/api/admin/import-products", authenticateToken, (req, res) => {
 | Firefox | Tái hiện | [Ảnh Firefox](BUG-FR16-TC12-firefox.png) |
 | WebKit | Tái hiện | [Ảnh WebKit](BUG-FR16-TC12-webkit.png) |
 
-**GitHub Issue:** _(chưa tạo)_
+**GitHub Issue:** https://github.com/Taylor3691/eshop-sut/issues/309
