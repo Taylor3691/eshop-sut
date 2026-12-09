@@ -6,8 +6,9 @@ Người thực hiện: 23120175. AI sinh code: Codex CLI (gpt-6.2-sol, reasonin
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng số prompt gửi AI | 40 |
-| Prompt theo kế hoạch (P0, S1–S7 ×3, chọn điểm sửa S6 ×3, tổng hợp số liệu, đếm từ critique, Agent Skill) | 31 |
+| Tổng số prompt gửi AI | 45 = 40 prompt gửi Codex (#01–#40) + 5 prompt gửi Claude Code (#41–#45) |
+| Prompt gửi Claude Code (review bài theo đề, bổ sung bug report, README, báo cáo chính, đưa HTML report lên GitHub) | 5 (#41–#45) |
+| Prompt gửi Codex theo kế hoạch (P0, S1–S7 ×3, chọn điểm sửa S6 ×3, tổng hợp số liệu, đếm từ critique, Agent Skill) | 31 |
 | Prompt sửa (do đầu ra AI sai/thiếu) | 6 (#03, #08, #10, #19, #27, #29) |
 | Prompt sửa lỗi script phát hiện khi chạy đa trình duyệt / type-check | 2 (#15 WebKit 304, #39 lỗi kiểu TypeScript) |
 | Đếm lại số từ sau khi rút gọn critique | 1 (#37) |

@@ -22,7 +22,7 @@ Tôi tự động hóa 3 tính năng web đã chọn ở HW02 (một tính năng
 | Fail do lỗi script | 0 (mọi test fail đều do lỗi ứng dụng) |
 | Bug có bug report + GitHub Issue | 10 (#302–#311) |
 | Commit có sửa `.spec.ts` | 8 |
-| Prompt gửi AI | 44 (ghi nguyên văn trong AI Audit Log) |
+| Prompt gửi AI | 45 (40 gửi Codex, 5 gửi Claude Code; ghi nguyên văn trong AI Audit Log) |
 
 ## 2. Tính năng được chọn
 
@@ -54,7 +54,7 @@ Tôi không dùng một prompt chung kiểu "viết hết script cho tính năng
 
 Quy tắc đưa sẵn vào prompt: locator dùng `getByRole`/`getByPlaceholder`/`getByText`, không dùng class CSS; không dùng `waitForTimeout`, chờ response API; expected lấy từ file dữ liệu, không viết trong spec; không sửa expected để test pass; không sửa code SUT.
 
-Tổng cộng 44 prompt, trong đó 6 prompt sửa do đầu ra AI sai/thiếu và 2 prompt sửa lỗi script phát hiện khi chạy đa trình duyệt / type-check. Chi tiết: [`ai-audit-log.md`](ai-audit-log.md), đầu ra gốc của AI ở [`ai-outputs/`](ai-outputs/).
+Tổng cộng 45 prompt: 40 prompt gửi Codex để sinh và sửa automation (#01–#40), 5 prompt gửi Claude Code để review bài theo đề và hoàn thiện tài liệu (#41–#45). Trong 40 prompt gửi Codex có 6 prompt sửa do đầu ra AI sai/thiếu và 2 prompt sửa lỗi script phát hiện khi chạy đa trình duyệt / type-check. Chi tiết: [`ai-audit-log.md`](ai-audit-log.md), đầu ra gốc của AI ở [`ai-outputs/`](ai-outputs/).
 
 ## 4. Bộ automation
 
