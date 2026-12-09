@@ -67,6 +67,18 @@ Kết quả theo tính năng (giống nhau trên cả 3 trình duyệt):
 
 Chi tiết từng lượt, tiêu đề report `Run by: 23120175 | <ISO>` và danh sách test fail: [`run-results.md`](run-results.md).
 
+## HTML report (9 lượt)
+
+9 Playwright HTML report của lượt chạy chính thức (2026-12-08 17:34–17:48 UTC) được commit trong [`automation/reports/`](../../automation/reports/), mỗi thư mục một lượt: `fr05-chromium`, `fr05-firefox`, `fr05-webkit`, `fr11-chromium`, `fr11-firefox`, `fr11-webkit`, `fr16-chromium`, `fr16-firefox`, `fr16-webkit`. Mỗi report có tiêu đề `Run by: 23120175 | <ISO timestamp>`, ảnh chụp lỗi và trace của test fail. Ảnh tiêu đề từng report: [`report-screenshots/`](report-screenshots/).
+
+GitHub không hiển thị trực tiếp HTML report của Playwright (report tải dữ liệu bằng JavaScript). Để xem:
+
+```bash
+git clone -b hw04/toanhuynh https://github.com/Taylor3691/eshop-sut.git
+cd eshop-sut/automation && npm install
+npx playwright show-report reports/fr16-webkit   # đổi tên thư mục để xem lượt khác
+```
+
 ## Bảng tự đánh giá
 
 | No. | Criteria | Grade | Self-Assessed Grade |
@@ -90,6 +102,7 @@ Chi tiết từng lượt, tiêu đề report `Run by: 23120175 | <ISO>` và dan
 | Bug report + GitHub Issue (#302–#311, 10 bug) | [`bug-report.md`](bug-report.md), [`bugs/`](bugs/) |
 | Test case không / chưa tự động hóa | [`not-automated.md`](not-automated.md) |
 | Kết quả 9 lượt chạy | [`run-results.md`](run-results.md) |
+| 9 HTML report (Playwright) | [`automation/reports/`](../../automation/reports/) |
 | Git log | [`git-commit-log.txt`](git-commit-log.txt) |
 | Agent Skill | [`.agents/skills/playwright-feature-automation/SKILL.md`](../../.agents/skills/playwright-feature-automation/SKILL.md) |
 
