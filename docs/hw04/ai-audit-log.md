@@ -25,7 +25,7 @@ một file SQLite. Đặt timezoneId Asia/Ho_Chi_Minh. Chưa viết test.
 
 - **AI output:**
   - Tạo `automation/` (package.json, `@playwright/test` 1.65.2, `playwright.config.ts`, `.gitignore`), 3 project chromium/firefox/webkit, `workers: 1`, `timezoneId: 'Asia/Ho_Chi_Minh'`, title report `Run by: 23120175 | <ISO UTC>`.
-  - Thiếu: `baseURL`, `screenshot`/`trace` khi fail (cần cho bug report) — sẽ bổ sung ở bước sau. Codex không cài được Firefox/WebKit vì sandbox; người điều phối tự chạy `npx playwright install`.
+  - Thiếu: `baseURL`, `screenshot`/`trace` khi fail (cần cho bug report) — sẽ bổ sung ở bước sau. Codex không cài được Firefox/WebKit vì sandbox; tôi tự chạy `npx playwright install`.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/01-p0.1-config.md`
 
@@ -78,7 +78,7 @@ Có cả bản đăng nhập qua giao diện và bản gọi API lấy token.
 
 - **AI output:**
   - Tạo `automation/helpers/auth.ts`: `loginUserUI`, `loginAdminUI` (qua giao diện), `loginUserAPI`, `loginAdminAPI` (POST `/api/login`, trả JWT, kiểm tra role).
-  - Codex không chạy được trình duyệt trong sandbox nên chưa xác minh bản UI. Người điều phối tự chạy smoke test tạm (không commit) trên 3 trình duyệt: 9/9 pass.
+  - Codex không chạy được trình duyệt trong sandbox nên chưa xác minh bản UI. Tôi tự chạy smoke test tạm (không commit) trên 3 trình duyệt: 9/9 pass.
   - Nhận xét: locator ô Username dùng `getByText(...).locator('..')` vì label không gắn `htmlFor` — hơi phụ thuộc cấu trúc DOM nhưng không dùng class CSS; chấp nhận.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/04-p0.3-login.md`
@@ -155,7 +155,7 @@ Sửa file dữ liệu vừa tạo:
 
 - **AI output:**
   - Chuyển sang `automation/data/fr05-search.json`, thêm `title`, `apiStatus: 200`, `emptyState { messagePattern, messageFlags: "i", hasIllustration }`, `keywordShownAsText`.
-  - **Sai nhỏ:** TC-31 `keywordShownAsText` bị ghi thành chuỗi 256 chữ `a` viết sẵn, trái quy tắc "chuỗi dài lưu dạng {char, times}". Người điều phối sửa tay thành `{"char": "a", "times": 256}`.
+  - **Sai nhỏ:** TC-31 `keywordShownAsText` bị ghi thành chuỗi 256 chữ `a` viết sẵn, trái quy tắc "chuỗi dài lưu dạng {char, times}". Tôi sửa tay thành `{"char": "a", "times": 256}`.
   - Quyết định sau khi tự review: **Giữ** (sau khi sửa tay TC-31).
   - File: `docs/hw04/ai-outputs/08-fr05-s2-fix-data.md`
 
@@ -437,7 +437,7 @@ Chỉ sửa lỗi script. Không sửa expected để test pass.
 
 - **AI output:**
   - Phân loại: 2 pass (TC-02, TC-10), 13 fail **đều do lỗi app**, 0 lỗi script → không sửa script/expected. Các nhóm lỗi app: giá hiển thị `30,000,000 VND` thay vì `30.000.000 ₫`; thiếu loading; 2 thẻ `h1`; `alt` ảnh rỗng; không có empty state (message + hình); `<script>` bị render HTML; `%`/`_` là wildcard (trả 5 sản phẩm); `'` gây HTTP 500 lỗi SQL; `a&b` không được encode nên API nhận `a`.
-  - Người điều phối đã đối chiếu với `Home.jsx` (`dangerouslySetInnerHTML`, `toLocaleString() VND`, `<h1>Hiển thị … sản phẩm`, `alt=""`, query nối chuỗi không encode) và `server.js` (LIKE nối chuỗi) — phân loại của Codex đúng.
+  - Tôi đã đối chiếu với `Home.jsx` (`dangerouslySetInnerHTML`, `toLocaleString() VND`, `<h1>Hiển thị … sản phẩm`, `alt=""`, query nối chuỗi không encode) và `server.js` (LIKE nối chuỗi) — phân loại của Codex đúng.
   - Quyết định sau khi tự review: **Giữ** phân loại; không có thay đổi code ở bước này.
   - File: `docs/hw04/ai-outputs/12-fr05-s5-triage.md`
 
@@ -473,7 +473,7 @@ Không sửa expected của các case cũ.
 
 - **AI output:**
   - TC-08 tìm từ khóa không khớp trước (danh sách về 0) rồi mới xóa từ khóa; TC-52/53/54 kiểm tra danh sách ban đầu nhiều hơn danh mục kiểm thử (`expect.poll`) rồi mới thu hẹp DB và tìm lại; status API đổi sang `expect` thường. Thêm TC-11, TC-12 (`{char:"a",times:254}`), TC-48, TC-49, TC-54 → 20 test.
-  - Người điều phối chạy lại Chromium: 3 pass (TC-02, TC-10, TC-54), 17 fail — đã kiểm tra từng lỗi đều là lỗi app (giá, empty state, wildcard, SQL 500, encode URL); TC-30 giờ dừng ngay ở status 500 (156 ms) thay vì chờ timeout các assertion UI.
+  - Tôi chạy lại Chromium: 3 pass (TC-02, TC-10, TC-54), 17 fail — đã kiểm tra từng lỗi đều là lỗi app (giá, empty state, wildcard, SQL 500, encode URL); TC-30 giờ dừng ngay ở status 500 (156 ms) thay vì chờ timeout các assertion UI.
   - Nhận xét: từ khóa dọn dẹp `zzzz-khong-co` của TC-08 viết cứng trong spec (là dữ liệu chuẩn bị, không phải expected) — chấp nhận.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/14-fr05-s6-fix.md`
@@ -512,8 +512,8 @@ Chạy fr05 trên 3 trình duyệt: chromium và firefox 17 fail/3 pass như cũ
 
 - **AI output:**
   - Codex đọc trace, xác định WebKit gửi `If-None-Match` khi gọi lại cùng URL `/api/products?search=` → backend trả `304 Not Modified` (hành vi cache hợp lệ) → **lỗi script**, phát sinh từ việc đổi status sang hard assertion ở #14. Sửa: với từ khóa rỗng, đăng ký `page.route(... route.continue())` để Playwright tắt HTTP cache; expected vẫn là 200.
-  - Người điều phối chạy lại WebKit cho TC-08/52/53/54: TC-08 giờ fail đúng lý do lỗi app (giá `VND`), TC-54 pass.
-  - Bài học: assertion status cứng là đúng, nhưng prompt #14 (do người điều phối thêm) không tính tới cache khác nhau giữa trình duyệt — chỉ lộ ra khi chạy WebKit.
+  - Tôi chạy lại WebKit cho TC-08/52/53/54: TC-08 giờ fail đúng lý do lỗi app (giá `VND`), TC-54 pass.
+  - Bài học: assertion status cứng là đúng, nhưng prompt #14 (do tôi thêm) không tính tới cache khác nhau giữa trình duyệt — chỉ lộ ra khi chạy WebKit.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/16-fr05-s7-webkit-304.md`
 
@@ -597,7 +597,7 @@ Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào
 ```
 
 - **AI output:**
-  - Tạo `docs/hw04/bugs/BUG-FR05-TC03.md`: bước tái hiện, expected theo FR-05 + FR-24, actual, bảng 3 trình duyệt kèm screenshot (người điều phối chạy lại TC-03 trên từng trình duyệt và chép ảnh `test-failed-1.png` vào `docs/hw04/bugs/`).
+  - Tạo `docs/hw04/bugs/BUG-FR05-TC03.md`: bước tái hiện, expected theo FR-05 + FR-24, actual, bảng 3 trình duyệt kèm screenshot (tôi chạy lại TC-03 trên từng trình duyệt và chép ảnh `test-failed-1.png` vào `docs/hw04/bugs/`).
   - Đã xem ảnh Chromium: chỉ có dòng "Kết quả tìm kiếm cho: zzzz-khong-co", vùng dưới trống — khớp mô tả. Link tương đối tới test case và README đúng.
   - Thiếu nhỏ: chưa ghi mức độ nghiêm trọng/môi trường (OS, phiên bản Playwright) — bổ sung khi tạo GitHub Issue.
   - Quyết định sau khi tự review: **Giữ**.
@@ -674,7 +674,7 @@ Dùng ít nhất 3 kiểu assertion: toHaveText, kiểm tra status API, expect.s
 - **AI output:**
   - Tạo `automation/tests/fr11-order-history.spec.ts` (15 test: 12 UI + 3 API) và `resetOrders()` trong `helpers/db.ts` (chèn đơn thẳng vào SQLite, ghép `baseOrder` + phần khác). TC-04 kiểm tra đơn `#1` hiện **và** `#2` của user khác `not.toBeVisible()`, không chỉ đếm dòng. Màu trạng thái: dựng 5 đơn đủ 5 trạng thái rồi so `getComputedStyle`. TC-28: nhấn Tab, so tọa độ bounding box từng phần tử nhận focus.
   - Assertion: `toHaveText`, `toHaveCount`, `toBeVisible`/`not.toBeVisible`, `toContain`/`toBe` cho status API, `toEqual`, `expect.soft`.
-  - Người điều phối chạy Chromium: 12 pass / 3 fail (TC-01, TC-02, TC-28).
+  - Tôi chạy Chromium: 12 pass / 3 fail (TC-01, TC-02, TC-28).
   - Ghi nhận cho S6: (1) spec import `test` từ `@playwright/test` thay vì `../fixtures` → bỏ qua auto-reset DB dùng chung; (2) `test.use({ locale: 'vi-VN' })` chỉ đặt cho FR-11 trong khi FR-05 chạy locale mặc định (en-US) → cùng hàm `toLocaleString()` mà FR-05 fail, FR-11 pass (TC-15/16) — kết quả phụ thuộc locale chứ không phản ánh nhất quán bug định dạng tiền.
   - Quyết định sau khi tự review: **Giữ** tạm, đưa 2 điểm trên vào S6.
   - File: `docs/hw04/ai-outputs/21-fr11-s4-spec.md`
@@ -734,7 +734,7 @@ Chỉ sửa lỗi script. Không sửa expected để test pass.
 
 - **AI output:**
   - Phân loại: 3 fail đều do lỗi app — TC-01 trang `/profile` không có `<h1>` (FR-21), TC-02 empty state "Bạn chưa có đơn hàng nào." thiếu icon (FR-24), TC-28 Tab từ "Cập nhật" nhảy lên "Hủy đơn" ở phía trên (FR-21). Không sửa file nào.
-  - Người điều phối đã đối chiếu `docs/fr-11/04-test-cases.md` (TC-01 có yêu cầu "Trang một h1", TC-28 oracle row-major) và kết quả HW02 (BUG-10, 11, 24) — khớp.
+  - Tôi đã đối chiếu `docs/fr-11/04-test-cases.md` (TC-01 có yêu cầu "Trang một h1", TC-28 oracle row-major) và kết quả HW02 (BUG-10, 11, 24) — khớp.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/22-fr11-s5-triage.md`
 
@@ -750,7 +750,7 @@ Review fr11-order-history.spec.ts: chỉ ra selector dễ vỡ, assertion yếu,
 
 - **AI output:**
   - Review liệt kê: selector dễ vỡ (vùng lịch sử = cha của `h2`, cột theo `nth`, tìm `#id` trên toàn trang), assertion yếu (TC-27 fixture chỉ có đơn của user 2 nên API bỏ lọc vẫn pass; TC-25/26 coi body không parse được là rỗng; đếm `h1` theo ARIA; icon TC-02 không gắn với message), case thiếu (TC-05, 06, 07, 12–14, 17–20, 21–23).
-  - Review của AI **bỏ sót 3 điểm** mà người điều phối đã ghi nhận từ S3/S4: spec import `test` từ `@playwright/test` nên bỏ qua fixture reset DB; `locale: 'vi-VN'` chỉ đặt cho FR-11 làm kết quả định dạng tiền không nhất quán với FR-05; map nhãn trạng thái nằm trong Page Object trùng với expected trong data.
+  - Review của AI **bỏ sót 3 điểm** mà tôi đã ghi nhận từ S3/S4: spec import `test` từ `@playwright/test` nên bỏ qua fixture reset DB; `locale: 'vi-VN'` chỉ đặt cho FR-11 làm kết quả định dạng tiền không nhất quán với FR-05; map nhãn trạng thái nằm trong Page Object trùng với expected trong data.
   - Quyết định sau khi tự review: chọn sửa assertion yếu số 1, số 4, thêm TC-05/12/13/21/22 và 3 điểm AI bỏ sót (prompt #24).
   - File: `docs/hw04/ai-outputs/23-fr11-s6-review.md`
 
@@ -777,7 +777,7 @@ Không sửa expected của các case cũ.
 
 - **AI output:**
   - TC-27 chèn thêm đơn của user 1; icon TC-02 chỉ tìm trong/ngay quanh message rỗng; thêm TC-05, 12, 13, 21, 22 (chèn `NULL` thật); spec import từ `../fixtures`; `locale: 'vi-VN'` chuyển vào `playwright.config.ts` cho mọi project; `ProfilePage.orderStatusCell(id)` chỉ trả ô, nhãn mong đợi lấy từ JSON → 20 test.
-  - Người điều phối chạy Chromium: 15 pass / 5 fail — TC-01 (không có h1), TC-02 (thiếu icon), TC-28 (Tab order) như cũ + **2 bug mới**: TC-21 ngày `NULL` hiện `1/1/1970`, TC-22 tiền `NULL` hiện `0 ₫`.
+  - Tôi chạy Chromium: 15 pass / 5 fail — TC-01 (không có h1), TC-02 (thiếu icon), TC-28 (Tab order) như cũ + **2 bug mới**: TC-21 ngày `NULL` hiện `1/1/1970`, TC-22 tiền `NULL` hiện `0 ₫`.
   - Codex báo `tsc` có lỗi kiểu ở trường `price` trong spec FR-05 (union type của JSON) — Playwright không type-check khi chạy nên không ảnh hưởng; ghi nhận, chưa sửa.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/24-fr11-s6-fix.md`
@@ -831,7 +831,7 @@ Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào
 
 - **AI output:**
   - Tạo `docs/hw04/bugs/BUG-FR11-TC02.md`: bước tái hiện (DB không có đơn, đăng nhập test@eshop.com, mở /profile), expected theo FR-24, actual ("Bạn chưa có đơn hàng nào." không có icon), bảng 3 trình duyệt + screenshot.
-  - Trước đó người điều phối đã chạy FR-11 trên Firefox và WebKit: cả hai 15 pass / 5 fail, cùng 5 test như Chromium. Screenshot TC-02 do người điều phối chụp lại từng trình duyệt; đã xem ảnh Firefox — khớp mô tả.
+  - Trước đó tôi đã chạy FR-11 trên Firefox và WebKit: cả hai 15 pass / 5 fail, cùng 5 test như Chromium. Screenshot TC-02 do tôi chụp lại từng trình duyệt; đã xem ảnh Firefox — khớp mô tả.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/25-fr11-s7-bug.md`
 
@@ -939,7 +939,7 @@ Dùng ít nhất 3 kiểu assertion: thông báo trên UI, status API, số sả
 
 - **AI output:**
   - Tạo `automation/tests/fr16-csv-import.spec.ts` (16 test: 13 UI + 3 API) và `readProducts()` (đọc DB chế độ READONLY). Mỗi test chụp DB trước, chạy, rồi trong `finally` so tổng số sản phẩm, seed không đổi, sản phẩm thêm vào khớp `addedProducts`, TC-23 kiểm `SP Import` (dòng 1) không có trong DB. UI kiểm thông báo, số dòng thành công/lỗi, lý do theo dòng; API kiểm `apiStatusIn`.
-  - Người điều phối chạy Chromium: 8 pass / 8 fail.
+  - Tôi chạy Chromium: 8 pass / 8 fail.
   - Ghi nhận cho S6: (1) `if (scenario.id === 'TC-22')` — rẽ nhánh theo ID test ngay trong spec, trái tinh thần data-driven; (2) regex đếm "thành công/lỗi" dựng trong spec khá phức tạp, dễ khớp nhầm; (3) thông báo lỗi API so trên `response.text()` toàn bộ body.
   - Quyết định sau khi tự review: **Giữ**, chạy S5.
   - File: `docs/hw04/ai-outputs/31-fr16-s4-spec.md`
@@ -1076,7 +1076,7 @@ Chỉ sửa lỗi script. Không sửa expected để test pass.
 
 - **AI output:**
   - Phân loại: 8 fail **đều do lỗi app**: TC-03/15 frontend tách cột bằng `split(",")` (mô tả `"Mo ta, co phay"` bị cắt thành `"Mo ta` và `co phay"` lệch sang `imageUrl`); TC-12 API không kiểm quyền admin (user thường nhận 200, DB 5→6); TC-13/14 không kiểm đuôi file và header; TC-18/20 backend không validate giá (`0`, `100@` được lưu); TC-23 không rollback (báo `1/2`, `SP Import` vẫn trong DB).
-  - Người điều phối đã đối chiếu `frontend-admin/src/App.jsx` (dòng 367–371) và `backend/server.js` (dòng 199–235) — phân loại đúng. Không có thay đổi code.
+  - Tôi đã đối chiếu `frontend-admin/src/App.jsx` (dòng 367–371) và `backend/server.js` (dòng 199–235) — phân loại đúng. Không có thay đổi code.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/32-fr16-s5-triage.md`
 
@@ -1117,7 +1117,7 @@ Không sửa expected của các case cũ.
 
 - **AI output:**
   - Thêm `.gitattributes` (`tc-27.csv -text`, Codex kiểm với `core.autocrlf` true/false/input); báo cáo so cặp thành công/tổng (`2/2`, `0/2`); regex lỗi gắn với trường (giá, đuôi/định dạng file, quoting); `expectImportDisabled` trong JSON thay cho `if (id === 'TC-22')`; thêm TC-17 (`-1`), TC-19 (`abc`), TC-25 (`""` thoát nháy), TC-26 (xuống dòng trong trường) → 20 test. Đã kiểm `od -c` file TC-26: `"Dong 1\nDong 2"` đúng.
-  - Người điều phối chạy Chromium: 8 pass / 12 fail — 4 case mới đều fail do lỗi app (giá âm / `abc` vẫn lưu; `split(",")` + `split("\n")` phá `""` và xuống dòng trong trường).
+  - Tôi chạy Chromium: 8 pass / 12 fail — 4 case mới đều fail do lỗi app (giá âm / `abc` vẫn lưu; `split(",")` + `split("\n")` phá `""` và xuống dòng trong trường).
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/34-fr16-s6-fix.md`
 
@@ -1220,7 +1220,7 @@ Không gắn cứng MSSV hay tên tính năng.
 
 - **AI output:**
   - Codex đọc kế hoạch, audit log và báo cáo review rồi viết `SKILL.md` (frontmatter `name`/`description`, S1–S7 + phần ghi log/bàn giao). Không chứa MSSV hay tên tính năng; đưa các bài học thực tế vào quy tắc: không sửa SUT, expected phải assert được, chuỗi dài `{char, times}`, kiểm byte CRLF, import `test` từ fixture chung, không rẽ nhánh theo ID, status là assertion thường, kiểm cache/locale khi lỗi chỉ xuất hiện ở một trình duyệt.
-  - Sandbox của Codex chặn ghi vào `.agents/` nên file nằm ở thư mục tạm; người điều phối đã đọc lại toàn bộ và tự chép vào `.agents/skills/playwright-feature-automation/SKILL.md`.
+  - Sandbox của Codex chặn ghi vào `.agents/` nên file nằm ở thư mục tạm; tôi đã đọc lại toàn bộ và tự chép vào `.agents/skills/playwright-feature-automation/SKILL.md`.
   - Nhận xét: còn một câu gắn với repo ("Trong repo này, dùng `automation/data/`…") — chấp nhận vì là quy ước thư mục, không phải MSSV/tên tính năng.
   - Quyết định sau khi tự review: **Giữ**. Demo trên FR-19 do người thực hiện tự quay video.
   - File: `docs/hw04/ai-outputs/38-agent-skill.md`
@@ -1240,7 +1240,7 @@ Chỉ sửa kiểu, không đổi logic test, không đổi expected trong data/
 
 - **AI output:**
   - Thêm `typescript`, `@types/node`, `automation/tsconfig.json` (strict) và script `npm run typecheck`. Lỗi kiểu duy nhất: union type sinh từ JSON làm `price` không tồn tại trên phần tử chỉ có `name` → khai báo `price` là trường tùy chọn trong spec FR-05. Codex xác nhận JS sau biên dịch không đổi.
-  - Người điều phối chạy `npm run typecheck`: pass. Đây là lỗi script thật bị che vì Playwright chỉ transpile, không type-check.
+  - Tôi chạy `npm run typecheck`: pass. Đây là lỗi script thật bị che vì Playwright chỉ transpile, không type-check.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/39-typecheck.md`
 
@@ -1320,7 +1320,7 @@ Không tự suy ra số liệu không có trong output. Lưu vào docs/hw04/run-
 
 - **AI output:**
   - Codex tạo `docs/hw04/run-results.md` với bảng 9 dòng pass/fail theo tính năng × trình duyệt; số liệu khớp output thật (FR-05 3/17, FR-11 15/5, FR-16 8/12 trên cả 3 trình duyệt), không tự thêm số liệu.
-  - **Thiếu:** chỉ có bảng, bỏ qua phần tiêu đề report và danh sách test fail đã có trong input. Người điều phối bổ sung tay: tổng 180 test (78 pass / 102 fail), 9 dòng `Run by: 23120175 | <ISO>` đọc từ từng `index.html` (kèm ảnh trong `report-screenshots/`), danh sách test fail từng lượt, log đầy đủ `run-all-output.txt`.
+  - **Thiếu:** chỉ có bảng, bỏ qua phần tiêu đề report và danh sách test fail đã có trong input. Tôi bổ sung tay: tổng 180 test (78 pass / 102 fail), 9 dòng `Run by: 23120175 | <ISO>` đọc từ từng `index.html` (kèm ảnh trong `report-screenshots/`), danh sách test fail từng lượt, log đầy đủ `run-all-output.txt`.
   - Quyết định sau khi tự review: **Giữ** bảng, bổ sung phần còn thiếu.
   - File: `docs/hw04/ai-outputs/40-run-stats.md`
 
