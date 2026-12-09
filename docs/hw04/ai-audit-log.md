@@ -1347,3 +1347,21 @@ Nên tạo issue cho ít nhất mỗi lỗi bảo mật hoặc toàn vẹn dữ 
   - XSS được ghi đúng mức: từ khóa chỉ lấy từ ô nhập nên là self-XSS, không nói quá thành reflected XSS.
   - Quyết định sau khi tự review: **Giữ**.
   - File: `docs/hw04/ai-outputs/41-extra-bug-reports.md`
+
+## #42 — Review bài làm theo đề HW04
+
+- **AI tool:** Claude Code — Claude Opus 5.5
+- **Date & time:** 2026-12-09 13:33
+- **Prompt:**
+
+```text
+hãy review giúp tôi bài làm dựa trên yêu cầu sau
+https://drive.google.com/file/d/1h0sYjuk7kPHAsInVxOi2UF3B-eSEbr5j/view
+```
+
+- **AI output:**
+  - Tải và đọc đề HW04 (PDF 8 trang), đối chiếu với nhánh `hw04/toanhuynh` (spec, dữ liệu, config, report, tài liệu, git log, GitHub Issue).
+  - Đạt: 3 tính năng Pool A/B/C, 20 test mỗi tính năng, dữ liệu tách JSON/CSV, ≥ 3 kiểu assertion, 9 lượt chạy có "Run by: 23120175 | <ISO>", review report, not-automated, audit log, critique (~290 từ), đúng 8 commit sửa `.spec.ts`, repo public, issue #302–#304 có ảnh.
+  - Thiếu: video demo Task 2, video demo Agent Skill, README chưa có bảng tự đánh giá / test summary / link video, chưa có bản PDF, chưa có main report gộp, HTML report bị `.gitignore` nên không có trên GitHub.
+  - Nên cải thiện: chỉ 3 issue cho ~15 nhóm lỗi (các lỗi bảo mật chưa có issue — đã làm ở #41), audit log chưa ghi prompt gửi Claude Code, số commit spec vừa đúng ngưỡng 8, cần ghi nguồn expected định dạng giá FR-05; `git-commit-log.txt` thiếu commit mới nhất; commit `setup` xóa `AGENTS.md` và skill `domain-testing-bva`.
+  - Không sửa file nào ở bước này.
