@@ -1398,3 +1398,21 @@ HTML report không có trên GitHub. automation/.gitignore đang bỏ qua /repor
   - Bỏ dòng `/reports/` khỏi `automation/.gitignore` (vẫn bỏ qua `playwright-report/`, `test-results/`), commit 9 report và push.
   - Thêm mục "HTML report (9 lượt)" và dòng trong bảng tài liệu nộp ở `docs/hw04/README.md`, kèm cách xem bằng `npx playwright show-report` vì GitHub không hiển thị trực tiếp report Playwright. Không làm GitHub Pages.
   - File: `automation/.gitignore`, `automation/reports/`, `docs/hw04/README.md`
+
+## #45 — Tạo báo cáo chính (Markdown + PDF)
+
+- **AI tool:** Claude Code — Claude Opus 5.5
+- **Date & time:** 2026-12-09 14:07
+- **Prompt:**
+
+```text
+tạo main report
+```
+
+- **AI output:**
+  - Tạo `docs/hw04/report.md` gộp báo cáo automation và review / gap analysis: tóm tắt số liệu, 3 tính năng, quy trình P0 + S1–S7, cấu trúc bộ automation, data-driven, bảng kiểu assertion theo tính năng, 60 TC đã tự động hóa, kết quả 9 lượt + tiêu đề `Run by`, 14 điểm AI sai/thiếu (nhóm P/M/F, vì sao, cách sửa), 5 điểm review của AI bỏ sót, điểm AI làm tốt, bài học prompt, bảng 10 bug, test không tự động hóa, Agent Skill, video, tài liệu kèm theo. Số liệu lấy từ `run-results.md`, `ai-review-report.md`, `bug-report.md`, `not-automated.md`, AI Audit Log và file dữ liệu test.
+  - Xuất `docs/hw04/report.pdf` (7 trang A4) bằng pandoc → HTML → Chromium; kiểm tra lại hiển thị, sửa tiêu đề bị lặp.
+  - Root `.gitignore` bỏ qua `*.pdf` nên thêm riêng `report.pdf` bằng `git add -f`, không đổi quy tắc chung.
+  - Mức độ của bug #302–#304 (bug report gốc không ghi) do AI gán: #302, #303 Thấp; #304 Cao — cần tôi xác nhận.
+  - Thêm dòng "Báo cáo chính" vào bảng tài liệu nộp trong `docs/hw04/README.md`.
+  - File: `docs/hw04/report.md`, `docs/hw04/report.pdf`, `docs/hw04/README.md`
