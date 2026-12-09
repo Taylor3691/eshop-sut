@@ -61,4 +61,4 @@ Xem [`run-results.md`](run-results.md).
 
 ## Công cụ AI
 
-Codex CLI (gpt-6.2-sol, reasoning medium) sinh code và tài liệu theo từng prompt; Claude Code (Claude Opus 5.5) điều phối: gửi prompt, chạy test thật, review, ghi log, commit. Chi tiết trong AI Audit Log.
+Codex CLI (gpt-6.2-sol, reasoning medium) sinh code và tài liệu theo từng prompt; Claude Code (Claude Opus 5.5) review bài theo đề và bổ sung bug report (#41, #42). Chi tiết trong AI Audit Log.
