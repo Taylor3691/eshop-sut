@@ -1381,3 +1381,20 @@ cập nhật README thêm bảng tự đánh giá và test summary
   - Thêm mục **Test summary report** vào `docs/hw04/README.md`: 3 tính năng, 60 test tự động hóa, 9 lượt chạy trình duyệt, 180 lần thực thi, 78 pass / 102 fail (0 lỗi script), 10 bug có issue #302–#311 + 9 dòng lỗi khác; bảng pass/fail theo tính năng lấy từ `run-results.md`. Link video demo và video Agent Skill để "chưa có".
   - Thêm **Bảng tự đánh giá** theo mục 15 của đề: Feature A/B/C 25/25/25, Video 0, Agent Skill 5 (chưa có video) → tổng 80.
   - File: `docs/hw04/README.md`
+
+## #44 — Đưa 9 HTML report lên GitHub
+
+- **AI tool:** Claude Code — Claude Opus 5.5
+- **Date & time:** 2026-12-09 14:05
+- **Prompt:**
+
+```text
+sửa lại phần này
+HTML report không có trên GitHub. automation/.gitignore đang bỏ qua /reports/, trong khi đề ghi "public GitHub repository link (scripts, data files, and HTML reports)". Nên commit 9 thư mục report (hoặc đưa lên GitHub Pages) và nhớ cho vào file zip.
+```
+
+- **AI output:**
+  - Kiểm tra `automation/reports/`: 9 thư mục, 76 MB, 477 file, file lớn nhất 4,6 MB (dưới giới hạn 100 MB của GitHub); thời gian ghi `index.html` khớp lượt chạy chính thức trong `run-results.md`, không sinh lại report.
+  - Bỏ dòng `/reports/` khỏi `automation/.gitignore` (vẫn bỏ qua `playwright-report/`, `test-results/`), commit 9 report và push.
+  - Thêm mục "HTML report (9 lượt)" và dòng trong bảng tài liệu nộp ở `docs/hw04/README.md`, kèm cách xem bằng `npx playwright show-report` vì GitHub không hiển thị trực tiếp report Playwright. Không làm GitHub Pages.
+  - File: `automation/.gitignore`, `automation/reports/`, `docs/hw04/README.md`
