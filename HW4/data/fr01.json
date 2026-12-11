@@ -1,0 +1,19 @@
+{
+  "cases": [
+    { "id": "TC-FR01-001", "title": "Thiếu họ tên", "scenario": "missing_name", "name": "", "email": "an.nguyen02@example.com", "password": "Abcdef1@" },
+    { "id": "TC-FR01-002", "title": "Thiếu email", "scenario": "missing_email", "name": "Nguyễn Văn An", "email": "", "password": "Abcdef1@" },
+    { "id": "TC-FR01-003", "title": "Email sai định dạng", "scenario": "invalid_email", "name": "Nguyễn Văn An", "email": "user.example.com", "password": "Abcdef1@" },
+    { "id": "TC-FR01-004", "title": "Email đã tồn tại", "scenario": "duplicate_email", "name": "Nguyễn Văn An", "email": "existing.user@example.com", "password": "Abcdef1@" },
+    { "id": "TC-FR01-005", "title": "Thiếu mật khẩu", "scenario": "missing_password", "name": "Nguyễn Văn An", "email": "an.nguyen06@example.com", "password": "" },
+    { "id": "TC-FR01-006", "title": "Mật khẩu 7 ký tự", "scenario": "invalid_password", "name": "Nguyễn Văn An", "email": "bva001@example.com", "password": "ABcd1!@" },
+    { "id": "TC-FR01-007", "title": "Mật khẩu 8 ký tự hợp lệ", "scenario": "valid_password", "name": "Nguyễn Văn An", "email": "bva002@example.com", "password": "ABcd12!@" },
+    { "id": "TC-FR01-008", "title": "Không có chữ hoa", "scenario": "invalid_password", "name": "Nguyễn Văn An", "email": "bva004@example.com", "password": "abcdef12!@$%" },
+    { "id": "TC-FR01-009", "title": "Một chữ hoa", "scenario": "valid_password", "name": "Nguyễn Văn An", "email": "bva005@example.com", "password": "Abcdefg12!@$" },
+    { "id": "TC-FR01-010", "title": "Không có chữ thường", "scenario": "invalid_password", "name": "Nguyễn Văn An", "email": "bva007@example.com", "password": "ABCDEF12!@$%" },
+    { "id": "TC-FR01-011", "title": "Một chữ thường", "scenario": "valid_password", "name": "Nguyễn Văn An", "email": "bva008@example.com", "password": "ABCDEa12!@$%" },
+    { "id": "TC-FR01-012", "title": "Không có chữ số", "scenario": "invalid_password", "name": "Nguyễn Văn An", "email": "bva010@example.com", "password": "ABcdefgh!@$%" },
+    { "id": "TC-FR01-013", "title": "Một chữ số", "scenario": "valid_password", "name": "Nguyễn Văn An", "email": "bva011@example.com", "password": "ABcdefg1!@$%" },
+    { "id": "TC-FR01-014", "title": "Không có ký tự đặc biệt", "scenario": "invalid_password", "name": "Nguyễn Văn An", "email": "bva013@example.com", "password": "ABcdefgh1234" },
+    { "id": "TC-FR01-015", "title": "Một ký tự đặc biệt", "scenario": "valid_password", "name": "Nguyễn Văn An", "email": "bva014@example.com", "password": "ABcdefgh123!" }
+  ]
+}
