@@ -90,6 +90,14 @@ test.describe('FR-17 quản lý mã giảm giá', () => {
         await expect(couponRow(page, coupon.code)).toHaveCount(1);
       } else if (item.scenario === 'reject') {
         if (response) {
+          if (response.ok()) {
+            const unexpectedRow = couponRow(page, coupon.code);
+            await expect(unexpectedRow).toHaveCount(1);
+            await unexpectedRow.scrollIntoViewIfNeeded();
+            const evidencePath = test.info().outputPath('accepted-invalid-coupon.png');
+            await unexpectedRow.screenshot({ path: evidencePath });
+            await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+          }
           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
         } else {
           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());

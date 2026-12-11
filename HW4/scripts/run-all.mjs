@@ -68,7 +68,14 @@ try {
 } finally {
   for (const child of services) child.kill();
   fs.mkdirSync(path.join(root, 'results'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'results', 'run-manifest.json'), JSON.stringify({ studentId: '23120117', runs }, null, 2));
+  const manifestPath = path.join(root, 'results', requestedCase ? 'smoke-manifest.json' : 'run-manifest.json');
+  let previousRuns = [];
+  if (!requestedCase && (requestedFeature || requestedBrowser) && fs.existsSync(manifestPath)) {
+    previousRuns = JSON.parse(fs.readFileSync(manifestPath, 'utf8')).runs;
+  }
+  const updatedKeys = new Set(runs.map(run => `${run.feature}/${run.browser}`));
+  const combinedRuns = [...previousRuns.filter(run => !updatedKeys.has(`${run.feature}/${run.browser}`)), ...runs];
+  fs.writeFileSync(manifestPath, JSON.stringify({ studentId: '23120117', runs: combinedRuns }, null, 2));
 }
 
 process.exitCode = runs.some(run => run.exitCode !== 0) ? 1 : 0;
