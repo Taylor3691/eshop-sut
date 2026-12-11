@@ -1,0 +1,20 @@
+{
+  "products": {
+    "a": { "id": 1, "name": "iPhone 15 Pro Max" },
+    "b": { "id": 2, "name": "Samsung Galaxy S24 Ultra" }
+  },
+  "cases": [
+    { "id": "TC-FR07-001", "title": "Giỏ một dòng số lượng hai và đủ thông tin", "scenario": "full_cart", "product": "a", "quantity": 2 },
+    { "id": "TC-FR07-002", "title": "Trạng thái giỏ trống", "scenario": "empty_state" },
+    { "id": "TC-FR07-003", "title": "Thêm lại cùng sản phẩm", "scenario": "same_product", "product": "a" },
+    { "id": "TC-FR07-004", "title": "Nút cộng tăng số lượng", "scenario": "increase", "product": "a", "quantity": 2 },
+    { "id": "TC-FR07-005", "title": "Nút trừ giảm số lượng", "scenario": "decrease", "product": "a", "quantity": 2 },
+    { "id": "TC-FR07-006", "title": "Xác nhận trước khi xóa", "scenario": "confirm_dialog", "product": "a" },
+    { "id": "TC-FR07-007", "title": "Xóa sau khi xác nhận", "scenario": "confirm_delete", "product": "a" },
+    { "id": "TC-FR07-008", "title": "Hủy xác nhận thì giữ sản phẩm", "scenario": "cancel_delete", "product": "a" },
+    { "id": "TC-FR07-009", "title": "Tiếp tục mua sắm", "scenario": "continue_shopping" },
+    { "id": "TC-FR07-010", "title": "Biên giỏ 0 dòng", "scenario": "empty_boundary" },
+    { "id": "TC-FR07-011", "title": "Biên giỏ 1 dòng", "scenario": "one_line", "products": ["a"] },
+    { "id": "TC-FR07-012", "title": "Biên giỏ 2 dòng", "scenario": "two_lines", "products": ["a", "b"] }
+  ]
+}
