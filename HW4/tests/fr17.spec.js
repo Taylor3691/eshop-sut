@@ -88,7 +88,12 @@ test.describe('FR-17 quản lý mã giảm giá', () => {
         expect(response?.ok(), 'Code trùng phải bị từ chối').toBe(false);
         await expect(couponRow(page, coupon.code)).toHaveCount(1);
       } else if (item.scenario === 'reject') {
-        expect(response?.ok() ?? false, 'Input không hợp lệ phải bị từ chối').toBe(false);
+        if (response) {
+          expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+        } else {
+          const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+          expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        }
         await expect(couponRow(page, coupon.code)).toHaveCount(0);
       } else if (item.scenario === 'create_percent' || item.scenario === 'create_fixed') {
         expect(response?.ok(), 'Tạo coupon hợp lệ').toBe(true);
