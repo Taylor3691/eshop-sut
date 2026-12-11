@@ -1,0 +1,1152 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\HK7\\Tester\\eshop-sut\\HW4\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr01.spec.js",
+      "--project=edge"
+    ],
+    "configFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\playwright.config.js",
+    "rootDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "snapshotDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 20000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "reports/FR01/edge",
+          "title": "Run by: 23120117 | FR01 | edge | 2026-12-11T10:55:40.466Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/FR01/edge.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr01.spec.js",
+      "file": "fr01.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-01 đăng ký tài khoản",
+          "file": "fr01.spec.js",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-FR01-001 Thiếu họ tên",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-001.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 701,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:41.692Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-001.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-2e370940f570823d21b3",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-002 Thiếu email",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-002.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 627,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:42.657Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-002.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-32b2aa44a766db811759",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-003 Email sai định dạng",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-003.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 802,
+                      "error": {
+                        "message": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:41:100",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 100,
+                          "line": 41
+                        },
+                        "snippet": " \u001b[90m 39 |\u001b[39m         \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m email\u001b[33m.\u001b[39mevaluate(el \u001b[33m=>\u001b[39m el\u001b[33m.\u001b[39mvalidity\u001b[33m.\u001b[39mtypeMismatch)\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m         \u001b[36mconst\u001b[39m error \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.bg-red-100'\u001b[39m)\u001b[33m.\u001b[39mtextContent({ timeout\u001b[33m:\u001b[39m \u001b[35m500\u001b[39m })\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[32m''\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m         expect(nativeInvalid \u001b[33m||\u001b[39m \u001b[35m/email/i\u001b[39m\u001b[33m.\u001b[39mtest(error \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'Phải từ chối do email sai định dạng'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'duplicate_email'\u001b[39m) {\n \u001b[90m 44 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 100,
+                            "line": 41
+                          },
+                          "message": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  39 |         const nativeInvalid = await email.evaluate(el => el.validity.typeMismatch);\n  40 |         const error = await page.locator('.bg-red-100').textContent({ timeout: 500 }).catch(() => '');\n> 41 |         expect(nativeInvalid || /email/i.test(error ?? ''), 'Phải từ chối do email sai định dạng').toBe(true);\n     |                                                                                                    ^\n  42 |         await expect(page).toHaveURL(/\\/register$/);\n  43 |       } else if (item.scenario === 'duplicate_email') {\n  44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:41:100"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:43.291Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-003.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 100,
+                        "line": 41
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-b7e5fbf65ba3949c1feb",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-004 Email đã tồn tại",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-004.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4702,
+                      "error": {
+                        "message": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:44:116",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 116,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 43 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'duplicate_email'\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.bg-red-100'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[35m/email|unique|tồn tại/i\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'invalid_password'\u001b[39m) {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 116,
+                            "line": 44
+                          },
+                          "message": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  42 |         await expect(page).toHaveURL(/\\/register$/);\n  43 |       } else if (item.scenario === 'duplicate_email') {\n> 44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);\n     |                                                                                                                    ^\n  45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);\n  46 |         await expect(page).toHaveURL(/\\/register$/);\n  47 |       } else if (item.scenario === 'invalid_password') {\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:44:116"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 51,
+                            "line": 45
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.bg-red-100')\nExpected pattern: \u001b[32m/email|unique|tồn tại/i\u001b[39m\nReceived string:  \u001b[31m\"Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('.bg-red-100') with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('.bg-red-100')\u001b[22m\n\u001b[2m    12 × locator resolved to <div class=\"bg-red-100 text-red-700 p-3 mb-4 rounded\">Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm…</div>\u001b[22m\n\u001b[2m       - unexpected value \"Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT.\"\u001b[22m\n\n\n  43 |       } else if (item.scenario === 'duplicate_email') {\n  44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);\n> 45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);\n     |                                                   ^\n  46 |         await expect(page).toHaveURL(/\\/register$/);\n  47 |       } else if (item.scenario === 'invalid_password') {\n  48 |         await expect(page.locator('.bg-red-100')).toContainText(/mật khẩu/i);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:45:51"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:45.206Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-004.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 116,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-dc56655a88957904309d",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-005 Thiếu mật khẩu",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-005.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 724,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:52.057Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-005.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-9e70acd04034604a6d26",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-006 Mật khẩu 7 ký tự",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-006.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 668,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:53.038Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-006.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-c70946ceda024aeec21d",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-007 Mật khẩu 8 ký tự hợp lệ",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-007.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4741,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 33,
+                          "line": 52
+                        },
+                        "snippet": " \u001b[90m 50 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'valid_password'\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39msome(response \u001b[33m=>\u001b[39m response\u001b[33m.\u001b[39mok())\u001b[33m,\u001b[39m \u001b[32m'Đăng ký hợp lệ phải được backend chấp nhận'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m       } \u001b[36melse\u001b[39m {\n \u001b[90m 55 |\u001b[39m         \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`Unknown scenario: ${item.scenario}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 33,
+                            "line": 52
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n\n  50 |         await expect(page).toHaveURL(/\\/register$/);\n  51 |       } else if (item.scenario === 'valid_password') {\n> 52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n     |                                 ^\n  53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 122,
+                            "line": 53
+                          },
+                          "message": "Error: Đăng ký hợp lệ phải được backend chấp nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  51 |       } else if (item.scenario === 'valid_password') {\n  52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n> 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n     |                                                                                                                          ^\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n  56 |       }\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:53:122"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:53.712Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-007.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 33,
+                        "line": 52
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-7f1de9a128502be87a65",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-008 Không có chữ hoa",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-008.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 622,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:55:59.375Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-008.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-4b54b2692df59a5ac840",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-009 Một chữ hoa",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-009.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4634,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 33,
+                          "line": 52
+                        },
+                        "snippet": " \u001b[90m 50 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'valid_password'\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39msome(response \u001b[33m=>\u001b[39m response\u001b[33m.\u001b[39mok())\u001b[33m,\u001b[39m \u001b[32m'Đăng ký hợp lệ phải được backend chấp nhận'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m       } \u001b[36melse\u001b[39m {\n \u001b[90m 55 |\u001b[39m         \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`Unknown scenario: ${item.scenario}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 33,
+                            "line": 52
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n\n  50 |         await expect(page).toHaveURL(/\\/register$/);\n  51 |       } else if (item.scenario === 'valid_password') {\n> 52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n     |                                 ^\n  53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 122,
+                            "line": 53
+                          },
+                          "message": "Error: Đăng ký hợp lệ phải được backend chấp nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  51 |       } else if (item.scenario === 'valid_password') {\n  52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n> 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n     |                                                                                                                          ^\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n  56 |       }\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:53:122"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:00.275Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-009.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 33,
+                        "line": 52
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-fc1f3be5b9cbfddbd832",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-010 Không có chữ thường",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-010.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 618,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:06.110Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-010.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-915105306febe9ff9709",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-011 Một chữ thường",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-011.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4621,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 33,
+                          "line": 52
+                        },
+                        "snippet": " \u001b[90m 50 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'valid_password'\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39msome(response \u001b[33m=>\u001b[39m response\u001b[33m.\u001b[39mok())\u001b[33m,\u001b[39m \u001b[32m'Đăng ký hợp lệ phải được backend chấp nhận'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m       } \u001b[36melse\u001b[39m {\n \u001b[90m 55 |\u001b[39m         \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`Unknown scenario: ${item.scenario}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 33,
+                            "line": 52
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n\n  50 |         await expect(page).toHaveURL(/\\/register$/);\n  51 |       } else if (item.scenario === 'valid_password') {\n> 52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n     |                                 ^\n  53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 122,
+                            "line": 53
+                          },
+                          "message": "Error: Đăng ký hợp lệ phải được backend chấp nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  51 |       } else if (item.scenario === 'valid_password') {\n  52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n> 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n     |                                                                                                                          ^\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n  56 |       }\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:53:122"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:07.105Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-011.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 33,
+                        "line": 52
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-4387b705cd148cae4e80",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-012 Không có chữ số",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-012.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 683,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:12.721Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-012.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-fc35ba79721cd62972ec",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-013 Một chữ số",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-013.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4595,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 33,
+                          "line": 52
+                        },
+                        "snippet": " \u001b[90m 50 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'valid_password'\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39msome(response \u001b[33m=>\u001b[39m response\u001b[33m.\u001b[39mok())\u001b[33m,\u001b[39m \u001b[32m'Đăng ký hợp lệ phải được backend chấp nhận'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m       } \u001b[36melse\u001b[39m {\n \u001b[90m 55 |\u001b[39m         \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`Unknown scenario: ${item.scenario}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 33,
+                            "line": 52
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n\n  50 |         await expect(page).toHaveURL(/\\/register$/);\n  51 |       } else if (item.scenario === 'valid_password') {\n> 52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n     |                                 ^\n  53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 122,
+                            "line": 53
+                          },
+                          "message": "Error: Đăng ký hợp lệ phải được backend chấp nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  51 |       } else if (item.scenario === 'valid_password') {\n  52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n> 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n     |                                                                                                                          ^\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n  56 |       }\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:53:122"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:13.669Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-013.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 33,
+                        "line": 52
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-15974ed23c27b5009966",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-014 Không có ký tự đặc biệt",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-014.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:19.260Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-014.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-f534809f1f5eacd91486",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            },
+            {
+              "title": "TC-FR01-015 Một ký tự đặc biệt",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F01/TC-FR01-015.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4631,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                          "column": 33,
+                          "line": 52
+                        },
+                        "snippet": " \u001b[90m 50 |\u001b[39m         \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/register$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 51 |\u001b[39m       } \u001b[36melse\u001b[39m \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'valid_password'\u001b[39m) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 52 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/\\/login$/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 53 |\u001b[39m         expect\u001b[33m.\u001b[39msoft(registrationResponses\u001b[33m.\u001b[39msome(response \u001b[33m=>\u001b[39m response\u001b[33m.\u001b[39mok())\u001b[33m,\u001b[39m \u001b[32m'Đăng ký hợp lệ phải được backend chấp nhận'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m       } \u001b[36melse\u001b[39m {\n \u001b[90m 55 |\u001b[39m         \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`Unknown scenario: ${item.scenario}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 33,
+                            "line": 52
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n\n  50 |         await expect(page).toHaveURL(/\\/register$/);\n  51 |       } else if (item.scenario === 'valid_password') {\n> 52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n     |                                 ^\n  53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                            "column": 122,
+                            "line": 53
+                          },
+                          "message": "Error: Đăng ký hợp lệ phải được backend chấp nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  51 |       } else if (item.scenario === 'valid_password') {\n  52 |         await expect.soft(page).toHaveURL(/\\/login$/);\n> 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);\n     |                                                                                                                          ^\n  54 |       } else {\n  55 |         throw new Error(`Unknown scenario: ${item.scenario}`);\n  56 |       }\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:53:122"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:56:20.210Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F01/TC-FR01-015.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js",
+                        "column": 33,
+                        "line": 52
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7672b141eed7c4f6e71c-73f9bbfa87864a24e03d",
+              "file": "fr01.spec.js",
+              "line": 10,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T10:55:41.102Z",
+    "duration": 44022.484,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

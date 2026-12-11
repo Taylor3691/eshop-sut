@@ -1,0 +1,1156 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\HK7\\Tester\\eshop-sut\\HW4\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr07.spec.js",
+      "--project=edge"
+    ],
+    "configFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\playwright.config.js",
+    "rootDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR07/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR07/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR07/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "snapshotDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 20000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "reports/FR07/edge",
+          "title": "Run by: 23120117 | FR07 | edge | 2026-12-11T10:58:02.321Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/FR07/edge.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr07.spec.js",
+      "file": "fr07.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-07 giỏ hàng",
+          "file": "fr07.spec.js",
+          "line": 36,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-001.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1120,
+                      "error": {
+                        "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:65:11",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 95,
+                          "line": 32
+                        },
+                        "snippet": " \u001b[90m 30 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(headers)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m name \u001b[36mof\u001b[39m [\u001b[32m'Sản phẩm'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Đơn giá'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Số lượng'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Thành tiền'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Thao tác'\u001b[39m]) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m headers\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m name })\u001b[33m.\u001b[39mcount()\u001b[33m,\u001b[39m \u001b[32m`Cột ${name} phải hiển thị`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m   }\n \u001b[90m 34 |\u001b[39m }\n \u001b[90m 35 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 95,
+                            "line": 32
+                          },
+                          "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  30 |   await expect.soft(headers).toHaveCount(5);\n  31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {\n> 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);\n     |                                                                                               ^\n  33 |   }\n  34 | }\n  35 |\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:65:11"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 125,
+                            "line": 69
+                          },
+                          "message": "Error: Nút cộng phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  67 |           await expect(rows(page).first().locator('td').nth(2)).toContainText(String(item.quantity));\n  68 |           const quantityCell = rows(page).first().locator('td').nth(2);\n> 69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);\n     |                                                                                                                             ^\n  70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);\n  71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);\n  72 |           break;\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:69:125"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 124,
+                            "line": 70
+                          },
+                          "message": "Error: Nút trừ phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  68 |           const quantityCell = rows(page).first().locator('td').nth(2);\n  69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);\n> 70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);\n     |                                                                                                                            ^\n  71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);\n  72 |           break;\n  73 |         }\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:70:124"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 102,
+                            "line": 71
+                          },
+                          "message": "Error: Nhãn tổng tiền phải là Tổng cộng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);\n  70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);\n> 71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);\n     |                                                                                                      ^\n  72 |           break;\n  73 |         }\n  74 |         case 'empty_state':\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:71:102"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:03.790Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-001.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 95,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-481bee76a34c6656e737",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-002 Trạng thái giỏ trống",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-002.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 941,
+                      "error": {
+                        "message": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:77:93",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 93,
+                          "line": 77
+                        },
+                        "snippet": " \u001b[90m 75 |\u001b[39m         \u001b[36mcase\u001b[39m \u001b[32m'empty_boundary'\u001b[39m\u001b[33m:\u001b[39m {\n \u001b[90m 76 |\u001b[39m           \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Giỏ hàng của bạn đang trống'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 77 |\u001b[39m           expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main img'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m,\u001b[39m \u001b[32m'Giỏ trống phải có hình minh họa'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 78 |\u001b[39m           \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 79 |\u001b[39m         }\n \u001b[90m 80 |\u001b[39m         \u001b[36mcase\u001b[39m \u001b[32m'same_product'\u001b[39m\u001b[33m:\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 93,
+                            "line": 77
+                          },
+                          "message": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  75 |         case 'empty_boundary': {\n  76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();\n> 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);\n     |                                                                                             ^\n  78 |           break;\n  79 |         }\n  80 |         case 'same_product': {\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:77:93"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:06.695Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-002.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 93,
+                        "line": 77
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-45a3c642b0a0e2f97ea6",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-003 Thêm lại cùng sản phẩm",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-003.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5041,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  4000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('table tbody tr') with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr')\u001b[22m\n\u001b[2m    12 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  4000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('table tbody tr') with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr')\u001b[22m\n\u001b[2m    12 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:81:36",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 36,
+                          "line": 81
+                        },
+                        "snippet": " \u001b[90m 79 |\u001b[39m         }\n \u001b[90m 80 |\u001b[39m         \u001b[36mcase\u001b[39m \u001b[32m'same_product'\u001b[39m\u001b[33m:\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 81 |\u001b[39m           \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 82 |\u001b[39m           \u001b[36mconst\u001b[39m quantity \u001b[33m=\u001b[39m \u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mlocator(\u001b[32m'td'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mtextContent())\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m           expect(quantity)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 84 |\u001b[39m           \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 36,
+                            "line": 81
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  4000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('table tbody tr') with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr')\u001b[22m\n\u001b[2m    12 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  79 |         }\n  80 |         case 'same_product': {\n> 81 |           await expect(rows(page)).toHaveCount(1);\n     |                                    ^\n  82 |           const quantity = Number(await rows(page).first().locator('td').nth(2).textContent());\n  83 |           expect(quantity).toBeGreaterThan(1);\n  84 |           break;\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:81:36"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:09.087Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-003.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 36,
+                        "line": 81
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-5f2b51370229327c4b44",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-004 Nút cộng tăng số lượng",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-004.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4714,
+                      "error": {
+                        "message": "Error: Nút + phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\u001b[22m\n",
+                        "stack": "Error: Nút + phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:91:90",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 90,
+                          "line": 91
+                        },
+                        "snippet": " \u001b[90m 89 |\u001b[39m           \u001b[36mconst\u001b[39m button \u001b[33m=\u001b[39m item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'increase'\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'+'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'-'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m           \u001b[36mconst\u001b[39m quantityButton \u001b[33m=\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mlocator(\u001b[32m'td'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m button\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 91 |\u001b[39m           \u001b[36mawait\u001b[39m expect(quantityButton\u001b[33m,\u001b[39m \u001b[32m`Nút ${button} phải hiển thị trong cột Số lượng`\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 92 |\u001b[39m           \u001b[36mawait\u001b[39m quantityButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 93 |\u001b[39m           \u001b[36mconst\u001b[39m after \u001b[33m=\u001b[39m \u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mlocator(\u001b[32m'td'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mtextContent())\u001b[33m;\u001b[39m\n \u001b[90m 94 |\u001b[39m           \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'increase'\u001b[39m) expect(after)\u001b[33m.\u001b[39mtoBeGreaterThan(before)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 90,
+                            "line": 91
+                          },
+                          "message": "Error: Nút + phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\u001b[22m\n\n\n  89 |           const button = item.scenario === 'increase' ? '+' : '-';\n  90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });\n> 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();\n     |                                                                                          ^\n  92 |           await quantityButton.click();\n  93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());\n  94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:91:90"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:15.505Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-004.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 90,
+                        "line": 91
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-a5ab2b471df4943c9fb8",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-005 Nút trừ giảm số lượng",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-005.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4845,
+                      "error": {
+                        "message": "Error: Nút - phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\u001b[22m\n",
+                        "stack": "Error: Nút - phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:91:90",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 90,
+                          "line": 91
+                        },
+                        "snippet": " \u001b[90m 89 |\u001b[39m           \u001b[36mconst\u001b[39m button \u001b[33m=\u001b[39m item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'increase'\u001b[39m \u001b[33m?\u001b[39m \u001b[32m'+'\u001b[39m \u001b[33m:\u001b[39m \u001b[32m'-'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m           \u001b[36mconst\u001b[39m quantityButton \u001b[33m=\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mlocator(\u001b[32m'td'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m button\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 91 |\u001b[39m           \u001b[36mawait\u001b[39m expect(quantityButton\u001b[33m,\u001b[39m \u001b[32m`Nút ${button} phải hiển thị trong cột Số lượng`\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 92 |\u001b[39m           \u001b[36mawait\u001b[39m quantityButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 93 |\u001b[39m           \u001b[36mconst\u001b[39m after \u001b[33m=\u001b[39m \u001b[33mNumber\u001b[39m(\u001b[36mawait\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mlocator(\u001b[32m'td'\u001b[39m)\u001b[33m.\u001b[39mnth(\u001b[35m2\u001b[39m)\u001b[33m.\u001b[39mtextContent())\u001b[33m;\u001b[39m\n \u001b[90m 94 |\u001b[39m           \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'increase'\u001b[39m) expect(after)\u001b[33m.\u001b[39mtoBeGreaterThan(before)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 90,
+                            "line": 91
+                          },
+                          "message": "Error: Nút - phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\u001b[22m\n\n\n  89 |           const button = item.scenario === 'increase' ? '+' : '-';\n  90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });\n> 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();\n     |                                                                                          ^\n  92 |           await quantityButton.click();\n  93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());\n  94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:91:90"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:21.582Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-005.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 90,
+                        "line": 91
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-ce8c6603e13ba320760b",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-006 Xác nhận trước khi xóa",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-006.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 822,
+                      "error": {
+                        "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 65,
+                          "line": 108
+                        },
+                        "snippet": " \u001b[90m 106 |\u001b[39m           })\u001b[33m;\u001b[39m\n \u001b[90m 107 |\u001b[39m           \u001b[36mawait\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Xóa'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 108 |\u001b[39m           expect(sawDialog\u001b[33m,\u001b[39m \u001b[32m'Phải hiện xác nhận trước khi xóa'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 109 |\u001b[39m           \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'confirm_delete'\u001b[39m) \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 110 |\u001b[39m           \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m           \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 65,
+                            "line": 108
+                          },
+                          "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  106 |           });\n  107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();\n> 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);\n      |                                                                 ^\n  109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);\n  110 |           else await expect(rows(page)).toHaveCount(1);\n  111 |           break;\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:27.869Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-006.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 65,
+                        "line": 108
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-1bbbaa488c8104aa2f73",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-007 Xóa sau khi xác nhận",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-007.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 922,
+                      "error": {
+                        "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 65,
+                          "line": 108
+                        },
+                        "snippet": " \u001b[90m 106 |\u001b[39m           })\u001b[33m;\u001b[39m\n \u001b[90m 107 |\u001b[39m           \u001b[36mawait\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Xóa'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 108 |\u001b[39m           expect(sawDialog\u001b[33m,\u001b[39m \u001b[32m'Phải hiện xác nhận trước khi xóa'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 109 |\u001b[39m           \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'confirm_delete'\u001b[39m) \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 110 |\u001b[39m           \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m           \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 65,
+                            "line": 108
+                          },
+                          "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  106 |           });\n  107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();\n> 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);\n      |                                                                 ^\n  109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);\n  110 |           else await expect(rows(page)).toHaveCount(1);\n  111 |           break;\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:29.969Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-007.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 65,
+                        "line": 108
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-aec97dc88286fbdb10dc",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-008 Hủy xác nhận thì giữ sản phẩm",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-008.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1116,
+                      "error": {
+                        "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 65,
+                          "line": 108
+                        },
+                        "snippet": " \u001b[90m 106 |\u001b[39m           })\u001b[33m;\u001b[39m\n \u001b[90m 107 |\u001b[39m           \u001b[36mawait\u001b[39m rows(page)\u001b[33m.\u001b[39mfirst()\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Xóa'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 108 |\u001b[39m           expect(sawDialog\u001b[33m,\u001b[39m \u001b[32m'Phải hiện xác nhận trước khi xóa'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 109 |\u001b[39m           \u001b[36mif\u001b[39m (item\u001b[33m.\u001b[39mscenario \u001b[33m===\u001b[39m \u001b[32m'confirm_delete'\u001b[39m) \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 110 |\u001b[39m           \u001b[36melse\u001b[39m \u001b[36mawait\u001b[39m expect(rows(page))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m           \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 65,
+                            "line": 108
+                          },
+                          "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  106 |           });\n  107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();\n> 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);\n      |                                                                 ^\n  109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);\n  110 |           else await expect(rows(page)).toHaveCount(1);\n  111 |           break;\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:32.245Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-008.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 65,
+                        "line": 108
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-d9e68c874f4dd6cbfbe2",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-009 Tiếp tục mua sắm",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-009.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 907,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:34.872Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-009.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "cde6828e67206d529512-463dbc471c7f689e8fca",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-010 Biên giỏ 0 dòng",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-010.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 717,
+                      "error": {
+                        "message": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:77:93",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 93,
+                          "line": 77
+                        },
+                        "snippet": " \u001b[90m 75 |\u001b[39m         \u001b[36mcase\u001b[39m \u001b[32m'empty_boundary'\u001b[39m\u001b[33m:\u001b[39m {\n \u001b[90m 76 |\u001b[39m           \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Giỏ hàng của bạn đang trống'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 77 |\u001b[39m           expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main img'\u001b[39m)\u001b[33m.\u001b[39mcount()\u001b[33m,\u001b[39m \u001b[32m'Giỏ trống phải có hình minh họa'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 78 |\u001b[39m           \u001b[36mbreak\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 79 |\u001b[39m         }\n \u001b[90m 80 |\u001b[39m         \u001b[36mcase\u001b[39m \u001b[32m'same_product'\u001b[39m\u001b[33m:\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 93,
+                            "line": 77
+                          },
+                          "message": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  75 |         case 'empty_boundary': {\n  76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();\n> 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);\n     |                                                                                             ^\n  78 |           break;\n  79 |         }\n  80 |         case 'same_product': {\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:77:93"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:36.183Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-010.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 93,
+                        "line": 77
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-7ce567d14c0113bb4d2c",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-011 Biên giỏ 1 dòng",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-011.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 958,
+                      "error": {
+                        "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:121:11",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 95,
+                          "line": 32
+                        },
+                        "snippet": " \u001b[90m 30 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(headers)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m name \u001b[36mof\u001b[39m [\u001b[32m'Sản phẩm'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Đơn giá'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Số lượng'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Thành tiền'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Thao tác'\u001b[39m]) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m headers\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m name })\u001b[33m.\u001b[39mcount()\u001b[33m,\u001b[39m \u001b[32m`Cột ${name} phải hiển thị`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m   }\n \u001b[90m 34 |\u001b[39m }\n \u001b[90m 35 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 95,
+                            "line": 32
+                          },
+                          "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  30 |   await expect.soft(headers).toHaveCount(5);\n  31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {\n> 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);\n     |                                                                                               ^\n  33 |   }\n  34 | }\n  35 |\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:121:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:38.114Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-011.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 95,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-0c2cc5171a07784cd78d",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            },
+            {
+              "title": "TC-FR07-012 Biên giỏ 2 dòng",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F07/TC-FR07-012.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1141,
+                      "error": {
+                        "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                        "stack": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:121:11",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                          "column": 95,
+                          "line": 32
+                        },
+                        "snippet": " \u001b[90m 30 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(headers)\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m name \u001b[36mof\u001b[39m [\u001b[32m'Sản phẩm'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Đơn giá'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Số lượng'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Thành tiền'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Thao tác'\u001b[39m]) {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(\u001b[36mawait\u001b[39m headers\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m name })\u001b[33m.\u001b[39mcount()\u001b[33m,\u001b[39m \u001b[32m`Cột ${name} phải hiển thị`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m   }\n \u001b[90m 34 |\u001b[39m }\n \u001b[90m 35 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                            "column": 95,
+                            "line": 32
+                          },
+                          "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  30 |   await expect.soft(headers).toHaveCount(5);\n  31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {\n> 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);\n     |                                                                                               ^\n  33 |   }\n  34 | }\n  35 |\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:121:11"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T10:58:40.789Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F07/TC-FR07-012.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\edge\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js",
+                        "column": 95,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "cde6828e67206d529512-8311b4e9fabda1c514a4",
+              "file": "fr07.spec.js",
+              "line": 38,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T10:58:03.085Z",
+    "duration": 39754.401000000005,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 11,
+    "flaky": 0
+  }
+}

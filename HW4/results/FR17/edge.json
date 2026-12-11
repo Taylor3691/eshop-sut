@@ -1,0 +1,1004 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\HK7\\Tester\\eshop-sut\\HW4\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr17.spec.js",
+      "--project=edge"
+    ],
+    "configFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\playwright.config.js",
+    "rootDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "snapshotDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 20000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "reports/FR17/edge",
+          "title": "Run by: 23120117 | FR17 | edge | 2026-12-11T11:04:13.228Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/FR17/edge.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr17.spec.js",
+      "file": "fr17.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-17 quản lý mã giảm giá",
+          "file": "fr17.spec.js",
+          "line": 59,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-FR17-001 Tạo mã percent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-001.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1188,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:14.697Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-001.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-022cedf9e3a437b3ef81",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-002 Tạo mã fixed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-002.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1169,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:16.210Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-002.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-127e69d277fe85700e07",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-003 Thiếu code",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-003.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:17.385Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-003.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-15b51dc813217066b6dc",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-004 Code đã tồn tại",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-004.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:19.294Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-004.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-d3981382b39fa063dd63",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-005 Thiếu discount_value",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-005.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1975,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:20.552Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-005.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-dd6e1c21e17318ef23ca",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-006 Thiếu expired_at",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-006.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1862,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:22.533Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-006.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-f62fd6860e244c377153",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-007 Thiếu min_order_amount",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-007.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1260,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:24.402Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-007.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\attachments\\accepted-invalid-coupon-0d2eea9010c7b73253bad444eb5b660e06e8c4f6.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-24ed8fd2c5d9c3fde434",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-008 min_order_amount âm",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-008.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1525,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:27.104Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-008.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\attachments\\accepted-invalid-coupon-54b1d98f8ac9c2f26f57f18587ce6ff887980cdd.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-e2b606505229cd5c3214",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-009 Thiếu max_uses_per_user",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-009.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1388,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:30.088Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-009.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\attachments\\accepted-invalid-coupon-9d9a171b9c42952d8f8e72c3f9c4b3707d0fa7e3.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-3a5a58d11ce6f0940a0b",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-010 Xem mã hiện có",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-010.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1391,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:32.831Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-010.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-107225d3c3fb8aedda3e",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-011 Xóa mã hiện có",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-011.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:34.593Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-011.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-5c2e88a28ffe85e589e5",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-012 discount_value bằng 0",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-012.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1314,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:35.925Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-012.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\attachments\\accepted-invalid-coupon-e94ca61f0d98748b7532de5bdaf0931834fa065a.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-1d9ffdb7f85af8e29dcb",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-013 min_order_amount bằng 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-013.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1431,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:38.330Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-013.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-dea0b6768fc0fb58f2ed",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-014 max_uses_per_user bằng 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-014.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2213,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:40.045Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-014.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-ceef8ce149223eb26906",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-015 max_uses_per_user bằng 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-015.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "edge",
+                  "projectName": "edge",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1131,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:42.262Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-015.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-9d5c79e9cd832367138f",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T11:04:13.976Z",
+    "duration": 29731.63,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

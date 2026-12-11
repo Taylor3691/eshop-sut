@@ -1,0 +1,1004 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\HK7\\Tester\\eshop-sut\\HW4\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/fr17.spec.js",
+      "--project=chrome"
+    ],
+    "configFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\playwright.config.js",
+    "rootDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/chrome",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/chrome",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/chrome",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/HK7/Tester/eshop-sut/HW4/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chrome",
+        "testDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "snapshotDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 20000,
+        "use": {
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "browserName": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chrome"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "reports/FR17/chrome",
+          "title": "Run by: 23120117 | FR17 | chrome | 2026-12-11T11:03:45.977Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/FR17/chrome.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "fr17.spec.js",
+      "file": "fr17.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "FR-17 quản lý mã giảm giá",
+          "file": "fr17.spec.js",
+          "line": 59,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-FR17-001 Tạo mã percent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-001.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:47.412Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-001.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-2dd25cbec0abb471b723",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-002 Tạo mã fixed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-002.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:48.665Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-002.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-e808bbbfc40f6a88de0e",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-003 Thiếu code",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-003.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2070,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:49.512Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-003.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-5410f37c49ffcd478f36",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-004 Code đã tồn tại",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-004.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1035,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:51.587Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-004.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-c31e12e1125ce61bf3cd",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-005 Thiếu discount_value",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-005.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1825,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:52.629Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-005.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-ec133ef2bcb863248fd3",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-006 Thiếu expired_at",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-006.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1836,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:54.460Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-006.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-fb483eeb9e9f9e2c2f9d",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-007 Thiếu min_order_amount",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-007.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1443,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:56.305Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-007.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\attachments\\accepted-invalid-coupon-818b2acc47589caa56fd553a5eb1dd59530a62ab.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-128442f3be0dc07debe5",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-008 min_order_amount âm",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-008.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1317,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:03:58.688Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-008.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\attachments\\accepted-invalid-coupon-5ccb7b4c3bc5ce8e57e7de83d6f820b907859cf6.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-bd5080d41ad1bd7659ba",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-009 Thiếu max_uses_per_user",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-009.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1337,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:01.245Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-009.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\attachments\\accepted-invalid-coupon-b050106c4e0b02df6fc7f24cd13a5ffb749bc032.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-66893d0f7ade84deb5a5",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-010 Xem mã hiện có",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-010.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1007,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:03.836Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-010.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-1667fa309f90c1f86db8",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-011 Xóa mã hiện có",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-011.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:05.113Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-011.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-83a33c8fb5243e6e259d",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-012 discount_value bằng 0",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-012.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1241,
+                      "error": {
+                        "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
+                        "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
+                        "location": {
+                          "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                          "column": 76,
+                          "line": 101
+                        },
+                        "snippet": " \u001b[90m  99 |\u001b[39m             \u001b[36mawait\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mattach(\u001b[32m'accepted-invalid-coupon'\u001b[39m\u001b[33m,\u001b[39m { path\u001b[33m:\u001b[39m evidencePath\u001b[33m,\u001b[39m contentType\u001b[33m:\u001b[39m \u001b[32m'image/png'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 100 |\u001b[39m           }\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 101 |\u001b[39m           expect(response\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Backend phải từ chối input không hợp lệ'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 102 |\u001b[39m         } \u001b[36melse\u001b[39m {\n \u001b[90m 103 |\u001b[39m           \u001b[36mconst\u001b[39m nativeInvalid \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'form'\u001b[39m)\u001b[33m.\u001b[39mevaluate(form \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mform\u001b[33m.\u001b[39mcheckValidity())\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m           expect(nativeInvalid\u001b[33m,\u001b[39m \u001b[32m'Nếu không gửi request, form phải có lỗi validation'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                            "column": 76,
+                            "line": 101
+                          },
+                          "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n\n   99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });\n  100 |           }\n> 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);\n      |                                                                            ^\n  102 |         } else {\n  103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());\n  104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:06.246Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-012.md"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "accepted-invalid-coupon",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\attachments\\accepted-invalid-coupon-e71bcdc9751f3f48e4d2ebb4760ca808eeb83884.png"
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js",
+                        "column": 76,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-ba2dff6c1a4a9027c310",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-013 min_order_amount bằng 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-013.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1126,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:08.653Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-013.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-1c83316bd939b2cd3d64",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-014 max_uses_per_user bằng 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-014.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1889,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:10.023Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-014.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-dd18800f209e8a685180",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            },
+            {
+              "title": "TC-FR17-015 max_uses_per_user bằng 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 20000,
+                  "annotations": [
+                    {
+                      "type": "test-case",
+                      "description": "Test_Cases/F17/TC-FR17-015.md"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chrome",
+                  "projectName": "chrome",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1011,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:04:11.917Z",
+                      "annotations": [
+                        {
+                          "type": "test-case",
+                          "description": "Test_Cases/F17/TC-FR17-015.md"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ef7629c4a30ac6f64721-6ac2d64b9f55f23b7e6d",
+              "file": "fr17.spec.js",
+              "line": 61,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-11T11:03:46.746Z",
+    "duration": 26377.122,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

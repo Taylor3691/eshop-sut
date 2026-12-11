@@ -1,0 +1,3258 @@
+[backend] HW4 isolated backend: C:\Users\DANHVO~1\AppData\Local\Temp\eshop-hw4-9Eb8wx
+[backend] Database initialized and seeded (Phase 2).
+[backend] Server is running on http://localhost:3000
+[backend] Connected to database
+[web] 
+  VITE v8.0.12  ready in 300 ms
+
+[web]   ➜  Local:   http://127.0.0.1:5173/
+[admin] 
+  VITE v8.0.12  ready in 296 ms
+
+[admin]   ➜  Local:   http://127.0.0.1:5174/
+
+Running FR01 on chrome at 2026-12-11T10:54:59.149Z
+
+Running 15 tests using 1 worker
+
+
+(node:4548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-001 Thiếu họ tên
+[2/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-002 Thiếu email
+[3/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng
+  1) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng 
+
+    Error: Phải từ chối do email sai định dạng
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      39 |         const nativeInvalid = await email.evaluate(el => el.validity.typeMismatch);
+      40 |         const error = await page.locator('.bg-red-100').textContent({ timeout: 500 }).catch(() => '');
+    > 41 |         expect(nativeInvalid || /email/i.test(error ?? ''), 'Phải từ chối do email sai định dạng').toBe(true);
+         |                                                                                                    ^
+      42 |         await expect(page).toHaveURL(/\/register$/);
+      43 |       } else if (item.scenario === 'duplicate_email') {
+      44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:41:100
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:22900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[4/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại
+  2) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại ───
+
+    Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      42 |         await expect(page).toHaveURL(/\/register$/);
+      43 |       } else if (item.scenario === 'duplicate_email') {
+    > 44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+         |                                                                                                                    ^
+      45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);
+      46 |         await expect(page).toHaveURL(/\/register$/);
+      47 |       } else if (item.scenario === 'invalid_password') {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:44:116
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.bg-red-100')
+    Expected pattern: /email|unique|tồn tại/i
+    Received string:  "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT."
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "toContainText" locator('.bg-red-100') with timeout 4000ms
+      - waiting for locator('.bg-red-100')
+        12 × locator resolved to <div class="bg-red-100 text-red-700 p-3 mb-4 rounded">Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm…</div>
+           - unexpected value "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT."
+
+
+      43 |       } else if (item.scenario === 'duplicate_email') {
+      44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+    > 45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);
+         |                                                   ^
+      46 |         await expect(page).toHaveURL(/\/register$/);
+      47 |       } else if (item.scenario === 'invalid_password') {
+      48 |         await expect(page.locator('.bg-red-100')).toContainText(/mật khẩu/i);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:45:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:25792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-005 Thiếu mật khẩu
+[6/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-006 Mật khẩu 7 ký tự
+[7/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ
+  3) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:7568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-008 Không có chữ hoa
+[9/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa
+  4) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa ────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:32696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-010 Không có chữ thường
+[11/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường
+  5) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường ─────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:28620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[12/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-012 Không có chữ số
+[13/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số
+  6) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số ─────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:6656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[14/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-014 Không có ký tự đặc biệt
+[15/15] [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt
+  7) [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt ─
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\chrome\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  7 failed
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng ─
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại ────
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ 
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa ─────────
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường ──────
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số ──────────
+    [chrome] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt ──
+  8 passed (40.5s)
+
+Running FR01 on edge at 2026-12-11T10:55:40.466Z
+
+Running 15 tests using 1 worker
+
+(node:32660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-001 Thiếu họ tên
+[2/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-002 Thiếu email
+[3/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng
+  1) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng ──
+
+    Error: Phải từ chối do email sai định dạng
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      39 |         const nativeInvalid = await email.evaluate(el => el.validity.typeMismatch);
+      40 |         const error = await page.locator('.bg-red-100').textContent({ timeout: 500 }).catch(() => '');
+    > 41 |         expect(nativeInvalid || /email/i.test(error ?? ''), 'Phải từ chối do email sai định dạng').toBe(true);
+         |                                                                                                    ^
+      42 |         await expect(page).toHaveURL(/\/register$/);
+      43 |       } else if (item.scenario === 'duplicate_email') {
+      44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:41:100
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:33216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại
+  2) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại ─────
+
+    Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      42 |         await expect(page).toHaveURL(/\/register$/);
+      43 |       } else if (item.scenario === 'duplicate_email') {
+    > 44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+         |                                                                                                                    ^
+      45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);
+      46 |         await expect(page).toHaveURL(/\/register$/);
+      47 |       } else if (item.scenario === 'invalid_password') {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:44:116
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.bg-red-100')
+    Expected pattern: /email|unique|tồn tại/i
+    Received string:  "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT."
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "toContainText" locator('.bg-red-100') with timeout 4000ms
+      - waiting for locator('.bg-red-100')
+        12 × locator resolved to <div class="bg-red-100 text-red-700 p-3 mb-4 rounded">Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm…</div>
+           - unexpected value "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT."
+
+
+      43 |       } else if (item.scenario === 'duplicate_email') {
+      44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+    > 45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);
+         |                                                   ^
+      46 |         await expect(page).toHaveURL(/\/register$/);
+      47 |       } else if (item.scenario === 'invalid_password') {
+      48 |         await expect(page.locator('.bg-red-100')).toContainText(/mật khẩu/i);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:45:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:30268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[5/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-005 Thiếu mật khẩu
+[6/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-006 Mật khẩu 7 ký tự
+[7/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ
+  3) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:31200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[8/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-008 Không có chữ hoa
+[9/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa
+  4) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa ──────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:32644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-010 Không có chữ thường
+[11/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường
+  5) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường ───────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:2284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[12/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-012 Không có chữ số
+[13/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số
+  6) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số ───────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[14/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-014 Không có ký tự đặc biệt
+[15/15] [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt
+  7) [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt ───
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        12 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\edge\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  7 failed
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng ───
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại ──────
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ 
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa ───────────
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường ────────
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số ────────────
+    [edge] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt ────
+  8 passed (44.0s)
+
+Running FR01 on firefox at 2026-12-11T10:56:25.317Z
+
+Running 15 tests using 1 worker
+
+
+(node:15040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-001 Thiếu họ tên
+[2/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-002 Thiếu email
+[3/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng
+  1) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng 
+
+    Error: Phải từ chối do email sai định dạng
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      39 |         const nativeInvalid = await email.evaluate(el => el.validity.typeMismatch);
+      40 |         const error = await page.locator('.bg-red-100').textContent({ timeout: 500 }).catch(() => '');
+    > 41 |         expect(nativeInvalid || /email/i.test(error ?? ''), 'Phải từ chối do email sai định dạng').toBe(true);
+         |                                                                                                    ^
+      42 |         await expect(page).toHaveURL(/\/register$/);
+      43 |       } else if (item.scenario === 'duplicate_email') {
+      44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:41:100
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:31980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại
+  2) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại ──
+
+    Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      42 |         await expect(page).toHaveURL(/\/register$/);
+      43 |       } else if (item.scenario === 'duplicate_email') {
+    > 44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+         |                                                                                                                    ^
+      45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);
+      46 |         await expect(page).toHaveURL(/\/register$/);
+      47 |       } else if (item.scenario === 'invalid_password') {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:44:116
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.bg-red-100')
+    Expected pattern: /email|unique|tồn tại/i
+    Received string:  "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT."
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "toContainText" locator('.bg-red-100') with timeout 4000ms
+      - waiting for locator('.bg-red-100')
+        12 × locator resolved to <div class="bg-red-100 text-red-700 p-3 mb-4 rounded">Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm…</div>
+           - unexpected value "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và KÝ TỰ ĐẶC BIỆT."
+
+
+      43 |       } else if (item.scenario === 'duplicate_email') {
+      44 |         expect.soft(registrationResponses.length, 'Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi').toBe(1);
+    > 45 |         await expect(page.locator('.bg-red-100')).toContainText(/email|unique|tồn tại/i);
+         |                                                   ^
+      46 |         await expect(page).toHaveURL(/\/register$/);
+      47 |       } else if (item.scenario === 'invalid_password') {
+      48 |         await expect(page.locator('.bg-red-100')).toContainText(/mật khẩu/i);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:45:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:28500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-005 Thiếu mật khẩu
+[6/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-006 Mật khẩu 7 ký tự
+[7/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ
+  3) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        11 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:29180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[8/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-008 Không có chữ hoa
+[9/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa
+  4) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa ───────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        11 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:31792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-010 Không có chữ thường
+[11/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường
+  5) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường ────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        11 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:33352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[12/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-012 Không có chữ số
+[13/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số
+  6) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số ────────
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        11 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:20344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[14/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-014 Không có ký tự đặc biệt
+[15/15] [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt
+  7) [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/login$/
+    Received string:  "http://127.0.0.1:5173/register"
+    Timeout: 4000ms
+
+    Call log:
+      - Expect "soft toHaveURL" with timeout 4000ms
+        11 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://127.0.0.1:5173/register"
+
+
+      50 |         await expect(page).toHaveURL(/\/register$/);
+      51 |       } else if (item.scenario === 'valid_password') {
+    > 52 |         await expect.soft(page).toHaveURL(/\/login$/);
+         |                                 ^
+      53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:52:33
+
+    Error: Đăng ký hợp lệ phải được backend chấp nhận
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      51 |       } else if (item.scenario === 'valid_password') {
+      52 |         await expect.soft(page).toHaveURL(/\/login$/);
+    > 53 |         expect.soft(registrationResponses.some(response => response.ok()), 'Đăng ký hợp lệ phải được backend chấp nhận').toBe(true);
+         |                                                                                                                          ^
+      54 |       } else {
+      55 |         throw new Error(`Unknown scenario: ${item.scenario}`);
+      56 |       }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr01.spec.js:53:122
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR01\firefox\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  7 failed
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-003 Email sai định dạng 
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-004 Email đã tồn tại ───
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-007 Mật khẩu 8 ký tự hợp lệ 
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-009 Một chữ hoa ────────
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-011 Một chữ thường ─────
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-013 Một chữ số ─────────
+    [firefox] › tests\fr01.spec.js:10:5 › FR-01 đăng ký tài khoản › TC-FR01-015 Một ký tự đặc biệt ─
+  8 passed (1.0m)
+
+Running FR07 on chrome at 2026-12-11T10:57:27.042Z
+
+Running 12 tests using 1 worker
+
+
+(node:24972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin
+  1) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin 
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:65:11
+
+    Error: Nút cộng phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      67 |           await expect(rows(page).first().locator('td').nth(2)).toContainText(String(item.quantity));
+      68 |           const quantityCell = rows(page).first().locator('td').nth(2);
+    > 69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+         |                                                                                                                             ^
+      70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+      71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+      72 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:69:125
+
+    Error: Nút trừ phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      68 |           const quantityCell = rows(page).first().locator('td').nth(2);
+      69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+    > 70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+         |                                                                                                                            ^
+      71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+      72 |           break;
+      73 |         }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:70:124
+
+    Error: Nhãn tổng tiền phải là Tổng cộng
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+      70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+    > 71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+         |                                                                                                      ^
+      72 |           break;
+      73 |         }
+      74 |         case 'empty_state':
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:71:102
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:26244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống
+  2) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống ────────
+
+    Error: Giỏ trống phải có hình minh họa
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      75 |         case 'empty_boundary': {
+      76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+    > 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
+         |                                                                                             ^
+      78 |           break;
+      79 |         }
+      80 |         case 'same_product': {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:77:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:16336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm
+  3) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm ──────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('table tbody tr')
+    Expected: 1
+    Received: 2
+    Timeout:  4000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('table tbody tr') with timeout 4000ms
+      - waiting for locator('table tbody tr')
+        12 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      79 |         }
+      80 |         case 'same_product': {
+    > 81 |           await expect(rows(page)).toHaveCount(1);
+         |                                    ^
+      82 |           const quantity = Number(await rows(page).first().locator('td').nth(2).textContent());
+      83 |           expect(quantity).toBeGreaterThan(1);
+      84 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:81:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:29708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[4/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng
+  4) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng ──────
+
+    Error: Nút + phải hiển thị trong cột Số lượng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms
+      - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })
+
+
+      89 |           const button = item.scenario === 'increase' ? '+' : '-';
+      90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+    > 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+         |                                                                                          ^
+      92 |           await quantityButton.click();
+      93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
+      94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:91:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[5/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng
+  5) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng ───────
+
+    Error: Nút - phải hiển thị trong cột Số lượng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms
+      - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })
+
+
+      89 |           const button = item.scenario === 'increase' ? '+' : '-';
+      90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+    > 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+         |                                                                                          ^
+      92 |           await quantityButton.click();
+      93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
+      94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:91:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:18760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[6/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa
+  6) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa ──────
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:30744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận
+  7) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận ────────
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:30924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[8/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm
+  8) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm 
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:2360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-009 Tiếp tục mua sắm
+[10/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng
+  9) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng ─────────────
+
+    Error: Giỏ trống phải có hình minh họa
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      75 |         case 'empty_boundary': {
+      76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+    > 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
+         |                                                                                             ^
+      78 |           break;
+      79 |         }
+      80 |         case 'same_product': {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:77:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:31236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[11/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng
+  10) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng ────────────
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:121:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:27928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[12/12] [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng
+  11) [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng ────────────
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:121:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\chrome\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  11 failed
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin 
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống ─────────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm ───────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng ───────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng ────────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa ───────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận ─────────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm 
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng ──────────────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng ──────────────
+    [chrome] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng ──────────────
+  1 passed (34.5s)
+
+Running FR07 on edge at 2026-12-11T10:58:02.321Z
+
+Running 12 tests using 1 worker
+
+(node:33476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin
+  1) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin 
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:65:11
+
+    Error: Nút cộng phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      67 |           await expect(rows(page).first().locator('td').nth(2)).toContainText(String(item.quantity));
+      68 |           const quantityCell = rows(page).first().locator('td').nth(2);
+    > 69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+         |                                                                                                                             ^
+      70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+      71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+      72 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:69:125
+
+    Error: Nút trừ phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      68 |           const quantityCell = rows(page).first().locator('td').nth(2);
+      69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+    > 70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+         |                                                                                                                            ^
+      71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+      72 |           break;
+      73 |         }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:70:124
+
+    Error: Nhãn tổng tiền phải là Tổng cộng
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+      70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+    > 71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+         |                                                                                                      ^
+      72 |           break;
+      73 |         }
+      74 |         case 'empty_state':
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:71:102
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:33636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống
+  2) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống ──────────
+
+    Error: Giỏ trống phải có hình minh họa
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      75 |         case 'empty_boundary': {
+      76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+    > 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
+         |                                                                                             ^
+      78 |           break;
+      79 |         }
+      80 |         case 'same_product': {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:77:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:31700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm
+  3) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm ────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('table tbody tr')
+    Expected: 1
+    Received: 2
+    Timeout:  4000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('table tbody tr') with timeout 4000ms
+      - waiting for locator('table tbody tr')
+        12 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      79 |         }
+      80 |         case 'same_product': {
+    > 81 |           await expect(rows(page)).toHaveCount(1);
+         |                                    ^
+      82 |           const quantity = Number(await rows(page).first().locator('td').nth(2).textContent());
+      83 |           expect(quantity).toBeGreaterThan(1);
+      84 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:81:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:15136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng
+  4) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng ────────
+
+    Error: Nút + phải hiển thị trong cột Số lượng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms
+      - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })
+
+
+      89 |           const button = item.scenario === 'increase' ? '+' : '-';
+      90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+    > 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+         |                                                                                          ^
+      92 |           await quantityButton.click();
+      93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
+      94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:91:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[5/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng
+  5) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng ─────────
+
+    Error: Nút - phải hiển thị trong cột Số lượng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms
+      - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })
+
+
+      89 |           const button = item.scenario === 'increase' ? '+' : '-';
+      90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+    > 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+         |                                                                                          ^
+      92 |           await quantityButton.click();
+      93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
+      94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:91:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:17972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[6/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa
+  6) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa ────────
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:14976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận
+  7) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận ──────────
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm
+  8) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm ─
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:26500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[9/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-009 Tiếp tục mua sắm
+[10/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng
+  9) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng ───────────────
+
+    Error: Giỏ trống phải có hình minh họa
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      75 |         case 'empty_boundary': {
+      76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+    > 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
+         |                                                                                             ^
+      78 |           break;
+      79 |         }
+      80 |         case 'same_product': {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:77:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:14036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[11/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng
+  10) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng ──────────────
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:121:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:17080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[12/12] [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng
+  11) [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng ──────────────
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:121:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\edge\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  11 failed
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin 
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống ───────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm ─────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng ─────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng ──────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa ─────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận ───────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm ──
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng ────────────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng ────────────────
+    [edge] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng ────────────────
+  1 passed (39.8s)
+
+Running FR07 on firefox at 2026-12-11T10:58:43.050Z
+
+Running 12 tests using 1 worker
+
+
+(node:31280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin
+  1) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin 
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:65:11
+
+    Error: Nút cộng phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      67 |           await expect(rows(page).first().locator('td').nth(2)).toContainText(String(item.quantity));
+      68 |           const quantityCell = rows(page).first().locator('td').nth(2);
+    > 69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+         |                                                                                                                             ^
+      70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+      71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+      72 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:69:125
+
+    Error: Nút trừ phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      68 |           const quantityCell = rows(page).first().locator('td').nth(2);
+      69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+    > 70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+         |                                                                                                                            ^
+      71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+      72 |           break;
+      73 |         }
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:70:124
+
+    Error: Nhãn tổng tiền phải là Tổng cộng
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      69 |           expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+      70 |           expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+    > 71 |           expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
+         |                                                                                                      ^
+      72 |           break;
+      73 |         }
+      74 |         case 'empty_state':
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:71:102
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:14840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống
+  2) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống ───────
+
+    Error: Giỏ trống phải có hình minh họa
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      75 |         case 'empty_boundary': {
+      76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+    > 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
+         |                                                                                             ^
+      78 |           break;
+      79 |         }
+      80 |         case 'same_product': {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:77:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:23816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[3/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm
+  3) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm ─────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('table tbody tr')
+    Expected: 1
+    Received: 2
+    Timeout:  4000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('table tbody tr') with timeout 4000ms
+      - waiting for locator('table tbody tr')
+        12 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      79 |         }
+      80 |         case 'same_product': {
+    > 81 |           await expect(rows(page)).toHaveCount(1);
+         |                                    ^
+      82 |           const quantity = Number(await rows(page).first().locator('td').nth(2).textContent());
+      83 |           expect(quantity).toBeGreaterThan(1);
+      84 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:81:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:30840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[4/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng
+  4) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng ─────
+
+    Error: Nút + phải hiển thị trong cột Số lượng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms
+      - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })
+
+
+      89 |           const button = item.scenario === 'increase' ? '+' : '-';
+      90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+    > 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+         |                                                                                          ^
+      92 |           await quantityButton.click();
+      93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
+      94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:91:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:29104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng
+  5) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng ──────
+
+    Error: Nút - phải hiển thị trong cột Số lượng
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })
+    Expected: visible
+    Timeout: 4000ms
+    Error: element(s) not found
+
+    Call log:
+      - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms
+      - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })
+
+
+      89 |           const button = item.scenario === 'increase' ? '+' : '-';
+      90 |           const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+    > 91 |           await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+         |                                                                                          ^
+      92 |           await quantityButton.click();
+      93 |           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
+      94 |           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:91:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:9604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[6/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa
+  6) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa ─────
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:28460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận
+  7) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận ───────
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:31188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm
+  8) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm 
+
+    Error: Phải hiện xác nhận trước khi xóa
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      106 |           });
+      107 |           await rows(page).first().getByRole('button', { name: 'Xóa' }).click();
+    > 108 |           expect(sawDialog, 'Phải hiện xác nhận trước khi xóa').toBe(true);
+          |                                                                 ^
+      109 |           if (item.scenario === 'confirm_delete') await expect(rows(page)).toHaveCount(0);
+      110 |           else await expect(rows(page)).toHaveCount(1);
+      111 |           break;
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:108:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:21520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-009 Tiếp tục mua sắm
+[10/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng
+  9) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng ────────────
+
+    Error: Giỏ trống phải có hình minh họa
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      75 |         case 'empty_boundary': {
+      76 |           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+    > 77 |           expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
+         |                                                                                             ^
+      78 |           break;
+      79 |         }
+      80 |         case 'same_product': {
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:77:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:30772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[11/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng
+  10) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng ───────────
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:121:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:22780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[12/12] [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng
+  11) [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng ───────────
+
+    Error: Cột Đơn giá phải hiển thị
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      30 |   await expect.soft(headers).toHaveCount(5);
+      31 |   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
+    > 32 |     expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
+         |                                                                                               ^
+      33 |   }
+      34 | }
+      35 |
+        at checkCartColumns (D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:32:95)
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr07.spec.js:121:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR07\firefox\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  11 failed
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-001 Giỏ một dòng số lượng hai và đủ thông tin 
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-002 Trạng thái giỏ trống ────────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-003 Thêm lại cùng sản phẩm ──────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-004 Nút cộng tăng số lượng ──────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-005 Nút trừ giảm số lượng ───────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-006 Xác nhận trước khi xóa ──────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-007 Xóa sau khi xác nhận ────────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-008 Hủy xác nhận thì giữ sản phẩm 
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-010 Biên giỏ 0 dòng ─────────────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-011 Biên giỏ 1 dòng ─────────────
+    [firefox] › tests\fr07.spec.js:38:5 › FR-07 giỏ hàng › TC-FR07-012 Biên giỏ 2 dòng ─────────────
+  1 passed (1.1m)
+
+Running FR17 on chrome at 2026-12-11T10:59:47.422Z
+
+Running 15 tests using 1 worker
+
+
+(node:28784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-001 Tạo mã percent
+[2/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-002 Tạo mã fixed
+[3/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-003 Thiếu code
+[4/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-004 Code đã tồn tại
+[5/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-005 Thiếu discount_value
+[6/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-006 Thiếu expired_at
+[7/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount
+  1) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:32268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[8/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm
+  2) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:5856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user
+  3) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-010 Xem mã hiện có
+[11/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-011 Xóa mã hiện có
+[12/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0
+  4) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:9232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[13/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-013 min_order_amount bằng 0
+[14/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-014 max_uses_per_user bằng 0
+[15/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-015 max_uses_per_user bằng 1
+  4 failed
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+  11 passed (28.6s)
+
+Running FR17 on edge at 2026-12-11T11:00:17.120Z
+
+Running 15 tests using 1 worker
+
+(node:6092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-001 Tạo mã percent
+[2/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-002 Tạo mã fixed
+[3/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-003 Thiếu code
+[4/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-004 Code đã tồn tại
+[5/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-005 Thiếu discount_value
+[6/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-006 Thiếu expired_at
+[7/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount
+  1) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:20932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm
+  2) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:31852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user
+  3) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-010 Xem mã hiện có
+[11/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-011 Xóa mã hiện có
+[12/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0
+  4) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:9564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[13/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-013 min_order_amount bằng 0
+[14/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-014 max_uses_per_user bằng 0
+[15/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-015 max_uses_per_user bằng 1
+  4 failed
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm ─
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+  11 passed (29.1s)
+
+Running FR17 on firefox at 2026-12-11T11:00:47.263Z
+
+Running 15 tests using 1 worker
+
+(node:31420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-001 Tạo mã percent
+[2/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-002 Tạo mã fixed
+[3/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-003 Thiếu code
+[4/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-004 Code đã tồn tại
+[5/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-005 Thiếu discount_value
+[6/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-006 Thiếu expired_at
+[7/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount
+  1) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:28344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm
+  2) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:28244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[9/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user
+  3) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:32372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-010 Xem mã hiện có
+[11/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-011 Xóa mã hiện có
+[12/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0
+  4) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      91 |       } else if (item.scenario === 'reject') {
+      92 |         if (response) {
+    > 93 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+         |                                                                            ^
+      94 |         } else {
+      95 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      96 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:93:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:11884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[13/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-013 min_order_amount bằng 0
+[14/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-014 max_uses_per_user bằng 0
+[15/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-015 max_uses_per_user bằng 1
+  4 failed
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+  11 passed (45.7s)
+[web] Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[admin] Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme

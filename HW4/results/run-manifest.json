@@ -1,0 +1,68 @@
+{
+  "studentId": "23120117",
+  "runs": [
+    {
+      "feature": "FR01",
+      "browser": "chrome",
+      "startedAt": "2026-12-11T10:54:59.149Z",
+      "endedAt": "2026-12-11T10:55:40.466Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR01",
+      "browser": "edge",
+      "startedAt": "2026-12-11T10:55:40.466Z",
+      "endedAt": "2026-12-11T10:56:25.317Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR01",
+      "browser": "firefox",
+      "startedAt": "2026-12-11T10:56:25.317Z",
+      "endedAt": "2026-12-11T10:57:27.042Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR07",
+      "browser": "chrome",
+      "startedAt": "2026-12-11T10:57:27.042Z",
+      "endedAt": "2026-12-11T10:58:02.321Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR07",
+      "browser": "edge",
+      "startedAt": "2026-12-11T10:58:02.321Z",
+      "endedAt": "2026-12-11T10:58:43.050Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR07",
+      "browser": "firefox",
+      "startedAt": "2026-12-11T10:58:43.050Z",
+      "endedAt": "2026-12-11T10:59:47.422Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR17",
+      "browser": "chrome",
+      "startedAt": "2026-12-11T11:03:45.977Z",
+      "endedAt": "2026-12-11T11:04:13.228Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR17",
+      "browser": "edge",
+      "startedAt": "2026-12-11T11:04:13.228Z",
+      "endedAt": "2026-12-11T11:04:43.840Z",
+      "exitCode": 1
+    },
+    {
+      "feature": "FR17",
+      "browser": "firefox",
+      "startedAt": "2026-12-11T11:04:43.840Z",
+      "endedAt": "2026-12-11T11:05:30.746Z",
+      "exitCode": 1
+    }
+  ]
+}

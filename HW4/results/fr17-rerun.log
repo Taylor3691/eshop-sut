@@ -1,0 +1,585 @@
+[backend] HW4 isolated backend: C:\Users\DANHVO~1\AppData\Local\Temp\eshop-hw4-q6X8Yu
+[backend] Database initialized and seeded (Phase 2).
+[backend] Server is running on http://localhost:3000
+[backend] Connected to database
+[web] 
+  VITE v8.0.12  ready in 331 ms
+
+[web]   ➜  Local:   http://127.0.0.1:5173/
+[admin] 
+  VITE v8.0.12  ready in 325 ms
+
+  ➜  Local:   http://127.0.0.1:5174/
+
+Running FR17 on chrome at 2026-12-11T11:03:45.977Z
+
+Running 15 tests using 1 worker
+
+
+(node:21408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-001 Tạo mã percent
+[2/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-002 Tạo mã fixed
+[3/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-003 Thiếu code
+[4/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-004 Code đã tồn tại
+[5/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-005 Thiếu discount_value
+[6/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-006 Thiếu expired_at
+[7/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount
+  1) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\attachments\accepted-invalid-coupon-818b2acc47589caa56fd553a5eb1dd59530a62ab.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:32276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm
+  2) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\attachments\accepted-invalid-coupon-5ccb7b4c3bc5ce8e57e7de83d6f820b907859cf6.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:32344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user
+  3) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\attachments\accepted-invalid-coupon-b050106c4e0b02df6fc7f24cd13a5ffb749bc032.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:21308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-010 Xem mã hiện có
+[11/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-011 Xóa mã hiện có
+[12/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0
+  4) [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\attachments\accepted-invalid-coupon-e71bcdc9751f3f48e4d2ebb4760ca808eeb83884.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\chrome\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:14456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[13/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-013 min_order_amount bằng 0
+[14/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-014 max_uses_per_user bằng 0
+[15/15] [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-015 max_uses_per_user bằng 1
+  4 failed
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+    [chrome] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+  11 passed (26.4s)
+
+Running FR17 on edge at 2026-12-11T11:04:13.228Z
+
+Running 15 tests using 1 worker
+
+(node:32320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-001 Tạo mã percent
+[2/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-002 Tạo mã fixed
+[3/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-003 Thiếu code
+[4/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-004 Code đã tồn tại
+[5/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-005 Thiếu discount_value
+[6/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-006 Thiếu expired_at
+[7/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount
+  1) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\attachments\accepted-invalid-coupon-0d2eea9010c7b73253bad444eb5b660e06e8c4f6.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:33220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm
+  2) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\attachments\accepted-invalid-coupon-54b1d98f8ac9c2f26f57f18587ce6ff887980cdd.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:30168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user
+  3) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\attachments\accepted-invalid-coupon-9d9a171b9c42952d8f8e72c3f9c4b3707d0fa7e3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:27652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-010 Xem mã hiện có
+[11/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-011 Xóa mã hiện có
+[12/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0
+  4) [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\attachments\accepted-invalid-coupon-e94ca61f0d98748b7532de5bdaf0931834fa065a.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\edge\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:18836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[13/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-013 min_order_amount bằng 0
+[14/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-014 max_uses_per_user bằng 0
+[15/15] [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-015 max_uses_per_user bằng 1
+  4 failed
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm ─
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+    [edge] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+  11 passed (29.7s)
+
+Running FR17 on firefox at 2026-12-11T11:04:43.840Z
+
+Running 15 tests using 1 worker
+
+
+(node:30780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-001 Tạo mã percent
+[2/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-002 Tạo mã fixed
+[3/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-003 Thiếu code
+[4/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-004 Code đã tồn tại
+[5/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-005 Thiếu discount_value
+[6/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-006 Thiếu expired_at
+[7/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount
+  1) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\attachments\accepted-invalid-coupon-e4c20ec2a4870ceef17a8d9b9c009a10c1a89e32.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:17636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[8/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm
+  2) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\attachments\accepted-invalid-coupon-d560563875cac5b063f7c637274991c644747b33.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:31408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[9/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user
+  3) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\attachments\accepted-invalid-coupon-a0e94384a28157ea610bcc20a5e2b3f2e174dcd4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:31800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-010 Xem mã hiện có
+[11/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-011 Xóa mã hiện có
+[12/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0
+  4) [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+
+    Error: Backend phải từ chối input không hợp lệ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       99 |             await test.info().attach('accepted-invalid-coupon', { path: evidencePath, contentType: 'image/png' });
+      100 |           }
+    > 101 |           expect(response.ok(), 'Backend phải từ chối input không hợp lệ').toBe(false);
+          |                                                                            ^
+      102 |         } else {
+      103 |           const nativeInvalid = await page.locator('form').evaluate(form => !form.checkValidity());
+      104 |           expect(nativeInvalid, 'Nếu không gửi request, form phải có lỗi validation').toBe(true);
+        at D:\HK7\Tester\eshop-sut\HW4\tests\fr17.spec.js:101:76
+
+    attachment #1: accepted-invalid-coupon (image/png) ─────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\attachments\accepted-invalid-coupon-6bbfbb666faf8bb2ab975c6fb4714bac2fc1abdb.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\FR17\firefox\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:28068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[13/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-013 min_order_amount bằng 0
+[14/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-014 max_uses_per_user bằng 0
+[15/15] [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-015 max_uses_per_user bằng 1
+  4 failed
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-007 Thiếu min_order_amount 
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-008 min_order_amount âm 
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-009 Thiếu max_uses_per_user 
+    [firefox] › tests\fr17.spec.js:61:5 › FR-17 quản lý mã giảm giá › TC-FR17-012 discount_value bằng 0 
+  11 passed (46.0s)
+[web] Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[admin] Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
