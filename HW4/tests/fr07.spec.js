@@ -27,15 +27,16 @@ function rows(page) {
 
 async function checkCartColumns(page) {
   const headers = page.locator('table thead th');
-  await expect(headers).toHaveCount(5);
+  await expect.soft(headers).toHaveCount(5);
   for (const name of ['Sản phẩm', 'Đơn giá', 'Số lượng', 'Thành tiền', 'Thao tác']) {
-    await expect(headers.filter({ hasText: name })).toHaveCount(1);
+    expect.soft(await headers.filter({ hasText: name }).count(), `Cột ${name} phải hiển thị`).toBe(1);
   }
 }
 
 test.describe('FR-07 giỏ hàng', () => {
   for (const item of data.cases) {
     test(`${item.id} ${item.title}`, async ({ page }) => {
+      test.info().annotations.push({ type: 'test-case', description: `Test_Cases/F07/${item.id}.md` });
       const product = item.product ? data.products[item.product] : null;
 
       if (item.scenario === 'full_cart' || item.scenario === 'increase' || item.scenario === 'decrease') {
@@ -64,13 +65,16 @@ test.describe('FR-07 giỏ hàng', () => {
           await checkCartColumns(page);
           await expect(rows(page).first()).toContainText(product.name);
           await expect(rows(page).first().locator('td').nth(2)).toContainText(String(item.quantity));
-          await expect(page.getByText('Tổng cộng')).toBeVisible();
+          const quantityCell = rows(page).first().locator('td').nth(2);
+          expect.soft(await quantityCell.getByRole('button', { name: '+', exact: true }).count(), 'Nút cộng phải hiển thị').toBe(1);
+          expect.soft(await quantityCell.getByRole('button', { name: '-', exact: true }).count(), 'Nút trừ phải hiển thị').toBe(1);
+          expect.soft(await page.getByText('Tổng cộng').count(), 'Nhãn tổng tiền phải là Tổng cộng').toBe(1);
           break;
         }
         case 'empty_state':
         case 'empty_boundary': {
           await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
-          await expect(page.locator('main img')).toBeVisible();
+          expect(await page.locator('main img').count(), 'Giỏ trống phải có hình minh họa').toBeGreaterThan(0);
           break;
         }
         case 'same_product': {
