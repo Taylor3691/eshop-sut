@@ -83,7 +83,9 @@ test.describe('FR-07 giỏ hàng', () => {
         case 'decrease': {
           const before = Number(await rows(page).first().locator('td').nth(2).textContent());
           const button = item.scenario === 'increase' ? '+' : '-';
-          await rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true }).click();
+          const quantityButton = rows(page).first().locator('td').nth(2).getByRole('button', { name: button, exact: true });
+          await expect(quantityButton, `Nút ${button} phải hiển thị trong cột Số lượng`).toBeVisible();
+          await quantityButton.click();
           const after = Number(await rows(page).first().locator('td').nth(2).textContent());
           if (item.scenario === 'increase') expect(after).toBeGreaterThan(before);
           else expect(after).toBeLessThan(before);
