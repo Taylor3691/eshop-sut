@@ -1,0 +1,32 @@
+HW04 Git commit log — MSSV 23120117
+Branch: DANH/HW4
+Repository: https://github.com/Taylor3691/eshop-sut
+Snapshot: 2026-12-11 (before this document commit)
+
+Commits changing HW4/tests/*.spec.js (requirement: at least 8):
+17fa6677 | 2026-12-11T18:03:35+07:00 | test(hw4): attach invalid coupon row evidence
+871264e3 | 2026-12-11T17:54:48+07:00 | test(hw4): require backend evidence for registration outcomes
+4ee8c3a2 | 2026-12-11T17:53:58+07:00 | test(hw4): expose all cart layout gaps in one case
+e37ac952 | 2026-12-11T17:53:15+07:00 | test(hw4): verify coupon values and stamp real report metadata
+7866d15d | 2026-12-11T17:44:28+07:00 | test(hw4): distinguish coupon rejection from missing requests
+af67bc37 | 2026-12-11T17:44:09+07:00 | test(hw4): report missing cart quantity controls directly
+073496cb | 2026-12-11T17:37:14+07:00 | test(hw4): automate FR17 coupon management cases
+496c7a4d | 2026-12-11T17:35:26+07:00 | test(hw4): automate FR07 cart behavior from case data
+600c6f3d | 2026-12-11T17:33:52+07:00 | test(hw4): add isolated Playwright harness and FR01 cases
+
+Count: 9
+
+Recent repository commits:
+aa01c8b2 | 2026-12-11T18:08:02+07:00 | test(hw4): preserve real browser reports and bug screenshots
+17fa6677 | 2026-12-11T18:03:35+07:00 | test(hw4): attach invalid coupon row evidence
+871264e3 | 2026-12-11T17:54:48+07:00 | test(hw4): require backend evidence for registration outcomes
+4ee8c3a2 | 2026-12-11T17:53:58+07:00 | test(hw4): expose all cart layout gaps in one case
+e37ac952 | 2026-12-11T17:53:15+07:00 | test(hw4): verify coupon values and stamp real report metadata
+7866d15d | 2026-12-11T17:44:28+07:00 | test(hw4): distinguish coupon rejection from missing requests
+af67bc37 | 2026-12-11T17:44:09+07:00 | test(hw4): report missing cart quantity controls directly
+073496cb | 2026-12-11T17:37:14+07:00 | test(hw4): automate FR17 coupon management cases
+496c7a4d | 2026-12-11T17:35:26+07:00 | test(hw4): automate FR07 cart behavior from case data
+600c6f3d | 2026-12-11T17:33:52+07:00 | test(hw4): add isolated Playwright harness and FR01 cases
+13e4a5c9 | 2026-10-06T12:44:26+07:00 | docs: add agent specs and skills
+85af3ba8 | 2026-05-15T08:30:35+07:00 | first upload
+2f9bf2ba | 2026-05-15T08:27:44+07:00 | Initial commit

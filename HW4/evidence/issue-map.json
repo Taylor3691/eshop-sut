@@ -1,13 +1,79 @@
 [
-  { "id": "BUG-FR01-PASSWORD", "feature": "FR01", "caseId": "TC-FR01-007", "issue": 212, "summary": "Mật khẩu hợp lệ bị từ chối" },
-  { "id": "BUG-FR07-EMPTY-IMAGE", "feature": "FR07", "caseId": "TC-FR07-002", "issue": 83, "summary": "Giỏ trống thiếu hình minh họa" },
-  { "id": "BUG-FR07-DUPLICATE-LINE", "feature": "FR07", "caseId": "TC-FR07-003", "issue": 234, "summary": "Thêm lại sản phẩm tạo dòng trùng" },
-  { "id": "BUG-FR07-QUANTITY-CONTROLS", "feature": "FR07", "caseId": "TC-FR07-004", "issue": 102, "summary": "Giỏ hàng thiếu nút tăng giảm số lượng" },
-  { "id": "BUG-FR07-DELETE-CONFIRM", "feature": "FR07", "caseId": "TC-FR07-006", "issue": 103, "summary": "Xóa sản phẩm không có xác nhận" },
-  { "id": "BUG-FR07-PRICE-HEADER", "feature": "FR07", "caseId": "TC-FR07-001", "issue": null, "summary": "Cột Đơn giá hiển thị thành Giá" },
-  { "id": "BUG-FR07-TOTAL-LABEL", "feature": "FR07", "caseId": "TC-FR07-001", "issue": 99, "summary": "Nhãn Tổng cộng hiển thị thành Tổng tạm tính" },
-  { "id": "BUG-FR17-MIN-MISSING", "feature": "FR17", "caseId": "TC-FR17-007", "issue": 87, "summary": "Cho tạo coupon khi thiếu min_order_amount" },
-  { "id": "BUG-FR17-MIN-NEGATIVE", "feature": "FR17", "caseId": "TC-FR17-008", "issue": 84, "summary": "Cho tạo coupon với min_order_amount âm" },
-  { "id": "BUG-FR17-MAX-MISSING", "feature": "FR17", "caseId": "TC-FR17-009", "issue": 86, "summary": "Cho tạo coupon khi thiếu max_uses_per_user" },
-  { "id": "BUG-FR17-DISCOUNT-ZERO", "feature": "FR17", "caseId": "TC-FR17-012", "issue": 89, "summary": "Cho tạo coupon với discount_value bằng 0" }
+  {
+    "id": "BUG-FR01-PASSWORD",
+    "feature": "FR01",
+    "caseId": "TC-FR01-007",
+    "issue": 212,
+    "summary": "Mật khẩu hợp lệ bị từ chối"
+  },
+  {
+    "id": "BUG-FR07-EMPTY-IMAGE",
+    "feature": "FR07",
+    "caseId": "TC-FR07-002",
+    "issue": 83,
+    "summary": "Giỏ trống thiếu hình minh họa"
+  },
+  {
+    "id": "BUG-FR07-DUPLICATE-LINE",
+    "feature": "FR07",
+    "caseId": "TC-FR07-003",
+    "issue": 234,
+    "summary": "Thêm lại sản phẩm tạo dòng trùng"
+  },
+  {
+    "id": "BUG-FR07-QUANTITY-CONTROLS",
+    "feature": "FR07",
+    "caseId": "TC-FR07-004",
+    "issue": 102,
+    "summary": "Giỏ hàng thiếu nút tăng giảm số lượng"
+  },
+  {
+    "id": "BUG-FR07-DELETE-CONFIRM",
+    "feature": "FR07",
+    "caseId": "TC-FR07-006",
+    "issue": 103,
+    "summary": "Xóa sản phẩm không có xác nhận"
+  },
+  {
+    "id": "BUG-FR07-PRICE-HEADER",
+    "feature": "FR07",
+    "caseId": "TC-FR07-001",
+    "issue": 312,
+    "summary": "Cột Đơn giá hiển thị thành Giá"
+  },
+  {
+    "id": "BUG-FR07-TOTAL-LABEL",
+    "feature": "FR07",
+    "caseId": "TC-FR07-001",
+    "issue": 99,
+    "summary": "Nhãn Tổng cộng hiển thị thành Tổng tạm tính"
+  },
+  {
+    "id": "BUG-FR17-MIN-MISSING",
+    "feature": "FR17",
+    "caseId": "TC-FR17-007",
+    "issue": 87,
+    "summary": "Cho tạo coupon khi thiếu min_order_amount"
+  },
+  {
+    "id": "BUG-FR17-MIN-NEGATIVE",
+    "feature": "FR17",
+    "caseId": "TC-FR17-008",
+    "issue": 84,
+    "summary": "Cho tạo coupon với min_order_amount âm"
+  },
+  {
+    "id": "BUG-FR17-MAX-MISSING",
+    "feature": "FR17",
+    "caseId": "TC-FR17-009",
+    "issue": 86,
+    "summary": "Cho tạo coupon khi thiếu max_uses_per_user"
+  },
+  {
+    "id": "BUG-FR17-DISCOUNT-ZERO",
+    "feature": "FR17",
+    "caseId": "TC-FR17-012",
+    "issue": 89,
+    "summary": "Cho tạo coupon với discount_value bằng 0"
+  }
 ]

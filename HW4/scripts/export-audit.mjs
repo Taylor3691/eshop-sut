@@ -33,7 +33,9 @@ const lines = [
   '',
   '> I use AI tools for the following tasks,',
   '',
-  'Công cụ: OpenAI Codex (GPT-6). Thời gian dưới đây được lấy từ bản ghi phiên chat và đổi sang múi giờ Asia/Bangkok. Nội dung prompt và phản hồi được giữ nguyên; code tạo ra được lưu trong các tệp của `HW4/tests` và lịch sử Git.',
+  'Công cụ AI: OpenAI Codex (GPT-6). Công cụ thực thi/kiểm chứng: Playwright Test, Playwright HTML reporter, Git, GitHub CLI. Codex được dùng để phân tích yêu cầu, chọn và chuyển test case, tạo/sửa script, phân tích kết quả, viết báo cáo và ghi minh chứng lỗi.',
+  '',
+  'Thời gian dưới đây được lấy từ bản ghi phiên chat và đổi sang múi giờ Asia/Bangkok. Nội dung prompt và phản hồi chat được giữ nguyên. Các file mã và tài liệu do AI tạo ra được lưu tại `HW4/tests`, `HW4/data`, `HW4/scripts`, `HW4/Task1_Report.md`, `HW4/Bug_Report.md`, `HW4/AI_Critique.md`; thay đổi theo thời gian được ghi trong Git commit log. Nội dung phản hồi trong phiên chat không bao gồm stdout của từng lệnh công cụ; log chạy thật nằm tại `HW4/results`.',
   '',
 ];
 
