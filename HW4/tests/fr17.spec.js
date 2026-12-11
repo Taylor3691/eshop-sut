@@ -59,6 +59,7 @@ async function submitCoupon(page) {
 test.describe('FR-17 quản lý mã giảm giá', () => {
   for (const item of data.cases) {
     test(`${item.id} ${item.title}`, async ({ page }) => {
+      test.info().annotations.push({ type: 'test-case', description: `Test_Cases/F17/${item.id}.md` });
       await openCoupons(page);
       const coupon = couponFor(item);
       if (['duplicate_code', 'view', 'delete'].includes(item.scenario)) {
@@ -100,7 +101,12 @@ test.describe('FR-17 quản lý mã giảm giá', () => {
         const row = couponRow(page, coupon.code);
         await expect(row).toHaveCount(1);
         await expect(row.locator('td').nth(1)).toContainText(item.scenario === 'create_percent' ? 'Phần trăm' : 'Cố định');
-        await expect(row.locator('td').nth(2)).toContainText(coupon.discount_value);
+        const displayedDiscount = await row.locator('td').nth(2).textContent();
+        expect(Number(displayedDiscount.replace(/[^\d]/g, ''))).toBe(Number(coupon.discount_value));
+        const displayedMinimum = await row.locator('td').nth(3).textContent();
+        expect(Number(displayedMinimum.replace(/[^\d]/g, ''))).toBe(Number(coupon.min_order_amount));
+        const displayedMaxUses = await row.locator('td').nth(5).textContent();
+        expect(Number(displayedMaxUses.replace(/[^\d]/g, ''))).toBe(Number(coupon.max_uses_per_user));
       } else {
         throw new Error(`Unknown scenario: ${item.scenario}`);
       }

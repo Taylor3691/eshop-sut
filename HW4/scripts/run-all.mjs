@@ -54,6 +54,14 @@ try {
         env: { ...process.env, RUN_FEATURE: feature, RUN_BROWSER: browser, RUN_TIMESTAMP: startedAt },
         stdio: 'inherit',
       });
+      const reportPath = path.join(root, 'reports', feature, browser, 'index.html');
+      if (fs.existsSync(reportPath) && fs.statSync(reportPath).mtimeMs >= Date.parse(startedAt)) {
+        const html = fs.readFileSync(reportPath, 'utf8');
+        const marker = `Run by: 23120117 | ${feature} | ${browser} | ${startedAt}`;
+        const updated = html.replace(/<title>[^<]*<\/title>/i, `<title>${marker}</title>`);
+        if (updated === html) throw new Error(`Could not add run metadata to ${reportPath}`);
+        fs.writeFileSync(reportPath, updated);
+      }
       runs.push({ feature, browser, startedAt, endedAt: new Date().toISOString(), exitCode: run.status ?? 1 });
     }
   }
