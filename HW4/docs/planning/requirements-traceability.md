@@ -11,21 +11,22 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 | R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
 | R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright. Sinh viên xác nhận môn không có bài giảng automation để đối chiếu theo §6. | Spec, JSON và kiểm thử ở các bước sau. |
 | R10 | Kiểm được mốc prompt, xác nhận sinh viên và hai bản sao đính kèm trong nhật ký AI cục bộ. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
-| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Tiến độ hiện tại là 0/8. |
+| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S02. |
 | R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và sẽ tự nộp. | Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
 ## Trạng thái thực hiện S02
 
-Kết quả cụ thể và đường dẫn bằng chứng nằm trong [biên bản S02](s02-environment.md).
+Kết quả đối chiếu sau khi sửa nằm trong [bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02). Phần kỹ thuật đạt, checkpoint của sinh viên còn mở.
 
 | Yêu cầu | Đã xác minh trong S02 | Phần còn mở |
 | --- | --- | --- |
-| R03 | Điều kiện đầu S02 dùng bảng giá và số danh mục từ JSON riêng. | Kiểm dữ liệu và assertion pattern của suite ba FR ở các bước sau. |
+| R03 | JSON riêng cung cấp số sản phẩm seed, ngưỡng và tổng giỏ, số danh mục. Probe dùng assertion trạng thái UI, cấu trúc danh sách, giá trị request/HTTP và hậu điều kiện lượt dùng. | Kiểm JSON, ≥12 ca và ≥3 pattern assertion trên suite của từng FR ở các bước sau. |
 | R04 | Smoke Pass trên Chromium và WebKit ở Windows, Firefox ở Ubuntu WSL. | Cần đủ chín lượt chính thức theo cặp FR × browser ở S07. |
-| R05 | Ba HTML report mẫu có MSSV và timestamp ISO nhìn thấy được. Báo cáo sao chép mở được và hiển thị attachment. | Sinh viên tự chạy smoke để xác nhận và tự thực thi các lượt chính thức. |
-| R10, R16 | Có nhật ký prompt S02, khóa phiên bản Playwright và kết quả kiểm thực. | Sinh viên ghi verdict, sửa đổi và hoàn thiện Appendix A. |
-| R12 | S02 bổ sung smoke và kiểm tra fixture vào repo. | Tám mốc commit spec nghiệp vụ vẫn ở S04–S08. |
+| R05 | Đã mở năm HTML report của đợt rà soát, gồm bản sao Chromium. Tất cả có dòng MSSV, ISO và attachment tương ứng. Chỉ mục ghi Codex là người chạy kỹ thuật. | Sinh viên tự chạy smoke, mở HTML, xác nhận demo và tự thực thi các lượt chính thức. |
+| F03-1, F09-1–F09-2, F14-1 | Đã thử được form bước 2, giỏ đúng ngưỡng và lượt dùng, danh sách 0/1/3. Hai lượt probe tái lập có 3 Pass và 2 Fail. Fail tại ngưỡng FR-09 có bằng chứng request, phản hồi và đối chiếu oracle. | Các probe mới xác minh điều kiện đầu. Các ca nghiệp vụ và triage chính thức theo lộ trình. |
+| R10, R16 | Có nhật ký prompt S02 và rà soát, khóa phiên bản Playwright và bằng chứng thực thi cục bộ. | Sinh viên ghi verdict, sửa đổi và hoàn thiện Appendix A. |
+| R12 | Hai commit ứng viên tại local `8e2f5ef5`, `8fa9254d` có diff thực trong `.spec.js`. Commit lưu trữ `44adb556` không có diff spec. | `origin/hw4/phuc` hiện có 0/8 ứng viên. C01–C09 là các cơ hội cho suite nghiệp vụ. Kiểm lại đếm SHA trên nhánh công khai, báo cáo HTML và Git log khi nộp. |
 
 ## Truy vết năm dòng chấm điểm
 

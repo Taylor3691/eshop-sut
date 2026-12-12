@@ -53,6 +53,8 @@ $env:STUDENT_ID | wsl.exe -d Ubuntu --exec bash "$linuxLauncher"
 
 Trỏ `SUT_DIR` tới đúng detached worktree đang phục vụ backend. Dùng tài khoản demo trong hướng dẫn SUT để đặt bốn biến môi trường `S02_DEMO_USER_EMAIL`, `S02_DEMO_USER_PASSWORD`, `S02_DEMO_ADMIN_EMAIL` và `S02_DEMO_ADMIN_PASSWORD`. Đặt thêm `STUDENT_ID` và thư mục report như ở phần smoke. Chạy `npm run test:s02:preconditions`.
 
-Fixture dùng giá và trạng thái trong `automation/data/s02-preconditions.json`. Chỉ chạy trên database của worktree riêng. Để kiểm tra tái lập, dừng và khởi động lại **backend của worktree** để reseed, đợi dịch vụ sẵn sàng và chạy lại với thư mục report khác. Đối chiếu attachment `dieu-kien-dau` giữa hai lượt và giữ cả kết quả Fail quan sát được. Các lượt S02 được lưu riêng với ma trận chín lượt chính thức.
+Fixture dùng `automation/data/s02-preconditions.json`. Runner kiểm tra SHA và xác minh dịch vụ cổng 3000 đọc đúng database dưới `HW4/.local/` trước khi thay dữ liệu. Chạy tuần tự, một lượt probe tại một thời điểm trên worktree này. Trước mỗi lượt, dừng và khởi động lại **backend của worktree** để reseed, đợi `GET /api/products` trả đúng 5 sản phẩm, rồi chọn thư mục report mới. Probe FR-03 và FR-09 thay đổi dữ liệu demo trong phiên, nên cần reseed kể cả khi lượt trước dừng giữa chừng. Đối chiếu attachment `dieu-kien-dau` giữa hai lượt và giữ cả kết quả Fail quan sát được.
+
+Để xác nhận cá nhân ở S02, sinh viên tự chạy smoke theo các lệnh ở trên, mở HTML và kiểm `Run by`, timestamp ISO và attachment `moi-truong-smoke` có 5 sản phẩm demo. Ghi thời điểm, browser và đường dẫn report của chính lượt đó vào biên bản S02. Các lượt kỹ thuật S02 được lưu riêng với ma trận chín lượt chính thức.
 
 Báo cáo S02, log và bản xuất AI Audit nằm dưới [`reports/local/`](reports/local/). Thư mục này được Git bỏ qua vì chứa MSSV và dữ liệu cục bộ. Bằng chứng nộp bài có thể dùng `reports/html/` theo lộ trình.

@@ -95,6 +95,6 @@ Các chỉnh sửa dưới đây hoàn tất ở mức tài liệu. Cột cuối
 
 ## Mức sẵn sàng
 
-[Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi phạm vi đã chốt, hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và xác nhận của sinh viên rằng môn không có bài giảng automation. Mã môn cần đối chiếu khi hoàn thiện Appendix A. Smoke ba browser và kiểm khả năng tạo fixture/UI thuộc S02–S03. S02 chưa bắt đầu.
+[Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi phạm vi đã chốt, hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và xác nhận của sinh viên rằng môn không có bài giảng automation. Mã môn cần đối chiếu khi hoàn thiện Appendix A. [Bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02) ghi smoke trên ba engine, khả năng dựng fixture và checkpoint xác nhận còn chờ sinh viên.
 
 [Chiến lược kỹ thuật](technical-strategy.md) · [Lộ trình](implementation-roadmap.md) · [Ma trận truy vết](requirements-traceability.md) · [Checklist nộp bài](final-submission-checklist.md)

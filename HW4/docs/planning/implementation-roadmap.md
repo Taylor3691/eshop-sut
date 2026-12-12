@@ -5,7 +5,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | Bước | Phụ thuộc | Phút dự kiến | Kết quả chính |
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
-| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Môi trường, fixture và report đã kiểm tự động, chờ sinh viên xác nhận |
+| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đạt phần kỹ thuật sau rà soát, chờ sinh viên tự chạy và xác nhận demo |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Thiết kế ca, oracle, truy vết và audit |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
@@ -21,7 +21,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S01 – Chốt phạm vi và nguồn chấm
 
-**S01 đã chốt ngày 12/12/2026.** [Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi bằng chứng theo từng tiêu chí. Sinh viên xác nhận hạn nộp **12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00)**, sẽ tự nộp Moodle và xác nhận môn không có bài giảng automation. Mã môn cho Appendix A sẽ đối chiếu khi hoàn thiện phụ lục. S02 chưa bắt đầu.
+**S01 đã chốt ngày 12/12/2026.** [Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi bằng chứng theo từng tiêu chí. Sinh viên xác nhận hạn nộp **12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00)**, sẽ tự nộp Moodle và xác nhận môn không có bài giảng automation. Mã môn cho Appendix A sẽ đối chiếu khi hoàn thiện phụ lục.
 
 - **Mục tiêu và liên hệ.** Xác nhận lựa chọn, nguồn oracle và điều kiện nộp. R01, R12, R14, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** Bộ PDF, quyền đọc ref HW02 và bản SUT hiện có.
@@ -33,7 +33,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S02 – Chuẩn bị SUT, Playwright và report mẫu
 
-**Trạng thái ngày 12/12/2026:** [Biên bản S02](s02-environment.md) ghi smoke Pass trên Chromium, Firefox và WebKit, xác minh report mẫu sau sao chép, cùng hai lượt dựng lại fixture cho ba FR. Hai ca coupon đúng ngưỡng trả HTTP 400 và được giữ ở trạng thái Fail. Sinh viên còn cần tự chạy smoke và mở report. S03 chưa bắt đầu.
+**Rà soát ngày 12/12/2026.** Đạt phần kỹ thuật. Chromium, Firefox WSL và WebKit mỗi engine có một smoke Pass. Bản sao HTML mở được, hai lượt dựng fixture sau reseed đều có 3 Pass và 2 Fail. Hai ca coupon đúng ngưỡng vẫn giữ oracle HTTP 200, kết quả thực tế HTTP 400. Còn checkpoint sinh viên tự chạy, mở HTML và xác nhận môi trường cùng dữ liệu demo. S03 chưa bắt đầu. [Bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02)
 
 - **Mục tiêu và liên hệ.** Xác lập môi trường lặp lại được trước khi mở rộng suite. R03–R05, R12, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** S01 và Node tương thích lockfile.
