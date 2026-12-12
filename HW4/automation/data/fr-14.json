@@ -1,0 +1,374 @@
+{
+  "feature": "FR-14",
+  "fixtureProfiles": {
+    "seededList": "Đăng nhập Admin demo. Chụp tập ID/tên fixture theo dữ liệu đầu; mở Danh mục và chờ tải hoàn tất.",
+    "addCategory": "Đăng nhập Admin demo. Dựng danh sách tương ứng beforeCount, xác nhận tên ca chưa có. Tên dài 1/2 ký tự giữ nguyên, cô lập bằng reseed hoặc thay danh sách fixture.",
+    "deleteCategory": "Đăng nhập Admin demo. Dựng danh sách beforeCount chứa đúng targetName, xác nhận ID và 0 sản phẩm liên kết. Ghi ID của các dòng đối chứng trước khi xóa."
+  },
+  "cases": [
+    {
+      "id": "C-FR14-01",
+      "title": "Hiển thị đúng ID và tên của nhiều danh mục",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-CAT-013"
+      ],
+      "adaptation": "Chuyển oracle API sang đối chiếu cặp ID và tên trên bảng Web Admin.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "seededList",
+      "input": {
+        "categoryCount": 3
+      },
+      "expected": {
+        "rowCount": 3,
+        "exactFixtureRows": true
+      },
+      "reach": "Bảng đã tải xong. Kiểm số dòng dữ liệu và đối chiếu tập ID/tên theo fixture."
+    },
+    {
+      "id": "C-FR14-02",
+      "title": "Danh sách rỗng sau khi tải",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "BVA số dòng",
+      "sourceIds": [
+        "TC-CAT-014",
+        "TC-BVA-CAT-013"
+      ],
+      "adaptation": "Chuyển oracle API sang đối chiếu cặp ID và tên trên bảng Web Admin.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "seededList",
+      "input": {
+        "categoryCount": 0
+      },
+      "expected": {
+        "rowCount": 0,
+        "exactFixtureRows": true
+      },
+      "reach": "Bảng đã tải xong. Kiểm số dòng dữ liệu và đối chiếu tập ID/tên theo fixture."
+    },
+    {
+      "id": "C-FR14-03",
+      "title": "Danh sách hiển thị đúng một danh mục",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "BVA số dòng",
+      "sourceIds": [
+        "TC-BVA-CAT-014"
+      ],
+      "adaptation": "Chuyển oracle API sang đối chiếu cặp ID và tên trên bảng Web Admin.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "seededList",
+      "input": {
+        "categoryCount": 1
+      },
+      "expected": {
+        "rowCount": 1,
+        "exactFixtureRows": true
+      },
+      "reach": "Bảng đã tải xong. Kiểm số dòng dữ liệu và đối chiếu tập ID/tên theo fixture."
+    },
+    {
+      "id": "C-FR14-04",
+      "title": "Thêm danh mục hợp lệ vào danh sách có dữ liệu",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-CAT-001"
+      ],
+      "adaptation": "Thao tác Thêm qua UI, giữ chuỗi tên nguồn và kiểm dữ liệu sau tải lại.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "Đồ gia dụng",
+        "beforeCount": 3
+      },
+      "expected": {
+        "rowCount": 4,
+        "nameFoundExactlyOnce": true,
+        "foundAfterReload": true,
+        "existingRowsPreserved": true
+      },
+      "reach": "Submit form bằng UI, quan sát kết quả cập nhật bảng, tải lại và đối chiếu đúng dòng."
+    },
+    {
+      "id": "C-FR14-05",
+      "title": "Giữ nguyên tên Unicode sau khi thêm và tải lại",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "Phân vùng ký tự Unicode",
+      "sourceIds": [
+        "TC-CAT-002"
+      ],
+      "adaptation": "Thao tác Thêm qua UI, giữ chuỗi tên nguồn và kiểm dữ liệu sau tải lại.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "Mẹ & Bé - Đồ chơi / Âm thanh",
+        "beforeCount": 3
+      },
+      "expected": {
+        "rowCount": 4,
+        "nameFoundExactlyOnce": true,
+        "foundAfterReload": true,
+        "existingRowsPreserved": true
+      },
+      "reach": "Submit form bằng UI, quan sát kết quả cập nhật bảng, tải lại và đối chiếu đúng dòng."
+    },
+    {
+      "id": "C-FR14-06",
+      "title": "Thêm tên dài một ký tự tại biên tối thiểu",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "BVA độ dài tên",
+      "sourceIds": [
+        "TC-CAT-003",
+        "TC-BVA-CAT-002"
+      ],
+      "adaptation": "Thao tác Thêm qua UI, giữ chuỗi tên nguồn và kiểm dữ liệu sau tải lại.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "A",
+        "beforeCount": 3
+      },
+      "expected": {
+        "rowCount": 4,
+        "nameFoundExactlyOnce": true,
+        "foundAfterReload": true,
+        "existingRowsPreserved": true
+      },
+      "reach": "Submit form bằng UI, quan sát kết quả cập nhật bảng, tải lại và đối chiếu đúng dòng."
+    },
+    {
+      "id": "C-FR14-07",
+      "title": "Thêm tên dài hai ký tự ngay trên biên",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "BVA độ dài tên",
+      "sourceIds": [
+        "TC-BVA-CAT-003"
+      ],
+      "adaptation": "Thao tác Thêm qua UI, giữ chuỗi tên nguồn và kiểm dữ liệu sau tải lại.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "TB",
+        "beforeCount": 3
+      },
+      "expected": {
+        "rowCount": 4,
+        "nameFoundExactlyOnce": true,
+        "foundAfterReload": true,
+        "existingRowsPreserved": true
+      },
+      "reach": "Submit form bằng UI, quan sát kết quả cập nhật bảng, tải lại và đối chiếu đúng dòng."
+    },
+    {
+      "id": "C-FR14-08",
+      "title": "Tên rỗng không tạo danh mục",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "BVA dưới biên độ dài",
+      "sourceIds": [
+        "TC-CAT-024",
+        "TC-BVA-CAT-001"
+      ],
+      "adaptation": "Gộp cùng giá trị biên. Kiểm hiệu ứng trên bảng thay vì mã HTTP API.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "",
+        "beforeCount": 3
+      },
+      "expected": {
+        "rowCount": 3,
+        "blankRows": 0,
+        "existingRowsPreserved": true,
+        "unchangedAfterReload": true
+      },
+      "reach": "Thử nộp tên rỗng và quan sát form chặn hoặc phản hồi. Bảng tải lại và so được chính xác tập dòng."
+    },
+    {
+      "id": "C-FR14-09",
+      "title": "Xóa danh mục độc lập và kiểm sau tải lại",
+      "rules": [
+        "F14-2"
+      ],
+      "technique": "Phân vùng không có sản phẩm liên kết",
+      "sourceIds": [
+        "TC-CAT-019",
+        "TC-BVA-CAT-015"
+      ],
+      "adaptation": "Chuyển thao tác xóa từ API sang UI.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "deleteCategory",
+      "input": {
+        "beforeCount": 2,
+        "targetName": "Danh mục cần xóa",
+        "linkedProducts": 0
+      },
+      "expected": {
+        "rowCount": 1,
+        "targetAbsent": true,
+        "absentAfterReload": true,
+        "otherRowsPreserved": true
+      },
+      "reach": "Đã bấm Xóa trong dòng đúng ID. Chờ bảng cập nhật, tải lại và kiểm đích cùng các dòng đối chứng."
+    },
+    {
+      "id": "C-FR14-10",
+      "title": "Xóa đúng dòng giữa và giữ hai dòng đối chứng",
+      "rules": [
+        "F14-2"
+      ],
+      "technique": "Cô lập bản ghi theo ID",
+      "sourceIds": [
+        "TC-CAT-025"
+      ],
+      "adaptation": "Biến thể web bổ sung, kiểm riêng trạng thái sau xóa.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "deleteCategory",
+      "input": {
+        "beforeCount": 3,
+        "targetName": "Đồng hồ thông minh",
+        "linkedProducts": 0
+      },
+      "expected": {
+        "rowCount": 2,
+        "targetAbsent": true,
+        "absentAfterReload": true,
+        "otherRowsPreserved": true
+      },
+      "reach": "Đã bấm Xóa trong dòng đúng ID. Chờ bảng cập nhật, tải lại và kiểm đích cùng các dòng đối chứng."
+    },
+    {
+      "id": "C-FR14-11",
+      "title": "Xóa danh mục cuối về bảng rỗng",
+      "rules": [
+        "F14-2"
+      ],
+      "technique": "Chuyển trạng thái 1 → 0",
+      "sourceIds": [
+        "TC-BVA-CAT-013",
+        "TC-BVA-CAT-014"
+      ],
+      "adaptation": "Biến thể web bổ sung, kiểm riêng trạng thái sau xóa.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "deleteCategory",
+      "input": {
+        "beforeCount": 1,
+        "targetName": "Danh mục cuối",
+        "linkedProducts": 0
+      },
+      "expected": {
+        "rowCount": 0,
+        "targetAbsent": true,
+        "absentAfterReload": true,
+        "otherRowsPreserved": true
+      },
+      "reach": "Đã bấm Xóa trong dòng đúng ID. Chờ bảng cập nhật, tải lại và kiểm đích cùng các dòng đối chứng."
+    },
+    {
+      "id": "C-FR14-12",
+      "title": "Thêm danh mục đầu tiên vào bảng rỗng",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "Chuyển trạng thái 0 → 1",
+      "sourceIds": [
+        "TC-BVA-CAT-013",
+        "TC-BVA-CAT-014"
+      ],
+      "adaptation": "Biến thể web bổ sung, dùng trạng thái rỗng làm điều kiện đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "Danh mục đầu tiên",
+        "beforeCount": 0
+      },
+      "expected": {
+        "rowCount": 1,
+        "nameFoundExactlyOnce": true,
+        "foundAfterReload": true
+      },
+      "reach": "Bảng rỗng đã tải. Submit form và đợi dòng đầu tiên xuất hiện, đối chiếu sau tải lại."
+    },
+    {
+      "id": "C-FR14-13",
+      "title": "Giữ dấu câu ASCII trong tên danh mục",
+      "rules": [
+        "F14-1"
+      ],
+      "technique": "Phân vùng ký tự",
+      "sourceIds": [
+        "TC-CAT-002"
+      ],
+      "adaptation": "Kiểm riêng dấu câu ASCII. Dùng dự phòng sau khi xác nhận mục tiêu phân biệt với ca tên Unicode.",
+      "selection": "reserve",
+      "readiness": "projected",
+      "fixture": "addCategory",
+      "input": {
+        "name": "Audio & Video",
+        "beforeCount": 3
+      },
+      "expected": {
+        "rowCount": 4,
+        "foundAfterReload": true,
+        "exactName": "Audio & Video"
+      },
+      "reach": "Submit form, tải lại và đọc đúng tên có ký tự &."
+    },
+    {
+      "id": "C-FR14-14",
+      "title": "Thêm lại tên của danh mục đã xóa",
+      "rules": [
+        "F14-1",
+        "F14-2"
+      ],
+      "technique": "Chuyển trạng thái xóa → tạo lại",
+      "sourceIds": [
+        "TC-CAT-025"
+      ],
+      "adaptation": "Phát triển luồng tạo/xóa thành ca dự phòng kiểm vòng đời.",
+      "selection": "reserve",
+      "readiness": "projected",
+      "fixture": "deleteCategory",
+      "input": {
+        "beforeCount": 2,
+        "targetName": "Đồng hồ thông minh",
+        "linkedProducts": 0
+      },
+      "expected": {
+        "temporarilyAbsent": true,
+        "nameFoundExactlyOnce": true,
+        "rowCount": 2,
+        "foundAfterReload": true
+      },
+      "reach": "Quan sát đích biến mất qua UI. Tạo lại cùng tên, xác minh đúng một dòng sau tải lại."
+    }
+  ]
+}

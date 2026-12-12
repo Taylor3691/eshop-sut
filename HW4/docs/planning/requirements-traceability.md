@@ -28,6 +28,18 @@ Kết quả đối chiếu sau khi sửa nằm trong [bảng nghiệm thu S02](s
 | R10, R16 | Có nhật ký prompt S02 và rà soát, khóa phiên bản Playwright và bằng chứng thực thi cục bộ. | Sinh viên ghi verdict, sửa đổi và hoàn thiện Appendix A. |
 | R12 | Hai commit ứng viên tại local `8e2f5ef5`, `8fa9254d` có diff thực trong `.spec.js`. Commit lưu trữ `44adb556` không có diff spec. | `origin/hw4/phuc` hiện có 0/8 ứng viên. C01–C09 là các cơ hội cho suite nghiệp vụ. Kiểm lại đếm SHA trên nhánh công khai, báo cáo HTML và Git log khi nộp. |
 
+## Trạng thái thực hiện S03
+
+| Yêu cầu | Đã có ở bước thiết kế | Phần còn mở |
+| --- | --- | --- |
+| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` trong JSON. 39 ca chính, 5 dự phòng, 9 hoãn. | Sinh viên duyệt và chốt các ca có thể đến hành vi đích. FR-03 cần thêm bằng chứng để đạt ≥12 ca khả thi. |
+| R03, F03-1–F14-2 | Ba tệp JSON hợp lệ, mỗi FR có ba nhóm assertion dự kiến, điều kiện đầu và tín hiệu tới đích. BVA và phép tính tiền đã đối chiếu theo README. | Đăng ký ca vào spec ở S04–S06, kiểm chất lượng assertion và ghi kết quả thực thi. |
+| R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu quan sát S02. | Sinh viên rà soát, ghi quyết định và sửa đổi thật. |
+| R10, R16 | Có nhật ký S03 và bảng theo artifact của mẫu AI-02. | Sinh viên điền Verdict, Reasoning, Student Fix, xác nhận checkpoint S02 và hoàn thiện Appendix A. |
+| R12 | S03 thêm dữ liệu và tài liệu thiết kế. Hai commit ứng viên spec trước đó vẫn được ghi ở S02. | Số commit test-script chưa tăng. Các mốc C01–C09 vẫn ở S04–S06. |
+
+Xem [biên bản thiết kế S03](s03-case-design.md) để kiểm nguồn, oracle và giới hạn của từng FR.
+
 ## Truy vết năm dòng chấm điểm
 
 | Criteria theo §15 | Điểm | Bước | Điều kiện kiểm chứng và bằng chứng |
@@ -61,74 +73,15 @@ Kết quả đối chiếu sau khi sửa nằm trong [bảng nghiệm thu S02](s
 | R15 | S11–S12 | Chuẩn bị gói trình bày 5–7 phút và biết tái chạy/chỉ bằng chứng. Tham dự khi được mời. | Điều kiện khi được chọn |
 | R16 | S01–S06, S09, S11 | G9.2 thể hiện qua thiết kế/chạy, G9.3 qua triage và critique, G9.4 qua nhiều lượt prompt, quyết định và diff review thật, khai tool và viết quy trình dạng văn bản. | Điều kiện chung |
 
-## Danh mục ca web dự kiến
+## Danh mục ca web sau thiết kế S03
 
-ID có tiền tố `A`, `B`, `C` tương ứng FR-03, FR-09, FR-14. Cột HW02 là ID gốc hoặc ca phát triển thêm từ ý tưởng HW02. Ở S03, chốt oracle, chi tiết điều kiện đầu và dữ liệu JSON. Cùng một kịch bản và oracle chạy trên ba browser vẫn là một ca. Ca mới cần kiểm tra hành vi riêng và có lý do bổ sung.
+Bản ghi JSON là nguồn thống nhất cho các ID. Mỗi ca ghi rule, ca HW02 hoặc lý do bổ sung, dữ liệu, oracle và dấu hiệu tới hành vi đích. Kết quả HW02 và probe S02 dùng để đánh giá đường đi. Một ID chạy trên ba browser vẫn là một ca.
 
-### FR-03 – Pool A (S04, C01–C03, 25 điểm)
-
-| ID | Rule | Ca HW02 | Kỳ vọng web |
+| FR | Nhóm ca chính | Dự phòng và giới hạn | Dữ liệu và bước triển khai |
 | --- | --- | --- | --- |
-| A01 | F03-1 | TC-FORGOT-001 | Email demo đã đăng ký chuyển sang bước nhập mã và hiển thị OTP đúng 6 chữ số. |
-| A02 | F03-1 | TC-FORGOT-002 | Email chưa đăng ký không tiếp tục được luồng reset có mã hợp lệ. Nội dung thông báo phụ thuộc oracle đã chốt. |
-| A03 | F03-1 | TC-FORGOT-003 | Kiểm validation định dạng tại form. Kiểm loại trường email theo FR-22 và xác định phản hồi quan sát được từ tầng nào để phân biệt với email chưa đăng ký ở A02. |
-| A04 | F03-1 | TC-FORGOT-004 | “Quay lại đăng nhập” đưa người dùng về trang đăng nhập. |
-| A05 | F03-1 | TC-UI-IND-001 | Chỉ báo phản ánh đúng bước hiện tại, ở cả bước yêu cầu mã và bước đặt lại. |
-| A06 | F03-2 | TC-FORGOT-005 | Mật khẩu mới hợp lệ dài 8 ký tự được lưu, đăng nhập thành công bằng mật khẩu mới. |
-| A07 | F03-2 | TC-FORGOT-006 | Mật khẩu hợp lệ dài 9 ký tự được chấp nhận. |
-| A08 | F03-2 | TC-FORGOT-007 | Mật khẩu dài 7 ký tự bị từ chối, trạng thái đổi mật khẩu không thành công. |
-| A09 | F03-2 | TC-FORGOT-008 | Thiếu chữ hoa bị từ chối. |
-| A10 | F03-2 | TC-FORGOT-009 | Thiếu chữ thường bị từ chối. |
-| A11 | F03-2 | TC-FORGOT-010 | Thiếu chữ số bị từ chối. |
-| A12 | F03-2 | TC-FORGOT-011 | Thiếu ký tự đặc biệt hợp lệ bị từ chối. |
-| A13 | F03-2 | TC-FORGOT-013 | Xác nhận không khớp bị từ chối khi có trường xác nhận. Nếu trường bị thiếu, ghi Blocked cho hành vi đối chiếu và kiểm riêng sự hiện diện của trường ở A19. |
-| A14 | F03-3 | TC-FORGOT-014 | Mã nhập sai dù đúng định dạng bị từ chối. |
-| A15 | F03-3 | TC-FORGOT-015 | OTP dài 5 chữ số bị từ chối hoặc UI ngăn gửi. |
-| A16 | F03-3 | TC-FORGOT-016 | OTP dài 7 chữ số không được chấp nhận như mã hợp lệ. Khi UI giới hạn độ dài, ghi rõ giá trị thực đã vào ô. |
-| A17 | F03-3 | TC-FORGOT-017 | OTP có ký tự không phải số không được chấp nhận. |
-
-**Ca dự phòng.** A18 kiểm trường email rỗng ở bước 1 (`TC-BVA-TRANS-002`). A19 kiểm sự hiện diện và kiểu password của trường xác nhận (FR-03/FR-22). A20 và A21 kiểm lần lượt trường OTP và mật khẩu mới là đầu vào bắt buộc ở bước 2 (FR-03). Với A20/A21, dùng trạng thái của trường tương ứng để quy kết nguyên nhân. Còn một rule FR-03 về liên kết OTP với email. Ghi kết quả rà soát oracle, khả năng quan sát từ UI và khoảng trống chưa xác minh ở S03/S08. Thời hạn/vô hiệu hóa theo SEC-07 là nội dung tham khảo.
-
-### FR-09 – Pool B (S05, C04–C06, 25 điểm)
-
-| ID | Rule | Ca HW02 | Kỳ vọng web |
-| --- | --- | --- | --- |
-| B01 | F09-2 | TC-COUPON-001 | SAVE10 hợp lệ cho tổng đơn rõ ràng trên ngưỡng, hiển thị tiền giảm 10% và thành tiền đúng. |
-| B02 | F09-2 | TC-COUPON-002 | BIGBUY hợp lệ cho tổng đơn rõ ràng trên ngưỡng, hiển thị giảm 50.000 ₫ và thành tiền đúng. |
-| B03 | F09-1 | TC-BVA-COUPON-001 | SAVE10 dưới ngưỡng 1 ₫ bị từ chối. |
-| B04 | F09-1 | TC-BVA-COUPON-002 | SAVE10 đúng 300.000 ₫ được chấp nhận. |
-| B05 | F09-1 | TC-BVA-COUPON-003 | SAVE10 trên ngưỡng 1 ₫ được chấp nhận. Chỉ đo điều kiện hợp lệ ở biên này khi quy tắc làm tròn chưa rõ. |
-| B06 | F09-1 | TC-BVA-COUPON-004 | BIGBUY dưới ngưỡng 1 ₫ bị từ chối. |
-| B07 | F09-1 | TC-BVA-COUPON-005 | BIGBUY đúng 500.000 ₫ được chấp nhận. |
-| B08 | F09-1 | TC-BVA-COUPON-006 | BIGBUY trên ngưỡng 1 ₫ được chấp nhận. |
-| B09 | F09-1 | TC-COUPON-006 | Mã không tồn tại bị từ chối. |
-| B10 | F09-1 | TC-COUPON-007 | Mã mẫu inactive bị từ chối khi các điều kiện khác đạt. |
-| B11 | F09-1 | TC-COUPON-008 | Mã EXPIRED bị từ chối dù giỏ đủ ngưỡng. |
-| B12 | F09-1 | TC-COUPON-009 | Khách chưa đăng nhập không áp dụng được mã qua luồng checkout thông thường. |
-| B13 | F09-1 | TC-COUPON-010 | Người dùng đã dùng đủ một lượt không được giảm tiền ở đơn tiếp theo với mã giới hạn một lượt. |
-| B14 | F09-1 | TC-BVA-COUPON-010 | Người dùng đã dùng một lượt vẫn còn đủ điều kiện cho lượt thứ hai của mã giới hạn hai lượt. |
-| B15 | F09-1, F09-2 | TC-BVA-COUPON-011, TC-COUPON-017 | Sau hai đơn thành công sử dụng mã hai lượt, đơn tiếp theo không được giảm với mã đó. |
-
-Các ca từ chối kiểm tổng đơn chưa giảm nếu UI checkout vẫn truy cập được. Với B12, phân biệt khách bị chặn ở cửa vào checkout với khách vào được nhưng không thể áp dụng mã. Ghi đúng điểm bị chặn. B16 dự phòng theo `TC-COUPON-013`, kiểm không có giảm giá khi để mã trống nếu chốt được oracle UI. Các quy tắc chuẩn hóa chữ hoa/thường, làm tròn và biên thời gian chờ xác nhận theo Q03.
-
-### FR-14 – Pool C (S06, C07–C09, 25 điểm)
-
-| ID | Rule | Ca HW02 | Kỳ vọng web Admin |
-| --- | --- | --- | --- |
-| C-FR14-01 | F14-1 | TC-CAT-013, chuyển thành UI | Bảng nhiều danh mục hiển thị đúng ID và tên fixture đã chuẩn bị. |
-| C-FR14-02 | F14-1 | TC-BVA-CAT-013, chuyển thành UI | Với fixture rỗng, bảng đã tải nhưng không có dòng dữ liệu. |
-| C-FR14-03 | F14-1 | TC-BVA-CAT-014, chuyển thành UI | Với đúng một danh mục, bảng hiển thị duy nhất dòng đó. |
-| C-FR14-04 | F14-1 | TC-CAT-001, chuyển thành UI | Thêm tên hợp lệ trong danh sách đang có dữ liệu, bảng xuất hiện đúng một dòng mới phù hợp. |
-| C-FR14-05 | F14-1 | TC-CAT-002, chuyển thành UI | Tên tiếng Việt có dấu sau khi tạo được hiển thị nguyên vẹn cả sau tải lại. |
-| C-FR14-06 | F14-1 | TC-CAT-003, chuyển thành UI | Tên hợp lệ một ký tự được thêm. |
-| C-FR14-07 | F14-1 | TC-BVA-CAT-003, chuyển thành UI | Tên hợp lệ hai ký tự được thêm. |
-| C-FR14-08 | F14-1 | TC-CAT-024 | Tên là chuỗi rỗng không tạo danh mục hoặc bản ghi trống sau tải lại. |
-| C-FR14-09 | F14-2 | TC-CAT-019, chuyển thành UI | Danh mục đích không có sản phẩm liên kết biến mất và vẫn vắng mặt sau tải lại. |
-| C-FR14-10 | F14-2 | TC-CAT-025, biến thể | Khi xóa một mục giữa nhiều dòng, ID và tên của các dòng đối chứng được bảo toàn. |
-| C-FR14-11 | F14-1, F14-2 | TC-BVA-CAT-013/014, biến thể | Xóa danh mục cuối chuyển bảng từ một dòng về không dòng dữ liệu. |
-| C-FR14-12 | F14-1 | TC-BVA-CAT-013/014, biến thể | Thêm vào danh sách đang rỗng chuyển bảng từ không dòng lên đúng một dòng dữ liệu. |
-
-C-FR14-13 dự phòng cho tên có dấu câu thông thường từ `TC-CAT-002`. C-FR14-14 dự phòng cho luồng thêm lại danh mục fixture đã xóa, phát triển từ `TC-CAT-025`. Chỉ chọn nếu oracle và hành vi quan sát phân biệt được với ca đã chốt. Theo Q02, phạm vi web gồm Thêm/Xem/Xóa. Tên chỉ có dấu cách (`TC-CAT-006`) và xóa mục có liên kết (`TC-CAT-020`) cần xác nhận oracle trước khi đưa vào suite.
+| FR-03 / A | A01–A05 kiểm điểm vào, email, điều hướng và chỉ báo. A15–A17 kiểm đầu vào OTP. A18–A21 kiểm bắt buộc hoặc sự hiện diện của đúng trường. | 9 ca chính dự kiến khả thi, 3 ca OTP cần chứng minh đi tới hành vi và quy kết được kết quả. A22–A23 dự phòng. A06–A14 hoãn tới khi điều kiện đầu hoặc tín hiệu lỗi đủ rõ. | [fr-03.json](../../automation/data/fr-03.json), S04 / C01–C03 |
+| FR-09 / B | B01–B02 kiểm tiền giảm và thành tiền. B03–B08 là sáu giá trị biên. B09–B12 kiểm các điều kiện mã/khách. B13–B15 kiểm lượt dùng. | 12 ca chính dự kiến khả thi, B10/B14/B15 cần dựng fixture hoặc chuỗi trạng thái. B16 dự phòng. B04/B07 giữ oracle chấp nhận ở đúng ngưỡng. | [fr-09.json](../../automation/data/fr-09.json), S05 / C04–C06 |
+| FR-14 / C | C-FR14-01 đến 03 kiểm danh sách 3/0/1. C-FR14-04 đến 08 và 12 kiểm Thêm, dữ liệu tên và chiều 0→1. C-FR14-09 đến 11 kiểm Xóa và hậu điều kiện. | 12 ca chính dự kiến khả thi. C-FR14-13/14 dự phòng. Oracle khoảng trắng, tên trùng và xóa danh mục có liên kết vẫn cần xác nhận. | [fr-14.json](../../automation/data/fr-14.json), S06 / C07–C09 |
 
 ## Ma trận evidence thực thi
 

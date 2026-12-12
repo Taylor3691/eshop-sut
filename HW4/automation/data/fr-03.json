@@ -1,0 +1,636 @@
+{
+  "feature": "FR-03",
+  "fixtureProfiles": {
+    "registeredEmail": "Tạo tài khoản demo riêng cho ca, xác nhận đăng nhập được và mở form Quên mật khẩu ở bước 1.",
+    "unknownEmail": "Mở bước 1. Xác nhận email fixture có định dạng hợp lệ và chưa tồn tại.",
+    "stepOne": "Mở bước 1 từ trang đăng nhập bằng UI storefront.",
+    "stepTwo": "Tạo tài khoản demo riêng, yêu cầu mã qua UI và đợi form bước 2. Lưu trạng thái đầu của tài khoản để xác nhận có đổi mật khẩu hay không.",
+    "resetWithConfirmation": "Dùng tài khoản demo riêng và OTP sinh trong phiên. Điều kiện đầu theo đặc tả là mã đúng cho tài khoản và form có ô xác nhận. Xác minh đủ điều kiện trước khi tính kết quả hành vi đích.",
+    "resetValidation": "Dùng tài khoản demo riêng và chuẩn bị các trường không phải mục tiêu với giá trị hợp lệ theo đặc tả. Chỉ thêm dữ liệu qua UI. Nếu lỗi bước trước cản việc quy kết, ghi Blocked."
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "title": "Email đã đăng ký hiển thị OTP đúng định dạng",
+      "rules": [
+        "F03-1"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-001"
+      ],
+      "adaptation": "Giữ luồng web, tách chỉ báo và điều hướng sang A04–A05.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "registeredEmail",
+      "input": {
+        "emailRef": "registered",
+        "requestOtp": true
+      },
+      "expected": {
+        "step": 2,
+        "otpFormat": "^[0-9]{6}$",
+        "messageVisible": true
+      },
+      "reach": "Form bước 2 tải và khối thông báo demo có thể kiểm định dạng. Chỉ lưu độ dài và kết quả so khớp.",
+      "limitation": "S02 xác minh mở được bước 2. Độ dài và tính ngẫu nhiên chưa được kiểm thử trong S03."
+    },
+    {
+      "id": "A02",
+      "title": "Email chưa đăng ký bị từ chối",
+      "rules": [
+        "F03-1"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-002"
+      ],
+      "adaptation": "Giữ ca web. Dùng trạng thái và ngữ nghĩa thông báo theo đặc tả.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "unknownEmail",
+      "input": {
+        "email": "unregistered@eshop.com",
+        "requestOtp": true
+      },
+      "expected": {
+        "step": 1,
+        "otpIssued": false,
+        "errorVisible": true
+      },
+      "reach": "Email hợp lệ về cú pháp được gửi, có phản hồi từ chối và form vẫn ở bước 1."
+    },
+    {
+      "id": "A03",
+      "title": "Email sai cú pháp bị chặn ở form",
+      "rules": [
+        "F03-1"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-003"
+      ],
+      "adaptation": "Giữ giá trị nguồn và phân biệt lỗi cú pháp với email chưa đăng ký.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepOne",
+      "input": {
+        "email": "invalid-email-format",
+        "requestOtp": true
+      },
+      "expected": {
+        "emailType": "email",
+        "typeMismatch": true,
+        "requestSent": false,
+        "step": 1
+      },
+      "reach": "Đã thử submit trường email sai cú pháp và có thể đọc thuộc tính, validity và sự kiện submit."
+    },
+    {
+      "id": "A04",
+      "title": "Quay lại trang đăng nhập từ bước 1",
+      "rules": [
+        "F03-1"
+      ],
+      "technique": "Chuyển trạng thái",
+      "sourceIds": [
+        "TC-FORGOT-004",
+        "TC-BVA-TRANS-003"
+      ],
+      "adaptation": "Gộp hai nguồn cùng điều hướng.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepOne",
+      "input": {
+        "action": "backToLogin"
+      },
+      "expected": {
+        "controlVisible": true,
+        "path": "/login"
+      },
+      "reach": "Bước 1 đã tải và kiểm được sự hiện diện của điều khiển. Điều khiển thiếu là Fail của ca này."
+    },
+    {
+      "id": "A05",
+      "title": "Chỉ báo thể hiện đúng bước hiện tại",
+      "rules": [
+        "F03-1"
+      ],
+      "technique": "Chuyển trạng thái",
+      "sourceIds": [
+        "TC-UI-IND-001",
+        "TC-BVA-TRANS-001"
+      ],
+      "adaptation": "Gộp oracle chỉ báo trong cùng luồng; ví dụ nhãn trong README không phải chuỗi bắt buộc.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "registeredEmail",
+      "input": {
+        "emailRef": "registered",
+        "requestOtp": true
+      },
+      "expected": {
+        "indicatorSteps": [
+          1,
+          2
+        ],
+        "totalSteps": 2
+      },
+      "reach": "Quan sát được hai trạng thái form. Kiểm chỉ báo tương ứng từng trạng thái, kể cả khi chỉ báo vắng mặt."
+    },
+    {
+      "id": "A06",
+      "title": "Mật khẩu hợp lệ tại biên 8 ký tự",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "BVA",
+      "sourceIds": [
+        "TC-FORGOT-005",
+        "TC-BVA-PW-LEN-002"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "blocked",
+      "fixture": "resetWithConfirmation",
+      "input": {
+        "newPassword": "Abc123@!",
+        "confirmationRef": "sameValue",
+        "passwordLength": 8,
+        "focus": "boundary"
+      },
+      "expected": {
+        "passwordChanged": true,
+        "loginWithNewPassword": true,
+        "loginWithOriginalPassword": false,
+        "errorVisible": false
+      },
+      "reach": "Có đủ trường, OTP hợp lệ, thao tác đổi qua UI và kiểm đăng nhập từ context mới.",
+      "limitation": "Form baseline thiếu ô xác nhận. Chưa chứng minh được OTP đúng đặc tả từ UI."
+    },
+    {
+      "id": "A07",
+      "title": "Mật khẩu hợp lệ tại biên 9 ký tự",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "BVA",
+      "sourceIds": [
+        "TC-FORGOT-006",
+        "TC-BVA-PW-LEN-003"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "blocked",
+      "fixture": "resetWithConfirmation",
+      "input": {
+        "newPassword": "Abc1234@!",
+        "confirmationRef": "sameValue",
+        "passwordLength": 9,
+        "focus": "boundary"
+      },
+      "expected": {
+        "passwordChanged": true,
+        "loginWithNewPassword": true,
+        "loginWithOriginalPassword": false,
+        "errorVisible": false
+      },
+      "reach": "Có đủ trường, OTP hợp lệ, thao tác đổi qua UI và kiểm đăng nhập từ context mới.",
+      "limitation": "Form baseline thiếu ô xác nhận. Chưa chứng minh được OTP đúng đặc tả từ UI."
+    },
+    {
+      "id": "A08",
+      "title": "Mật khẩu 7 ký tự bị từ chối",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "BVA",
+      "sourceIds": [
+        "TC-FORGOT-007",
+        "TC-BVA-PW-LEN-001"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "newPassword": "Abc12@!",
+        "confirmationRef": "sameValue",
+        "passwordLength": 7,
+        "focus": "boundary"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithNewPassword": false,
+        "loginWithOriginalPassword": true,
+        "errorVisible": true
+      },
+      "reach": "Form kiểm được đầu vào mật khẩu và có bằng chứng từ chối do đúng điều kiện đang kiểm.",
+      "limitation": "Nếu chỉ nhận lỗi chung hoặc bước trước chặn, chưa đủ căn cứ quy kết điều kiện mật khẩu; dùng ca đối chứng hợp lệ khi khả thi."
+    },
+    {
+      "id": "A09",
+      "title": "Mật khẩu thiếu chữ hoa bị từ chối",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-008",
+        "TC-BVA-COMP-UPPER-001"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "newPassword": "abc12345@!",
+        "confirmationRef": "sameValue",
+        "passwordLength": 10,
+        "focus": "uppercase"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithNewPassword": false,
+        "loginWithOriginalPassword": true,
+        "errorVisible": true
+      },
+      "reach": "Form kiểm được đầu vào mật khẩu và có bằng chứng từ chối do đúng điều kiện đang kiểm.",
+      "limitation": "Nếu chỉ nhận lỗi chung hoặc bước trước chặn, chưa đủ căn cứ quy kết điều kiện mật khẩu; dùng ca đối chứng hợp lệ khi khả thi."
+    },
+    {
+      "id": "A10",
+      "title": "Mật khẩu thiếu chữ thường bị từ chối",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-009",
+        "TC-BVA-COMP-LOWER-001"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "newPassword": "ABC12345@!",
+        "confirmationRef": "sameValue",
+        "passwordLength": 10,
+        "focus": "lowercase"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithNewPassword": false,
+        "loginWithOriginalPassword": true,
+        "errorVisible": true
+      },
+      "reach": "Form kiểm được đầu vào mật khẩu và có bằng chứng từ chối do đúng điều kiện đang kiểm.",
+      "limitation": "Nếu chỉ nhận lỗi chung hoặc bước trước chặn, chưa đủ căn cứ quy kết điều kiện mật khẩu; dùng ca đối chứng hợp lệ khi khả thi."
+    },
+    {
+      "id": "A11",
+      "title": "Mật khẩu thiếu chữ số bị từ chối",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-010",
+        "TC-BVA-COMP-DIGIT-001"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "newPassword": "Abcdefgh@!",
+        "confirmationRef": "sameValue",
+        "passwordLength": 10,
+        "focus": "digit"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithNewPassword": false,
+        "loginWithOriginalPassword": true,
+        "errorVisible": true
+      },
+      "reach": "Form kiểm được đầu vào mật khẩu và có bằng chứng từ chối do đúng điều kiện đang kiểm.",
+      "limitation": "Nếu chỉ nhận lỗi chung hoặc bước trước chặn, chưa đủ căn cứ quy kết điều kiện mật khẩu; dùng ca đối chứng hợp lệ khi khả thi."
+    },
+    {
+      "id": "A12",
+      "title": "Mật khẩu thiếu ký tự đặc biệt bị từ chối",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-011",
+        "TC-BVA-COMP-SPEC-001"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "deferred",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "newPassword": "Abcdefgh12",
+        "confirmationRef": "sameValue",
+        "passwordLength": 10,
+        "focus": "special"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithNewPassword": false,
+        "loginWithOriginalPassword": true,
+        "errorVisible": true
+      },
+      "reach": "Form kiểm được đầu vào mật khẩu và có bằng chứng từ chối do đúng điều kiện đang kiểm.",
+      "limitation": "Nếu chỉ nhận lỗi chung hoặc bước trước chặn, chưa đủ căn cứ quy kết điều kiện mật khẩu; dùng ca đối chứng hợp lệ khi khả thi."
+    },
+    {
+      "id": "A13",
+      "title": "Xác nhận khác mật khẩu bị từ chối",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "BVA độ lệch xác nhận",
+      "sourceIds": [
+        "TC-FORGOT-013",
+        "TC-BVA-MATCH-002"
+      ],
+      "adaptation": "Cùng quy tắc với nguồn, tách thiếu control sang A19.",
+      "selection": "deferred",
+      "readiness": "blocked",
+      "fixture": "resetWithConfirmation",
+      "input": {
+        "newPassword": "Abc12345@!",
+        "confirmation": "Abc12345@?"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithOriginalPassword": true,
+        "mismatchRejected": true
+      },
+      "reach": "Cả hai ô nhập tồn tại, đọc được giá trị dự kiến và hành vi đối chiếu được gọi.",
+      "limitation": "Thiếu ô xác nhận trên baseline theo đối chiếu tĩnh. Không gửi request ngoài UI để thay hành vi đích."
+    },
+    {
+      "id": "A14",
+      "title": "Mã sai giá trị dù đúng định dạng bị từ chối",
+      "rules": [
+        "F03-3"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-014"
+      ],
+      "adaptation": "Dùng dữ liệu thử của tài khoản demo và phân biệt giá trị sai với sai định dạng.",
+      "selection": "deferred",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "otpSample": "999999",
+        "otpIsIssuedValue": false,
+        "newPassword": "ValidPass1!",
+        "confirmationRef": "sameValue"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "otpRejected": true,
+        "step": 2
+      },
+      "reach": "Form đã nhận đầu vào đúng định dạng đặc tả, lỗi cho thấy OTP bị từ chối.",
+      "limitation": "Cần kiểm mã thử khác mã của chính phiên và loại trừ việc mật khẩu không hợp lệ làm dừng sớm."
+    },
+    {
+      "id": "A15",
+      "title": "OTP dưới biên 6 chữ số bị từ chối",
+      "rules": [
+        "F03-3"
+      ],
+      "technique": "BVA",
+      "sourceIds": [
+        "TC-FORGOT-015",
+        "TC-BVA-OTP-001"
+      ],
+      "adaptation": "Giữ dữ liệu nguồn. Phân biệt giới hạn nhập và lỗi ở bước xử lý.",
+      "selection": "primary",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "otpSample": "12345",
+        "focus": "length",
+        "newPassword": "ValidPass1!",
+        "confirmationRef": "sameValue"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "otpRejected": true,
+        "step": 2
+      },
+      "reach": "Ô đã nhận giá trị thử hoặc UI trực tiếp ngăn giá trị. Nếu gửi được, cần chứng minh lỗi đến từ đầu vào OTP.",
+      "limitation": "Thông báo chung hoặc lỗi mật khẩu trước khi xét OTP chưa chứng minh được hành vi đích."
+    },
+    {
+      "id": "A16",
+      "title": "OTP trên biên 6 chữ số bị từ chối",
+      "rules": [
+        "F03-3"
+      ],
+      "technique": "BVA",
+      "sourceIds": [
+        "TC-FORGOT-016",
+        "TC-BVA-OTP-003"
+      ],
+      "adaptation": "Giữ dữ liệu nguồn. Phân biệt giới hạn nhập và lỗi ở bước xử lý.",
+      "selection": "primary",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "otpSample": "1234567",
+        "focus": "length",
+        "newPassword": "ValidPass1!",
+        "confirmationRef": "sameValue"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "otpRejected": true,
+        "step": 2
+      },
+      "reach": "Ô đã nhận giá trị thử hoặc UI trực tiếp ngăn giá trị. Nếu gửi được, cần chứng minh lỗi đến từ đầu vào OTP.",
+      "limitation": "Thông báo chung hoặc lỗi mật khẩu trước khi xét OTP chưa chứng minh được hành vi đích."
+    },
+    {
+      "id": "A17",
+      "title": "OTP chứa ký tự ngoài chữ số bị từ chối",
+      "rules": [
+        "F03-3"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-017"
+      ],
+      "adaptation": "Giữ dữ liệu nguồn. Phân biệt giới hạn nhập và lỗi ở bước xử lý.",
+      "selection": "primary",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "otpSample": "12A45!",
+        "focus": "format",
+        "newPassword": "ValidPass1!",
+        "confirmationRef": "sameValue"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "otpRejected": true,
+        "step": 2
+      },
+      "reach": "Ô đã nhận giá trị thử hoặc UI trực tiếp ngăn giá trị. Nếu gửi được, cần chứng minh lỗi đến từ đầu vào OTP.",
+      "limitation": "Thông báo chung hoặc lỗi mật khẩu trước khi xét OTP chưa chứng minh được hành vi đích."
+    },
+    {
+      "id": "A18",
+      "title": "Email bắt buộc tại bước 1",
+      "rules": [
+        "F03-1"
+      ],
+      "technique": "BVA đầu vào rỗng",
+      "sourceIds": [
+        "TC-BVA-TRANS-002"
+      ],
+      "adaptation": "Đưa ca dự phòng vào nhóm chính vì đo required, khác A03 đo cú pháp.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepOne",
+      "input": {
+        "email": "",
+        "requestOtp": true
+      },
+      "expected": {
+        "valueMissing": true,
+        "requestSent": false,
+        "step": 1
+      },
+      "reach": "Thử submit khi ô email rỗng và đọc validity của chính ô đó."
+    },
+    {
+      "id": "A19",
+      "title": "Trường xác nhận mật khẩu mới được hiển thị",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Kiểm tra trạng thái UI",
+      "sourceIds": [
+        "TC-FORGOT-013",
+        "TC-BVA-MATCH-001"
+      ],
+      "adaptation": "Tách mặt nạ/hiện diện khỏi việc so khớp giá trị.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepTwo",
+      "input": {
+        "field": "passwordConfirmation"
+      },
+      "expected": {
+        "visible": true,
+        "type": "password"
+      },
+      "reach": "Form đặt lại đã hiện, có thể kiểm riêng trường xác nhận. Thiếu trường là kết quả của chính ca A19."
+    },
+    {
+      "id": "A20",
+      "title": "OTP bắt buộc tại bước 2",
+      "rules": [
+        "F03-3"
+      ],
+      "technique": "BVA đầu vào rỗng",
+      "sourceIds": [],
+      "adaptation": "Bổ sung ca kiểm trường bắt buộc từ form FR-03, theo cùng kỹ thuật với A18.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepTwo",
+      "input": {
+        "blankField": "otp"
+      },
+      "expected": {
+        "valueMissing": true,
+        "requestSent": false,
+        "step": 2
+      },
+      "reach": "Form hiện, kích hoạt submit và ghi validity của riêng ô OTP; kiểm ô còn lại đã có giá trị."
+    },
+    {
+      "id": "A21",
+      "title": "Mật khẩu mới bắt buộc tại bước 2",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "BVA đầu vào rỗng",
+      "sourceIds": [],
+      "adaptation": "Bổ sung ca kiểm trường bắt buộc độc lập với A20.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepTwo",
+      "input": {
+        "blankField": "newPassword"
+      },
+      "expected": {
+        "valueMissing": true,
+        "requestSent": false,
+        "step": 2
+      },
+      "reach": "Form hiện, kích hoạt submit và ghi validity của riêng ô mật khẩu; kiểm ô OTP đã có giá trị."
+    },
+    {
+      "id": "A22",
+      "title": "Mật khẩu dùng ký tự đặc biệt ngoài tập cho phép",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-FORGOT-012"
+      ],
+      "adaptation": "Giữ giá trị ca Domain và gộp ca BVA khi cùng mục tiêu.",
+      "selection": "reserve",
+      "readiness": "conditional",
+      "fixture": "resetValidation",
+      "input": {
+        "newPassword": "Abcdef123#",
+        "confirmationRef": "sameValue",
+        "passwordLength": 10,
+        "focus": "specialSet"
+      },
+      "expected": {
+        "passwordChanged": false,
+        "loginWithNewPassword": false,
+        "loginWithOriginalPassword": true,
+        "errorVisible": true
+      },
+      "reach": "Form kiểm được đầu vào mật khẩu và có bằng chứng từ chối do đúng điều kiện đang kiểm.",
+      "limitation": "Nếu chỉ nhận lỗi chung hoặc bước trước chặn, chưa đủ căn cứ quy kết điều kiện mật khẩu; dùng ca đối chứng hợp lệ khi khả thi."
+    },
+    {
+      "id": "A23",
+      "title": "Ô mật khẩu mới dùng kiểu password",
+      "rules": [
+        "F03-2"
+      ],
+      "technique": "Kiểm tra trạng thái UI",
+      "sourceIds": [],
+      "adaptation": "Ca dự phòng từ FR-22 cho ô mật khẩu mới, khác ô xác nhận tại A19.",
+      "selection": "reserve",
+      "readiness": "projected",
+      "fixture": "stepTwo",
+      "input": {
+        "field": "newPassword"
+      },
+      "expected": {
+        "visible": true,
+        "type": "password"
+      },
+      "reach": "Form bước 2 tải, kiểm đúng ô mật khẩu mới theo nhãn."
+    }
+  ]
+}

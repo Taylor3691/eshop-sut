@@ -44,7 +44,7 @@ Hai kết quả FR-09 tại biên thuộc cùng nhóm quan sát về điều ki�
 | Sinh viên tự chạy smoke, mở report và xác nhận dữ liệu demo | Chờ sinh viên làm và ghi nhận. |
 | R03–R05 và R12 ở cấp bài nộp | Có runner, JSON fixture mẫu và reporter đã kiểm. Chín lượt chính thức, suite FR và các mốc C01–C09 vẫn ở các bước sau. Commit S02 có spec smoke và probe điều kiện đầu, còn các mốc commit nghiệp vụ đang ở 0/8. |
 
-Prompt S02 lúc `2026-12-12T03:50:42.991Z` và các phản hồi hiển thị tới thời điểm chụp được lưu trong [nhật ký AI](../../reports/local/ai-audit/transcript-s02.json). Các bằng chứng có MSSV nằm trong `reports/local/` và được Git bỏ qua. Rà soát của sinh viên, bug report chính thức và kết quả S03 chưa phát sinh.
+Prompt S02 lúc `2026-12-12T03:50:42.991Z` và các phản hồi hiển thị tới thời điểm chụp được lưu trong [nhật ký AI](../../reports/local/ai-audit/transcript-s02.json). Các bằng chứng có MSSV nằm trong `reports/local/` và được Git bỏ qua. Rà soát của sinh viên và bug report chính thức cần được ghi riêng khi phát sinh.
 
 ## Rà soát nghiệm thu S02
 
@@ -66,4 +66,4 @@ Prompt S02 lúc `2026-12-12T03:50:42.991Z` và các phản hồi hiển thị t�
 - **Data-driven và độ tin cậy.** Số sản phẩm, dữ liệu coupon và cấu hình số lượng danh mục ở JSON riêng. Các probe dùng assertion trạng thái UI, cấu trúc hoặc số lượng danh sách, giá trị request/HTTP và hậu điều kiện lượt dùng. Hai lượt cho kết quả nhất quán với một worker, không retry. Locator đi qua phần tử cha hoặc cột bảng vẫn phụ thuộc cấu trúc DOM baseline. Backend cần reseed giữa các lượt do OTP, đơn hàng và lượt dùng phát sinh trong database demo. Firefox Windows vẫn có lỗi môi trường đã ghi nhận, nên phần xác minh Firefox dùng WSL.
 - **Phạm vi chấm điểm.** Các probe chứng minh khả năng dựng điều kiện đầu. FR-03 còn oracle OTP và reset, FR-09 còn các điều kiện và công thức, FR-14 còn thao tác Thêm/Xóa và validation. Chưa có 12 ca mỗi FR, chín lượt nộp chính thức hay human review của sinh viên cho kết quả này. Git cục bộ có hai commit ứng viên thay đổi `.spec.js`, `8e2f5ef5` và `8fa9254d`. Ref `origin/hw4/phuc` hiện có 0 commit trong hai ứng viên. Các mốc C01–C09 tiếp tục áp dụng khi phát triển suite.
 
-Prompt rà soát lúc `2026-12-12T05:30:23.307Z` và các cập nhật Codex hiển thị tới thời điểm chụp nằm trong [nhật ký AI rà soát](../../reports/local/ai-audit/transcript-s02-review.json). Sinh viên còn cần ghi nhận lần tự chạy và điền các mục Verdict, Reasoning, Student Fix theo kết quả rà soát thực tế. Chưa chuyển sang S03.
+Prompt rà soát lúc `2026-12-12T05:30:23.307Z` và các cập nhật Codex hiển thị tới thời điểm chụp nằm trong [nhật ký AI rà soát](../../reports/local/ai-audit/transcript-s02-review.json). Sinh viên còn cần ghi nhận lần tự chạy và điền các mục Verdict, Reasoning, Student Fix theo kết quả rà soát thực tế. Phần thiết kế dùng kết quả kỹ thuật này được ghi tại [S03](s03-case-design.md).

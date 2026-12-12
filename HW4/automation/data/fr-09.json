@@ -1,0 +1,456 @@
+{
+  "feature": "FR-09",
+  "fixtureProfiles": {
+    "freshCheckout": "Tài khoản demo riêng có lượt dùng 0. Chuẩn bị sản phẩm fixture theo subtotal, thêm qua UI, kiểm tổng giỏ và điều kiện mã trước khi bấm Áp dụng.",
+    "inactiveCoupon": "Dùng freshCheckout và dựng mã INACTIVE50 giá trị cố định 50.000 ₫, ngưỡng 500.000 ₫, còn hạn và không hoạt động. Xác minh trạng thái mã trong worktree riêng.",
+    "guestCart": "Context khách mới, không có phiên đăng nhập. Thêm sản phẩm fixture và xác nhận giỏ đúng tổng, có nút Tiến hành thanh toán.",
+    "priorUsage": "Tài khoản riêng. Dựng số lượt dùng của chính mã theo usageBefore, đối chiếu trạng thái và giới hạn, rồi tạo giỏ qua UI. Ghi phương thức dựng trong log.",
+    "priorOrders": "Tài khoản riêng, dựng 2 đơn trước bằng checkout trên UI, kiểm thành công và xác nhận từng lượt đã ghi. Dựng giỏ mới qua UI cho lần áp dụng đang kiểm."
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "title": "Mã phần trăm giảm đúng 10% tại 500.000 ₫",
+      "rules": [
+        "F09-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-COUPON-001",
+        "TC-COUPON-014"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "SAVE10",
+        "subtotal": 500000,
+        "threshold": 300000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": true,
+        "discount": 50000,
+        "total": 450000
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout."
+    },
+    {
+      "id": "B02",
+      "title": "Mã cố định giảm đúng 50.000 ₫ tại 600.000 ₫",
+      "rules": [
+        "F09-2"
+      ],
+      "technique": "Phân vùng tương đương",
+      "sourceIds": [
+        "TC-COUPON-002",
+        "TC-COUPON-015",
+        "TC-BVA-COUPON-007",
+        "TC-BVA-COUPON-013"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "BIGBUY",
+        "subtotal": 600000,
+        "threshold": 500000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": true,
+        "discount": 50000,
+        "total": 550000
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout.",
+      "limitation": "S02 đã thao tác cùng tổng và mã. Phép so tiền chính thức còn chờ suite."
+    },
+    {
+      "id": "B03",
+      "title": "SAVE10 dưới ngưỡng 1 ₫ bị từ chối",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ba điểm",
+      "sourceIds": [
+        "TC-BVA-COUPON-001"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "SAVE10",
+        "subtotal": 299999,
+        "threshold": 300000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "belowMinimum",
+        "total": 299999
+      },
+      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm."
+    },
+    {
+      "id": "B04",
+      "title": "SAVE10 đúng ngưỡng được chấp nhận",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ba điểm",
+      "sourceIds": [
+        "TC-BVA-COUPON-002"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "SAVE10",
+        "subtotal": 300000,
+        "threshold": 300000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": true
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout.",
+      "limitation": "S02 đã ghi HTTP 400 với đúng mã và tổng. Giữ oracle chấp nhận theo C3. Chưa có lượt chạy suite của ca này."
+    },
+    {
+      "id": "B05",
+      "title": "SAVE10 trên ngưỡng 1 ₫ được chấp nhận",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ba điểm",
+      "sourceIds": [
+        "TC-BVA-COUPON-003"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "SAVE10",
+        "subtotal": 300001,
+        "threshold": 300000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": true
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout.",
+      "limitation": "Chỉ kiểm chấp nhận theo C3. Q03 chưa chốt cách làm tròn phần lẻ VND."
+    },
+    {
+      "id": "B06",
+      "title": "BIGBUY dưới ngưỡng 1 ₫ bị từ chối",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ba điểm",
+      "sourceIds": [
+        "TC-BVA-COUPON-004"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "BIGBUY",
+        "subtotal": 499999,
+        "threshold": 500000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "belowMinimum",
+        "total": 499999
+      },
+      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm."
+    },
+    {
+      "id": "B07",
+      "title": "BIGBUY đúng ngưỡng được chấp nhận",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ba điểm",
+      "sourceIds": [
+        "TC-BVA-COUPON-005"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "BIGBUY",
+        "subtotal": 500000,
+        "threshold": 500000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": true
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout.",
+      "limitation": "S02 đã ghi HTTP 400 với đúng mã và tổng. Giữ oracle chấp nhận theo C3. Chưa có lượt chạy suite của ca này."
+    },
+    {
+      "id": "B08",
+      "title": "BIGBUY trên ngưỡng 1 ₫ được chấp nhận",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ba điểm",
+      "sourceIds": [
+        "TC-BVA-COUPON-006"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "BIGBUY",
+        "subtotal": 500001,
+        "threshold": 500000,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": true
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout."
+    },
+    {
+      "id": "B09",
+      "title": "Mã không tồn tại bị từ chối",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "Bảng quyết định C1",
+      "sourceIds": [
+        "TC-COUPON-006"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "KHONGTONTAI",
+        "subtotal": 500000,
+        "exists": false
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "unknownCode",
+        "total": 500000
+      },
+      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm."
+    },
+    {
+      "id": "B10",
+      "title": "Mã không hoạt động bị từ chối",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "Bảng quyết định C1",
+      "sourceIds": [
+        "TC-COUPON-007",
+        "TC-BVA-COUPON-018"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "conditional",
+      "fixture": "inactiveCoupon",
+      "input": {
+        "code": "INACTIVE50",
+        "subtotal": 600000,
+        "threshold": 500000,
+        "active": false,
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "inactiveCode",
+        "total": 600000
+      },
+      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm.",
+      "limitation": "S02 chưa thử fixture inactive. Không dùng mã không tồn tại làm đại diện cho mã inactive."
+    },
+    {
+      "id": "B11",
+      "title": "Mã hết hạn bị từ chối dù đủ ngưỡng",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "Bảng quyết định C2",
+      "sourceIds": [
+        "TC-COUPON-008",
+        "TC-BVA-COUPON-014"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "EXPIRED",
+        "subtotal": 200000,
+        "threshold": 100000,
+        "expiry": "2020-01-01",
+        "usageBefore": 0
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "expired",
+        "total": 200000
+      },
+      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm."
+    },
+    {
+      "id": "B12",
+      "title": "Khách phải đăng nhập ở cửa vào checkout",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "Bảng quyết định C4",
+      "sourceIds": [
+        "TC-COUPON-009"
+      ],
+      "adaptation": "Chuyển nguồn API sang đường đi bình thường Giỏ hàng → Tiến hành thanh toán.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "guestCart",
+      "input": {
+        "code": "BIGBUY",
+        "subtotal": 600000,
+        "action": "continueCheckout"
+      },
+      "expected": {
+        "loginRequired": true,
+        "checkoutAvailable": false,
+        "couponApplied": false
+      },
+      "reach": "Nút từ giỏ đã được bấm. Quan sát điểm yêu cầu đăng nhập, sự vắng mặt của trạng thái giảm giá và chưa vào checkout.",
+      "limitation": "Đối chiếu tĩnh thấy Cart điều hướng tới đăng nhập. Ca đo cửa vào trên UI, không xác minh xác thực của API."
+    },
+    {
+      "id": "B13",
+      "title": "Mã một lượt bị từ chối sau một lượt dùng",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA giới hạn lượt dùng",
+      "sourceIds": [
+        "TC-COUPON-010",
+        "TC-BVA-COUPON-008"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "priorUsage",
+      "input": {
+        "code": "BIGBUY",
+        "subtotal": 600000,
+        "threshold": 500000,
+        "usageBefore": 1,
+        "maxUses": 1
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "usageLimit",
+        "total": 600000,
+        "usageAfter": 1
+      },
+      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm."
+    },
+    {
+      "id": "B14",
+      "title": "Còn lượt thứ hai của mã giới hạn hai lượt",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA ngay dưới giới hạn",
+      "sourceIds": [
+        "TC-BVA-COUPON-010"
+      ],
+      "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
+      "selection": "primary",
+      "readiness": "conditional",
+      "fixture": "priorUsage",
+      "input": {
+        "code": "VIP100",
+        "subtotal": 400000,
+        "threshold": 300000,
+        "usageBefore": 1,
+        "maxUses": 2
+      },
+      "expected": {
+        "accepted": true,
+        "discount": 100000,
+        "total": 300000
+      },
+      "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout.",
+      "limitation": "S02 xác nhận đọc lượt dùng 0→1. Cần thử fixture VIP100 có sẵn một lượt."
+    },
+    {
+      "id": "B15",
+      "title": "Đơn thứ ba không giảm sau hai đơn đã dùng mã",
+      "rules": [
+        "F09-1",
+        "F09-2"
+      ],
+      "technique": "BVA tại giới hạn và chuyển trạng thái",
+      "sourceIds": [
+        "TC-BVA-COUPON-011",
+        "TC-COUPON-011",
+        "TC-COUPON-017"
+      ],
+      "adaptation": "Gộp quan sát số lượt với điều kiện chặn lần mua kế tiếp. Hai đơn ở đầu là tiền điều kiện.",
+      "selection": "primary",
+      "readiness": "conditional",
+      "fixture": "priorOrders",
+      "input": {
+        "code": "VIP100",
+        "subtotal": 400000,
+        "usageBefore": 2,
+        "maxUses": 2
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "usageLimit",
+        "total": 400000,
+        "usageAfter": 2
+      },
+      "reach": "Hai checkout trước có bằng chứng thành công và 0→1→2. Lần áp dụng đang kiểm chạy trên giỏ thứ ba và bị từ chối vì hết lượt.",
+      "limitation": "Nếu một đơn chuẩn bị bị lỗi, ghi Blocked cho ca thứ ba."
+    },
+    {
+      "id": "B16",
+      "title": "Mã để rỗng không tạo giảm giá",
+      "rules": [
+        "F09-1"
+      ],
+      "technique": "BVA đầu vào rỗng",
+      "sourceIds": [
+        "TC-COUPON-013",
+        "TC-BVA-COUPON-017"
+      ],
+      "adaptation": "Giữ riêng chuỗi rỗng. Quy tắc chuẩn hóa khoảng trắng cần xác nhận.",
+      "selection": "reserve",
+      "readiness": "projected",
+      "fixture": "freshCheckout",
+      "input": {
+        "code": "",
+        "subtotal": 400000
+      },
+      "expected": {
+        "couponApplied": false,
+        "total": 400000
+      },
+      "reach": "Checkout tải. Kiểm ô mã rỗng, thao tác Áp dụng bị chặn hoặc có phản hồi từ chối. Tổng vẫn là 400.000 ₫."
+    }
+  ]
+}
