@@ -99,5 +99,31 @@
     "type": "edge",
     "scenario": "lockout_at_threshold",
     "failedAttempts": 3
+  },
+  {
+    "id": "TC-FR02-13",
+    "title": "Valid email with empty password blocked by HTML5 required validation",
+    "type": "negative",
+    "scenario": "empty_password_only",
+    "email": "test@eshop.com",
+    "password": "",
+    "expectedUrl": "/login"
+  },
+  {
+    "id": "TC-FR02-14",
+    "title": "Valid login stores well-formed JWT and preserves session across page reload",
+    "type": "positive",
+    "scenario": "jwt_session_persistence",
+    "email": "test@eshop.com",
+    "password": "Test1234!",
+    "expectedUrl": "/"
+  },
+  {
+    "id": "TC-FR02-15",
+    "title": "FR-02 oracle: Locked account UI must display lockout notice instead of generic error",
+    "type": "edge",
+    "scenario": "lockout_ui_message",
+    "failedAttempts": 3,
+    "expectedError": "khóa"
   }
 ]

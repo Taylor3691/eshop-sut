@@ -143,6 +143,52 @@ test.describe('FR-02: Login and Account Lockout', () => {
           expect([403, 429]).toContain(lockCheck.status());
           break;
         }
+
+        case 'empty_password_only': {
+          await loginPage.emailInput.fill(tc.email!);
+          await loginPage.submit();
+          await expect(page).toHaveURL(`${CONFIG.storefrontUrl}${tc.expectedUrl}`);
+          const isPasswordValid = await loginPage.passwordInput.evaluate(
+            (el: HTMLInputElement) => el.checkValidity()
+          );
+          expect(isPasswordValid).toBe(false);
+          break;
+        }
+
+        case 'jwt_session_persistence': {
+          await loginPage.login(tc.email!, tc.password!);
+          await expect(page).toHaveURL(`${CONFIG.storefrontUrl}${tc.expectedUrl}`);
+
+          const token = await page.evaluate(() => localStorage.getItem('token'));
+          expect(token).toMatch(/^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+$/);
+
+          await page.reload();
+          await expect(loginPage.logoutButton).toBeVisible();
+          break;
+        }
+
+        case 'lockout_ui_message': {
+          const uniqueEmail = `lockout_ui_${Date.now()}_${Math.floor(Math.random() * 1000)}@eshop.com`;
+          const validPassword = 'ValidPass1!';
+          const regRes = await request.post(`${CONFIG.apiUrl}/register`, {
+            data: { name: 'Lockout UI Test', email: uniqueEmail, password: validPassword },
+          });
+          expect([200, 201]).toContain(regRes.status());
+
+          for (let i = 0; i < (tc.failedAttempts ?? 3); i++) {
+            await loginPage.fillCredentials(uniqueEmail, 'WrongPass1!');
+            await loginPage.submitAndWaitForLoginResponse();
+          }
+
+          // Account is now locked; submitting again via UI should show lockout feedback
+          await loginPage.fillCredentials(uniqueEmail, validPassword);
+          const lockedRes = await loginPage.submitAndWaitForLoginResponse();
+          expect([403, 429]).toContain(lockedRes.status());
+          await expect(loginPage.errorAlert).toContainText(tc.expectedError!, {
+            ignoreCase: true,
+          });
+          break;
+        }
       }
     });
   }
