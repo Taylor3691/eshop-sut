@@ -1,0 +1,22 @@
+{
+  "name": "eshop-hw04-automation",
+  "version": "1.0.0",
+  "description": "HW04 Data-driven & Multi-browser Playwright Automation Suite for EShop SUT",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:fr02": "playwright test tests/fr02-login.spec.ts",
+    "test:fr08": "playwright test tests/fr08-checkout.spec.ts",
+    "test:fr13": "playwright test tests/fr13-dashboard.spec.ts",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report reports/html-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

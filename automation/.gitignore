@@ -1,0 +1,5 @@
+node_modules/
+test-results/
+playwright/.cache/
+blob-report/
+debug.log
