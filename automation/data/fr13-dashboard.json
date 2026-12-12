@@ -82,5 +82,26 @@
     "title": "Clicking Logout clears adminToken and returns to Admin Login screen",
     "type": "positive",
     "scenario": "admin_logout"
+  },
+  {
+    "id": "TC-FR13-13",
+    "title": "API /api/admin/orders without Authorization token must return 401 or 403",
+    "type": "negative",
+    "scenario": "api_admin_orders_no_token",
+    "expectedStatuses": [401, 403]
+  },
+  {
+    "id": "TC-FR13-14",
+    "title": "FR-13 security: Customer JWT must be rejected (403) on /api/admin/orders",
+    "type": "edge",
+    "scenario": "api_admin_orders_customer_forbidden",
+    "expectedStatuses": [403]
+  },
+  {
+    "id": "TC-FR13-15",
+    "title": "Confirmed and shipping orders do not increase Delivered Revenue before delivery",
+    "type": "edge",
+    "scenario": "confirmed_and_shipping_excluded",
+    "orderAmount": 175000
   }
 ]

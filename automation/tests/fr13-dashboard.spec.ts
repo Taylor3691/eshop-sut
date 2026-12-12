@@ -13,6 +13,7 @@ interface DashboardTestCase {
   expectedAlert?: string;
   fakeToken?: string;
   orderAmount?: number;
+  expectedStatuses?: number[];
 }
 
 interface OrderRecord {
@@ -232,6 +233,51 @@ test.describe('FR-13: Admin Dashboard', () => {
           await expect(adminPage.loginHeading).toBeVisible();
           const token = await page.evaluate(() => localStorage.getItem('adminToken'));
           expect(token).toBeNull();
+          break;
+        }
+
+        case 'api_admin_orders_no_token': {
+          const res = await request.get(`${CONFIG.apiUrl}/admin/orders`);
+          expect(tc.expectedStatuses!).toContain(res.status());
+          break;
+        }
+
+        case 'api_admin_orders_customer_forbidden': {
+          const customerToken = await getCustomerToken(request);
+          const res = await request.get(`${CONFIG.apiUrl}/admin/orders`, {
+            headers: { Authorization: `Bearer ${customerToken}` },
+          });
+          expect(tc.expectedStatuses!).toContain(res.status());
+          break;
+        }
+
+        case 'confirmed_and_shipping_excluded': {
+          await adminPage.loginAsAdmin();
+          const beforeRevenue = await adminPage.getDeliveredRevenue();
+
+          const customerToken = await getCustomerToken(request);
+          const adminToken = await getAdminToken(request);
+          const createRes = await request.post(`${CONFIG.apiUrl}/checkout`, {
+            headers: { Authorization: `Bearer ${customerToken}` },
+            data: {
+              items: [{ id: 1, name: 'Shipping Product', price: tc.orderAmount!, quantity: 1 }],
+              total_amount: tc.orderAmount!,
+            },
+          });
+          expect([200, 201]).toContain(createRes.status());
+          const { orderId } = await createRes.json();
+
+          for (const nextStatus of ['confirmed', 'shipping']) {
+            const statusRes = await request.put(`${CONFIG.apiUrl}/admin/orders/${orderId}/status`, {
+              headers: { Authorization: `Bearer ${adminToken}` },
+              data: { status: nextStatus },
+            });
+            expect(statusRes.status()).toBe(200);
+          }
+
+          await adminPage.reloadAndWaitForOrders();
+          const afterRevenue = await adminPage.getDeliveredRevenue();
+          expect(afterRevenue).toBe(beforeRevenue);
           break;
         }
       }
