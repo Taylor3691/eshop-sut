@@ -1,6 +1,19 @@
 # Ma trận truy vết HW04
 
-Các dòng dưới đây là kế hoạch kiểm chứng. Trạng thái hiện tại là **chờ bằng chứng triển khai**. Khi thực hiện, cập nhật ID run, kết quả, SHA, file evidence và link thực ở `reports/run-index.md` hoặc báo cáo liên quan. Xem [mã yêu cầu và nguồn](requirements-analysis.md) và [lộ trình S01–S12](implementation-roadmap.md).
+Ma trận ghi tiêu chí và bằng chứng dự kiến. S01 đã có bằng chứng đối chiếu tài liệu và Git theo phần trạng thái bên dưới. Các lượt chạy, video và hồ sơ nộp còn chờ bằng chứng thực hiện. Xem [mã yêu cầu và nguồn](requirements-analysis.md) và [lộ trình S01–S12](implementation-roadmap.md).
+
+## Trạng thái thực hiện S01
+
+Ngày 12/12/2026, [hồ sơ S01](s01-scope-baseline.md) lưu bằng chứng cho các mục đã kiểm. Trạng thái của mỗi yêu cầu dưới đây chỉ áp dụng phần công việc S01.
+
+| Yêu cầu | Đã xác minh | Phần còn mở |
+| --- | --- | --- |
+| R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
+| R02 | Đối chiếu yêu cầu AI-first và học liệu Playwright tìm được trong workspace môn học. | Chờ xác nhận slide automation được môn học chỉ định và việc sinh viên đã đọc. Spec, JSON và kiểm thử ở các bước sau. |
+| R10 | Khởi tạo chỉ mục và lưu transcript gốc cục bộ cùng bản sao prompt đính kèm. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
+| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Kiểm link tới bản nộp sau khi công bố. Tám commit test-script là ngưỡng của các bước triển khai, hiện ghi nhận 0. |
+| R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận ngày nộp 14/12, lớp và MSSV, đồng thời sẽ tự nộp. | Giờ/múi giờ và hướng dẫn bổ sung cần đối chiếu trên Moodle. Bằng chứng nộp phát sinh ở S12. |
+| R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
 ## Truy vết năm dòng chấm điểm
 

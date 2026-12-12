@@ -4,7 +4,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 | Bước | Phụ thuộc | Phút dự kiến | Kết quả chính |
 | --- | --- | ---: | --- |
-| S01 | Kế hoạch | 20 | Chốt phạm vi, thông tin, nguồn và kênh nộp |
+| S01 | Kế hoạch | 20 | Đã xác nhận phạm vi và baseline, giờ hạn và học liệu chính thức còn mở |
 | S02 | S01 đã có baseline và thông tin chạy | 50 | Môi trường local, fixture và thử reporter |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Thiết kế ca, oracle, truy vết và audit |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
@@ -20,6 +20,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | **Tổng** | | **600** | |
 
 ## S01 – Chốt phạm vi và nguồn chấm
+
+**Trạng thái ngày 12/12/2026: đã xác nhận phần phạm vi và baseline.** [Hồ sơ S01](s01-scope-baseline.md) lưu SHA HW02/SUT, nguồn chấm, kết quả kiểm GitHub và nhật ký AI. Sinh viên xác nhận ba FR không trùng trong nhóm, ngày hạn 14/12, lớp, MSSV và quyền đưa nhánh lên repo và đăng Issue. FR-14 theo README, gồm Thêm/Xem/Xóa. Giờ và múi giờ Moodle, mã môn chính thức và việc đọc slide automation chính thức còn mở. Sinh viên sẽ tự nộp Moodle. Chưa chuyển sang S02.
 
 - **Mục tiêu và liên hệ.** Xác nhận lựa chọn, nguồn oracle và điều kiện nộp. R01, R12, R14, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** Bộ PDF, quyền đọc ref HW02 và bản SUT hiện có.
