@@ -8,7 +8,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đã nghiệm thu phần kỹ thuật và checkpoint sinh viên tự chạy, mở HTML và xác nhận demo |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Cả ba FR có 12 ca chính dự kiến khả thi. S04 đã kiểm 12 ca FR-03, A15–A17 vẫn Blocked |
 | S04 | S03 | 60 | FR-03 đạt phần kỹ thuật sau rà soát Chromium với 12 ca tới đích, 5 Pass, 7 Fail |
-| S05 | S03 | 65 | Suite FR-09 và C04–C06 |
+| S05 | S03 | 65 | FR-09 đạt phần kỹ thuật Chromium với 15 ca tới đích, 12 Pass, 3 Fail. Có C04–C06 |
 | S06 | S03 | 55 | Suite FR-14 và C07–C09 |
 | S07 | S04–S06 | 65 | Chín lượt thật và HTML reports |
 | S08 | Có fail để triage, chốt sau S07 | 30 | Triage, bug Markdown và Issues nếu có |
@@ -57,7 +57,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S04 – Tạo và review suite FR-03
 
-**Đạt phần kỹ thuật sau rà soát ngày 12/12/2026.** Tập Chromium có 12 ca tới mục tiêu, 5 Pass và 7 Fail tại oracle. Rà soát đã siết kiểm email chưa đăng ký, chặn submit đúng trường và phản hồi hiển thị. A15–A17 và luồng reset thiếu điều kiện đầu được ghi riêng. HTML chính thức và review cá nhân của sinh viên tiếp tục được ghi theo thực tế. S05 chưa bắt đầu. [Biên bản rà soát S04](s04-fr-03.md#rà-soát-s04)
+**Đạt phần kỹ thuật sau rà soát ngày 12/12/2026.** Tập Chromium có 12 ca tới mục tiêu, 5 Pass và 7 Fail tại oracle. Rà soát đã siết kiểm email chưa đăng ký, chặn submit đúng trường và phản hồi hiển thị. A15–A17 và luồng reset thiếu điều kiện đầu được ghi riêng. HTML chính thức và review cá nhân của sinh viên tiếp tục được ghi theo thực tế. [Biên bản rà soát S04](s04-fr-03.md#rà-soát-s04)
 
 - **Mục tiêu và liên hệ.** Đủ ca qua UI cho hai bước, OTP và xác thực mật khẩu mới. F03-1–F03-4, R02–R06, R10, R12, R16. Task 1 - Feature A.
 - **Tiền điều kiện.** S03, tài khoản và OTP demo hoạt động đủ để chuẩn bị ca.
@@ -68,6 +68,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 - **Git.** C01, C02, C03.
 
 ## S05 – Tạo và review suite FR-09
+
+**Đạt phần kỹ thuật ngày 12/12/2026.** Codex hoàn thành C04–C06, chạy 15 ca Chromium tới mục tiêu với 12 Pass, 3 Fail. B01 ghi sai lệch công thức phần trăm, B04/B07 ghi HTTP 400 đúng ngưỡng. B15 xác minh hai đơn UI ghi lượt 0→1→2 và lần áp kế tiếp bị từ chối. Có JSON, bảng quyết định, HTML, bằng chứng dọn fixture và nhật ký. Lượt chính thức và review cá nhân còn theo hồ sơ nộp. S06 chưa bắt đầu. [Biên bản S05](s05-fr-09.md)
 
 - **Mục tiêu và liên hệ.** Đủ ca qua UI cho C1–C5, biên tổng đơn, công thức và lượt dùng. F09-1–F09-2, R02–R06, R10, R12, R16. Task 1 - Feature B.
 - **Tiền điều kiện.** S03, fixture sản phẩm/mã và người dùng độc lập.

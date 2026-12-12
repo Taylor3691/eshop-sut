@@ -75,3 +75,16 @@ npx.cmd playwright show-report $env:PLAYWRIGHT_HTML_OUTPUT_DIR
 ```
 
 Tên test bắt đầu bằng ID của bản ghi trong `automation/data/fr-03.json`. Chú thích `fr03-target` cho biết script đã tới mục tiêu. Giữ Fail quan sát được và kiểm riêng ca thất bại ở điều kiện đầu. Các report thử lưu cục bộ vì ảnh hoặc error context có thể chứa dữ liệu phiên demo. [Biên bản S04](docs/planning/s04-fr-03.md)
+
+## Chạy suite FR-09 trên Chromium ở S05
+
+Khởi động backend và storefront từ detached worktree. Từ `HW4/`, đặt `SUT_DIR`, `PLAYWRIGHT_BROWSERS_PATH` và `STUDENT_ID` như phần S04. Chọn thư mục riêng cho lượt FR-09.
+
+```powershell
+$runId = [DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
+$env:PLAYWRIGHT_HTML_OUTPUT_DIR = Join-Path (Get-Location).Path "reports/local/s05/$runId/html"
+npx.cmd playwright test automation/specs/fr-09 --project=chromium
+npx.cmd playwright show-report $env:PLAYWRIGHT_HTML_OUTPUT_DIR
+```
+
+Fixture ghi dữ liệu vào SQLite của đúng worktree đã xác minh. Chạy mỗi lượt một lần trên worktree riêng, không dùng song song với suite khác đang thay dữ liệu. Các ca chỉ dùng checkout UI và dọn tài khoản, sản phẩm, mã riêng cùng đơn/lượt dùng do fixture tạo. Kiểm `fr09-target`, attachment về tiền và lịch sử lượt dùng trong HTML để quy kết kết quả. [Biên bản S05](docs/planning/s05-fr-09.md)
