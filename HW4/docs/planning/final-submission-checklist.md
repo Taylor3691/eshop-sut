@@ -80,7 +80,7 @@ Giữ tiêu đề cột và các dòng điểm theo §15. Điền `Self-Assessed
 
 | Rủi ro | Dấu hiệu cần kiểm | Bước xử lý |
 | --- | --- | --- |
-| Thiếu ca web có oracle rõ do dùng ca API HW02 hoặc vướng phạm vi Sửa | Một FR dưới 12 case ID đủ điều kiện, hoặc test phát sinh từ yêu cầu chưa xác nhận | S03–S06, xử lý Q02 và chốt ca dự phòng có oracle độc lập. |
+| Thiếu ca web có oracle rõ do dùng ca API HW02 hoặc chọn ca ngoài phạm vi đã chốt | Một FR dưới 12 case ID đủ điều kiện, hoặc test phát sinh từ yêu cầu chưa xác nhận | S03–S06, áp dụng phạm vi Thêm/Xem/Xóa của Q02 và chốt ca dự phòng có oracle độc lập. |
 | Sai trạng thái fixture do reseed hoặc dùng chung tài khoản | Tổng giỏ/lượt dùng sai, ca phụ thuộc lần chạy trước, hoặc OTP không cùng điều kiện đầu | S02, S04–S07, tái tạo fixture và chạy lại lượt bị ảnh hưởng. |
 | HTML thiếu thông tin quy trách nhiệm, lỗi trình duyệt hoặc thiếu attachment | Thiếu cặp, report trống, title thiếu MSSV/ISO hoặc mở lỗi sau giải nén | S02, S07, S12, xác minh từng run và mở lại bản gói. |
 | AI Audit thiếu prompt/output, sửa không chứng minh được hoặc demo thiếu review thật | Không truy được từ đoạn video tới diff, tương tác hay artefact | S03–S11, duy trì log từ đầu và lấy chính thay đổi được sinh viên xác nhận. |

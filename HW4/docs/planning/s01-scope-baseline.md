@@ -1,6 +1,6 @@
 # S01 - Phạm vi, nguồn chấm và baseline
 
-Đối chiếu ngày 12/12/2026 (UTC+07:00). **Trạng thái S01: đã xác nhận phạm vi, baseline và quyền repo. Giờ hạn Moodle và việc đọc slide automation chính thức còn mở.** Kết quả ghi nhận đến từ tài liệu, Git, metadata GitHub và xác nhận của sinh viên trong phiên S01.
+Đối chiếu ngày 12/12/2026 (UTC+07:00). **Trạng thái nghiệm thu S01: đạt phần phạm vi, baseline, metadata sinh viên và quyền repo. Hạn Moodle đầy đủ và việc đọc bài giảng automation của môn còn chờ xác nhận.** Kết quả ghi nhận đến từ tài liệu, Git, metadata GitHub và xác nhận của sinh viên trong phiên S01.
 
 ## Tiền điều kiện và quyết định đã có căn cứ
 
@@ -21,7 +21,7 @@ Dòng Pool D trong HW02 là FR-03 mobile. Bảng trên lấy FR-03 từ dòng Po
 
 ## Nguồn automation và repo nộp dự kiến
 
-Đã đối chiếu các nội dung multi-browser, HTML report, checkpoints/assertions và data-driven trong tài liệu trình bày/demo Playwright của workspace môn học, gồm `presentation/docs/playwright-slide-FB.md` và các kịch bản `02-checkpoints-assertions.md`, `03-data-driven-testing.md` trong `demo-testing-program/tools/playwright/video-scripts/`. Đây là tài liệu tham khảo tại chỗ. Slide automation do giảng viên chỉ định và việc sinh viên đã đọc slide vẫn cần xác nhận theo §6.
+Đã đối chiếu các nội dung multi-browser, HTML report, checkpoints/assertions và data-driven trong tài liệu trình bày/demo Playwright của workspace môn học, gồm `presentation/docs/playwright-slide-FB.md` và các kịch bản `02-checkpoints-assertions.md`, `03-data-driven-testing.md` trong `demo-testing-program/tools/playwright/video-scripts/`. Đây là tài liệu tham khảo tại chỗ. §6 yêu cầu đọc bài giảng automation có liên quan của môn trước khi bắt đầu. Hồ sơ chưa có tên hoặc link bài giảng phù hợp kèm xác nhận sinh viên đã đọc.
 
 Repo SUT gốc ghi trong đề là `ttbhanh/eshop-sut`. Remote `origin` của nhánh bài trỏ tới repo nộp dự kiến `Taylor3691/eshop-sut`. Kiểm tra chỉ đọc qua GitHub API và connector cho thấy repo công khai, đã bật Issues và tài khoản kết nối có các cờ quyền `pull`, `push`, `triage`. Sinh viên xác nhận có quyền đưa nhánh lên repo và đăng Issue. `git ls-remote` trả về `aff1bb8f7638e7925c808c69affa2fbef0ecd0e3` cho `refs/heads/hw4/phuc` tại thời điểm kiểm tra. Đường dẫn tới bản bài nộp và artifacts sẽ được kiểm khi bài được công bố. [Metadata GitHub](https://api.github.com/repos/Taylor3691/eshop-sut) · [Nhánh GitHub](https://github.com/Taylor3691/eshop-sut/tree/hw4/phuc)
 
@@ -39,7 +39,7 @@ Repo SUT gốc ghi trong đề là `ttbhanh/eshop-sut`. Remote `origin` của nh
 | Q06 | **Quyết định kế hoạch.** Dùng hai link Unlisted để trình bày riêng Task 2 và lần dùng Agent Skill. | Sinh viên xác nhận nội dung và quyền truy cập video tại S09–S10. |
 | Q07 | **Rủi ro môi trường đã nhận diện.** AGENTS nêu backend tự reset và seed khi khởi động. | Sinh viên dùng bản sao riêng và xác minh điều kiện seed ở S02. |
 | Q08 | **Chờ chạy thật.** Ba browser, mẫu HTML có MSSV và ISO timestamp, attachment và gói nộp cần bằng chứng thực thi. | Sinh viên kiểm ở S02, S07 và S12 theo lộ trình. |
-| R02 | **Chờ xác nhận học liệu.** Đã đọc tài liệu tham khảo Playwright và slide GitHub. Chưa có bằng chứng về slide automation môn học hoặc việc sinh viên đã đọc. | Sinh viên đối chiếu slide do môn học chỉ định trước khi triển khai automation theo §6. |
+| R02 | **Chờ xác nhận học liệu.** Đã đối chiếu tài liệu tham khảo Playwright và slide GitHub. Chưa có bằng chứng sinh viên đã đọc bài giảng automation có liên quan của môn. | Sinh viên xác nhận đã đọc và ghi nguồn bài giảng trước khi triển khai automation theo §6. |
 
 Đã đối chiếu câu hỏi về sự khác biệt giữa nhãn CRUD trong HW04 và phạm vi web FR-14 với sinh viên. Quyết định áp dụng README được ghi tại Q02. Nếu có hướng dẫn chấm bổ sung từ TA, dẫn nguồn đó cạnh quyết định.
 
@@ -55,6 +55,26 @@ Dùng Codex hỗ trợ đối chiếu đề, lập hồ sơ S01 và cập nhật
 | API GitHub, `git ls-remote` | Có kết quả chỉ đọc cho cấu hình, quyền tài khoản kết nối và SHA nhánh remote. Xác nhận quyền của sinh viên được ghi ở Q05. |
 | `git ls-files -- 'HW4/**/*.spec.js' 'HW4/**/*.spec.ts'` | Chưa có spec HW04 được Git theo dõi trong phạm vi kiểm tra. S01 tạo 0 commit test-script. |
 
-Phạm vi, baseline, ngày hạn do sinh viên cung cấp, lớp, MSSV và quyền repo đã được ghi nhận. Mốc giờ/múi giờ Moodle, mã môn chính thức và việc đọc slide automation vẫn chờ xác minh. Lộ trình dừng ở S01. Chưa có kết quả chạy SUT/Playwright, report HTML, bug xác nhận hay đánh giá điểm từ bước này.
+## Rà soát nghiệm thu S01
+
+Đã đối chiếu commit triển khai `d9715e7c8ef0aeef05ec754a2265ce8d8b277f47` với tiêu chí S01, đề HW04 §§4–6, 8–12, 14 và mẫu AI-02.
+
+Prompt rà soát lúc `2026-12-12T03:42:40.297Z` và phản hồi hiển thị tới thời điểm chụp được lưu tại `%LOCALAPPDATA%/HW04/ai-audit/transcript-s01-review.json`. Giữ bản xuất S01 ban đầu để truy vết các xác nhận của sinh viên.
+
+| Tiêu chí | Kết quả rà soát | Bằng chứng hoặc việc cần xác nhận |
+| --- | --- | --- |
+| Ba FR web khớp HW02 và ba Pool A–C (R01) | **Đạt.** Đã kiểm tra tài liệu. | Bảng phạm vi ở trên, `HW02_MAIN_REPORT.md` và các báo cáo HW02 tại `235938f9`. |
+| Phân công nhóm và MSSV cho metadata (R01, R05) | **Đạt phần xác nhận.** | Sinh viên xác nhận ba FR không trùng và cung cấp MSSV trong transcript S01. Report thật thuộc S02 trở đi. |
+| Baseline, oracle và quyết định FR-14 (R01, R16) | **Đạt.** Phạm vi S01 đã được ghi và thống nhất trong kế hoạch. | SHA `aff1bb8f`, không có diff phần SUT trước/sau commit S01. Sinh viên chốt Thêm/Xem/Xóa theo README. Chưa có xác nhận riêng của TA trong hồ sơ. |
+| Nguồn ghi hạn nộp (R14) | **Đạt một phần.** Có ngày 14/12 do sinh viên xác nhận. | Sinh viên còn cần đối chiếu giờ và múi giờ hiển thị trên Moodle, sau đó tự nộp. Mã môn cần đối chiếu khi hoàn thiện Appendix A. |
+| Repo dự kiến và quyền đăng Issue (R12) | **Đạt phần chuẩn bị S01.** | Kiểm lại repo công khai, bật Issues và nhánh remote. Sinh viên xác nhận quyền push và đăng Issue. Link bài nộp và 8 commit test-script được kiểm ở các bước tương ứng. |
+| Đọc bài giảng automation của môn (R02) | **Chờ sinh viên xác nhận.** | Đã xem tài liệu tham khảo. Cần tên hoặc link bài giảng có liên quan và xác nhận đã đọc trước khi bắt đầu automation theo §6. |
+| Khởi tạo nhật ký AI và trạng thái rà soát (R10, R16) | **Đạt phần lưu nguồn.** | Đã mở bản xuất S01, kiểm hai mốc tin nhắn và đối chiếu hai bản sao prompt với tệp gốc. Verdict, Student Fix, chữ ký và minh chứng Bloom-AI còn chờ các bước liên quan. |
+
+**Các chỉnh sửa sau rà soát.** Đồng bộ trạng thái Q02 và phạm vi Sửa của FR-14 giữa lộ trình, ma trận và checklist. Ghi rõ mức nghiệm thu của từng mục S01 và phân biệt metadata GitHub với bằng chứng đã công bố bài. Cách gọi học liệu bám theo §6, dùng “bài giảng automation có liên quan của môn”.
+
+**Phạm vi kiểm chứng.** Diff từ baseline tới commit S01 và HEAD trước rà soát không có thay đổi ở SUT. Git chưa có spec HW04, dữ liệu kiểm thử, cấu hình Playwright hay HTML report. Chất lượng code, coverage, assertion, data-driven, flaky behavior và lỗi SUT lúc chạy thuộc các bước thực thi. Các ứng viên trong ma trận truy vết vẫn là thiết kế. Tiến độ commit test-script là **0/8**.
+
+**Sẵn sàng cho S02.** Đã có baseline, phạm vi và MSSV trong bản ghi cục bộ. Việc đọc bài giảng liên quan cần xác nhận trước khi bắt đầu automation. Hạn chính xác vẫn là mục S01 còn mở. Lộ trình dừng tại S01.
 
 [Lộ trình](implementation-roadmap.md#s01--chốt-phạm-vi-và-nguồn-chấm) · [Ma trận truy vết](requirements-traceability.md#trạng-thái-thực-hiện-s01) · [Phân tích yêu cầu](requirements-analysis.md)

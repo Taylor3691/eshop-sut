@@ -5,7 +5,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | Bước | Phụ thuộc | Phút dự kiến | Kết quả chính |
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã xác nhận phạm vi và baseline, giờ hạn và học liệu chính thức còn mở |
-| S02 | S01 đã có baseline và thông tin chạy | 50 | Môi trường local, fixture và thử reporter |
+| S02 | Baseline và thông tin chạy ở S01, xác nhận đã đọc bài giảng liên quan theo §6 | 50 | Môi trường local, fixture và thử reporter |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Thiết kế ca, oracle, truy vết và audit |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
@@ -21,11 +21,11 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S01 – Chốt phạm vi và nguồn chấm
 
-**Trạng thái ngày 12/12/2026: đã xác nhận phần phạm vi và baseline.** [Hồ sơ S01](s01-scope-baseline.md) lưu SHA HW02/SUT, nguồn chấm, kết quả kiểm GitHub và nhật ký AI. Sinh viên xác nhận ba FR không trùng trong nhóm, ngày hạn 14/12, lớp, MSSV và quyền đưa nhánh lên repo và đăng Issue. FR-14 theo README, gồm Thêm/Xem/Xóa. Giờ và múi giờ Moodle, mã môn chính thức và việc đọc slide automation chính thức còn mở. Sinh viên sẽ tự nộp Moodle. Chưa chuyển sang S02.
+**Rà soát ngày 12/12/2026: S01 đạt phần phạm vi và baseline, còn mục chờ xác nhận.** [Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi bằng chứng theo từng tiêu chí. Sinh viên xác nhận phạm vi không trùng, ngày hạn 14/12, lớp, MSSV và quyền đưa nhánh lên repo và đăng Issue. FR-14 theo README, gồm Thêm/Xem/Xóa. Giờ và múi giờ Moodle, mã môn cho Appendix A và việc đọc bài giảng automation có liên quan của môn vẫn còn mở. Sinh viên sẽ tự nộp Moodle. Dừng tại S01.
 
 - **Mục tiêu và liên hệ.** Xác nhận lựa chọn, nguồn oracle và điều kiện nộp. R01, R12, R14, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** Bộ PDF, quyền đọc ref HW02 và bản SUT hiện có.
-- **Hoạt động.** Đối chiếu PDF, `HW02_MAIN_REPORT.md`, README SUT và tài liệu bài giảng automation. Chốt ba FR, vị trí repo bài, baseline SUT và đánh giá Q01–Q08. Ghi câu hỏi FR-14 về thao tác Sửa và danh sách chính sách đang cần xác nhận.
+- **Hoạt động.** Đối chiếu PDF, `HW02_MAIN_REPORT.md`, README SUT và bài giảng automation có liên quan. Chốt ba FR, vị trí repo bài, baseline SUT và đánh giá Q01–Q08. Ghi quyết định phạm vi FR-14 cùng nguồn và các chính sách còn cần xác nhận.
 - **Bàn giao.** Bảng chọn FR, bằng chứng đối chiếu HW02, nguồn trích dẫn, hạn/MSSV được xác nhận, repo dự kiến và danh sách câu hỏi.
 - **Chấp nhận và kiểm chứng.** Các FR khớp Pool A–C và HW02. Có nguồn ghi hạn Moodle, xác nhận nhóm và MSSV cho metadata. Quyền repo hoặc câu trả lời TA còn mở được ghi cùng người phụ trách, thời điểm cần quyết định và phần việc đang phụ thuộc. Khởi tạo nhật ký AI ngay nếu dùng AI từ bước này.
 - **Sinh viên.** Xác minh MSSV, hạn Moodle và múi giờ, sự phân công trong nhóm, quyền repo/Issues và liên hệ TA khi cần.
@@ -74,7 +74,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 ## S06 – Tạo và review suite FR-14
 
 - **Mục tiêu và liên hệ.** Đủ ca qua giao diện Admin cho Thêm/Xem/Xóa và tên bắt buộc. F14-1–F14-2, R02–R06, R10, R12, R16. Task 1 - Feature C.
-- **Tiền điều kiện.** S03 và tài khoản Admin demo. Q02 chi phối phần Sửa và cách kết luận coverage.
+- **Tiền điều kiện.** S03, tài khoản Admin demo và phạm vi Thêm/Xem/Xóa đã chốt ở Q02.
 - **Hoạt động.** Làm theo ba nhóm C07–C09. Dùng danh mục fixture cho danh sách 0/1/n, tạo với tên thường/Unicode/biên 1–2 ký tự, từ chối tên rỗng, xóa đúng dòng và kiểm tra sau tải lại. Kiểm tra ca dự phòng nếu chuẩn bị trạng thái danh sách rỗng gặp vấn đề.
 - **Bàn giao.** Spec FR-14, `fr-14.json`, quyết định phạm vi Sửa, diff review và audit.
 - **Chấp nhận và kiểm chứng.** Chromium có ≥12 ID mục tiêu với hành vi UI phân biệt. Run thử chứng minh khả năng tái tạo trạng thái 0/1/n và xác minh đúng danh mục bị tác động, có ba assertion pattern theo ID. Ghi quyết định Q02 hoặc điểm còn thiếu bằng chứng.

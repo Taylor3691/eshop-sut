@@ -4,15 +4,15 @@ Ma trận ghi tiêu chí và bằng chứng dự kiến. S01 đã có bằng ch�
 
 ## Trạng thái thực hiện S01
 
-Ngày 12/12/2026, [hồ sơ S01](s01-scope-baseline.md) lưu bằng chứng cho các mục đã kiểm. Trạng thái của mỗi yêu cầu dưới đây chỉ áp dụng phần công việc S01.
+Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) lưu kết quả rà soát. Trạng thái của mỗi yêu cầu dưới đây áp dụng cho phần công việc S01.
 
 | Yêu cầu | Đã xác minh | Phần còn mở |
 | --- | --- | --- |
 | R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
-| R02 | Đối chiếu yêu cầu AI-first và học liệu Playwright tìm được trong workspace môn học. | Chờ xác nhận slide automation được môn học chỉ định và việc sinh viên đã đọc. Spec, JSON và kiểm thử ở các bước sau. |
-| R10 | Khởi tạo chỉ mục và lưu transcript gốc cục bộ cùng bản sao prompt đính kèm. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
-| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Kiểm link tới bản nộp sau khi công bố. Tám commit test-script là ngưỡng của các bước triển khai, hiện ghi nhận 0. |
-| R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận ngày nộp 14/12, lớp và MSSV, đồng thời sẽ tự nộp. | Giờ/múi giờ và hướng dẫn bổ sung cần đối chiếu trên Moodle. Bằng chứng nộp phát sinh ở S12. |
+| R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright trong workspace môn học. | Chờ xác nhận sinh viên đã đọc bài giảng automation có liên quan của môn theo §6. Spec, JSON và kiểm thử ở các bước sau. |
+| R10 | Kiểm được mốc prompt, xác nhận sinh viên và hai bản sao đính kèm trong nhật ký AI cục bộ. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
+| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Tiến độ hiện tại là 0/8. |
+| R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận ngày nộp 14/12, lớp và MSSV, đồng thời sẽ tự nộp. | Mới xác nhận ngày qua sinh viên. Giờ/múi giờ cần đối chiếu trên Moodle. Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
 ## Truy vết năm dòng chấm điểm
@@ -115,7 +115,7 @@ Các ca từ chối kiểm tổng đơn chưa giảm nếu UI checkout vẫn tru
 | C-FR14-11 | F14-1, F14-2 | TC-BVA-CAT-013/014, biến thể | Xóa danh mục cuối chuyển bảng từ một dòng về không dòng dữ liệu. |
 | C-FR14-12 | F14-1 | TC-BVA-CAT-013/014, biến thể | Thêm vào danh sách đang rỗng chuyển bảng từ không dòng lên đúng một dòng dữ liệu. |
 
-C-FR14-13 dự phòng cho tên có dấu câu thông thường từ `TC-CAT-002`. C-FR14-14 dự phòng cho luồng thêm lại danh mục fixture đã xóa, phát triển từ `TC-CAT-025`. Chỉ chọn nếu oracle và hành vi quan sát phân biệt được với ca đã chốt. Tên chỉ có dấu cách (`TC-CAT-006`), xóa mục có liên kết (`TC-CAT-020`) và Sửa thuộc danh mục cần xác nhận Q02.
+C-FR14-13 dự phòng cho tên có dấu câu thông thường từ `TC-CAT-002`. C-FR14-14 dự phòng cho luồng thêm lại danh mục fixture đã xóa, phát triển từ `TC-CAT-025`. Chỉ chọn nếu oracle và hành vi quan sát phân biệt được với ca đã chốt. Theo Q02, phạm vi web gồm Thêm/Xem/Xóa. Tên chỉ có dấu cách (`TC-CAT-006`) và xóa mục có liên kết (`TC-CAT-020`) cần xác nhận oracle trước khi đưa vào suite.
 
 ## Ma trận evidence thực thi
 

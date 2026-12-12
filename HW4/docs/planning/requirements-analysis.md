@@ -95,6 +95,6 @@ Các chỉnh sửa dưới đây hoàn tất ở mức tài liệu. Cột cuối
 
 ## Mức sẵn sàng
 
-[Hồ sơ S01](s01-scope-baseline.md) ghi phần đã xác minh và các mục còn mở. Phạm vi ba FR khớp HW02, sinh viên xác nhận nhóm và chọn FR-14 theo README. Giờ hạn Moodle, mã môn chính thức và học liệu automation còn cần đối chiếu. Các kiểm tra smoke ba browser và khả năng tạo fixture/UI thuộc S02–S03.
+[Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi phần đã xác minh và các mục còn mở. Phạm vi ba FR khớp HW02, sinh viên xác nhận nhóm và chốt FR-14 theo README. Ngày nộp 14/12 do sinh viên cung cấp. Giờ/múi giờ cần đối chiếu trên Moodle, mã môn cần đối chiếu cho Appendix A. Xác nhận đã đọc bài giảng automation liên quan của môn trước khi triển khai automation theo §6. Smoke ba browser và kiểm khả năng tạo fixture/UI thuộc S02–S03.
 
 [Chiến lược kỹ thuật](technical-strategy.md) · [Lộ trình](implementation-roadmap.md) · [Ma trận truy vết](requirements-traceability.md) · [Checklist nộp bài](final-submission-checklist.md)
