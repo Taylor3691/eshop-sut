@@ -44,13 +44,13 @@ Xem [biên bản thiết kế S03](s03-case-design.md) để kiểm nguồn, ora
 
 | Yêu cầu | Đã xác minh trong S04 | Phần còn mở |
 | --- | --- | --- |
-| R02, F03-1–F03-4 | Hai spec FR-03, 12 ID đã tới mục tiêu trên Chromium, 5 Pass và 7 Fail ở oracle. | A06–A17 giữ giới hạn theo từng ca trong JSON. A15–A17 có chứng cứ thủ công Blocked. Luồng reset hợp lệ và các nhánh OTP bị chặn còn mở. |
-| R03 | Input và expected đọc từ `fr-03.json`. Kiểm trạng thái, thuộc tính/giá trị và hậu điều kiện submit. Tài khoản fixture được dọn sau kiểm. | Các FR khác tiếp tục theo kế hoạch. |
+| R02, F03-1–F03-4 | Hai spec FR-03, 12 ID đã tới mục tiêu trên Chromium, 5 Pass và 7 Fail ở oracle. Rà soát phân biệt phản hồi vì email chưa đăng ký và trường đích chặn submit. | A06–A17 giữ giới hạn theo từng ca trong JSON. A15–A17 có chứng cứ thủ công Blocked. Luồng reset hợp lệ và các nhánh OTP bị chặn còn mở. |
+| R03 | Input và expected đọc từ `fr-03.json`. Kiểm trạng thái, thuộc tính/giá trị và hậu điều kiện submit, gồm sự kiện `invalid` của đúng trường. Tài khoản fixture được dọn sau kiểm. | Các FR khác tiếp tục theo kế hoạch. |
 | R04, R05 | Báo cáo batch kỹ thuật do Codex chạy trên Chromium, kiểm file HTML mở được và hiển thị MSSV cùng timestamp ISO. `--list` phát hiện 12 ID mỗi engine. | Ba lượt chính thức FR-03 và ma trận chín lượt chung ở S07. |
-| R06, R10, R16 | Ba vòng C01–C03 có diff, HTML, nhật ký Codex và biên bản tách Fail tại mục tiêu khỏi Blocked. | Phần đánh giá cá nhân, Student Fix, tổng hợp Appendix A và issue chính thức theo hồ sơ nộp. |
-| R12 | Ba SHA sửa spec FR-03 `4ae4d67a`, `9679bec7`, `b664a58e`. Cùng hai ứng viên S02, có 5 ứng viên cục bộ. | Ref theo dõi `origin/hw4/phuc` chưa có năm SHA này tại S04. Kiểm lại trên nhánh công khai và tiếp tục các mốc C04–C09. |
+| R06, R10, R16 | Ba vòng C01–C03 và lần rà soát có diff, HTML, nhật ký Codex và biên bản tách Fail tại mục tiêu khỏi Blocked. | Phần đánh giá cá nhân, Student Fix, tổng hợp Appendix A và issue chính thức theo hồ sơ nộp. |
+| R12 | Bốn SHA sửa spec FR-03 `4ae4d67a`, `9679bec7`, `b664a58e`, `68beebde`. Cùng hai ứng viên S02, có 6 ứng viên cục bộ. | Ref theo dõi `origin/hw4/phuc` chưa có sáu SHA này tại lần rà soát S04. Kiểm lại trên nhánh công khai và tiếp tục các mốc C04–C09. |
 
-Xem [biên bản thực hiện và nghiệm thu S04](s04-fr-03.md).
+Xem [biên bản thực hiện và rà soát S04](s04-fr-03.md#rà-soát-s04).
 
 ## Truy vết năm dòng chấm điểm
 
