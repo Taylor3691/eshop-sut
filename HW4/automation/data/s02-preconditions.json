@@ -1,4 +1,5 @@
 {
+  "seedProductCount": 5,
   "coupons": [
     {
       "code": "SAVE10",
