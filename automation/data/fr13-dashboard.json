@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TC-FR13-01",
+    "title": "Valid admin login opens Dashboard tab with heading Dashboard",
+    "type": "positive",
+    "scenario": "admin_login_dashboard",
+    "email": "admin@eshop.com",
+    "password": "Admin123!"
+  },
+  {
+    "id": "TC-FR13-02",
+    "title": "Dashboard displays both required metric cards (Delivered Revenue & Total Orders)",
+    "type": "positive",
+    "scenario": "dashboard_cards_visible"
+  },
+  {
+    "id": "TC-FR13-03",
+    "title": "Dashboard total order count matches backend /api/admin/orders length",
+    "type": "positive",
+    "scenario": "total_orders_matches_api"
+  },
+  {
+    "id": "TC-FR13-04",
+    "title": "FR-13 oracle: Total revenue must equal exact sum of delivered orders (1x, not 2x)",
+    "type": "edge",
+    "scenario": "delivered_revenue_exact"
+  },
+  {
+    "id": "TC-FR13-05",
+    "title": "Non-admin customer login is blocked with alert and cannot view Dashboard",
+    "type": "negative",
+    "scenario": "non_admin_blocked",
+    "email": "test@eshop.com",
+    "password": "Test1234!",
+    "expectedAlert": "Bạn không phải là admin!"
+  },
+  {
+    "id": "TC-FR13-06",
+    "title": "Invalid admin credentials trigger failure alert and remain on login form",
+    "type": "negative",
+    "scenario": "invalid_admin_credentials",
+    "email": "admin@eshop.com",
+    "password": "WrongAdminPassword!",
+    "expectedAlert": "Đăng nhập thất bại"
+  },
+  {
+    "id": "TC-FR13-07",
+    "title": "Unauthenticated visit to Admin portal shows Admin Login form and hides Dashboard",
+    "type": "negative",
+    "scenario": "unauthenticated_login_screen"
+  },
+  {
+    "id": "TC-FR13-08",
+    "title": "Invalid adminToken in localStorage is cleared and falls back to Admin Login",
+    "type": "edge",
+    "scenario": "invalid_stored_token",
+    "fakeToken": "eyJhbGciOiJIUzI1NiJ9.invalid.signature"
+  },
+  {
+    "id": "TC-FR13-09",
+    "title": "New pending order increments Total Orders by 1 without changing Delivered Revenue",
+    "type": "edge",
+    "scenario": "pending_order_metrics",
+    "orderAmount": 120000
+  },
+  {
+    "id": "TC-FR13-10",
+    "title": "Canceled order does not increase Delivered Revenue on Dashboard",
+    "type": "edge",
+    "scenario": "canceled_order_excluded",
+    "orderAmount": 150000
+  },
+  {
+    "id": "TC-FR13-11",
+    "title": "FR-13 oracle: Transitioning an order to delivered increases revenue by exactly 1x order amount",
+    "type": "edge",
+    "scenario": "delivered_order_revenue_delta",
+    "orderAmount": 200000
+  },
+  {
+    "id": "TC-FR13-12",
+    "title": "Clicking Logout clears adminToken and returns to Admin Login screen",
+    "type": "positive",
+    "scenario": "admin_logout"
+  }
+]
