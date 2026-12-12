@@ -7,7 +7,8 @@ Hướng dẫn này dùng cho smoke và kiểm tra điều kiện đầu ở S02
 Dùng Node 22.13 trở lên trong dòng Node 22, npm và Git. Từ gốc repo `eshop-sut`, tạo worktree riêng ở baseline S01. Nếu đường dẫn đã tồn tại, kiểm lại SHA bằng `git -C $env:SUT_DIR rev-parse HEAD` trước khi dùng.
 
 ```powershell
-$env:SUT_DIR = Join-Path $env:LOCALAPPDATA 'HW04/sut-s02'
+New-Item -ItemType Directory -Path 'HW4/.local' -Force | Out-Null
+$env:SUT_DIR = Join-Path (Get-Location).Path 'HW4/.local/sut-s02'
 git worktree add --detach $env:SUT_DIR aff1bb8f7638e7925c808c69affa2fbef0ecd0e3
 ```
 
@@ -26,19 +27,27 @@ Backend reseed cơ sở dữ liệu khi khởi động. Chờ log seed và thử
 Từ thư mục `HW4/`, cài package và các browser. Đặt MSSV bằng biến môi trường, sau đó chọn trình duyệt và thư mục report riêng cho lượt chạy. `PLAYWRIGHT_BROWSERS_PATH` dưới đây dùng cùng một cache khi cài và chạy trên Windows.
 
 ```powershell
-$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $env:LOCALAPPDATA 'HW04/playwright-browsers'
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location).Path '.local/playwright-browsers'
 npm.cmd ci
 npx.cmd playwright install chromium firefox webkit
 $env:STUDENT_ID = Read-Host 'Nhập MSSV'
 $browser = 'chromium'
 $runId = [DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
-$evidence = Join-Path $env:LOCALAPPDATA 'HW04/s02-run'
+$evidence = Join-Path (Get-Location).Path 'reports/local/s02'
 $env:PLAYWRIGHT_HTML_OUTPUT_DIR = Join-Path $evidence "$runId-$browser"
 npm.cmd run test:smoke -- --project=$browser
 npx.cmd playwright show-report $env:PLAYWRIGHT_HTML_OUTPUT_DIR
 ```
 
-Thay `$browser` bằng `firefox` hoặc `webkit` để chạy engine tương ứng. Mở HTML và kiểm dòng `Run by: {StudentID}`, timestamp ISO và attachment `moi-truong-smoke`. Nếu Firefox trên Windows bị crash trước khi mở được trang, có thể chạy project Firefox trong Ubuntu WSL. Chuẩn bị bản sao SUT cùng SHA, Node và lockfile trên Linux, chạy ba dịch vụ bằng các lệnh trên trong WSL, rồi chạy `npm ci`, `npx playwright install firefox` và `npm run test:smoke -- --project=firefox` ở `HW4/` với các biến môi trường tương ứng của shell. Dùng thư mục bằng chứng riêng cho mỗi lượt. [Cài browser của Playwright](https://playwright.dev/docs/browsers) · [Mở HTML report](https://playwright.dev/docs/test-reporters#html-reporter)
+Thay `$browser` bằng `firefox` hoặc `webkit` để chạy engine tương ứng. Mở HTML và kiểm dòng `Run by: {StudentID}`, timestamp ISO và attachment `moi-truong-smoke`. Khi để trống `PLAYWRIGHT_HTML_OUTPUT_DIR`, runner lưu HTML và dữ liệu chạy trong thư mục mới dưới `reports/local/runs/`. Nếu đặt đường dẫn tùy chỉnh, dùng thư mục riêng cho từng lượt, ví dụ `reports/local/s02/<run-id>` hoặc `reports/html/<run-id>`. [Cài browser của Playwright](https://playwright.dev/docs/browsers) · [Mở HTML report](https://playwright.dev/docs/test-reporters#html-reporter)
+
+Nếu Firefox trên Windows crash trước khi mở trang, dùng [script Firefox WSL](automation/smoke/run-firefox-wsl.sh) với môi trường Ubuntu đã cấu hình ở S02. Script dùng runtime WSL và ghi HTML, log, mã thoát trực tiếp vào một thư mục mới trong `reports/local/s02/`. Chạy từ PowerShell ở `HW4/` sau khi đặt `STUDENT_ID`.
+
+```powershell
+$launcher = (Resolve-Path -LiteralPath 'automation/smoke/run-firefox-wsl.sh').Path
+$linuxLauncher = (wsl.exe -d Ubuntu --exec wslpath -a "$launcher").Trim()
+$env:STUDENT_ID | wsl.exe -d Ubuntu --exec bash "$linuxLauncher"
+```
 
 ## Kiểm điều kiện đầu của các FR
 
@@ -46,4 +55,4 @@ Trỏ `SUT_DIR` tới đúng detached worktree đang phục vụ backend. Dùng 
 
 Fixture dùng giá và trạng thái trong `automation/data/s02-preconditions.json`. Chỉ chạy trên database của worktree riêng. Để kiểm tra tái lập, dừng và khởi động lại **backend của worktree** để reseed, đợi dịch vụ sẵn sàng và chạy lại với thư mục report khác. Đối chiếu attachment `dieu-kien-dau` giữa hai lượt và giữ cả kết quả Fail quan sát được. Các lượt S02 được lưu riêng với ma trận chín lượt chính thức.
 
-Báo cáo S02 chứa MSSV. Giữ report, log, dữ liệu chạy và credential cục bộ ngoài Git.
+Báo cáo S02, log và bản xuất AI Audit nằm dưới [`reports/local/`](reports/local/). Thư mục này được Git bỏ qua vì chứa MSSV và dữ liệu cục bộ. Bằng chứng nộp bài có thể dùng `reports/html/` theo lộ trình.

@@ -45,7 +45,7 @@ Repo SUT gốc ghi trong đề là `ttbhanh/eshop-sut`. Remote `origin` của nh
 
 ## Nhật ký AI và kiểm chứng
 
-Dùng Codex hỗ trợ đối chiếu đề, lập hồ sơ S01 và cập nhật truy vết. Transcript gốc ghi prompt S01 lúc **2026-12-12T03:18:36.528Z** và xác nhận của sinh viên lúc **2026-12-12T03:23:29.434Z**. Bản xuất cục bộ tại `%LOCALAPPDATA%/HW04/ai-audit/transcript-s01.json` giữ nội dung tin nhắn người dùng và phản hồi hiển thị của Codex tới thời điểm chụp. Hai tệp `planning-prompt-original.txt` và `planning-prompt-resubmitted.txt` cùng thư mục là bản sao nguyên văn từ tệp đính kèm. Dùng bản xuất và diff kế hoạch để lập Appendix A theo N2. Verdict, reasoning, Student Fix và chữ ký còn chờ sinh viên rà soát.
+Dùng Codex hỗ trợ đối chiếu đề, lập hồ sơ S01 và cập nhật truy vết. Transcript gốc ghi prompt S01 lúc **2026-12-12T03:18:36.528Z** và xác nhận của sinh viên lúc **2026-12-12T03:23:29.434Z**. [Bản xuất cục bộ S01](../../reports/local/ai-audit/transcript-s01.json) giữ nội dung tin nhắn người dùng và phản hồi hiển thị của Codex tới thời điểm chụp. Hai tệp `planning-prompt-original.txt` và `planning-prompt-resubmitted.txt` cùng thư mục là bản sao nguyên văn từ tệp đính kèm. Dùng bản xuất và diff kế hoạch để lập Appendix A theo N2. Verdict, reasoning, Student Fix và chữ ký còn chờ sinh viên rà soát.
 
 | Kiểm tra chỉ đọc hoặc tự động | Kết quả quan sát |
 | --- | --- |
@@ -59,9 +59,9 @@ Dùng Codex hỗ trợ đối chiếu đề, lập hồ sơ S01 và cập nhật
 
 Đã đối chiếu commit triển khai `d9715e7c8ef0aeef05ec754a2265ce8d8b277f47` với tiêu chí S01, đề HW04 §§4–6, 8–12, 14 và mẫu AI-02.
 
-Prompt rà soát lúc `2026-12-12T03:42:40.297Z` và phản hồi hiển thị tới thời điểm chụp được lưu tại `%LOCALAPPDATA%/HW04/ai-audit/transcript-s01-review.json`. Giữ bản xuất S01 ban đầu để truy vết các xác nhận của sinh viên.
+Prompt rà soát lúc `2026-12-12T03:42:40.297Z` và phản hồi hiển thị tới thời điểm chụp được lưu trong [nhật ký rà soát](../../reports/local/ai-audit/transcript-s01-review.json). Giữ bản xuất S01 ban đầu để truy vết các xác nhận của sinh viên.
 
-Xác nhận bổ sung về giờ nộp và học liệu lúc `2026-12-12T03:47:31.732Z` được lưu tại `%LOCALAPPDATA%/HW04/ai-audit/transcript-s01-clarification.json`.
+Xác nhận bổ sung về giờ nộp và học liệu lúc `2026-12-12T03:47:31.732Z` được lưu trong [nhật ký xác nhận](../../reports/local/ai-audit/transcript-s01-clarification.json).
 
 | Tiêu chí | Kết quả rà soát | Bằng chứng hoặc việc cần xác nhận |
 | --- | --- | --- |

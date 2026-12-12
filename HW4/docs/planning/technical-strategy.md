@@ -3,7 +3,7 @@
 ## Hiện trạng và tổ chức repository
 
 - Repo `eshop-sut/` ở nhánh `hw4/phuc`, baseline trước kế hoạch là `aff1bb8f7638e7925c808c69affa2fbef0ecd0e3`. Thư mục bài là `HW4/` bên trong repo. Đề dẫn repo SUT gốc `https://github.com/ttbhanh/eshop-sut`. Ghi URL thực tế, nhánh bài nộp, đường dẫn `HW4/` và SHA có thể truy cập khi nộp.
-- Giữ suite và bằng chứng trong `eshop-sut/HW4/`. Khởi chạy SUT từ bản sao làm việc riêng, ví dụ một checkout hoặc worktree tại SHA baseline, nằm ngoài repo bài. Khi triển khai, ghi cách tạo bản sao trong README. Loại DB làm việc, dependency, auth state và file tạm khỏi staging. Xác nhận mô hình repo ở S01 theo Q05.
+- Giữ suite và bằng chứng trong `eshop-sut/HW4/`. Khởi chạy SUT từ detached worktree riêng tại SHA baseline trong `HW4/.local/sut-s02/` trên Windows. README ghi cách tạo và chạy worktree. `HW4/.local/` và `HW4/reports/local/` được Git bỏ qua.
 - SUT có manifest và lockfile riêng cho `backend/`, `frontend-web/`, `frontend-admin/`, `frontend-mobile/`. Nhánh đang mở chưa có suite E2E. `backend/test_profile.js` là probe rời và `npm test` ở backend là placeholder. Tài liệu HW02 sẵn trong ref `origin/test/phuc`. Từ repo SUT, dùng `git show origin/test/phuc:HW02_MAIN_REPORT.md` để đọc trực tiếp từ ref.
 - Trên máy hiện có Node `22.20.0` và npm `11.7.0`. Dùng Node 22 tương thích lockfile. Cài bằng `npm ci` ở từng thành phần cần thiết, chạy `node server.js` tại backend, `npm run dev -- --port 5173 --strictPort` tại storefront và `npm run dev -- --port 5174 --strictPort` tại Web Admin. PowerShell có thể dùng `npm.cmd`. Backend ở cổng 3000. Chạy trên bản sao có thể reset và kiểm tra `GET http://localhost:3000/api/products`, storefront và Web Admin trước khi chạy E2E.
 - Backend tự reset và seed khi khởi động. Dùng một tiến trình backend cho cả ba thành phần, chờ seed hoàn tất, ghi nhận bản seed/fixture và tránh dùng `run_servers.sh` vì chứa đường dẫn phụ thuộc máy. Giữ phạm vi thay đổi ở bộ test.
@@ -42,7 +42,7 @@ HW4/
   skills/eshop-web-automation/SKILL.md
 ```
 
-Đây là cấu trúc dự kiến tính từ thư mục bài `eshop-sut/HW4/`. Chạy các lệnh Playwright tại thư mục này. `automation/support/` chỉ chứa phần dùng lại thực sự như đăng nhập, chuẩn bị dữ liệu và thao tác chung qua UI. `run-index.md` lập danh mục ca, run, report và phiên bản. `reports/` giữ bộ bằng chứng chính thức, gồm toàn bộ thư mục HTML và attachment tương ứng. Bản thô của các lượt thử, bộ nhớ đệm browser, token, dữ liệu cá nhân và bản DB làm việc nằm ngoài bộ bằng chứng public.
+Đây là cấu trúc dự kiến tính từ thư mục bài `eshop-sut/HW4/`. Chạy các lệnh Playwright tại thư mục này. `automation/support/` chỉ chứa phần dùng lại thực sự như đăng nhập, chuẩn bị dữ liệu và thao tác chung qua UI. `run-index.md` lập danh mục ca, run, report và phiên bản. `reports/html/` giữ bộ HTML chính thức cùng attachment. Report thử, log và bản xuất AI Audit cục bộ nằm ở `reports/local/`. Cache browser Windows và database worktree nằm ở `.local/`.
 
 ## Thiết kế test và dữ liệu
 
