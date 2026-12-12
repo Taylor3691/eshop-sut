@@ -6,7 +6,7 @@ import { insertFixtureProduct, openFixtureDatabase, verifyFixtureBackend } from 
 const api = 'http://localhost:3000/api';
 export const cases = design.cases.filter(({ selection }) => selection === 'primary');
 
-export async function withCheckoutFixture(request, input, run) {
+export async function withCheckoutFixture(request, { input, fixture: profile }, run) {
   const db = openFixtureDatabase();
   let product;
   let account;
@@ -18,18 +18,21 @@ export async function withCheckoutFixture(request, input, run) {
     const name = `S05 - Sản phẩm ${suffix}`;
     product = { id: insertFixtureProduct(db, name, input.subtotal, category.id), name };
 
-    const email = `s05-${suffix}@example.test`;
-    const password = `S05!${suffix}`;
-    const { lastInsertRowid } = db.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
-      .run('S05 - Tài khoản kiểm thử', email, password);
-    account = { id: Number(lastInsertRowid), email, password };
+    if (profile !== 'guestCart') {
+      const email = `s05-${suffix}@example.test`;
+      const password = `S05!${suffix}`;
+      const { lastInsertRowid } = db.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
+        .run('S05 - Tài khoản kiểm thử', email, password);
+      account = { id: Number(lastInsertRowid), email, password };
+    }
 
     const selectCoupon = db.prepare('SELECT * FROM coupons WHERE code = ?');
-    let coupon = selectCoupon.get(input.code);
+    const code = input.code ?? input.referenceCode;
+    let coupon = selectCoupon.get(code);
     if (input.exists === false) {
       expect(coupon, 'Điều kiện đầu: mã thử chưa tồn tại').toBeUndefined();
     } else {
-      const { type, value, threshold, expiry, active, maxUses } = design.couponFixtures[input.code];
+      const { type, value, threshold, expiry, active, maxUses } = design.couponFixtures[code];
       if (input.active === false) {
         expect(coupon, 'Điều kiện đầu: mã inactive dành riêng cho fixture').toBeUndefined();
         const insert = db.prepare(`
@@ -44,7 +47,8 @@ export async function withCheckoutFixture(request, input, run) {
         type, discount_value: value, min_order_amount: threshold,
         expired_at: expiry, is_active: Number(active), max_uses_per_user: maxUses,
       });
-      expect(input.threshold).toBe(threshold);
+      if (input.threshold !== undefined) expect(input.threshold).toBe(threshold);
+      if (input.maxUses !== undefined) expect(input.maxUses).toBe(maxUses);
       if (input.expiry) {
         expect(input.expiry).toBe(expiry);
         expect(Date.parse(expiry)).toBeLessThan(Date.now());
@@ -52,17 +56,38 @@ export async function withCheckoutFixture(request, input, run) {
         expect(Date.parse(expiry)).toBeGreaterThan(Date.now());
       }
     }
-    const usageBefore = coupon
+    const usageCount = () => coupon && account
       ? db.prepare('SELECT COUNT(*) AS count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?')
         .get(coupon.id, account.id).count
-      : 0;
-    expect(usageBefore, 'Điều kiện đầu: đúng số lượt dùng của tài khoản fixture').toBe(input.usageBefore ?? 0);
-    await run({ product, account, coupon, usageBefore });
+      : null;
+    const orders = () => db.prepare('SELECT total_amount AS total FROM orders WHERE user_id = ? ORDER BY id')
+      .all(account.id);
+    if (coupon && account) {
+      expect(usageCount(), 'Điều kiện đầu: tài khoản mới chưa dùng mã').toBe(0);
+      if (profile === 'priorUsage') {
+        const insertUse = db.prepare('INSERT INTO coupon_usage (coupon_id, user_id) VALUES (?, ?)');
+        for (let use = 0; use < input.usageBefore; use++) insertUse.run(coupon.id, account.id);
+      }
+      const initialUsage = profile === 'priorOrders' ? 0 : input.usageBefore;
+      expect(usageCount(), 'Điều kiện đầu: số lượt của đúng tài khoản và mã').toBe(initialUsage);
+    }
+    await run({ product, account, coupon, usageCount, orders });
   } finally {
     try {
-      if (account) db.prepare('DELETE FROM users WHERE id = ? AND email = ?').run(account.id, account.email);
-      if (product) db.prepare('DELETE FROM products WHERE id = ? AND name = ?').run(product.id, product.name);
-      if (insertedCoupon) db.prepare('DELETE FROM coupons WHERE id = ? AND code = ?').run(insertedCoupon.id, insertedCoupon.code);
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        if (account) {
+          db.prepare('DELETE FROM coupon_usage WHERE user_id = ?').run(account.id);
+          db.prepare('DELETE FROM orders WHERE user_id = ?').run(account.id);
+          db.prepare('DELETE FROM users WHERE id = ? AND email = ?').run(account.id, account.email);
+        }
+        if (product) db.prepare('DELETE FROM products WHERE id = ? AND name = ?').run(product.id, product.name);
+        if (insertedCoupon) db.prepare('DELETE FROM coupons WHERE id = ? AND code = ?').run(insertedCoupon.id, insertedCoupon.code);
+        db.exec('COMMIT');
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
     } finally { db.close(); }
   }
 }
@@ -80,8 +105,8 @@ export function formatMoney(page, amount) {
   return page.evaluate((value) => `${value.toLocaleString()} ₫`, amount);
 }
 
-export async function openCheckout(page, fixture, subtotal) {
-  await signIn(page, fixture.account);
+export async function openCart(page, fixture, subtotal) {
+  if (fixture.account) await signIn(page, fixture.account);
   await page.goto('/');
   const card = page.getByRole('heading', { name: fixture.product.name, exact: true }).locator('..');
   await card.getByRole('button', { name: 'Thêm vào giỏ', exact: true }).click();
@@ -90,6 +115,10 @@ export async function openCheckout(page, fixture, subtotal) {
   await expect(row).toHaveCount(1);
   const cartTotal = page.getByText('Tổng tạm tính:', { exact: false }).locator('span');
   await expect(cartTotal).toHaveText(await formatMoney(page, subtotal));
+}
+
+export async function openCheckout(page, fixture, subtotal) {
+  await openCart(page, fixture, subtotal);
   await page.getByRole('button', { name: 'Tiến hành thanh toán', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Xác Nhận Đơn Hàng', exact: true })).toBeVisible();
   await expect(page.getByRole('spinbutton'), 'Điều kiện đầu: tổng đơn lấy từ giỏ hàng').toHaveValue(String(subtotal));
@@ -101,7 +130,8 @@ export async function attachObservation(testInfo, name, observation) {
   });
 }
 
-export async function applyCoupon(page, { code, subtotal }, fixture, testInfo) {
+export async function applyCoupon(page, { code, subtotal }, fixture, testInfo, preparation = null) {
+  const usageBefore = fixture.usageCount();
   await page.getByPlaceholder('Nhập mã giảm giá...').fill(code);
   const submit = page.getByRole('button', { name: 'Áp dụng', exact: true });
   const [response] = await Promise.all([
@@ -112,11 +142,13 @@ export async function applyCoupon(page, { code, subtotal }, fixture, testInfo) {
   expect(submitted.code, 'Điều kiện đầu: UI gửi đúng mã thử').toBe(code);
   expect(Number(submitted.total_amount), 'Điều kiện đầu: UI gửi đúng tổng từ giỏ').toBe(subtotal);
   expect(submitted.user_id, 'Điều kiện đầu: UI gửi đúng tài khoản fixture').toBe(fixture.account.id);
-  testInfo.annotations.push({ type: 'fr09-target', description: 'Checkout đã gửi đúng mã, tổng giỏ và người dùng fixture.' });
+  if (!preparation) {
+    testInfo.annotations.push({ type: 'fr09-target', description: 'Checkout đã gửi đúng mã, tổng giỏ và người dùng fixture.' });
+  }
 
   const body = await response.json();
-  await attachObservation(testInfo, 'phan-hoi-coupon', {
-    code, subtotal, usageBefore: fixture.usageBefore, status: response.status(),
+  await attachObservation(testInfo, preparation ?? 'phan-hoi-coupon', {
+    code, subtotal, usageBefore, status: response.status(),
     exists: Boolean(fixture.coupon), active: fixture.coupon?.is_active ?? null,
     expiry: fixture.coupon?.expired_at ?? null, threshold: fixture.coupon?.min_order_amount ?? null,
     maxUses: fixture.coupon?.max_uses_per_user ?? null,

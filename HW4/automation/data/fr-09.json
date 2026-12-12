@@ -277,7 +277,7 @@
       ],
       "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
       "selection": "primary",
-      "readiness": "conditional",
+      "readiness": "projected",
       "fixture": "inactiveCoupon",
       "input": {
         "code": "INACTIVE50",
@@ -292,7 +292,7 @@
         "total": 600000
       },
       "reach": "Xác minh mã tồn tại nhưng inactive trong fixture. Áp dụng đúng mã và tổng qua UI, đợi phản hồi từ chối và kiểm tổng chưa giảm. Thông báo có thể giống B09; trạng thái đầu xác định nhánh đang kiểm.",
-      "limitation": "S02 chưa thử fixture inactive. Không dùng mã không tồn tại làm đại diện cho mã inactive."
+      "limitation": "Fixture S05 dựng mã inactive thật và dọn sau ca. Phản hồi có thể trùng thông báo của mã không tồn tại."
     },
     {
       "id": "B11",
@@ -392,7 +392,7 @@
       ],
       "adaptation": "Chuyển ca nguồn sang checkout trên UI. Fixture chỉ chuẩn bị tổng và trạng thái đầu.",
       "selection": "primary",
-      "readiness": "conditional",
+      "readiness": "projected",
       "fixture": "priorUsage",
       "input": {
         "code": "VIP100",
@@ -407,7 +407,7 @@
         "total": 300000
       },
       "reach": "Xác nhận tổng trước giảm từ UI, thao tác Áp dụng với đúng mã và quan sát phản hồi cùng trạng thái giảm trên checkout.",
-      "limitation": "S02 xác nhận đọc lượt dùng 0→1. Cần thử fixture VIP100 có sẵn một lượt."
+      "limitation": "Fixture S05 dựng một lượt của đúng người dùng và mã VIP100. B15 kiểm riêng lịch sử phát sinh qua đơn trên UI."
     },
     {
       "id": "B15",
@@ -424,13 +424,16 @@
       ],
       "adaptation": "Gộp quan sát số lượt với điều kiện chặn lần mua kế tiếp. Hai đơn ở đầu là tiền điều kiện.",
       "selection": "primary",
-      "readiness": "conditional",
+      "readiness": "projected",
       "fixture": "priorOrders",
       "input": {
         "code": "VIP100",
         "subtotal": 400000,
+        "threshold": 300000,
         "usageBefore": 2,
-        "maxUses": 2
+        "maxUses": 2,
+        "priorOrderDiscount": 100000,
+        "priorOrderTotal": 300000
       },
       "expected": {
         "accepted": false,
