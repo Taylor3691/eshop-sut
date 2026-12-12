@@ -36,6 +36,8 @@ web-build/
 !docs/main-report.pdf
 !docs/ai-audit-report.pdf
 !docs/ai-critique.pdf
+!docs/hw04/ai-audit-log.pdf
+!docs/hw04/ai-critique.pdf
 
 # generated submission archive
 submission/*.zip

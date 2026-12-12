@@ -53,8 +53,8 @@ npx playwright show-report reports/fr05-chromium
 | Pass | 78 |
 | Fail | 102 (đều do lỗi ứng dụng, 0 lỗi script) |
 | Số bug | 10 bug có bug report và GitHub Issue (#302–#311); thêm 9 dòng lỗi khác ghi trong [`bug-report.md`](bug-report.md) |
-| Video demo | _(chưa có — bổ sung link YouTube)_ |
-| Video demo Agent Skill | _(chưa có — bổ sung link YouTube)_ |
+| Video demo Task 2 | [FR-11 — Lịch sử đơn hàng trên YouTube](https://youtu.be/NnZEQVWoCaM) (13 phút 49 giây) |
+| Video demo Agent Skill | [FR-06 — Xem chi tiết sản phẩm trên YouTube](https://youtu.be/j8AtrG840C4) (13 phút 41 giây) |
 
 Kết quả theo tính năng (giống nhau trên cả 3 trình duyệt):
 
@@ -86,20 +86,18 @@ npx playwright show-report reports/fr16-webkit   # đổi tên thư mục để 
 | 1 | Task 1 – Feature A (FR-05) | 25 | 25 |
 | 1 | Task 1 – Feature B (FR-11) | 25 | 25 |
 | 1 | Task 1 – Feature C (FR-16) | 25 | 25 |
-| 2 | Task 2 — Demo video | 15 | 0 |
-| 3 | Agent Skills | 10 | 5 |
-| | **Total** | **100** | **80** |
-
-Điểm tự đánh giá theo hiện trạng: chưa có video demo (Task 2) và chưa có video demo Agent Skill (mới có `SKILL.md`). Sẽ cập nhật khi bổ sung video.
+| 2 | Task 2 — Demo video | 15 | 15 |
+| 3 | Agent Skills | 10 | 10 |
+| | **Total** | **100** | **100** |
 
 ## Tài liệu nộp
 
 | Mục | File |
 |---|---|
 | **Báo cáo chính** (automation report + review / gap analysis) | [`report.md`](report.md), [`report.pdf`](report.pdf) |
-| AI Audit Log (mọi prompt, nguyên văn) | [`ai-audit-log.md`](ai-audit-log.md), đầu ra gốc ở [`ai-outputs/`](ai-outputs/) |
+| AI Audit Log (mọi prompt, nguyên văn) | [`ai-audit-log.md`](ai-audit-log.md), [`ai-audit-log.pdf`](ai-audit-log.pdf), đầu ra gốc ở [`ai-outputs/`](ai-outputs/) |
 | Báo cáo review AI sai/thiếu gì, vì sao | [`ai-review-report.md`](ai-review-report.md) |
-| AI Critique (284 từ) | [`ai-critique.md`](ai-critique.md) |
+| AI Critique (284 từ) | [`ai-critique.md`](ai-critique.md), [`ai-critique.pdf`](ai-critique.pdf) |
 | Bug report + GitHub Issue (#302–#311, 10 bug) | [`bug-report.md`](bug-report.md), [`bugs/`](bugs/) |
 | Test case không / chưa tự động hóa | [`not-automated.md`](not-automated.md) |
 | Kết quả 9 lượt chạy | [`run-results.md`](run-results.md) |

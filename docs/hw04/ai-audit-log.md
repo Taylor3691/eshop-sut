@@ -220,7 +220,7 @@ Dùng ít nhất 3 kiểu assertion: toHaveCount/toHaveText, kiểm tra status A
 - **Date & time:** 2026-12-08 23:32
 - **Prompt:**
 
-```text
+````text
 Đây là kết quả chạy trên Chromium:
 
 ```
@@ -433,7 +433,7 @@ Dùng ít nhất 3 kiểu assertion: toHaveCount/toHaveText, kiểm tra status A
 
 Test nào fail do script, test nào fail do lỗi app?
 Chỉ sửa lỗi script. Không sửa expected để test pass.
-```
+````
 
 - **AI output:**
   - Phân loại: 2 pass (TC-02, TC-10), 13 fail **đều do lỗi app**, 0 lỗi script → không sửa script/expected. Các nhóm lỗi app: giá hiển thị `30,000,000 VND` thay vì `30.000.000 ₫`; thiếu loading; 2 thẻ `h1`; `alt` ảnh rỗng; không có empty state (message + hình); `<script>` bị render HTML; `%`/`_` là wildcard (trả 5 sản phẩm); `'` gây HTTP 500 lỗi SQL; `a&b` không được encode nên API nhận `a`.
@@ -484,7 +484,7 @@ Không sửa expected của các case cũ.
 - **Date & time:** 2026-12-08 23:50
 - **Prompt:**
 
-```text
+````text
 Chạy fr05 trên 3 trình duyệt: chromium và firefox 17 fail/3 pass như cũ. Riêng WebKit, TC-08 fail khác hẳn (407ms):
 
 ```
@@ -508,7 +508,7 @@ Chạy fr05 trên 3 trình duyệt: chromium và firefox 17 fail/3 pass như cũ
 ```
 
 Đây là lỗi script hay lỗi app? Chỉ sửa lỗi script. Không sửa expected để test pass.
-```
+````
 
 - **AI output:**
   - Codex đọc trace, xác định WebKit gửi `If-None-Match` khi gọi lại cùng URL `/api/products?search=` → backend trả `304 Not Modified` (hành vi cache hợp lệ) → **lỗi script**, phát sinh từ việc đổi status sang hard assertion ở #14. Sửa: với từ khóa rỗng, đăng ký `page.route(... route.continue())` để Playwright tắt HTTP cache; expected vẫn là 200.
@@ -541,7 +541,7 @@ Phải có test đơn của user khác không được hiện và test gọi API
 - **Date & time:** 2026-12-08 23:53
 - **Prompt:**
 
-```text
+````text
 Viết bug report cho test TC-03 fail:
 
 ```
@@ -594,7 +594,7 @@ Viết bug report cho test TC-03 fail:
 
 Kết quả giống nhau trên chromium, firefox, webkit. Screenshot đã chép vào docs/hw04/bugs/BUG-FR05-TC03-<chromium|firefox|webkit>.png.
 Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào docs/hw04/bugs/BUG-FR05-TC03.md.
-```
+````
 
 - **AI output:**
   - Tạo `docs/hw04/bugs/BUG-FR05-TC03.md`: bước tái hiện, expected theo FR-05 + FR-24, actual, bảng 3 trình duyệt kèm screenshot (tôi chạy lại TC-03 trên từng trình duyệt và chép ảnh `test-failed-1.png` vào `docs/hw04/bugs/`).
@@ -685,7 +685,7 @@ Dùng ít nhất 3 kiểu assertion: toHaveText, kiểm tra status API, expect.s
 - **Date & time:** 2026-12-09 00:02
 - **Prompt:**
 
-```text
+````text
 Đây là kết quả chạy trên Chromium:
 
 ```
@@ -730,7 +730,7 @@ Dùng ít nhất 3 kiểu assertion: toHaveText, kiểm tra status API, expect.s
 
 Test nào fail do script, test nào fail do lỗi app?
 Chỉ sửa lỗi script. Không sửa expected để test pass.
-```
+````
 
 - **AI output:**
   - Phân loại: 3 fail đều do lỗi app — TC-01 trang `/profile` không có `<h1>` (FR-21), TC-02 empty state "Bạn chưa có đơn hàng nào." thiếu icon (FR-24), TC-28 Tab từ "Cập nhật" nhảy lên "Hủy đơn" ở phía trên (FR-21). Không sửa file nào.
@@ -788,7 +788,7 @@ Không sửa expected của các case cũ.
 - **Date & time:** 2026-12-09 00:08
 - **Prompt:**
 
-```text
+````text
 Viết bug report cho test TC-02 fail (empty state không có icon):
 
 ```
@@ -827,7 +827,7 @@ Viết bug report cho test TC-02 fail (empty state không có icon):
 
 Kết quả giống nhau trên chromium, firefox, webkit. Screenshot đã chép vào docs/hw04/bugs/BUG-FR11-TC02-<chromium|firefox|webkit>.png.
 Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào docs/hw04/bugs/BUG-FR11-TC02.md.
-```
+````
 
 - **AI output:**
   - Tạo `docs/hw04/bugs/BUG-FR11-TC02.md`: bước tái hiện (DB không có đơn, đăng nhập test@eshop.com, mở /profile), expected theo FR-24, actual ("Bạn chưa có đơn hàng nào." không có icon), bảng 3 trình duyệt + screenshot.
@@ -950,7 +950,7 @@ Dùng ít nhất 3 kiểu assertion: thông báo trên UI, status API, số sả
 - **Date & time:** 2026-12-09 00:18
 - **Prompt:**
 
-```text
+````text
 Đây là kết quả chạy trên Chromium:
 
 ```
@@ -1072,7 +1072,7 @@ Dùng ít nhất 3 kiểu assertion: thông báo trên UI, status API, số sả
 
 Test nào fail do script, test nào fail do lỗi app?
 Chỉ sửa lỗi script. Không sửa expected để test pass.
-```
+````
 
 - **AI output:**
   - Phân loại: 8 fail **đều do lỗi app**: TC-03/15 frontend tách cột bằng `split(",")` (mô tả `"Mo ta, co phay"` bị cắt thành `"Mo ta` và `co phay"` lệch sang `imageUrl`); TC-12 API không kiểm quyền admin (user thường nhận 200, DB 5→6); TC-13/14 không kiểm đuôi file và header; TC-18/20 backend không validate giá (`0`, `100@` được lưu); TC-23 không rollback (báo `1/2`, `SP Import` vẫn trong DB).
@@ -1127,7 +1127,7 @@ Không sửa expected của các case cũ.
 - **Date & time:** 2026-12-09 00:25
 - **Prompt:**
 
-```text
+````text
 Viết bug report cho test TC-03 fail (mô tả bị cắt ở dấu phẩy):
 
 ```
@@ -1166,7 +1166,7 @@ Viết bug report cho test TC-03 fail (mô tả bị cắt ở dấu phẩy):
 
 Kết quả giống nhau trên chromium, firefox, webkit. Screenshot đã chép vào docs/hw04/bugs/BUG-FR16-TC03-<chromium|firefox|webkit>.png.
 Gồm bước tái hiện, expected theo spec, actual, trình duyệt. Lưu vào docs/hw04/bugs/BUG-FR16-TC03.md.
-```
+````
 
 - **AI output:**
   - Tạo `docs/hw04/bugs/BUG-FR16-TC03.md`: bước tái hiện, nội dung file CSV, expected theo FR-16 (RFC 4180), bảng so sánh `description`/`imageUrl` mong đợi – thực tế, nguyên nhân `line.split(",")` (App.jsx:371), bảng 3 trình duyệt + screenshot.
@@ -1250,7 +1250,7 @@ Chỉ sửa kiểu, không đổi logic test, không đổi expected trong data/
 - **Date & time:** 2026-12-09 00:49
 - **Prompt:**
 
-```text
+````text
 Đây là kết quả 9 lần chạy:
 
 ```
@@ -1316,7 +1316,7 @@ fr16-webkit: TC-03 TC-12 TC-13 TC-14 TC-15 TC-17 TC-18 TC-19 TC-20 TC-23 TC-25 T
 
 Lập bảng số test pass/fail theo tính năng và trình duyệt.
 Không tự suy ra số liệu không có trong output. Lưu vào docs/hw04/run-results.md.
-```
+````
 
 - **AI output:**
   - Codex tạo `docs/hw04/run-results.md` với bảng 9 dòng pass/fail theo tính năng × trình duyệt; số liệu khớp output thật (FR-05 3/17, FR-11 15/5, FR-16 8/12 trên cả 3 trình duyệt), không tự thêm số liệu.

@@ -212,11 +212,11 @@ Chi tiết: [`not-automated.md`](not-automated.md). Tóm tắt:
 
 ## 9. Agent Skill
 
-[`.agents/skills/playwright-feature-automation/SKILL.md`](../../.agents/skills/playwright-feature-automation/SKILL.md) đóng gói quy trình P0 + S1–S7 ở trên (data-driven, đa trình duyệt, phân loại lỗi script/app, review rồi mới sửa) để áp dụng cho tính năng khác. Video demo trên một tính năng mới: _(chưa có — bổ sung link YouTube)_.
+[`.agents/skills/playwright-feature-automation/SKILL.md`](../../.agents/skills/playwright-feature-automation/SKILL.md) đóng gói quy trình P0 + S1–S7 ở trên (data-driven, đa trình duyệt, phân loại lỗi script/app, review rồi mới sửa) để áp dụng cho tính năng khác. Video demo trên một tính năng mới: [FR-06 — Xem chi tiết sản phẩm trên YouTube](https://youtu.be/j8AtrG840C4) (13 phút 41 giây).
 
 ## 10. Video demo
 
-_(chưa có — bổ sung link YouTube unlisted ≥ 5 phút, thuyết minh tiếng Việt, có `whoami` và `hostname`)_
+[Xem video demo FR-11 trên YouTube](https://youtu.be/NnZEQVWoCaM) (13 phút 49 giây).
 
 ## 11. Tài liệu kèm theo
 
