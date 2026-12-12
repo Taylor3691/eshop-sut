@@ -84,6 +84,8 @@ export async function openCategoryTable(page) {
 }
 
 export async function reloadCategoryTable(page) {
+  // Bỏ cache khi tải lại để lấy JSON mới từ SUT cho phép so sánh sau ghi.
+  await page.route(categoriesUrl, (route) => route.continue(), { times: 1 });
   const [response] = await Promise.all([waitForCategories(page), page.reload()]);
   const rowsFromServer = await categoryResponseRows(response);
   return { ...await showCategoryTable(page), rowsFromServer };
