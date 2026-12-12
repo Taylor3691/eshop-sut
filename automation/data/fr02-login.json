@@ -1,0 +1,103 @@
+[
+  {
+    "id": "TC-FR02-01",
+    "title": "Valid customer login redirects to Home and stores JWT",
+    "type": "positive",
+    "scenario": "valid_login",
+    "email": "test@eshop.com",
+    "password": "Test1234!",
+    "expectedUrl": "/",
+    "expectToken": true
+  },
+  {
+    "id": "TC-FR02-02",
+    "title": "Valid admin login on storefront redirects to Home and stores JWT",
+    "type": "positive",
+    "scenario": "valid_login",
+    "email": "admin@eshop.com",
+    "password": "Admin123!",
+    "expectedUrl": "/",
+    "expectToken": true
+  },
+  {
+    "id": "TC-FR02-03",
+    "title": "Wrong password shows generic login failure message without storing JWT",
+    "type": "negative",
+    "scenario": "invalid_login",
+    "email": "test@eshop.com",
+    "password": "WrongPassword99!",
+    "expectedError": "Đăng nhập thất bại",
+    "expectToken": false
+  },
+  {
+    "id": "TC-FR02-04",
+    "title": "Non-existent email shows generic login failure message",
+    "type": "negative",
+    "scenario": "invalid_login",
+    "email": "nonexistent.user@eshop.com",
+    "password": "Test1234!",
+    "expectedError": "Đăng nhập thất bại",
+    "expectToken": false
+  },
+  {
+    "id": "TC-FR02-05",
+    "title": "Empty email and password blocked by HTML5 required validation",
+    "type": "negative",
+    "scenario": "empty_fields",
+    "email": "",
+    "password": "",
+    "expectedUrl": "/login",
+    "expectToken": false
+  },
+  {
+    "id": "TC-FR02-06",
+    "title": "FR-02 oracle: Email input must use type=email for HTML5 validation",
+    "type": "edge",
+    "scenario": "email_input_type",
+    "expectedType": "email"
+  },
+  {
+    "id": "TC-FR02-07",
+    "title": "FR-02 oracle: Malformed email rejected by HTML5 constraint validation before submit",
+    "type": "edge",
+    "scenario": "malformed_email_html5",
+    "email": "invalid-email-format",
+    "password": "Test1234!"
+  },
+  {
+    "id": "TC-FR02-08",
+    "title": "Password input must mask text with type=password",
+    "type": "edge",
+    "scenario": "password_input_type",
+    "expectedType": "password"
+  },
+  {
+    "id": "TC-FR02-09",
+    "title": "Login page heading should indicate Login instead of Registration",
+    "type": "edge",
+    "scenario": "heading_text",
+    "expectedHeading": "Đăng nhập"
+  },
+  {
+    "id": "TC-FR02-10",
+    "title": "FR-02 security: Login API response must not expose plaintext password",
+    "type": "edge",
+    "scenario": "no_password_leak",
+    "email": "test@eshop.com",
+    "password": "Test1234!"
+  },
+  {
+    "id": "TC-FR02-11",
+    "title": "FR-02 lockout boundary: 2 consecutive wrong passwords must NOT lock account yet",
+    "type": "edge",
+    "scenario": "lockout_below_threshold",
+    "failedAttempts": 2
+  },
+  {
+    "id": "TC-FR02-12",
+    "title": "FR-02 lockout boundary: 3 consecutive wrong passwords must lock account",
+    "type": "edge",
+    "scenario": "lockout_at_threshold",
+    "failedAttempts": 3
+  }
+]
