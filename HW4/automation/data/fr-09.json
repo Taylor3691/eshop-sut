@@ -7,6 +7,13 @@
     "EXPIRED": { "type": "percent", "value": 20, "threshold": 100000, "expiry": "2020-01-01", "active": true, "maxUses": 1 },
     "INACTIVE50": { "type": "fixed", "value": 50000, "threshold": 500000, "expiry": "2099-12-31", "active": false, "maxUses": 1 }
   },
+  "rejectionMessages": {
+    "belowMinimum": "chưa đủ giá trị tối thiểu",
+    "unknownCode": "không tồn tại|không tìm thấy",
+    "inactiveCode": "vô hiệu hóa|không hoạt động",
+    "expired": "hết hạn",
+    "usageLimit": "đạt giới hạn|hết lượt"
+  },
   "fixtureProfiles": {
     "freshCheckout": "Tài khoản demo riêng có lượt dùng 0. Chuẩn bị sản phẩm fixture theo subtotal, thêm qua UI, kiểm tổng giỏ và điều kiện mã trước khi bấm Áp dụng.",
     "inactiveCoupon": "Dùng freshCheckout và dựng mã INACTIVE50 giá trị cố định 50.000 ₫, ngưỡng 500.000 ₫, còn hạn và không hoạt động. Xác minh trạng thái mã trong worktree riêng.",

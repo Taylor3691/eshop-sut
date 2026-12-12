@@ -10,6 +10,7 @@ export async function withCheckoutFixture(request, input, run) {
   const db = openFixtureDatabase();
   let product;
   let account;
+  let insertedCoupon;
   try {
     await verifyFixtureBackend(db, request, api);
     const suffix = randomUUID();
@@ -23,22 +24,45 @@ export async function withCheckoutFixture(request, input, run) {
       .run('S05 - Tài khoản kiểm thử', email, password);
     account = { id: Number(lastInsertRowid), email, password };
 
-    const coupon = db.prepare('SELECT * FROM coupons WHERE code = ?').get(input.code);
-    const { type, value, threshold, expiry, active, maxUses } = design.couponFixtures[input.code];
-    expect(coupon, 'Điều kiện đầu: mã mẫu phải khớp dữ liệu S05').toMatchObject({
-      type, discount_value: value, min_order_amount: threshold,
-      expired_at: expiry, is_active: Number(active), max_uses_per_user: maxUses,
-    });
-    expect(input.threshold).toBe(threshold);
-    expect(Date.parse(expiry)).toBeGreaterThan(Date.now());
-    const usageBefore = db.prepare('SELECT COUNT(*) AS count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?')
-      .get(coupon.id, account.id).count;
-    expect(usageBefore, 'Điều kiện đầu: đúng số lượt dùng của tài khoản fixture').toBe(input.usageBefore);
+    const selectCoupon = db.prepare('SELECT * FROM coupons WHERE code = ?');
+    let coupon = selectCoupon.get(input.code);
+    if (input.exists === false) {
+      expect(coupon, 'Điều kiện đầu: mã thử chưa tồn tại').toBeUndefined();
+    } else {
+      const { type, value, threshold, expiry, active, maxUses } = design.couponFixtures[input.code];
+      if (input.active === false) {
+        expect(coupon, 'Điều kiện đầu: mã inactive dành riêng cho fixture').toBeUndefined();
+        const insert = db.prepare(`
+          INSERT INTO coupons (code, type, discount_value, min_order_amount, expired_at, is_active, max_uses_per_user)
+          VALUES (?, ?, ?, ?, ?, ?, ?)
+        `);
+        const { lastInsertRowid } = insert.run(input.code, type, value, threshold, expiry, Number(active), maxUses);
+        insertedCoupon = { id: lastInsertRowid, code: input.code };
+        coupon = selectCoupon.get(input.code);
+      }
+      expect(coupon, 'Điều kiện đầu: mã mẫu phải khớp dữ liệu S05').toMatchObject({
+        type, discount_value: value, min_order_amount: threshold,
+        expired_at: expiry, is_active: Number(active), max_uses_per_user: maxUses,
+      });
+      expect(input.threshold).toBe(threshold);
+      if (input.expiry) {
+        expect(input.expiry).toBe(expiry);
+        expect(Date.parse(expiry)).toBeLessThan(Date.now());
+      } else {
+        expect(Date.parse(expiry)).toBeGreaterThan(Date.now());
+      }
+    }
+    const usageBefore = coupon
+      ? db.prepare('SELECT COUNT(*) AS count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?')
+        .get(coupon.id, account.id).count
+      : 0;
+    expect(usageBefore, 'Điều kiện đầu: đúng số lượt dùng của tài khoản fixture').toBe(input.usageBefore ?? 0);
     await run({ product, account, coupon, usageBefore });
   } finally {
     try {
       if (account) db.prepare('DELETE FROM users WHERE id = ? AND email = ?').run(account.id, account.email);
       if (product) db.prepare('DELETE FROM products WHERE id = ? AND name = ?').run(product.id, product.name);
+      if (insertedCoupon) db.prepare('DELETE FROM coupons WHERE id = ? AND code = ?').run(insertedCoupon.id, insertedCoupon.code);
     } finally { db.close(); }
   }
 }
@@ -93,23 +117,37 @@ export async function applyCoupon(page, { code, subtotal }, fixture, testInfo) {
   const body = await response.json();
   await attachObservation(testInfo, 'phan-hoi-coupon', {
     code, subtotal, usageBefore: fixture.usageBefore, status: response.status(),
+    exists: Boolean(fixture.coupon), active: fixture.coupon?.is_active ?? null,
+    expiry: fixture.coupon?.expired_at ?? null, threshold: fixture.coupon?.min_order_amount ?? null,
+    maxUses: fixture.coupon?.max_uses_per_user ?? null,
     discount: body.discount_amount ?? null, finalTotal: body.final_amount ?? null, error: body.error ?? null,
   });
   await expect(submit).toBeEnabled();
   return { accepted: response.ok(), body };
 }
 
-export async function checkAcceptedCoupon(page, result, expected) {
-  expect(result.accepted, 'Mã phải được chấp nhận tại checkout').toBe(expected.accepted);
+export async function checkCoupon(page, result, expected, testInfo) {
+  expect(result.accepted, 'Trạng thái áp dụng mã tại checkout phải đúng oracle').toBe(expected.accepted);
   const discount = page.getByText('Tiết kiệm:', { exact: false }).locator('strong');
+  const payable = page.getByText(/^Tổng thanh toán:/);
+  if (!expected.accepted) {
+    expect(result.body.error, 'Phản hồi phải đúng nhóm lý do từ chối').toMatch(new RegExp(design.rejectionMessages[expected.reason], 'i'));
+    await expect(page.getByText(result.body.error, { exact: true })).toBeVisible();
+    await expect(discount).toHaveCount(0);
+    await expect(payable).toHaveText(`Tổng thanh toán: ${await formatMoney(page, expected.total)}`);
+    return;
+  }
+
+  expect(result.body.success, 'Phản hồi áp mã thành công').toBe(true);
   const finalAmount = page.getByText('Thành tiền:', { exact: false }).locator('strong');
   await expect(discount).toBeVisible();
   await expect(finalAmount).toBeVisible();
   if (expected.discount !== undefined) {
-    expect.soft(await discount.innerText(), 'Tiền giảm hiển thị').toBe(await formatMoney(page, expected.discount));
-    expect.soft(await finalAmount.innerText(), 'Thành tiền hiển thị').toBe(await formatMoney(page, expected.total));
+    const displayed = { discount: await discount.innerText(), finalTotal: await finalAmount.innerText(), payable: await payable.innerText() };
+    await attachObservation(testInfo, 'tien-hien-thi', displayed);
+    expect.soft(displayed.discount, 'Tiền giảm hiển thị').toBe(await formatMoney(page, expected.discount));
     const total = await formatMoney(page, expected.total);
-    expect.soft(await page.getByText(/^Tổng thanh toán:/).innerText(), 'Tổng xác nhận thanh toán')
-      .toBe(`Tổng thanh toán: ${total}`);
+    expect.soft(displayed.finalTotal, 'Thành tiền hiển thị').toBe(total);
+    expect.soft(displayed.payable, 'Tổng xác nhận thanh toán').toBe(`Tổng thanh toán: ${total}`);
   }
 }
