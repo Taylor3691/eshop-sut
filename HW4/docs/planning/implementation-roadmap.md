@@ -10,7 +10,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | S04 | S03 | 60 | FR-03 đạt phần kỹ thuật sau rà soát Chromium với 12 ca tới đích, 5 Pass, 7 Fail |
 | S05 | S03 | 65 | FR-09 đạt phần kỹ thuật sau rà soát Chromium với 15 ca tới đích, 12 Pass, 3 Fail mỗi lần |
 | S06 | S03 | 55 | FR-14 đạt phần kỹ thuật sau rà soát Chromium, mỗi lượt 12 ca tới đích, 11 Pass, 1 Fail |
-| S07 | S04–S06 | 65 | Chín lượt thật và HTML reports |
+| S07 | S04–S06 | 65 | Đã kiểm 9 HTML, 117 lượt tới đích, 84 Pass và 33 Fail. Chờ phần sinh viên tự chạy. |
 | S08 | Có fail để triage, chốt sau S07 | 30 | Triage, bug Markdown và Issues nếu có |
 | S09 | S03 và một FR đã qua S04, S05 hoặc S06 | 30 | Agent Skill và lần dùng thử trên toàn bộ một FR |
 | S10 | S07, S09 | 45 | Hai video Unlisted |
@@ -92,6 +92,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 - **Git.** C07 `1926776a`, C08 `9d96fe1f`, C09 `b97c7c09` và rà soát `2af7c1f3`. Mỗi SHA thay đổi spec FR-14.
 
 ## S07 – Chạy chính thức trên ba browser
+
+**Đã hoàn tất phần kỹ thuật ngày 12/12/2026.** Codex chạy 39 ID trên Chromium, Firefox và WebKit. Cả chín cặp đạt ngưỡng 12 ID tới mục tiêu. Đã thay lượt FR-14 Firefox và ba lượt FR-09 sau khi sửa helper. Mỗi cặp có một HTML được chọn. Checkpoint sinh viên tự chạy và đối chiếu cá nhân còn mở. S08 chưa bắt đầu. [Biên bản S07](s07-browser-runs.md) · [Chỉ mục](../../reports/run-index.md)
 
 - **Mục tiêu và liên hệ.** Thu đủ kết quả thật, quy về từng FR/browser/ID. R04–R06, R12, R13. Task 1 (A, B, C).
 - **Tiền điều kiện.** S04–S06, SHA suite, SUT và fixture đã chốt, có MSSV thực.

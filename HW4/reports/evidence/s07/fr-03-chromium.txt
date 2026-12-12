@@ -1,0 +1,13 @@
+node node_modules/@playwright/test/cli.js test automation/specs/fr-03 --project=chromium
+  x   1 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A01 — Email đã đăng ký hiển thị OTP đúng định dạng (1.2s)
+  ok  2 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A02 — Email chưa đăng ký bị từ chối (1.0s)
+  x   3 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A03 — Email sai cú pháp bị chặn ở form (5.8s)
+  x   4 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A04 — Quay lại trang đăng nhập từ bước 1 (5.7s)
+  x   5 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A05 — Chỉ báo thể hiện đúng bước hiện tại (11.0s)
+  ok  6 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A18 — Email bắt buộc tại bước 1 (867ms)
+  x   7 [chromium] › automation\specs\fr-03\request-otp.spec.js:107:3 › A24 — Nhãn email ở bước 1 có dấu bắt buộc (4.6s)
+  x   8 [chromium] › automation\specs\fr-03\reset-password.spec.js:95:3 › A19 — Trường xác nhận mật khẩu mới được hiển thị (6.0s)
+  ok  9 [chromium] › automation\specs\fr-03\reset-password.spec.js:95:3 › A20 — OTP bắt buộc tại bước 2 (1.3s)
+  ok 10 [chromium] › automation\specs\fr-03\reset-password.spec.js:95:3 › A21 — Mật khẩu mới bắt buộc tại bước 2 (950ms)
+  ok 11 [chromium] › automation\specs\fr-03\reset-password.spec.js:95:3 › A23 — Ô mật khẩu mới dùng kiểu password (913ms)
+  x  12 [chromium] › automation\specs\fr-03\reset-password.spec.js:95:3 › A25 — Lỗi mật khẩu ở bước 2 hiện phía trên nút đặt lại (6.0s)

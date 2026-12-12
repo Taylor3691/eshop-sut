@@ -1,1 +1,2 @@
 /automation/smoke/run-firefox-wsl.sh text eol=lf
+/reports/html/** binary

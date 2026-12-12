@@ -1,6 +1,6 @@
 # Ma trận truy vết HW04
 
-Ma trận ghi tiêu chí và bằng chứng dự kiến. S01 đã có bằng chứng đối chiếu tài liệu và Git theo phần trạng thái bên dưới. Các lượt chạy, video và hồ sơ nộp còn chờ bằng chứng thực hiện. Xem [mã yêu cầu và nguồn](requirements-analysis.md) và [lộ trình S01–S12](implementation-roadmap.md).
+Ma trận ghi tiêu chí và bằng chứng dự kiến. S01 đã có bằng chứng đối chiếu tài liệu và Git theo phần trạng thái bên dưới. S07 đã có bằng chứng chạy đa trình duyệt. Video và hồ sơ nộp còn mở. Xem [mã yêu cầu và nguồn](requirements-analysis.md) và [lộ trình S01–S12](implementation-roadmap.md).
 
 ## Trạng thái thực hiện S01
 
@@ -11,7 +11,7 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 | R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
 | R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright. Sinh viên xác nhận môn không có bài giảng automation để đối chiếu theo §6. | Spec, JSON và kiểm thử ở các bước sau. |
 | R10 | Kiểm được mốc prompt, xác nhận sinh viên và hai bản sao đính kèm trong nhật ký AI cục bộ. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
-| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S06. |
+| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S07. |
 | R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và sẽ tự nộp. | Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
@@ -75,6 +75,16 @@ Xem [biên bản và bảng quyết định FR-09](s05-fr-09.md) và [kết qu�
 | R12 | Ba mốc S06 và lần rà soát `2af7c1f3` đều sửa spec. Cộng dồn có 12 commit spec nghiệp vụ và 2 ứng viên S02 ở local. | Ref theo dõi `origin/hw4/phuc` còn thiếu cả 14 SHA. Kiểm lại ngưỡng tám SHA ở nhánh nộp công khai. |
 
 Xem [biên bản rà soát FR-14](s06-fr-14.md#rà-soát-s06) và [chỉ mục lượt chạy rà soát](../../reports/local/s06-review/run-index.json).
+
+## Trạng thái thực hiện S07
+
+| Yêu cầu | Đã xác minh | Phần còn mở |
+| --- | --- | --- |
+| R04, R05 | 9/9 cặp đã có HTML gốc. Mỗi engine có 12 ID FR-03, 15 ID FR-09 và 12 ID FR-14 đến mục tiêu. Đã đối chiếu MSSV, ISO, engine, ID, attachment và stdout. | Codex chạy theo yêu cầu. Sinh viên tự chạy và xác minh cá nhân còn mở. |
+| R06 | 117 lượt tới đích, 84 Pass, 33 Fail. Các lượt bị ảnh hưởng bởi HTTP 304 hoặc mất phiên sau điều hướng được lưu riêng. | Phân loại và xác nhận lỗi ở S08. |
+| R12, R13 | Có HTML, log trích xuất, dữ liệu, SHA và ma trận theo ID. Thêm `a26c2c31` sửa spec, tổng 13 commit spec nghiệp vụ cục bộ. | Cần đối chiếu nhánh nộp công khai khi chốt bài. |
+
+[Biên bản và giới hạn S07](s07-browser-runs.md) · [Ma trận thực tế và liên kết chín report](../../reports/run-index.md)
 
 ## Truy vết năm dòng chấm điểm
 

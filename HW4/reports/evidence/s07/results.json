@@ -1,0 +1,1211 @@
+[
+  {
+    "batch": "20261212T144409857Z",
+    "key": "fr-03-chromium",
+    "fr": "fr-03",
+    "engine": "chromium",
+    "time": "2026-12-12T14:47:40.289Z",
+    "exit": 1,
+    "stats": {
+      "total": 12,
+      "expected": 5,
+      "unexpected": 7,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "A01": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-90276d47e670c1594c1a",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A02": {
+        "status": "passed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-ba41ca963e0b3a199c69",
+        "attachments": []
+      },
+      "A03": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-d263edc40efaf5ce582f",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A04": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-3d1d06ead5e899eff9b6",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A05": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-bb8dce1694a0338df22b",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A18": {
+        "status": "passed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-3913ec63c65dddb45550",
+        "attachments": []
+      },
+      "A24": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-4bfca24798de5cef89ed",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A19": {
+        "status": "failed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-070bf01e8f6539029d82",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A20": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-d49499f64764791ff68b",
+        "attachments": []
+      },
+      "A21": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-e9f980a4fd368e757f20",
+        "attachments": []
+      },
+      "A23": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-2831fc5378f66c8da474",
+        "attachments": []
+      },
+      "A25": {
+        "status": "failed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-f78b7e0047d9e806d3ea",
+        "attachments": [
+          "error-context"
+        ]
+      }
+    },
+    "html": "6aebed35ff91df289767ef716f72c70c592ffbc1cbe033746e8176cebe23e1b7",
+    "log": "41c55733195f82d075be3abea73734dd5315e8cf209a88b43662f42e741ed204",
+    "attachments": 7,
+    "suite": "85d94e048f33006d250433659dbc6531988351d2",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T144409857Z",
+    "key": "fr-03-firefox",
+    "fr": "fr-03",
+    "engine": "firefox",
+    "time": "2026-12-12T14:44:12.974Z",
+    "exit": 1,
+    "stats": {
+      "total": 12,
+      "expected": 5,
+      "unexpected": 7,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "A01": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-d48e2d6eb882d6a32afa",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A02": {
+        "status": "passed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-55dd0855c18e5b3bf2b0",
+        "attachments": []
+      },
+      "A03": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-61f2de50cc8ae8902846",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A04": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-92ce69e8d159459ed30b",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A05": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-edced50af2560ab64e94",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A18": {
+        "status": "passed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-820918034bd7a0e41752",
+        "attachments": []
+      },
+      "A24": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-acf8191f1ab9aecb0dde",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A19": {
+        "status": "failed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-da36dcf84085404387b6",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A20": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-51233f13685bb2c86aca",
+        "attachments": []
+      },
+      "A21": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-722a384615737383588b",
+        "attachments": []
+      },
+      "A23": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-2d69a5ec649346a9bf90",
+        "attachments": []
+      },
+      "A25": {
+        "status": "failed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-7cec0d38bea8ad00a85a",
+        "attachments": [
+          "error-context"
+        ]
+      }
+    },
+    "html": "b99006fc642f4508e5d67742a1ba0ad16841ba5c53f74e094408db6c22472755",
+    "log": "fda80a1a040c6d55bc0ff47f00cc67f2332f1cf1cd7810f5712a08e46c189227",
+    "attachments": 7,
+    "suite": "85d94e048f33006d250433659dbc6531988351d2",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T144409857Z",
+    "key": "fr-03-webkit",
+    "fr": "fr-03",
+    "engine": "webkit",
+    "time": "2026-12-12T14:49:37.599Z",
+    "exit": 1,
+    "stats": {
+      "total": 12,
+      "expected": 5,
+      "unexpected": 7,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "A01": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-076adf6b03705fbe5a9e",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A02": {
+        "status": "passed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-19df520312c550515980",
+        "attachments": []
+      },
+      "A03": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-40f31b67f357dd06cd26",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A04": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-3e518ae296618a710eb2",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A05": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-eae62f2b73a9cfd5da21",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A18": {
+        "status": "passed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-7e2b1725b297be7e182f",
+        "attachments": []
+      },
+      "A24": {
+        "status": "failed",
+        "target": true,
+        "testId": "ec49cb4f3d2d8571b83f-aa92b9eb3820a416cce3",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A19": {
+        "status": "failed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-43ef50ec2e27e92d1a60",
+        "attachments": [
+          "error-context"
+        ]
+      },
+      "A20": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-1766ea517abcaf9baeee",
+        "attachments": []
+      },
+      "A21": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-5a6b89f3a66907560d92",
+        "attachments": []
+      },
+      "A23": {
+        "status": "passed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-75a61b38685e53075b76",
+        "attachments": []
+      },
+      "A25": {
+        "status": "failed",
+        "target": true,
+        "testId": "3a46aef0b4bfb0634288-90a1aefcdcbf1951b74c",
+        "attachments": [
+          "error-context"
+        ]
+      }
+    },
+    "html": "691e9a19405b6447cf20e4ad1dc65223152cb9601212dc6e9b1cb7757586600d",
+    "log": "fe39c285ba0dcaa520e59e28daccac9f2e39d4cace7ea5f2567d5c06ebb7e4d9",
+    "attachments": 7,
+    "suite": "56c4d72e326fbce6ce0d91ba682d27181e73c7a9",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T144409857Z",
+    "key": "fr-14-chromium",
+    "fr": "fr-14",
+    "engine": "chromium",
+    "time": "2026-12-12T14:49:11.207Z",
+    "exit": 1,
+    "stats": {
+      "total": 12,
+      "expected": 11,
+      "unexpected": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "C-FR14-01": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-0150663cae506c410e13",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-02": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-81c4c6e3973ce53ff5a7",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-03": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-c3ec6b6b4a2dfd95fa98",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-04": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-cec47e0e1ea3992cc670",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-05": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-73236d050d989f7dbcfc",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-06": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-5542fe6665aec658c511",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-07": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-e5c4edf2fa3628ffd70a",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-08": {
+        "status": "failed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-166d423366e37cfcb049",
+        "attachments": [
+          "ten-rong-truoc-tai-lai",
+          "ten-rong-sau-tai-lai",
+          "error-context"
+        ]
+      },
+      "C-FR14-12": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-f106a750910667a74fa6",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-09": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-2e647c48976066d3ecba",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      },
+      "C-FR14-10": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-d0a79eab52c81259f759",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      },
+      "C-FR14-11": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-77d0324f57967728efb9",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      }
+    },
+    "html": "48e923b59e446178eb577f333c97e3f3a602dff35dd08c8196c0de470d9e0a48",
+    "log": "77199f38f120c2a45001057b43540fe6a06b25e0f69e2bca74438955404c4eda",
+    "attachments": 30,
+    "suite": "56c4d72e326fbce6ce0d91ba682d27181e73c7a9",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T144409857Z",
+    "key": "fr-14-webkit",
+    "fr": "fr-14",
+    "engine": "webkit",
+    "time": "2026-12-12T14:51:25.650Z",
+    "exit": 1,
+    "stats": {
+      "total": 12,
+      "expected": 11,
+      "unexpected": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "C-FR14-01": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-4b3c97d066c9af097668",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-02": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-4f2ffb1248be1ae4ec23",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-03": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-9d0d81c89203ededf438",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-04": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-fad7b6a5cee0b13d16ac",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-05": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-b6cbc282090b7ea62df7",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-06": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-cb476e7ca5a0453442ba",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-07": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-10ad942b5366474ee617",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-08": {
+        "status": "failed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-8052e81b290e1798230d",
+        "attachments": [
+          "ten-rong-truoc-tai-lai",
+          "ten-rong-sau-tai-lai",
+          "error-context"
+        ]
+      },
+      "C-FR14-12": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-ebc237a44861ccb854a8",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-09": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-d8745c9cc2b421d62849",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      },
+      "C-FR14-10": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-fcc490cf3fa4f40fba1d",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      },
+      "C-FR14-11": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-4a53e8cd67bad65d2920",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      }
+    },
+    "html": "c68da33109f212ca0128257b2508d76a99598501d6a680d9001b77072af85359",
+    "log": "5bd9504cb2cdfc8f5dff3ba74b692340887a91ee68171ca24e7a1c067cd1b171",
+    "attachments": 30,
+    "suite": "56c4d72e326fbce6ce0d91ba682d27181e73c7a9",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T145156288Z",
+    "key": "fr-14-firefox",
+    "fr": "fr-14",
+    "engine": "firefox",
+    "time": "2026-12-12T14:51:57.893Z",
+    "exit": 1,
+    "stats": {
+      "total": 12,
+      "expected": 11,
+      "unexpected": 1,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "C-FR14-01": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-a9d2e4b7306257c6432d",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-02": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-14b4625cda742a3a3ccf",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-03": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-34e47192ee62eda8047d",
+        "attachments": [
+          "danh-sach"
+        ]
+      },
+      "C-FR14-04": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-5ddb7efaa1bbe63b59d7",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-05": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-027adb651bc84f9c04a5",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-06": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-14dd4ce99b604e21b102",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-07": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-90ac1c07d84c5ddf6b46",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-08": {
+        "status": "failed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-86d0c98470149eb7643c",
+        "attachments": [
+          "ten-rong-truoc-tai-lai",
+          "ten-rong-sau-tai-lai",
+          "error-context"
+        ]
+      },
+      "C-FR14-12": {
+        "status": "passed",
+        "target": true,
+        "testId": "69cf92126f1393f3820b-df41114a3575ab0ff30a",
+        "attachments": [
+          "phan-hoi-them",
+          "bang-sau-them",
+          "them-va-tai-lai"
+        ]
+      },
+      "C-FR14-09": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-d3f260096965e7b8ad47",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      },
+      "C-FR14-10": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-c9554f61070b7e90d196",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      },
+      "C-FR14-11": {
+        "status": "passed",
+        "target": true,
+        "testId": "703a9ecb4d90c8c7d97c-ad67c9f1fc928923d89d",
+        "attachments": [
+          "xoa-danh-muc",
+          "bang-sau-xoa",
+          "sau-tai-lai"
+        ]
+      }
+    },
+    "html": "e0d04eb546b9860bc3c174eb3c5887068ce43ffb43d1a6d6f94896d4a04d8ed3",
+    "log": "744f041554fa3d70835a8b9eb682121e34dff91fefe1d9b98d01bbc4a44300f0",
+    "attachments": 30,
+    "suite": "56c4d72e326fbce6ce0d91ba682d27181e73c7a9",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T145511938Z",
+    "key": "fr-09-chromium",
+    "fr": "fr-09",
+    "engine": "chromium",
+    "time": "2026-12-12T14:55:49.256Z",
+    "exit": 1,
+    "stats": {
+      "total": 15,
+      "expected": 12,
+      "unexpected": 3,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "B01": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-7accc8be1f5d6da6a580",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi",
+          "error-context"
+        ]
+      },
+      "B02": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-51d92a67d18083dd11b1",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B03": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-c7905695f9f44bff8ded",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B04": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-29240e9686c4f8ef6e26",
+        "attachments": [
+          "phan-hoi-coupon",
+          "error-context"
+        ]
+      },
+      "B05": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-6081b7fea8ddfcf1e95e",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B06": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-e14f3bc0554ac9b6a8a4",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B07": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-c57be9b0940a87adbed1",
+        "attachments": [
+          "phan-hoi-coupon",
+          "error-context"
+        ]
+      },
+      "B08": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-bdc225dbaea3b4968a01",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B09": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-b5bd6b9dcb1983af8464",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B10": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-b3a373a4d655be81ca15",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B11": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-2cd7596d1b06b5fd08e7",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B12": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-41a75950b23319e5300b",
+        "attachments": [
+          "cua-vao-checkout"
+        ]
+      },
+      "B13": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-3dc38320d3b1336e9ed8",
+        "attachments": [
+          "phan-hoi-coupon",
+          "hau-dieu-kien-luot-dung"
+        ]
+      },
+      "B14": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-6257694556a851eb70a3",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi",
+          "hau-dieu-kien-luot-dung"
+        ]
+      },
+      "B15": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-814baa53fac72666b5d2",
+        "attachments": [
+          "phan-hoi-don-nen-1",
+          "phan-hoi-don-nen-2",
+          "lich-su-qua-checkout",
+          "phan-hoi-coupon",
+          "hau-dieu-kien-luot-dung"
+        ]
+      }
+    },
+    "html": "3cd708a1a4aae8156a50d0cbe7e06b265bec319eb0cb02b7efa3662f2e473444",
+    "log": "0f1315fbc61b2913148c3fa325ee43af93783098dc58a3fad1bd2e0c68c5abe2",
+    "attachments": 29,
+    "suite": "e4f983130b4fe060cfa1b65a48eb321fe35e8cf6",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T145511938Z",
+    "key": "fr-09-firefox",
+    "fr": "fr-09",
+    "engine": "firefox",
+    "time": "2026-12-12T14:56:17.323Z",
+    "exit": 1,
+    "stats": {
+      "total": 15,
+      "expected": 12,
+      "unexpected": 3,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "B01": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-6f82d2c291917ccf3fa2",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi",
+          "error-context"
+        ]
+      },
+      "B02": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-adb84614bdf1ff88cb1d",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B03": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-a7d96eb979c5abeedf71",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B04": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-3039ec9d13c50d9b3b9b",
+        "attachments": [
+          "phan-hoi-coupon",
+          "error-context"
+        ]
+      },
+      "B05": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-93ce89157da07a276f84",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B06": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-058e1fefdf12b9f736b9",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B07": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-3037467114e098c61827",
+        "attachments": [
+          "phan-hoi-coupon",
+          "error-context"
+        ]
+      },
+      "B08": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-f5edaddcb37f52c07868",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B09": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-ac0dc72989180995bb36",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B10": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-226ec3ff6b26414a236a",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B11": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-cffcec7670ea1b5b5836",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B12": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-8e7b3b15f221f508628a",
+        "attachments": [
+          "cua-vao-checkout"
+        ]
+      },
+      "B13": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-c80655a09fe00f370a61",
+        "attachments": [
+          "phan-hoi-coupon",
+          "hau-dieu-kien-luot-dung"
+        ]
+      },
+      "B14": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-e5b4c93853e4ea454e72",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi",
+          "hau-dieu-kien-luot-dung"
+        ]
+      },
+      "B15": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-36f6ad2396864dd81b05",
+        "attachments": [
+          "phan-hoi-don-nen-1",
+          "phan-hoi-don-nen-2",
+          "lich-su-qua-checkout",
+          "phan-hoi-coupon",
+          "hau-dieu-kien-luot-dung"
+        ]
+      }
+    },
+    "html": "7ba74db4288bd169885af12ebf3a4feef2e3f234baae1802fd670d703a637ace",
+    "log": "a6cd2e3ee4f1d10a0c534722733add33e973b61f0d949e520e04203b5f65e5dd",
+    "attachments": 29,
+    "suite": "e4f983130b4fe060cfa1b65a48eb321fe35e8cf6",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  },
+  {
+    "batch": "20261212T145511938Z",
+    "key": "fr-09-webkit",
+    "fr": "fr-09",
+    "engine": "webkit",
+    "time": "2026-12-12T14:55:13.491Z",
+    "exit": 1,
+    "stats": {
+      "total": 15,
+      "expected": 12,
+      "unexpected": 3,
+      "flaky": 0,
+      "skipped": 0,
+      "ok": false
+    },
+    "cases": {
+      "B01": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-c16d8fde4d6263367432",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi",
+          "error-context"
+        ]
+      },
+      "B02": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-561b09539702c56f515f",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B03": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-762dbed8b8be4ca8d7a1",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B04": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-0e3373127e55d8271427",
+        "attachments": [
+          "phan-hoi-coupon",
+          "error-context"
+        ]
+      },
+      "B05": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-f37e9c167af4e71669fe",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B06": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-4450f28401d962765d94",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B07": {
+        "status": "failed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-2fb3ff8986f762b02ed3",
+        "attachments": [
+          "phan-hoi-coupon",
+          "error-context"
+        ]
+      },
+      "B08": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-c6daa3a870d8096ecc5b",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi"
+        ]
+      },
+      "B09": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-132d0da1e6d0ccbfe847",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B10": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-2916635c796a12a99479",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B11": {
+        "status": "passed",
+        "target": true,
+        "testId": "c040c35b9cc1982dcce0-5c55a212d263fd272542",
+        "attachments": [
+          "phan-hoi-coupon"
+        ]
+      },
+      "B12": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-e5b608c4ade39d6f9fda",
+        "attachments": [
+          "cua-vao-checkout"
+        ]
+      },
+      "B13": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-31980b293c9c1c306f2f",
+        "attachments": [
+          "phan-hoi-coupon",
+          "hau-dieu-kien-luot-dung"
+        ]
+      },
+      "B14": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-9191718a89cfb430425e",
+        "attachments": [
+          "phan-hoi-coupon",
+          "tien-hien-thi",
+          "hau-dieu-kien-luot-dung"
+        ]
+      },
+      "B15": {
+        "status": "passed",
+        "target": true,
+        "testId": "354f007045a7d831724a-2369f2344ee2f056916a",
+        "attachments": [
+          "phan-hoi-don-nen-1",
+          "phan-hoi-don-nen-2",
+          "lich-su-qua-checkout",
+          "phan-hoi-coupon",
+          "hau-dieu-kien-luot-dung"
+        ]
+      }
+    },
+    "html": "2ba3a02b9ba9f5a5d8d96a63b58e1814448193c434dd9cadd23bc18d2710a591",
+    "log": "253d21b8c9da1491b6b428474b2e625554d52513bf6b4b8cc6f92793a7a7887a",
+    "attachments": 29,
+    "suite": "e4f983130b4fe060cfa1b65a48eb321fe35e8cf6",
+    "sut": "aff1bb8f7638e7925c808c69affa2fbef0ecd0e3"
+  }
+]

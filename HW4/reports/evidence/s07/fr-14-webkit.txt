@@ -1,0 +1,13 @@
+node node_modules/@playwright/test/cli.js test automation/specs/fr-14 --project=webkit
+  ok  1 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-01 — Hiển thị đúng ID và tên của nhiều danh mục (1.3s)
+  ok  2 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-02 — Danh sách rỗng sau khi tải (1.1s)
+  ok  3 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-03 — Danh sách hiển thị đúng một danh mục (1.1s)
+  ok  4 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-04 — Thêm danh mục hợp lệ vào danh sách có dữ liệu (1.9s)
+  ok  5 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-05 — Giữ nguyên tên Unicode sau khi thêm và tải lại (1.7s)
+  ok  6 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-06 — Thêm tên dài một ký tự tại biên tối thiểu (1.9s)
+  ok  7 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-07 — Thêm tên dài hai ký tự ngay trên biên (2.0s)
+  x   8 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-08 — Tên rỗng không tạo danh mục (6.7s)
+  ok  9 [webkit] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-12 — Thêm danh mục đầu tiên vào bảng rỗng (2.0s)
+  ok 10 [webkit] › automation\specs\fr-14\category-delete.spec.js:8:3 › C-FR14-09 — Xóa danh mục độc lập và kiểm sau tải lại (1.8s)
+  ok 11 [webkit] › automation\specs\fr-14\category-delete.spec.js:8:3 › C-FR14-10 — Xóa đúng dòng giữa và giữ hai dòng đối chứng (2.0s)
+  ok 12 [webkit] › automation\specs\fr-14\category-delete.spec.js:8:3 › C-FR14-11 — Xóa danh mục cuối về bảng rỗng (1.7s)

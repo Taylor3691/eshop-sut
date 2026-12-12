@@ -1,0 +1,13 @@
+node node_modules/@playwright/test/cli.js test automation/specs/fr-14 --project=firefox
+  ok  1 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-01 — Hiển thị đúng ID và tên của nhiều danh mục (2.0s)
+  ok  2 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-02 — Danh sách rỗng sau khi tải (903ms)
+  ok  3 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-03 — Danh sách hiển thị đúng một danh mục (930ms)
+  ok  4 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-04 — Thêm danh mục hợp lệ vào danh sách có dữ liệu (1.7s)
+  ok  5 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-05 — Giữ nguyên tên Unicode sau khi thêm và tải lại (1.7s)
+  ok  6 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-06 — Thêm tên dài một ký tự tại biên tối thiểu (1.7s)
+  ok  7 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-07 — Thêm tên dài hai ký tự ngay trên biên (1.8s)
+  x   8 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-08 — Tên rỗng không tạo danh mục (6.9s)
+  ok  9 [firefox] › automation\specs\fr-14\category-create-list.spec.js:134:3 › C-FR14-12 — Thêm danh mục đầu tiên vào bảng rỗng (2.6s)
+  ok 10 [firefox] › automation\specs\fr-14\category-delete.spec.js:8:3 › C-FR14-09 — Xóa danh mục độc lập và kiểm sau tải lại (1.6s)
+  ok 11 [firefox] › automation\specs\fr-14\category-delete.spec.js:8:3 › C-FR14-10 — Xóa đúng dòng giữa và giữ hai dòng đối chứng (1.7s)
+  ok 12 [firefox] › automation\specs\fr-14\category-delete.spec.js:8:3 › C-FR14-11 — Xóa danh mục cuối về bảng rỗng (2.0s)

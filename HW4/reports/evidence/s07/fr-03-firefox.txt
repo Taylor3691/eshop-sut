@@ -1,0 +1,13 @@
+node node_modules/@playwright/test/cli.js test automation/specs/fr-03 --project=firefox
+  x   1 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A01 — Email đã đăng ký hiển thị OTP đúng định dạng (5.7s)
+  ok  2 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A02 — Email chưa đăng ký bị từ chối (6.6s)
+  x   3 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A03 — Email sai cú pháp bị chặn ở form (8.6s)
+  x   4 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A04 — Quay lại trang đăng nhập từ bước 1 (9.8s)
+  x   5 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A05 — Chỉ báo thể hiện đúng bước hiện tại (16.5s)
+  ok  6 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A18 — Email bắt buộc tại bước 1 (4.7s)
+  x   7 [firefox] › automation\specs\fr-03\request-otp.spec.js:107:3 › A24 — Nhãn email ở bước 1 có dấu bắt buộc (6.3s)
+  x   8 [firefox] › automation\specs\fr-03\reset-password.spec.js:95:3 › A19 — Trường xác nhận mật khẩu mới được hiển thị (7.7s)
+  ok  9 [firefox] › automation\specs\fr-03\reset-password.spec.js:95:3 › A20 — OTP bắt buộc tại bước 2 (9.2s)
+  ok 10 [firefox] › automation\specs\fr-03\reset-password.spec.js:95:3 › A21 — Mật khẩu mới bắt buộc tại bước 2 (3.4s)
+  ok 11 [firefox] › automation\specs\fr-03\reset-password.spec.js:95:3 › A23 — Ô mật khẩu mới dùng kiểu password (2.6s)
+  x  12 [firefox] › automation\specs\fr-03\reset-password.spec.js:95:3 › A25 — Lỗi mật khẩu ở bước 2 hiện phía trên nút đặt lại (7.2s)
