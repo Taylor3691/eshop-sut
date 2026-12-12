@@ -44,13 +44,14 @@ export default defineConfig({
   retries: 0,
   forbidOnly: true,
   reporter: [
+    ["./automation/support/input-reporter.js"],
     ["list"],
     [
       "html",
       {
         open: "never",
         outputFolder: reportDir,
-        title: `Run by: ${studentId} | ${startedAt}`,
+        title: [`Run by: ${studentId}`, startedAt, process.env.HW4_REPORT_LABEL].filter(Boolean).join(" | "),
       },
     ],
   ],
