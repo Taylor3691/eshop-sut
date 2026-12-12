@@ -1,3 +1,711 @@
+commit 520c83abf84830fcd2cfb583475a006b214353a7
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-12 13:21:21 +0700
+
+    docs(hw04): add demo links and AI appendix PDFs
+
+ .gitignore                 |   2 ++
+ docs/hw04/README.md        |  16 +++++++---------
+ docs/hw04/ai-audit-log.md  |  32 ++++++++++++++++----------------
+ docs/hw04/ai-audit-log.pdf | Bin 0 -> 794514 bytes
+ docs/hw04/ai-critique.pdf  | Bin 0 -> 46618 bytes
+ docs/hw04/report.md        |   4 ++--
+ docs/hw04/report.pdf       | Bin 237510 -> 664046 bytes
+ 7 files changed, 27 insertions(+), 27 deletions(-)
+
+commit 2991438707ab0d3513ca2dc9123ea72f9e97c0a5
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:40:05 +0700
+
+    docs(hw04): align prompt counts (45 = 40 Codex + 5 Claude Code)
+
+ docs/hw04/ai-review-report.md |   5 +++--
+ docs/hw04/report.md           |   4 ++--
+ docs/hw04/report.pdf          | Bin 236579 -> 237510 bytes
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+commit ea7587f21ff1c82fc36d3ef746059756c37e920b
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:24:35 +0700
+
+    docs(hw04): update #304 issue page screenshot
+
+ docs/hw04/bugs/BUG-FR16-TC03-github.png | Bin 948234 -> 1224746 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit ab2f9b27c7e997094a03ed080948c13b71da1fd4
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:22:22 +0700
+
+    docs(hw04): FR16-TC03 product detail screenshots showing truncated description
+
+ docs/hw04/bugs/BUG-FR16-TC03-detail-chromium.png | Bin 0 -> 28768 bytes
+ docs/hw04/bugs/BUG-FR16-TC03-detail-firefox.png  | Bin 0 -> 34000 bytes
+ docs/hw04/bugs/BUG-FR16-TC03-detail-webkit.png   | Bin 0 -> 46154 bytes
+ docs/hw04/bugs/BUG-FR16-TC03.md                  |   8 ++++++++
+ 4 files changed, 8 insertions(+)
+
+commit a866855b406486b64c2a75ff2e00c49c484a4db2
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:21:16 +0700
+
+    docs(hw04): replace #309 issue page screenshot with full-page capture
+
+ docs/hw04/bugs/BUG-FR16-TC12-github.png | Bin 271363 -> 1943907 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit cbbf7003ebc65f79cc7f632ca2e8875ed71f1c2e
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:20:15 +0700
+
+    docs(hw04): replace issue page screenshots with full-page captures
+
+ docs/hw04/bugs/BUG-FR05-TC03-github.png | Bin 224586 -> 651106 bytes
+ docs/hw04/bugs/BUG-FR05-TC09-github.png | Bin 270839 -> 726452 bytes
+ docs/hw04/bugs/BUG-FR05-TC28-github.png | Bin 248016 -> 885480 bytes
+ docs/hw04/bugs/BUG-FR05-TC30-github.png | Bin 260581 -> 756935 bytes
+ docs/hw04/bugs/BUG-FR05-TC47-github.png | Bin 263809 -> 938822 bytes
+ docs/hw04/bugs/BUG-FR11-TC02-github.png | Bin 218326 -> 734819 bytes
+ docs/hw04/bugs/BUG-FR16-TC03-github.png | Bin 245783 -> 948234 bytes
+ docs/hw04/bugs/BUG-FR16-TC17-github.png | Bin 264164 -> 1140708 bytes
+ docs/hw04/bugs/BUG-FR16-TC23-github.png | Bin 273921 -> 974034 bytes
+ 9 files changed, 0 insertions(+), 0 deletions(-)
+
+commit fa8d22f84451d288c4bb452c24da473722b5891b
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:09:44 +0700
+
+    docs(hw04): audit log #45 (main report)
+
+ docs/hw04/ai-audit-log.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit b374584ac3060aba7b6383d3ca49238aa44be40d
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:08:51 +0700
+
+    docs(hw04): main report (Markdown + PDF)
+
+ docs/hw04/README.md  |   1 +
+ docs/hw04/report.md  | 233 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/hw04/report.pdf | Bin 0 -> 236579 bytes
+ 3 files changed, 234 insertions(+)
+
+commit 06b25e2efb2a0e5dd464320dd151d780f1755f83
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:06:15 +0700
+
+    docs(hw04): audit log #44 (HTML reports)
+
+ docs/hw04/ai-audit-log.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+commit 60b49f32af428d05e4d64d36d5d58d7ead93ad39
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:05:29 +0700
+
+    chore(hw04): commit 9 Playwright HTML reports from the official run
+
+ automation/.gitignore                              |   1 -
+ .../012f51a7cfe0472a63802563446f444c9926c70a.png   | Bin 0 -> 31198 bytes
+ .../07e8a7ca64b176781de346bd2419f39a5a9635b4.zip   | Bin 0 -> 166084 bytes
+ .../09b95af5243d890e0446042850397a9688a0d30b.zip   | Bin 0 -> 331705 bytes
+ .../0c1baa56a393c6b4f1f3be6a602829a9807951d0.png   | Bin 0 -> 42915 bytes
+ .../11f2815e4cc0d49c21d16075df4b327aa87b914b.md    | 197 ++++++++++++++
+ .../1ed404d1a7b867a08176f34e87e3984fc44c6009.zip   | Bin 0 -> 164095 bytes
+ .../233e7f28463f773c96f52a1e5f97eb209fb2752d.png   | Bin 0 -> 23818 bytes
+ .../2580fac7d6abe88e603c6ef9e70dfcfe09a4249d.md    | 151 +++++++++++
+ .../2819bf55eeb1a009f6fbc5607d553ab43567d57b.zip   | Bin 0 -> 216068 bytes
+ .../28803739b42ff98676a263c591691ea75e2ba314.png   | Bin 0 -> 28069 bytes
+ .../2e6e6c322ea1729a3912427af501e2fc235b5e3f.zip   | Bin 0 -> 186274 bytes
+ .../30abf6b50b84db5a846f4b6aaa41c41c5ca9c696.png   | Bin 0 -> 40867 bytes
+ .../337585979b5b573f65cc6fbae36b25f76062adbd.png   | Bin 0 -> 58017 bytes
+ .../37797e61068003cf061b9bc80c41a0678a9ccc45.md    | 239 +++++++++++++++++
+ .../3cd31f604d7d4bc99830bbc6a7fbe53835ac7e51.png   | Bin 0 -> 26942 bytes
+ .../3d9b719f92a6fae9b96f5f2bbf63128256627e4e.md    | 199 ++++++++++++++
+ .../471186a54a3b76ba2466d41a06b39399cd278f26.md    | 199 ++++++++++++++
+ .../57ecc80cf5e2ca931f00fb3c69a9ed4dcc18eae0.zip   | Bin 0 -> 220562 bytes
+ .../5a439212155df893ec86f03203fdb4814e071245.zip   | Bin 0 -> 233179 bytes
+ .../5e82753b1f660285b430cc68d961b86c2542f1ec.md    | 222 ++++++++++++++++
+ .../612dc6eeba7fc7ec5aa146017fd01b344a7a2268.zip   | Bin 0 -> 186952 bytes
+ .../63572e9ef45c20dbcd3c40ad27c7e2d7572ba6a6.md    | 269 +++++++++++++++++++
+ .../6555ed5842d6309a0d29a1d38379985f59390839.png   | Bin 0 -> 56051 bytes
+ .../65a913a92df587cd5cecf0860a7ac70f97677f0b.zip   | Bin 0 -> 170267 bytes
+ .../71011a3caa8022d00e38f6b501dd910fbaa2cf56.png   | Bin 0 -> 29264 bytes
+ .../71745e2838d16114b44136f198757b8a8e3df835.png   | Bin 0 -> 58765 bytes
+ .../816289240834451f947860975e48974c6638d333.md    | 268 +++++++++++++++++++
+ .../83ae1ebf7dc8186c18c4a61b358b5ddc542019bc.zip   | Bin 0 -> 308439 bytes
+ .../863722dc8c0f22548a4cdbb4613b12acd7b9a2bb.md    | 166 ++++++++++++
+ .../8654d9d59f5951d1a59be2bd1904390d2fc652c2.md    | 269 +++++++++++++++++++
+ .../94a372d3ab297f7b55ebc8ce200698d2b65800ce.zip   | Bin 0 -> 186677 bytes
+ .../97f61e2c7ffa5165e7a23eaf4adbf9fb1653b9e2.md    | 221 ++++++++++++++++
+ .../a07fe91eb4799d608e83096332d330e45ed3228a.zip   | Bin 0 -> 301621 bytes
+ .../a3aaef078dcc02934fe75afde48c77e601e781b0.png   | Bin 0 -> 56100 bytes
+ .../a52930854be0d6716c22a5c0dcebd3f466e0ac4c.zip   | Bin 0 -> 189192 bytes
+ .../a666b5e68bcfa083dc99ecf99b4eacd1dec20c2c.zip   | Bin 0 -> 302607 bytes
+ .../a8a6b61eb109b726772eb5ec82697f87ceb50a5a.md    | 268 +++++++++++++++++++
+ .../be2ad5c7b7827d758f220c4f035218f73199300f.png   | Bin 0 -> 27048 bytes
+ .../befe0cb87ea5d1fab2a0938b5ad3474e1463f810.zip   | Bin 0 -> 356040 bytes
+ .../c3618cf8ce356ef977b0569d59ef5b0337c1c424.md    | 199 ++++++++++++++
+ .../d22fb4e8f0e7e5b024fb5fb4e484524e1bdc7e2c.md    | 151 +++++++++++
+ .../e4481e73ef82ed99f0f1a03389d1d885d230dc43.png   | Bin 0 -> 26472 bytes
+ .../e6418330c29c01399e98b0052b57ac4016ff1209.png   | Bin 0 -> 55946 bytes
+ .../e7c4381d5994132710022b3b30f5ceb9598fa18d.md    | 199 ++++++++++++++
+ .../ec1b80039b22d5bfda9916b89f317dcca853769c.zip   | Bin 0 -> 142911 bytes
+ .../ee7b1561195ed6c01e3744e189c13e23267b902e.md    | 199 ++++++++++++++
+ .../f111d226cae43b7c7c07bd9e2bb5424332dd11b4.md    | 199 ++++++++++++++
+ .../f66a2e5d8ea5f12d7686f0779a5a19ec21204b23.png   | Bin 0 -> 37647 bytes
+ .../f9a3b6674bd9e0dfe463d964c9b121dfbc9bbebe.zip   | Bin 0 -> 160488 bytes
+ automation/reports/fr05-chromium/index.html        |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../trace/assets/urlMatch-Cgl6axSs.js              |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../fr05-chromium/trace/codicon.DCmgc-ay.ttf       | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr05-chromium/trace/index.B_TqY17P.css |   1 +
+ .../reports/fr05-chromium/trace/index.DamrDeOs.js  |   1 +
+ automation/reports/fr05-chromium/trace/index.html  |  45 ++++
+ .../fr05-chromium/trace/manifest.webmanifest       |  16 ++
+ .../fr05-chromium/trace/playwright-logo.svg        |   9 +
+ .../fr05-chromium/trace/snapshot.-ChLTbql.js       |   1 +
+ .../reports/fr05-chromium/trace/snapshot.html      |  10 +
+ .../reports/fr05-chromium/trace/sw.bundle.js       |   4 +
+ .../fr05-chromium/trace/uiMode.CyMfwkXJ.css        |   1 +
+ .../reports/fr05-chromium/trace/uiMode.DuLwZHRf.js |   5 +
+ automation/reports/fr05-chromium/trace/uiMode.html |  19 ++
+ .../fr05-chromium/trace/xtermModule.kHJ-D0s7.css   |   1 +
+ .../0441d812aa23bf00af4ba10e55f441c0b136f12f.png   | Bin 0 -> 76029 bytes
+ .../09ad126b0a3416ecf4e508a5edaf731cf6eb2894.png   | Bin 0 -> 31602 bytes
+ .../0b00019677a1946b893f82119aee05dbf6b167ec.zip   | Bin 0 -> 782271 bytes
+ .../0db0ef35a6f2989f5fae935951b2810d57c4c493.zip   | Bin 0 -> 1189229 bytes
+ .../11f2815e4cc0d49c21d16075df4b327aa87b914b.md    | 197 ++++++++++++++
+ .../21d2ad6317fa37959299327ed9949443d061bb83.zip   | Bin 0 -> 2828830 bytes
+ .../2580fac7d6abe88e603c6ef9e70dfcfe09a4249d.md    | 151 +++++++++++
+ .../3278351f48ac9c1a67c7cc3578382b750fa340fc.zip   | Bin 0 -> 780834 bytes
+ .../37797e61068003cf061b9bc80c41a0678a9ccc45.md    | 239 +++++++++++++++++
+ .../3a91e16da365ed051f01cc6cdddd969d57c83de1.png   | Bin 0 -> 77745 bytes
+ .../3b246b66224c8bf0a3d1956fed9b5dc83676302f.zip   | Bin 0 -> 1212679 bytes
+ .../3d9b719f92a6fae9b96f5f2bbf63128256627e4e.md    | 199 ++++++++++++++
+ .../44e9c0e0eec7be70e558daf38a965fd6da45d91c.png   | Bin 0 -> 46264 bytes
+ .../471186a54a3b76ba2466d41a06b39399cd278f26.md    | 199 ++++++++++++++
+ .../503e987a1628b487cb0133e6ab075b8c708fcb68.zip   | Bin 0 -> 2737133 bytes
+ .../5157643429164f60ada4d6552e0ed20cde97a10c.zip   | Bin 0 -> 881129 bytes
+ .../590e6dad290a1a4edf6c0fc6fc98247689b187b1.zip   | Bin 0 -> 1175391 bytes
+ .../5e74e4373eac7671c7852b31101e514aa51ff878.png   | Bin 0 -> 77168 bytes
+ .../5e82753b1f660285b430cc68d961b86c2542f1ec.md    | 222 ++++++++++++++++
+ .../622d7492f148e79df55e6c4d4cc641f694993522.png   | Bin 0 -> 29417 bytes
+ .../63572e9ef45c20dbcd3c40ad27c7e2d7572ba6a6.md    | 269 +++++++++++++++++++
+ .../6a97b3c7f187d9fe74ea9a945e3bc16275706bae.zip   | Bin 0 -> 776045 bytes
+ .../6e8cc1726b99770d094cd40f648706653f67148e.zip   | Bin 0 -> 842517 bytes
+ .../816289240834451f947860975e48974c6638d333.md    | 268 +++++++++++++++++++
+ .../863722dc8c0f22548a4cdbb4613b12acd7b9a2bb.md    | 166 ++++++++++++
+ .../8654d9d59f5951d1a59be2bd1904390d2fc652c2.md    | 269 +++++++++++++++++++
+ .../8c5c8ea1fadea7259e032c29d95c24198c6cafdb.png   | Bin 0 -> 29917 bytes
+ .../903b3f2571fb442c2188df42f40c6da9c1b36378.png   | Bin 0 -> 51756 bytes
+ .../95dd44ff4b76e5ad53d7584141462e439ee0957d.png   | Bin 0 -> 29892 bytes
+ .../97f61e2c7ffa5165e7a23eaf4adbf9fb1653b9e2.md    | 221 ++++++++++++++++
+ .../a8a6b61eb109b726772eb5ec82697f87ceb50a5a.md    | 268 +++++++++++++++++++
+ .../abd53e166d8408dede353d3520da241b59d9d564.png   | Bin 0 -> 72820 bytes
+ .../b94cf78e67ee16239725ed007758532773e481f3.png   | Bin 0 -> 31807 bytes
+ .../c3618cf8ce356ef977b0569d59ef5b0337c1c424.md    | 199 ++++++++++++++
+ .../c5f59c0e4fdd7fc7136de75eb62cb1c6a97f5241.png   | Bin 0 -> 35777 bytes
+ .../c94768518ce1b850b543eed9ab91e52297f829d6.zip   | Bin 0 -> 154830 bytes
+ .../cd4df8efc2cda53a15ab9cbe17487701ba551d59.zip   | Bin 0 -> 1176428 bytes
+ .../cfbf2c8dd6b3ca2126c1c53cc6f2eb786e817423.png   | Bin 0 -> 49997 bytes
+ .../d0c477867996244b3b81fc37a6da39ddad7c5bdd.zip   | Bin 0 -> 2856692 bytes
+ .../d22fb4e8f0e7e5b024fb5fb4e484524e1bdc7e2c.md    | 151 +++++++++++
+ .../d5c023c6516c54f84c03f448ce91aa6480de2987.zip   | Bin 0 -> 2141883 bytes
+ .../db2e97c76fe6ff73a867b8e54a84774df00c0fd7.zip   | Bin 0 -> 729022 bytes
+ .../e0ec9ed42b11b5a989117af57462cc6e54bda4b4.png   | Bin 0 -> 72926 bytes
+ .../e7c4381d5994132710022b3b30f5ceb9598fa18d.md    | 199 ++++++++++++++
+ .../e88db7f663608a9714eaeb08bd71ce2a284d4e2c.zip   | Bin 0 -> 4580312 bytes
+ .../ea64921e176e722a42ff0bbea179d98f1bb830a9.png   | Bin 0 -> 26730 bytes
+ .../ee7b1561195ed6c01e3744e189c13e23267b902e.md    | 199 ++++++++++++++
+ .../f111d226cae43b7c7c07bd9e2bb5424332dd11b4.md    | 199 ++++++++++++++
+ .../fe54f69dadd552d3092fb3fc0ca1660366d0a8f2.zip   | Bin 0 -> 2724286 bytes
+ automation/reports/fr05-firefox/index.html         |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../fr05-firefox/trace/assets/urlMatch-Cgl6axSs.js |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../fr05-firefox/trace/codicon.DCmgc-ay.ttf        | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr05-firefox/trace/index.B_TqY17P.css  |   1 +
+ .../reports/fr05-firefox/trace/index.DamrDeOs.js   |   1 +
+ automation/reports/fr05-firefox/trace/index.html   |  45 ++++
+ .../fr05-firefox/trace/manifest.webmanifest        |  16 ++
+ .../reports/fr05-firefox/trace/playwright-logo.svg |   9 +
+ .../fr05-firefox/trace/snapshot.-ChLTbql.js        |   1 +
+ .../reports/fr05-firefox/trace/snapshot.html       |  10 +
+ automation/reports/fr05-firefox/trace/sw.bundle.js |   4 +
+ .../reports/fr05-firefox/trace/uiMode.CyMfwkXJ.css |   1 +
+ .../reports/fr05-firefox/trace/uiMode.DuLwZHRf.js  |   5 +
+ automation/reports/fr05-firefox/trace/uiMode.html  |  19 ++
+ .../fr05-firefox/trace/xtermModule.kHJ-D0s7.css    |   1 +
+ .../0242f3d630544fb8856f9a4578fd5dc608e213cc.zip   | Bin 0 -> 152904 bytes
+ .../03a0d1a765d241fba168119c1474e3fbe4c88c1d.md    | 166 ++++++++++++
+ .../0874af3867dfebe44753db0746764f9b6541e36d.png   | Bin 0 -> 78807 bytes
+ .../09bb4405dbabe1de50556c9915ba9bc60354504b.zip   | Bin 0 -> 248822 bytes
+ .../11f2815e4cc0d49c21d16075df4b327aa87b914b.md    | 197 ++++++++++++++
+ .../15e7db9eeebaf9800621090fd817c87861a7d6b5.png   | Bin 0 -> 40989 bytes
+ .../1e5563cc26354154645cfaec0bbdc92eaf6da3c8.png   | Bin 0 -> 81602 bytes
+ .../2580fac7d6abe88e603c6ef9e70dfcfe09a4249d.md    | 151 +++++++++++
+ .../37797e61068003cf061b9bc80c41a0678a9ccc45.md    | 239 +++++++++++++++++
+ .../3848a00b8fc136694ca8c55390ea8de0344e23d1.zip   | Bin 0 -> 153276 bytes
+ .../3ae46ddb561a40fe2d2c24b31f330c2d43ce57bc.png   | Bin 0 -> 48898 bytes
+ .../3c70deb349ba6bfbbab5b5fbc1127b02b32a79da.zip   | Bin 0 -> 241730 bytes
+ .../3c87dea851d56833d286a7586944296867e23f7b.png   | Bin 0 -> 78632 bytes
+ .../3d9b719f92a6fae9b96f5f2bbf63128256627e4e.md    | 199 ++++++++++++++
+ .../411862bf4117fe77978349dff9ba6947479a406c.zip   | Bin 0 -> 88668 bytes
+ .../44e672afc68b0ed2968d4eeef5635a14ae2e1f21.png   | Bin 0 -> 57796 bytes
+ .../471186a54a3b76ba2466d41a06b39399cd278f26.md    | 199 ++++++++++++++
+ .../478359ec98caeb8923e830b4e287cf660972a816.zip   | Bin 0 -> 184278 bytes
+ .../498ef65c521f0b3805305136a9274432ed9eb6b0.zip   | Bin 0 -> 243224 bytes
+ .../5e82753b1f660285b430cc68d961b86c2542f1ec.md    | 222 ++++++++++++++++
+ .../63572e9ef45c20dbcd3c40ad27c7e2d7572ba6a6.md    | 269 +++++++++++++++++++
+ .../65ea17e0e78b281e4da6a63e78f176fbe28aeba5.png   | Bin 0 -> 43558 bytes
+ .../6b5488c2886049e5c9c58dada16e67e62d2a18b7.zip   | Bin 0 -> 135104 bytes
+ .../6c99380c67382f15d82fef01e5fddfc7ef10da07.png   | Bin 0 -> 46150 bytes
+ .../79b15ea23a422ea8dd5bb55c28293636d0fb72f0.zip   | Bin 0 -> 201026 bytes
+ .../7b223d2cec8a9927e7bc3b7644a5d17d1dde1c83.zip   | Bin 0 -> 126116 bytes
+ .../80b1e8eed75ddf2bbb2049b9b3236f534f001391.png   | Bin 0 -> 43493 bytes
+ .../816289240834451f947860975e48974c6638d333.md    | 268 +++++++++++++++++++
+ .../8654d9d59f5951d1a59be2bd1904390d2fc652c2.md    | 269 +++++++++++++++++++
+ .../88d6eb0d448dff3bd4a40f69c1ac76f74dfa3748.zip   | Bin 0 -> 247627 bytes
+ .../8caab60324c965a45974018e315cc5e58274f928.png   | Bin 0 -> 45725 bytes
+ .../97f61e2c7ffa5165e7a23eaf4adbf9fb1653b9e2.md    | 221 ++++++++++++++++
+ .../a3a79214cb6fdaa5b378b08f1b2bfc8e5657289c.png   | Bin 0 -> 44357 bytes
+ .../a83cabd6a01bff11eab2d4ec883e1c6bd8eca338.zip   | Bin 0 -> 195388 bytes
+ .../a8a6b61eb109b726772eb5ec82697f87ceb50a5a.md    | 268 +++++++++++++++++++
+ .../be540b44cb39cac719e414f4832593035f355394.png   | Bin 0 -> 80008 bytes
+ .../c3618cf8ce356ef977b0569d59ef5b0337c1c424.md    | 199 ++++++++++++++
+ .../caaceb1356afe12d7c593b15a86dfa8e946bf58a.zip   | Bin 0 -> 253583 bytes
+ .../d22fb4e8f0e7e5b024fb5fb4e484524e1bdc7e2c.md    | 151 +++++++++++
+ .../d31982d26e9645dd7fe74f3c9ab43505e17e8a65.zip   | Bin 0 -> 152889 bytes
+ .../dbadb7a08f1427c922acb4a1c49ef9bb9d8f3053.zip   | Bin 0 -> 128101 bytes
+ .../df1abacf2e3d61ce77ae73b1ebdb5c0b69d66cc0.png   | Bin 0 -> 63805 bytes
+ .../dfb0b27e2b41679caa06a8cec40d1fae4bf39ff3.png   | Bin 0 -> 82379 bytes
+ .../e7c4381d5994132710022b3b30f5ceb9598fa18d.md    | 199 ++++++++++++++
+ .../ebcaf76880b22243b10f52c276a3007dcaf6d05d.png   | Bin 0 -> 61805 bytes
+ .../ee7b1561195ed6c01e3744e189c13e23267b902e.md    | 199 ++++++++++++++
+ .../f0942766633c2c1275f184445a26ba62d32608ff.zip   | Bin 0 -> 128371 bytes
+ .../f111d226cae43b7c7c07bd9e2bb5424332dd11b4.md    | 199 ++++++++++++++
+ .../f3b9bcd0364eddecf2c5c19790fe6910c295b2da.zip   | Bin 0 -> 100399 bytes
+ automation/reports/fr05-webkit/index.html          |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../fr05-webkit/trace/assets/urlMatch-Cgl6axSs.js  |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../reports/fr05-webkit/trace/codicon.DCmgc-ay.ttf | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr05-webkit/trace/index.B_TqY17P.css   |   1 +
+ .../reports/fr05-webkit/trace/index.DamrDeOs.js    |   1 +
+ automation/reports/fr05-webkit/trace/index.html    |  45 ++++
+ .../reports/fr05-webkit/trace/manifest.webmanifest |  16 ++
+ .../reports/fr05-webkit/trace/playwright-logo.svg  |   9 +
+ .../reports/fr05-webkit/trace/snapshot.-ChLTbql.js |   1 +
+ automation/reports/fr05-webkit/trace/snapshot.html |  10 +
+ automation/reports/fr05-webkit/trace/sw.bundle.js  |   4 +
+ .../reports/fr05-webkit/trace/uiMode.CyMfwkXJ.css  |   1 +
+ .../reports/fr05-webkit/trace/uiMode.DuLwZHRf.js   |   5 +
+ automation/reports/fr05-webkit/trace/uiMode.html   |  19 ++
+ .../fr05-webkit/trace/xtermModule.kHJ-D0s7.css     |   1 +
+ .../14fb13cea0d15e9ae0248e84c455327082969daa.zip   | Bin 0 -> 219983 bytes
+ .../162c380a846f9d4227243dfcf74f320c20b1dfb3.md    | 221 ++++++++++++++++
+ .../40099a59bb16406dea8d9ec5096f2b8aa4d193f6.png   | Bin 0 -> 47689 bytes
+ .../412267d7cfdb6bbd989b4fabbe8525473f42c894.zip   | Bin 0 -> 220258 bytes
+ .../509459bc449a99e840e3ea6f200fcc2bd41af45c.md    | 201 ++++++++++++++
+ .../58375aa18b17be9b0f4deaa16294f3a588b53eec.zip   | Bin 0 -> 304353 bytes
+ .../5ebf96e099bc68a02fa8267639c181f3169cb76d.md    | 207 +++++++++++++++
+ .../7169c0e0cd977929dd85027c7830ca26dcc5c3eb.png   | Bin 0 -> 63618 bytes
+ .../89494059acd4a1ad23219ab446fd81a5932e4937.png   | Bin 0 -> 56764 bytes
+ .../8dc8ab4edb5aa19825dc556ad7abcbb429e73fa4.zip   | Bin 0 -> 218629 bytes
+ .../a649bcf22c4a1a6410814db9f6323fe4fc10ede3.png   | Bin 0 -> 56311 bytes
+ .../b1b3d200311566287522c87bf756847b1b4c6b76.md    | 198 ++++++++++++++
+ .../c90a27934b61260c9a66fb8ae9c630aae6d4b63b.md    | 288 ++++++++++++++++++++
+ .../d1230b576c8cbf32f3970a56f3b2b880ec42f4f0.zip   | Bin 0 -> 243088 bytes
+ .../fddde36b3d2b2ca37f6992c7a5432e5958bf6617.png   | Bin 0 -> 57098 bytes
+ automation/reports/fr11-chromium/index.html        |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../trace/assets/urlMatch-Cgl6axSs.js              |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../fr11-chromium/trace/codicon.DCmgc-ay.ttf       | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr11-chromium/trace/index.B_TqY17P.css |   1 +
+ .../reports/fr11-chromium/trace/index.DamrDeOs.js  |   1 +
+ automation/reports/fr11-chromium/trace/index.html  |  45 ++++
+ .../fr11-chromium/trace/manifest.webmanifest       |  16 ++
+ .../fr11-chromium/trace/playwright-logo.svg        |   9 +
+ .../fr11-chromium/trace/snapshot.-ChLTbql.js       |   1 +
+ .../reports/fr11-chromium/trace/snapshot.html      |  10 +
+ .../reports/fr11-chromium/trace/sw.bundle.js       |   4 +
+ .../fr11-chromium/trace/uiMode.CyMfwkXJ.css        |   1 +
+ .../reports/fr11-chromium/trace/uiMode.DuLwZHRf.js |   5 +
+ automation/reports/fr11-chromium/trace/uiMode.html |  19 ++
+ .../fr11-chromium/trace/xtermModule.kHJ-D0s7.css   |   1 +
+ .../162c380a846f9d4227243dfcf74f320c20b1dfb3.md    | 221 ++++++++++++++++
+ .../33ec7f898b0bbee0b4ca04ba93c01b1f1734f588.zip   | Bin 0 -> 249684 bytes
+ .../4c9d0b931b4f667b7c9a6f07322de1d73a1bcdca.zip   | Bin 0 -> 935062 bytes
+ .../4ffcf469fb26ab6f661263fbab7fb38683aa85b4.zip   | Bin 0 -> 967548 bytes
+ .../509459bc449a99e840e3ea6f200fcc2bd41af45c.md    | 201 ++++++++++++++
+ .../5ebf96e099bc68a02fa8267639c181f3169cb76d.md    | 207 +++++++++++++++
+ .../85aeb6e80ce987d36cda891d8a1e9fac992b00f3.zip   | Bin 0 -> 985155 bytes
+ .../95705333117d0f2fb96e0d7302fe9d0d1a03e9eb.png   | Bin 0 -> 79006 bytes
+ .../b1b3d200311566287522c87bf756847b1b4c6b76.md    | 198 ++++++++++++++
+ .../c3499854ba6543ef6437f642e962d8593dbf74b1.png   | Bin 0 -> 70524 bytes
+ .../c90a27934b61260c9a66fb8ae9c630aae6d4b63b.md    | 288 ++++++++++++++++++++
+ .../cae3e12bf14207de7bbffe849f20dc02e9feb4c2.png   | Bin 0 -> 71282 bytes
+ .../d036b3e6aaf6ef2af106b7d6527ec9e33ca7f6ae.png   | Bin 0 -> 60814 bytes
+ .../de86c9e75740f6e76003b77428d273b6fa2eec9f.zip   | Bin 0 -> 847886 bytes
+ .../e480b781c302d1be231e69d4680f17013885de88.png   | Bin 0 -> 71778 bytes
+ automation/reports/fr11-firefox/index.html         |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../fr11-firefox/trace/assets/urlMatch-Cgl6axSs.js |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../fr11-firefox/trace/codicon.DCmgc-ay.ttf        | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr11-firefox/trace/index.B_TqY17P.css  |   1 +
+ .../reports/fr11-firefox/trace/index.DamrDeOs.js   |   1 +
+ automation/reports/fr11-firefox/trace/index.html   |  45 ++++
+ .../fr11-firefox/trace/manifest.webmanifest        |  16 ++
+ .../reports/fr11-firefox/trace/playwright-logo.svg |   9 +
+ .../fr11-firefox/trace/snapshot.-ChLTbql.js        |   1 +
+ .../reports/fr11-firefox/trace/snapshot.html       |  10 +
+ automation/reports/fr11-firefox/trace/sw.bundle.js |   4 +
+ .../reports/fr11-firefox/trace/uiMode.CyMfwkXJ.css |   1 +
+ .../reports/fr11-firefox/trace/uiMode.DuLwZHRf.js  |   5 +
+ automation/reports/fr11-firefox/trace/uiMode.html  |  19 ++
+ .../fr11-firefox/trace/xtermModule.kHJ-D0s7.css    |   1 +
+ .../11fb3a849471591078eb8041319d513b35e3e95b.zip   | Bin 0 -> 193922 bytes
+ .../26d0baf374c493134b8248e57aa3c02960f3092a.md    | 288 ++++++++++++++++++++
+ .../35f7a4753c08363311dbd7410e7d4cc7e7044dcf.png   | Bin 0 -> 69047 bytes
+ .../509459bc449a99e840e3ea6f200fcc2bd41af45c.md    | 201 ++++++++++++++
+ .../5ebf96e099bc68a02fa8267639c181f3169cb76d.md    | 207 +++++++++++++++
+ .../6e37ddfb91d96e82658655e9aefd5a6c0a48aac5.md    | 221 ++++++++++++++++
+ .../8ae14fa1afa309a821a5e4a0c5b8b0b5cca1b8d4.png   | Bin 0 -> 79327 bytes
+ .../8cc0d52cd005899e4f0d66cd7658b33a7da0aa80.zip   | Bin 0 -> 204942 bytes
+ .../8de52b10080bb1e80fa6d6ca817d451ec9faa29d.png   | Bin 0 -> 79858 bytes
+ .../aa98fd6775017c05616d123d9cfdfbb1f97e8c72.png   | Bin 0 -> 86943 bytes
+ .../b1b3d200311566287522c87bf756847b1b4c6b76.md    | 198 ++++++++++++++
+ .../c54b553d7737d00e80fdee564903ba04bf76539e.zip   | Bin 0 -> 214068 bytes
+ .../c81468106b45b4a48c738b7112c6e33fd19ca699.zip   | Bin 0 -> 183659 bytes
+ .../d4e5d2e2d4b4cdbc3a92613655dad707e33a5f42.png   | Bin 0 -> 78744 bytes
+ .../fe044751139a19317177376d5d94045c1a9a55c8.zip   | Bin 0 -> 212954 bytes
+ automation/reports/fr11-webkit/index.html          |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../fr11-webkit/trace/assets/urlMatch-Cgl6axSs.js  |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../reports/fr11-webkit/trace/codicon.DCmgc-ay.ttf | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr11-webkit/trace/index.B_TqY17P.css   |   1 +
+ .../reports/fr11-webkit/trace/index.DamrDeOs.js    |   1 +
+ automation/reports/fr11-webkit/trace/index.html    |  45 ++++
+ .../reports/fr11-webkit/trace/manifest.webmanifest |  16 ++
+ .../reports/fr11-webkit/trace/playwright-logo.svg  |   9 +
+ .../reports/fr11-webkit/trace/snapshot.-ChLTbql.js |   1 +
+ automation/reports/fr11-webkit/trace/snapshot.html |  10 +
+ automation/reports/fr11-webkit/trace/sw.bundle.js  |   4 +
+ .../reports/fr11-webkit/trace/uiMode.CyMfwkXJ.css  |   1 +
+ .../reports/fr11-webkit/trace/uiMode.DuLwZHRf.js   |   5 +
+ automation/reports/fr11-webkit/trace/uiMode.html   |  19 ++
+ .../fr11-webkit/trace/xtermModule.kHJ-D0s7.css     |   1 +
+ .../0524af1fc4a7311adbbadcc8d5aa25d2291afcc2.md    | 284 ++++++++++++++++++++
+ .../17a1b5b5b7b45b78eb5a92bb0806ea7dfbf48e99.zip   | Bin 0 -> 255916 bytes
+ .../1cc0412f05dbe2851afa3c7463bf8b4612e7c6db.zip   | Bin 0 -> 258211 bytes
+ .../1d692eea0e525a60295ddd7aef17c44c5287c6df.zip   | Bin 0 -> 264960 bytes
+ .../21a7de7f42636666cd70a4baa27db149c3445f97.png   | Bin 0 -> 57654 bytes
+ .../274977b4d6f4efab3c7891627787fae2c4e461f3.zip   | Bin 0 -> 264242 bytes
+ .../27b9148b4157a04ecdc35c06a013549ac7ba7e51.png   | Bin 0 -> 58146 bytes
+ .../31b88e561cfce1d729144e2c8a08b55b2fbe28bb.png   | Bin 0 -> 57484 bytes
+ .../3285293dc0be6ca0a631ec603124d55979461cce.md    | 182 +++++++++++++
+ .../33e06ff50b7da19acb914a3c07a37c36a10833d9.zip   | Bin 0 -> 264605 bytes
+ .../38f438757c3662042c71eb0288a41c74a183414d.md    | 186 +++++++++++++
+ .../3c8d7ea446b3f91116572a7adbb97aef7c0a3263.zip   | Bin 0 -> 255930 bytes
+ .../4ceb474c5a85c2b6f2c8bae0dd81cbf593b1482d.png   | Bin 0 -> 57619 bytes
+ .../55cd6062e84adac72e9e84ea3d28604ab23ede9e.md    | 250 ++++++++++++++++++
+ .../58cf9687df1c2161d31fcf3293ebdbdc4e2cec84.zip   | Bin 0 -> 264432 bytes
+ .../5b536c24c46786bb68d262c5a5408701fe8bf229.png   | Bin 0 -> 57695 bytes
+ .../5c4818b7ae0714763bd26043a003edc5a40d6158.md    | 265 +++++++++++++++++++
+ .../5f44edfee49e3cb8e14c553d6f46612539c61905.png   | Bin 0 -> 59971 bytes
+ .../61b94755e766e3a6eed6d6ff34d3ac3af6129490.zip   | Bin 0 -> 263170 bytes
+ .../65b5ab4bd2475bf7d897790785d2ff3bc055d296.png   | Bin 0 -> 57552 bytes
+ .../7b73f161ee78f3324a21d0d447213e14f454cd3f.png   | Bin 0 -> 57704 bytes
+ .../823292abb5358a0bdd24f8bac5dc5a600d4573ba.md    | 249 ++++++++++++++++++
+ .../870fab12261454dee154e32ae268f8d4034086b5.md    | 292 +++++++++++++++++++++
+ .../8dbb8052c97008e87d72f35dd9bf409f92883db2.png   | Bin 0 -> 57596 bytes
+ .../92e4ce26cc09239a078313e94c5f75e74fe8f088.md    | 186 +++++++++++++
+ .../94ac4dde426d4f9f157383303d05449de2ca83b1.md    | 186 +++++++++++++
+ .../af4947af470f4d7290efe1a02310907b4d53851c.md    | 265 +++++++++++++++++++
+ .../c5eb70d72698229875d6893a444a0345e027c5d6.md    | 265 +++++++++++++++++++
+ .../d5f43995b7977f0fac85164a0a1a34de6e313163.md    | 265 +++++++++++++++++++
+ .../d9e00d429cc5488af88946cc634377b66f2686b8.zip   | Bin 0 -> 265055 bytes
+ .../dddf0d5dc1d2d497636083948c6a866e078c4ef4.zip   | Bin 0 -> 264634 bytes
+ .../ed8192a5cae0a15fe892475642261a297a799942.zip   | Bin 0 -> 14742 bytes
+ .../f16e106ea8a69889bac4d91fd8ef203a1460d551.png   | Bin 0 -> 57764 bytes
+ .../f9535b7f3ea7660ea662f0f5a18995c7fd3a2cde.png   | Bin 0 -> 57526 bytes
+ .../fe5fe5289415e76f60e7156eec945c0808f5eb5c.zip   | Bin 0 -> 245969 bytes
+ automation/reports/fr16-chromium/index.html        |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../trace/assets/urlMatch-Cgl6axSs.js              |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../fr16-chromium/trace/codicon.DCmgc-ay.ttf       | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr16-chromium/trace/index.B_TqY17P.css |   1 +
+ .../reports/fr16-chromium/trace/index.DamrDeOs.js  |   1 +
+ automation/reports/fr16-chromium/trace/index.html  |  45 ++++
+ .../fr16-chromium/trace/manifest.webmanifest       |  16 ++
+ .../fr16-chromium/trace/playwright-logo.svg        |   9 +
+ .../fr16-chromium/trace/snapshot.-ChLTbql.js       |   1 +
+ .../reports/fr16-chromium/trace/snapshot.html      |  10 +
+ .../reports/fr16-chromium/trace/sw.bundle.js       |   4 +
+ .../fr16-chromium/trace/uiMode.CyMfwkXJ.css        |   1 +
+ .../reports/fr16-chromium/trace/uiMode.DuLwZHRf.js |   5 +
+ automation/reports/fr16-chromium/trace/uiMode.html |  19 ++
+ .../fr16-chromium/trace/xtermModule.kHJ-D0s7.css   |   1 +
+ .../0699506aafecfd377e50ed6e790c5b6f1bb0fba2.png   | Bin 0 -> 69267 bytes
+ .../1052c1635ce215449bbe837a979beb6b390731fe.png   | Bin 0 -> 69210 bytes
+ .../11e77e090339f4b5dd0ef802bab05abbc8c3d6fc.zip   | Bin 0 -> 1019078 bytes
+ .../187cd5cc6bfdd4b6c2758f03df717b0e39b93efe.zip   | Bin 0 -> 14761 bytes
+ .../1c5af212220ccc5bf950529e27dcf1cd2f6a4679.png   | Bin 0 -> 69156 bytes
+ .../203001eefbea58e81e01a9646a04067fbae6ff51.png   | Bin 0 -> 69948 bytes
+ .../2c1b5a4b216209161ef965c3545711fbca35b6fe.png   | Bin 0 -> 69309 bytes
+ .../2ee63cd811b6b0260c5b520bc64c76c6f5cb8844.png   | Bin 0 -> 69395 bytes
+ .../2ee974a2c6b55a9905b44c2bcef81847ebf4c43f.png   | Bin 0 -> 69351 bytes
+ .../3285293dc0be6ca0a631ec603124d55979461cce.md    | 182 +++++++++++++
+ .../33c6fbe7f90981af94882758e5c44a932fe3bf58.zip   | Bin 0 -> 1048935 bytes
+ .../38f438757c3662042c71eb0288a41c74a183414d.md    | 186 +++++++++++++
+ .../4d026dbf886aee696ccc9d2014d31bba729e9437.md    | 249 ++++++++++++++++++
+ .../5c4818b7ae0714763bd26043a003edc5a40d6158.md    | 265 +++++++++++++++++++
+ .../72049dff8a0eefb2bdd4ecb252e359daa58d0f61.png   | Bin 0 -> 72303 bytes
+ .../732e24ec19736302bfed0c0ae53b750ef39e7317.png   | Bin 0 -> 69192 bytes
+ .../76681598add55b9d1e17e494e07349f99711327e.zip   | Bin 0 -> 1047016 bytes
+ .../8e2b4a8c61ffdff0c18c5d8ccb76648cacbf54f0.zip   | Bin 0 -> 984948 bytes
+ .../8e54d397b59b26cbb114a644cdc9730276017808.md    | 250 ++++++++++++++++++
+ .../92e4ce26cc09239a078313e94c5f75e74fe8f088.md    | 186 +++++++++++++
+ .../9366f353a8cffd5c5371c073331f36b43fa10db8.png   | Bin 0 -> 69305 bytes
+ .../94ac4dde426d4f9f157383303d05449de2ca83b1.md    | 186 +++++++++++++
+ .../96047c704059bf20f7badb42e34dff166e39e484.zip   | Bin 0 -> 222843 bytes
+ .../af4947af470f4d7290efe1a02310907b4d53851c.md    | 265 +++++++++++++++++++
+ .../b4135ee0e6c3d750fab762736f77c9a4e90131b8.md    | 284 ++++++++++++++++++++
+ .../c5eb70d72698229875d6893a444a0345e027c5d6.md    | 265 +++++++++++++++++++
+ .../d327e7c97348c7129e586b8cffce24edb5eaa066.zip   | Bin 0 -> 1075646 bytes
+ .../d5f43995b7977f0fac85164a0a1a34de6e313163.md    | 265 +++++++++++++++++++
+ .../d78f796b81ec0b0b4cd4583a1f65c3d9d1a86d56.zip   | Bin 0 -> 1051908 bytes
+ .../d984a2d469b538b325d39087247396ecb8bdbefe.png   | Bin 0 -> 69432 bytes
+ .../dad6c114b54cfe41afb5b1a9056e055a3defd57b.zip   | Bin 0 -> 1048479 bytes
+ .../ee0e457b8542765f31caefabfc3357b93b0b59ed.zip   | Bin 0 -> 220194 bytes
+ .../f756ea2d458fcec7ce89df7ea2229d6d62718f8c.zip   | Bin 0 -> 191839 bytes
+ .../fa3037bb30733792c32d8cb166034c2d1b32713a.md    | 292 +++++++++++++++++++++
+ .../fd144af878946ffbaf45cc4585d0b3ac5ca1ea40.zip   | Bin 0 -> 189557 bytes
+ automation/reports/fr16-firefox/index.html         |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../fr16-firefox/trace/assets/urlMatch-Cgl6axSs.js |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../fr16-firefox/trace/codicon.DCmgc-ay.ttf        | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr16-firefox/trace/index.B_TqY17P.css  |   1 +
+ .../reports/fr16-firefox/trace/index.DamrDeOs.js   |   1 +
+ automation/reports/fr16-firefox/trace/index.html   |  45 ++++
+ .../fr16-firefox/trace/manifest.webmanifest        |  16 ++
+ .../reports/fr16-firefox/trace/playwright-logo.svg |   9 +
+ .../fr16-firefox/trace/snapshot.-ChLTbql.js        |   1 +
+ .../reports/fr16-firefox/trace/snapshot.html       |  10 +
+ automation/reports/fr16-firefox/trace/sw.bundle.js |   4 +
+ .../reports/fr16-firefox/trace/uiMode.CyMfwkXJ.css |   1 +
+ .../reports/fr16-firefox/trace/uiMode.DuLwZHRf.js  |   5 +
+ automation/reports/fr16-firefox/trace/uiMode.html  |  19 ++
+ .../fr16-firefox/trace/xtermModule.kHJ-D0s7.css    |   1 +
+ .../0437a4af12b1f88ee93c28ec2d41f28563310f01.zip   | Bin 0 -> 277659 bytes
+ .../0731661d8b88881512ad06362521911adf562b42.zip   | Bin 0 -> 252246 bytes
+ .../1773cd27174d434cb88765dcda156a7bac4e1a89.zip   | Bin 0 -> 252431 bytes
+ .../2f69c0fc94c0ab1c67eb14af20abaf3e72df8439.zip   | Bin 0 -> 217159 bytes
+ .../3285293dc0be6ca0a631ec603124d55979461cce.md    | 182 +++++++++++++
+ .../3693643d693caa294c51434bd5cc72df48bd825a.png   | Bin 0 -> 83483 bytes
+ .../380a1b79cadf3b9d995e5acbc7f24bb5f2482d31.md    | 249 ++++++++++++++++++
+ .../38f438757c3662042c71eb0288a41c74a183414d.md    | 186 +++++++++++++
+ .../4320392b6a901f6e1ba9fbf6398155346aad5a28.zip   | Bin 0 -> 215455 bytes
+ .../44d307e201cde4315fad7f8e83bc0c99d6041069.zip   | Bin 0 -> 284116 bytes
+ .../48853dcd35087065bba5528e7626af07c758f064.md    | 284 ++++++++++++++++++++
+ .../4ea266154e5d0eb7fb4a6e478bc329dc286f2f9a.zip   | Bin 0 -> 189086 bytes
+ .../5c4818b7ae0714763bd26043a003edc5a40d6158.md    | 265 +++++++++++++++++++
+ .../5cd9fe14cfb49b3c56993603ddb8b3aa61247b94.zip   | Bin 0 -> 285290 bytes
+ .../5dfb15d252479adf52631e00552155c9582fb442.png   | Bin 0 -> 83402 bytes
+ .../7a863b08743982576bd536ea9f42ed6eb3b984f7.zip   | Bin 0 -> 319737 bytes
+ .../84e1e11464ae31ddbab7a6e28b8f1016c980c00d.png   | Bin 0 -> 83470 bytes
+ .../92e4ce26cc09239a078313e94c5f75e74fe8f088.md    | 186 +++++++++++++
+ .../94ac4dde426d4f9f157383303d05449de2ca83b1.md    | 186 +++++++++++++
+ .../9500ce32d8ec2f4ec40e32b77031308719b6623b.zip   | Bin 0 -> 14764 bytes
+ .../a26e6ffe11bd2cdaa14e4c3c369eb4d295ffce13.md    | 292 +++++++++++++++++++++
+ .../a61b02f1ad6f92dc939943cfb0f22e7953330cf3.png   | Bin 0 -> 83391 bytes
+ .../a8f0312ad55f738543c1fbc339e4063f5712ff9e.png   | Bin 0 -> 83608 bytes
+ .../acf3bca7edeff1ea31797a63308530b9af5204d3.png   | Bin 0 -> 83585 bytes
+ .../af4947af470f4d7290efe1a02310907b4d53851c.md    | 265 +++++++++++++++++++
+ .../b0bb5c45dbe92ccfa85d35ea1c06d176e30db404.png   | Bin 0 -> 83608 bytes
+ .../bef05b35476f92f18029b24e594920936074acb5.png   | Bin 0 -> 83505 bytes
+ .../c5eb70d72698229875d6893a444a0345e027c5d6.md    | 265 +++++++++++++++++++
+ .../d5f43995b7977f0fac85164a0a1a34de6e313163.md    | 265 +++++++++++++++++++
+ .../d9adefcbef694c0231cc4946889a7491e63fd9d6.zip   | Bin 0 -> 285581 bytes
+ .../e1debc2368b43f6b19b2a996cb24696f83964c47.png   | Bin 0 -> 87060 bytes
+ .../ec600d6282df627c6aa183eaa7523de14a07e35b.png   | Bin 0 -> 84209 bytes
+ .../ee58b9deb171dfc7dec7c7aa739ceb9141ff80d2.png   | Bin 0 -> 83495 bytes
+ .../f7032adee32bd4e68cb11cb188f4b09ce59dbadf.md    | 250 ++++++++++++++++++
+ .../f880553ac21e0243cb2bed39aee1f2841a4590ae.zip   | Bin 0 -> 195920 bytes
+ automation/reports/fr16-webkit/index.html          |  49 ++++
+ .../trace/assets/codeMirrorModule-DNqxPF-E.js      |  32 +++
+ .../trace/assets/defaultSettingsView-BQT9Z6FV.js   | 184 +++++++++++++
+ .../trace/assets/rolldown-runtime-QTnfLwEv.js      |   1 +
+ .../fr16-webkit/trace/assets/urlMatch-Cgl6axSs.js  |   1 +
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../reports/fr16-webkit/trace/codicon.DCmgc-ay.ttf | Bin 0 -> 80340 bytes
+ .../trace/defaultSettingsView.C8BeHuxd.css         |   1 +
+ .../reports/fr16-webkit/trace/index.B_TqY17P.css   |   1 +
+ .../reports/fr16-webkit/trace/index.DamrDeOs.js    |   1 +
+ automation/reports/fr16-webkit/trace/index.html    |  45 ++++
+ .../reports/fr16-webkit/trace/manifest.webmanifest |  16 ++
+ .../reports/fr16-webkit/trace/playwright-logo.svg  |   9 +
+ .../reports/fr16-webkit/trace/snapshot.-ChLTbql.js |   1 +
+ automation/reports/fr16-webkit/trace/snapshot.html |  10 +
+ automation/reports/fr16-webkit/trace/sw.bundle.js  |   4 +
+ .../reports/fr16-webkit/trace/uiMode.CyMfwkXJ.css  |   1 +
+ .../reports/fr16-webkit/trace/uiMode.DuLwZHRf.js   |   5 +
+ automation/reports/fr16-webkit/trace/uiMode.html   |  19 ++
+ .../fr16-webkit/trace/xtermModule.kHJ-D0s7.css     |   1 +
+ docs/hw04/README.md                                |  13 +
+ 479 files changed, 26266 insertions(+), 1 deletion(-)
+
+commit 9d26e635bb045c428ad04df6f6307658a56792df
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:04:33 +0700
+
+    docs(hw04): audit log #43 (README summary)
+
+ docs/hw04/ai-audit-log.md | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+commit 67eaad22b9ec5bb0d0e7e6cd58a629426bd14588
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:03:48 +0700
+
+    docs(hw04): README test summary and self-assessment table
+
+ docs/hw04/README.md | 38 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 36 insertions(+), 2 deletions(-)
+
+commit 4a7528fb6891df6128eaed54b86d6e02cb9bd692
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:01:42 +0700
+
+    docs(hw04): refer to the student as 'tôi' in audit log and review report
+
+ docs/hw04/ai-audit-log.md     | 38 +++++++++++++++++++-------------------
+ docs/hw04/ai-review-report.md |  4 ++--
+ 2 files changed, 21 insertions(+), 21 deletions(-)
+
+commit 1797af8af83720ec91a1546a6d16f0991ae78bef
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 14:00:37 +0700
+
+    docs(hw04): drop Claude Code orchestration description
+
+ docs/hw04/README.md       | 2 +-
+ docs/hw04/ai-audit-log.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit aa4e7545980d3710b0b827a74ddb7a8a86ccf200
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 13:59:49 +0700
+
+    docs(hw04): audit log #42 (assignment review)
+
+ docs/hw04/ai-audit-log.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit 6877659cce3128295abf803b30c7b99edab2127e
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 13:56:29 +0700
+
+    docs(hw04): link issues #305-#311, issue page screenshots, audit log #41
+
+ docs/hw04/README.md                          |   2 +-
+ docs/hw04/ai-audit-log.md                    |  24 ++++++++++++++++++++++++
+ docs/hw04/ai-outputs/41-extra-bug-reports.md |   7 +++++++
+ docs/hw04/bug-report.md                      |  14 +++++++-------
+ docs/hw04/bugs/BUG-FR05-TC09-github.png      | Bin 0 -> 270839 bytes
+ docs/hw04/bugs/BUG-FR05-TC09.md              |   2 +-
+ docs/hw04/bugs/BUG-FR05-TC28-github.png      | Bin 0 -> 248016 bytes
+ docs/hw04/bugs/BUG-FR05-TC28.md              |   2 +-
+ docs/hw04/bugs/BUG-FR05-TC30-github.png      | Bin 0 -> 260581 bytes
+ docs/hw04/bugs/BUG-FR05-TC30.md              |   2 +-
+ docs/hw04/bugs/BUG-FR05-TC47-github.png      | Bin 0 -> 263809 bytes
+ docs/hw04/bugs/BUG-FR05-TC47.md              |   2 +-
+ docs/hw04/bugs/BUG-FR16-TC12-github.png      | Bin 0 -> 271363 bytes
+ docs/hw04/bugs/BUG-FR16-TC12.md              |   2 +-
+ docs/hw04/bugs/BUG-FR16-TC17-github.png      | Bin 0 -> 264164 bytes
+ docs/hw04/bugs/BUG-FR16-TC17.md              |   2 +-
+ docs/hw04/bugs/BUG-FR16-TC23-github.png      | Bin 0 -> 273921 bytes
+ docs/hw04/bugs/BUG-FR16-TC23.md              |   2 +-
+ 18 files changed, 46 insertions(+), 15 deletions(-)
+
+commit f19cb945d3761442de31647d6a4437b68624c407
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 13:53:59 +0700
+
+    docs(hw04): bug reports for 7 security and data-integrity defects
+
+ docs/hw04/bug-report.md                   |  22 ++++++-------
+ docs/hw04/bugs/BUG-FR05-TC09-chromium.png | Bin 0 -> 27048 bytes
+ docs/hw04/bugs/BUG-FR05-TC09-firefox.png  | Bin 0 -> 29917 bytes
+ docs/hw04/bugs/BUG-FR05-TC09-webkit.png   | Bin 0 -> 44357 bytes
+ docs/hw04/bugs/BUG-FR05-TC09.md           |  42 +++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR05-TC28-chromium.png | Bin 0 -> 58765 bytes
+ docs/hw04/bugs/BUG-FR05-TC28-firefox.png  | Bin 0 -> 77745 bytes
+ docs/hw04/bugs/BUG-FR05-TC28-webkit.png   | Bin 0 -> 82379 bytes
+ docs/hw04/bugs/BUG-FR05-TC28.md           |  40 ++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR05-TC30-chromium.png | Bin 0 -> 31198 bytes
+ docs/hw04/bugs/BUG-FR05-TC30-firefox.png  | Bin 0 -> 35777 bytes
+ docs/hw04/bugs/BUG-FR05-TC30-webkit.png   | Bin 0 -> 48898 bytes
+ docs/hw04/bugs/BUG-FR05-TC30.md           |  48 +++++++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR05-TC47-chromium.png | Bin 0 -> 56100 bytes
+ docs/hw04/bugs/BUG-FR05-TC47-firefox.png  | Bin 0 -> 72926 bytes
+ docs/hw04/bugs/BUG-FR05-TC47-webkit.png   | Bin 0 -> 78807 bytes
+ docs/hw04/bugs/BUG-FR05-TC47.md           |  45 +++++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR16-TC12-chromium.png | Bin 0 -> 177494 bytes
+ docs/hw04/bugs/BUG-FR16-TC12-firefox.png  | Bin 0 -> 177280 bytes
+ docs/hw04/bugs/BUG-FR16-TC12-webkit.png   | Bin 0 -> 177400 bytes
+ docs/hw04/bugs/BUG-FR16-TC12.md           |  53 ++++++++++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR16-TC17-chromium.png | Bin 0 -> 53876 bytes
+ docs/hw04/bugs/BUG-FR16-TC17-firefox.png  | Bin 0 -> 62320 bytes
+ docs/hw04/bugs/BUG-FR16-TC17-webkit.png   | Bin 0 -> 72157 bytes
+ docs/hw04/bugs/BUG-FR16-TC17.md           |  48 +++++++++++++++++++++++++++
+ docs/hw04/bugs/BUG-FR16-TC23-chromium.png | Bin 0 -> 59972 bytes
+ docs/hw04/bugs/BUG-FR16-TC23-firefox.png  | Bin 0 -> 72303 bytes
+ docs/hw04/bugs/BUG-FR16-TC23-webkit.png   | Bin 0 -> 87060 bytes
+ docs/hw04/bugs/BUG-FR16-TC23.md           |  40 ++++++++++++++++++++++
+ 29 files changed, 327 insertions(+), 11 deletions(-)
+
+commit 065d9b2f349c3b456888e90aa26877f1dcfadd80
+Author: Toan Huynh <toanhuynh.apr@gmail.com>
+Date:   2026-12-09 00:50:30 +0700
+
+    docs(hw04): refresh git commit log
+
+ docs/hw04/git-commit-log.txt | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
 commit 00154662fb9be2325fcded2b025ae0b3c451c39d
 Author: Toan Huynh <toanhuynh.apr@gmail.com>
 Date:   2026-12-09 00:50:30 +0700
