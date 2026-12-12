@@ -76,12 +76,12 @@ export class AdminDashboardPage {
 
   async submitLoginAndCaptureAlert(email: string, password: string): Promise<string> {
     await this.fillLoginForm(email, password);
-    const [dialog] = await Promise.all([
-      this.page.waitForEvent('dialog'),
-      this.loginButton.click(),
-    ]);
+    const dialogPromise = this.page.waitForEvent('dialog');
+    const clickPromise = this.loginButton.click();
+    const dialog = await dialogPromise;
     const message = dialog.message();
     await dialog.accept();
+    await clickPromise;
     return message;
   }
 

@@ -61,12 +61,12 @@ export class CheckoutPage {
   }
 
   async clickAndCaptureDialog(button: Locator): Promise<string> {
-    const [dialog] = await Promise.all([
-      this.page.waitForEvent('dialog'),
-      button.click(),
-    ]);
+    const dialogPromise = this.page.waitForEvent('dialog');
+    const clickPromise = button.click();
+    const dialog = await dialogPromise;
     const message = dialog.message();
     await dialog.accept();
+    await clickPromise;
     return message;
   }
 }
