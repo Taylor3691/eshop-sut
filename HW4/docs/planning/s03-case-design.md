@@ -68,7 +68,7 @@ Kết quả **Blocked** áp dụng cho mục tiêu kiểm định dạng OTP c�
 | Khả năng lặp lại | FR-09 ghi rõ cặp người dùng/mã và xác nhận số lượt xong trước đơn kế tiếp. B10/B14/B15 vẫn cần thử fixture. FR-14 chờ tải và cập nhật bảng trước khi đo, so ID/tên sau tải lại. Dữ liệu `expected` của các ca cũ được giữ nguyên. |
 | Bằng chứng và review con người | Report S02 và biên bản A15–A17 là bằng chứng cũ được đối chiếu lại. Vòng này kiểm tĩnh, chưa phát sinh Pass/Fail của A23–A25 hoặc report nghiệp vụ mới. Sinh viên cần duyệt cụ thể bản sửa, ghi Verdict, Reasoning và Student Fix theo mẫu AI-02. |
 
-C01–C03 đã cập nhật phạm vi để các nhóm điểm vào, cấu trúc form và phản hồi khi submit có thay đổi script độc lập khi triển khai. Các ca mới thuộc thiết kế. S04 chưa bắt đầu và số commit test-script chưa tăng. [Bản ghi AI rà soát](../../reports/local/ai-audit/transcript-s03-review.json)
+C01–C03 đã cập nhật phạm vi để các nhóm điểm vào, cấu trúc form và phản hồi khi submit có thay đổi script độc lập. Kết quả thực thi của các ca thuộc [biên bản S04](s04-fr-03.md). [Bản ghi AI rà soát S03](../../reports/local/ai-audit/transcript-s03-review.json)
 
 ## AI Audit đang thu thập
 

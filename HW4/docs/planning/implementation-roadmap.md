@@ -6,8 +6,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
 | S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đã nghiệm thu phần kỹ thuật và checkpoint sinh viên tự chạy, mở HTML và xác nhận demo |
-| S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Cả ba FR có 12 ca chính dự kiến khả thi. A15–A17 vẫn Blocked, chờ sinh viên duyệt bản sửa S03 |
-| S04 | S03 | 60 | Suite FR-03 và C01–C03 |
+| S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Cả ba FR có 12 ca chính dự kiến khả thi. S04 đã kiểm 12 ca FR-03, A15–A17 vẫn Blocked |
+| S04 | S03 | 60 | FR-03 đạt phần kỹ thuật Chromium với 12 ca tới đích, 5 Pass, 7 Fail. Có C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
 | S06 | S03 | 55 | Suite FR-14 và C07–C09 |
 | S07 | S04–S06 | 65 | Chín lượt thật và HTML reports |
@@ -45,7 +45,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S03 – Thiết kế ca, oracle và AI Audit
 
-**Rà soát ngày 12/12/2026.** Có 42 ca chính, 4 dự phòng và 9 hoãn, kèm JSON truy vết HW02, oracle, dấu hiệu tới đích và nhật ký AI cục bộ. Mỗi FR có 12 ca chính dự kiến khả thi. A15–A17 giữ trạng thái Blocked tại kiểm tra mật khẩu mới. A23–A25 bù ba mục tiêu UI theo FR-22 ở mức thiết kế và chờ sinh viên duyệt bản sửa. Phạm vi reset/OTP bị chặn vẫn theo dõi ở Q04. S04–S06 chưa bắt đầu. [Thiết kế và kết quả S03](s03-case-design.md)
+**Rà soát ngày 12/12/2026.** Có 42 ca chính, 4 dự phòng và 9 hoãn, kèm JSON truy vết HW02, oracle, dấu hiệu tới đích và nhật ký AI cục bộ. Mỗi FR có 12 ca chính dự kiến khả thi. A15–A17 giữ trạng thái Blocked tại kiểm tra mật khẩu mới. A23–A25 được thêm vào thiết kế theo FR-22 và đã tới mục tiêu trong lượt kỹ thuật S04. Phạm vi reset/OTP bị chặn vẫn theo dõi ở Q04. [Thiết kế và kết quả S03](s03-case-design.md)
 
 - **Mục tiêu và liên hệ.** Chốt tối thiểu 12 ca web phân biệt cho từng FR, có oracle và nền dữ liệu khả thi. R01–R03, R06, R10, R16, F03-1–F14-2. Task 1 (A, B, C).
 - **Tiền điều kiện.** S01–S02, ca nguồn HW02, hướng dẫn môn học và các câu hỏi về oracle.
@@ -56,6 +56,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 - **Git.** Có thể commit tài liệu/thiết kế. Chỉ commit thực sự sửa spec mới tính vào ngưỡng R12.
 
 ## S04 – Tạo và review suite FR-03
+
+**Đạt phần kỹ thuật ngày 12/12/2026.** Codex đã thực hiện C01–C03 và kiểm batch Chromium 12 ca tới mục tiêu. Kết quả 5 Pass, 7 Fail tại oracle. A15–A17 và luồng reset thiếu điều kiện đầu được ghi riêng. Có JSON, ba nhóm assertion, HTML và nhật ký thực. Báo cáo nộp chính thức và review cá nhân của sinh viên tiếp tục được ghi theo thực tế. S05 chưa bắt đầu. [Biên bản S04](s04-fr-03.md)
 
 - **Mục tiêu và liên hệ.** Đủ ca qua UI cho hai bước, OTP và xác thực mật khẩu mới. F03-1–F03-4, R02–R06, R10, R12, R16. Task 1 - Feature A.
 - **Tiền điều kiện.** S03, tài khoản và OTP demo hoạt động đủ để chuẩn bị ca.

@@ -11,7 +11,7 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 | R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
 | R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright. Sinh viên xác nhận môn không có bài giảng automation để đối chiếu theo §6. | Spec, JSON và kiểm thử ở các bước sau. |
 | R10 | Kiểm được mốc prompt, xác nhận sinh viên và hai bản sao đính kèm trong nhật ký AI cục bộ. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
-| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S02. |
+| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S04. |
 | R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và sẽ tự nộp. | Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
@@ -32,13 +32,25 @@ Kết quả đối chiếu kỹ thuật và lượt sinh viên tự chạy đề
 
 | Yêu cầu | Đã có ở bước thiết kế | Phần còn mở |
 | --- | --- | --- |
-| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` hoặc lý do bổ sung trong JSON. Có 42 ca chính, 4 dự phòng, 9 hoãn và 12 ca chính dự kiến khả thi mỗi FR. | Sinh viên đã xác nhận bản thiết kế trước rà soát. Cần duyệt A23–A25 và các điều chỉnh mới. A15–A17 giữ Blocked, suite phải đo lại số ca tới hành vi đích. |
+| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` hoặc lý do bổ sung trong JSON. Có 42 ca chính, 4 dự phòng, 9 hoãn và 12 ca chính dự kiến khả thi mỗi FR. | Sinh viên đã xác nhận bản thiết kế trước rà soát. A15–A17 giữ Blocked. Kết quả tại đích của A23–A25 xem ở S04. |
 | R03, F03-1–F14-2 | Ba tệp JSON hợp lệ, mỗi FR có ba nhóm assertion dự kiến, điều kiện đầu và tín hiệu tới đích. BVA và phép tính tiền đã đối chiếu theo README. | Đăng ký ca vào spec ở S04–S06, kiểm chất lượng assertion và ghi kết quả thực thi. |
 | R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu S02 và quan sát thủ công A15–A17. | Cần ghi căn cứ và sửa đổi thực tế theo từng artifact. |
 | R10, R16 | Có nhật ký S03, nhật ký rà soát và bảng theo artifact của mẫu AI-02. | Sinh viên điền Verdict, Reasoning, Student Fix và hoàn thiện Appendix A. |
 | R12 | S03 thêm dữ liệu và tài liệu thiết kế. Hai commit ứng viên spec trước đó vẫn được ghi ở S02. | Số commit test-script chưa tăng. Các mốc C01–C09 vẫn ở S04–S06. |
 
 Xem [biên bản thiết kế S03](s03-case-design.md) để kiểm nguồn, oracle và giới hạn của từng FR.
+
+## Trạng thái thực hiện S04
+
+| Yêu cầu | Đã xác minh trong S04 | Phần còn mở |
+| --- | --- | --- |
+| R02, F03-1–F03-4 | Hai spec FR-03, 12 ID đã tới mục tiêu trên Chromium, 5 Pass và 7 Fail ở oracle. | A06–A17 giữ giới hạn theo từng ca trong JSON. A15–A17 có chứng cứ thủ công Blocked. Luồng reset hợp lệ và các nhánh OTP bị chặn còn mở. |
+| R03 | Input và expected đọc từ `fr-03.json`. Kiểm trạng thái, thuộc tính/giá trị và hậu điều kiện submit. Tài khoản fixture được dọn sau kiểm. | Các FR khác tiếp tục theo kế hoạch. |
+| R04, R05 | Báo cáo batch kỹ thuật do Codex chạy trên Chromium, kiểm file HTML mở được và hiển thị MSSV cùng timestamp ISO. `--list` phát hiện 12 ID mỗi engine. | Ba lượt chính thức FR-03 và ma trận chín lượt chung ở S07. |
+| R06, R10, R16 | Ba vòng C01–C03 có diff, HTML, nhật ký Codex và biên bản tách Fail tại mục tiêu khỏi Blocked. | Phần đánh giá cá nhân, Student Fix, tổng hợp Appendix A và issue chính thức theo hồ sơ nộp. |
+| R12 | Ba SHA sửa spec FR-03 `4ae4d67a`, `9679bec7`, `b664a58e`. Cùng hai ứng viên S02, có 5 ứng viên cục bộ. | Ref theo dõi `origin/hw4/phuc` chưa có năm SHA này tại S04. Kiểm lại trên nhánh công khai và tiếp tục các mốc C04–C09. |
+
+Xem [biên bản thực hiện và nghiệm thu S04](s04-fr-03.md).
 
 ## Truy vết năm dòng chấm điểm
 

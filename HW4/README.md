@@ -58,3 +58,20 @@ Fixture dùng `automation/data/s02-preconditions.json`. Runner kiểm tra SHA v�
 Để xác nhận cá nhân ở S02, sinh viên tự chạy smoke theo các lệnh ở trên, mở HTML và kiểm `Run by`, timestamp ISO và attachment `moi-truong-smoke` có 5 sản phẩm demo. Ghi thời điểm, browser và đường dẫn report của chính lượt đó vào biên bản S02. Các lượt kỹ thuật S02 được lưu riêng với ma trận chín lượt chính thức.
 
 Báo cáo S02, log và bản xuất AI Audit nằm dưới [`reports/local/`](reports/local/). Thư mục này được Git bỏ qua vì chứa MSSV và dữ liệu cục bộ. Bằng chứng nộp bài có thể dùng `reports/html/` theo lộ trình.
+
+## Chạy suite FR-03 trên Chromium ở S04
+
+Giữ backend và storefront của detached worktree đang chạy. Từ `HW4/`, dùng cùng Node, cache trình duyệt và dữ liệu demo như S02. Các ca cần OTP tạo tài khoản riêng trong database đã xác minh và dọn tài khoản do ca tạo. Ca ở bước 1 chỉ cần form tải sẽ chạy độc lập với việc tạo tài khoản.
+
+```powershell
+$env:SUT_DIR = Join-Path (Get-Location).Path '.local/sut-s02'
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location).Path '.local/playwright-browsers'
+$env:STUDENT_ID = Read-Host 'Nhập MSSV thực gồm 8 chữ số'
+if ($env:STUDENT_ID -notmatch '^\d{8}$') { throw 'MSSV phải gồm đúng 8 chữ số.' }
+$runId = [DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
+$env:PLAYWRIGHT_HTML_OUTPUT_DIR = Join-Path (Get-Location).Path "reports/local/s04/$runId/html"
+npx.cmd playwright test automation/specs/fr-03 --project=chromium
+npx.cmd playwright show-report $env:PLAYWRIGHT_HTML_OUTPUT_DIR
+```
+
+Tên test bắt đầu bằng ID của bản ghi trong `automation/data/fr-03.json`. Chú thích `fr03-target` cho biết script đã tới mục tiêu. Giữ Fail quan sát được và kiểm riêng ca thất bại ở điều kiện đầu. Các report thử lưu cục bộ vì ảnh hoặc error context có thể chứa dữ liệu phiên demo. [Biên bản S04](docs/planning/s04-fr-03.md)
