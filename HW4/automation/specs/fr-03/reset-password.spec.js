@@ -1,9 +1,9 @@
 import { expect } from '@playwright/test';
 import {
-  cases, formInput, observeDialogs, observeSubmission, openRequestForm, otpNotice, reachTarget, resetPasswordUrl, test,
+  cases, emailLabel, formInput, observeDialogs, observeSubmission, openRequestForm, otpNotice, reachTarget,
+  requestButtonName, resetPasswordUrl, test,
 } from '../../support/fr-03.js';
 
-const emailLabel = /^Nhập Email của bạn\s*\*?$/;
 const resetName = 'Đặt lại mật khẩu';
 const fieldLabels = {
   otp: /^Mã OTP(?:\s*\([^)]*\))?\s*\*?$/i,
@@ -14,7 +14,7 @@ const fieldLabels = {
 async function openResetForm(page, email) {
   const requestForm = await openRequestForm(page);
   await formInput(requestForm, emailLabel).fill(email);
-  await requestForm.getByRole('button', { name: 'Lấy mã OTP', exact: true }).click();
+  await requestForm.getByRole('button', { name: requestButtonName, exact: true }).click();
   const form = page.locator('form').filter({ has: page.getByRole('button', { name: resetName, exact: true }) });
   await expect(form, 'Điều kiện đầu chưa đạt: form đặt lại mật khẩu chưa hiện').toBeVisible();
   return form;
@@ -36,8 +36,9 @@ async function fillCompanionFields(page, form, input) {
     await formInput(form, fieldLabels.otp).fill(code);
   }
   const confirmation = formInput(form, fieldLabels.passwordConfirmation);
-  if (input.confirmationRef === 'sameValueIfPresent' && await confirmation.isVisible()) {
-    await confirmation.fill(input.newPassword);
+  const confirmationValue = input.confirmationRef === 'sameValueIfPresent' ? input.newPassword : input.confirmationValue;
+  if (confirmationValue && await confirmation.isVisible()) {
+    await confirmation.fill(confirmationValue);
   }
 }
 
@@ -48,10 +49,11 @@ async function checkRequiredField({ page, form, testInfo, input, expected }) {
 
   const field = formInput(form, fieldLabels[input.blankField]);
   const submit = form.getByRole('button', { name: resetName, exact: true });
-  const observation = await observeSubmission(page, form, field, input.blankValue, resetPasswordUrl, submit);
+  const observation = await observeSubmission(page, field, input.blankValue, resetPasswordUrl, submit);
   const valueMissing = await field.evaluate((element) => element.validity.valueMissing);
   reachTarget(testInfo, 'Đã thử gửi form và đọc validity của trường để trống.');
   expect.soft(valueMissing).toBe(expected.valueMissing);
+  expect.soft(observation.targetInvalid, 'Chính trường để trống phải phát sự kiện invalid').toBe(true);
   expect.soft(observation.submitted, 'Trường bắt buộc để trống phải chặn submit').toBe(false);
   expect.soft(observation.requestSent).toBe(expected.requestSent);
   await expect(submit).toBeVisible();
@@ -63,15 +65,17 @@ async function checkPasswordErrorPlacement({ page, form, testInfo, input, expect
 
   const field = formInput(form, fieldLabels.newPassword);
   const submit = form.getByRole('button', { name: resetName, exact: true });
-  const observed = await observeSubmission(page, form, field, input.newPassword, resetPasswordUrl, submit);
-  expect(observed.submitted, 'Điều kiện đầu chưa đạt: form chưa tới phần xử lý submit').toBe(true);
-  reachTarget(testInfo, 'Đã gửi giá trị mật khẩu thử để kiểm vị trí thông báo.');
+  const passwordError = /mật khẩu.*(?:yếu|không hợp lệ|không đạt)/i;
+  const inlineError = form.getByText(passwordError).filter({ visible: true });
+  await expect(inlineError).not.toBeVisible();
+  const observed = await observeSubmission(page, field, input.newPassword, resetPasswordUrl, submit);
+  expect(observed.submitted || observed.targetInvalid,
+    'Điều kiện đầu chưa đạt: form chưa xử lý trường mật khẩu thử').toBe(true);
+  reachTarget(testInfo, 'Đã kích hoạt kiểm tra mật khẩu để quan sát vị trí thông báo.');
 
-  const passwordError = /mật khẩu.*(?:yếu|ký tự|tối thiểu)/i;
-  const inlineError = form.getByText(passwordError);
   await expect.poll(async () => dialogs.some((message) => passwordError.test(message)) || await inlineError.isVisible(),
     { message: 'Form cần phản hồi về mật khẩu không đạt yêu cầu' }).toBe(true);
-  expect(await inlineError.isVisible(), 'Lỗi mật khẩu phải hiện trên form; dialog không đáp ứng vị trí này.').toBe(expected.passwordErrorInForm);
+  await expect(inlineError, 'Lỗi mật khẩu phải hiện trên form').toBeVisible({ visible: expected.passwordErrorInForm });
 
   const [errorBox, submitBox] = await Promise.all([inlineError.boundingBox(), submit.boundingBox()]);
   const isAbove = Boolean(errorBox && submitBox && errorBox.y + errorBox.height <= submitBox.y);
@@ -87,8 +91,8 @@ const resetChecks = {
 };
 
 for (const { id, title, input, expected } of cases.filter(({ id }) => Object.hasOwn(resetChecks, id))) {
-  test(`${id} — ${title}`, async ({ page, createDemoAccount }, testInfo) => {
-    const account = await createDemoAccount();
+  test(`${id} — ${title}`, async ({ page, accountFixture }, testInfo) => {
+    const account = await accountFixture.createDemoAccount();
     const form = await openResetForm(page, account.email);
     await resetChecks[id]({ page, form, testInfo, input, expected });
   });

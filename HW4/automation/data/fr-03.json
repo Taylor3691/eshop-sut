@@ -578,7 +578,8 @@
       "input": {
         "blankField": "newPassword",
         "blankValue": "",
-        "otpRef": "issued"
+        "otpRef": "issued",
+        "confirmationValue": "ValidPass1!"
       },
       "expected": {
         "valueMissing": true,
@@ -683,7 +684,7 @@
         "passwordErrorAboveSubmit": true
       },
       "reach": "Form bước 2 đã gửi thao tác submit và phát phản hồi kiểm tra mật khẩu. Nếu hiện dialog thay cho lỗi trên form thì đã quan sát được sai lệch tại chính mục tiêu.",
-      "limitation": "Dùng S02 và đối chiếu tĩnh để dự kiến đường đi. Lượt A15–A17 cho thấy form có phản hồi mật khẩu; A25 chưa có lượt chạy riêng."
+      "limitation": "Nếu một trường khác chặn thao tác trước khi phát phản hồi về mật khẩu thử, ghi Blocked cho mục tiêu vị trí thông báo."
     }
   ]
 }

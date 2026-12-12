@@ -10,21 +10,33 @@ export const cases = design.cases.filter(({ selection, readiness }) =>
 );
 
 export const test = base.extend({
-  createDemoAccount: async ({ request }, use) => {
+  accountFixture: async ({ request }, use) => {
     let account;
     let db;
-    try {
-      await use(async () => {
+    const getDatabase = async () => {
+      if (!db) {
         db = openFixtureDatabase();
         await verifyFixtureBackend(db, request, api);
-
-        const id = randomUUID();
-        const email = `s04-${id}@example.test`;
-        const password = `S04!${id}`;
-        const { lastInsertRowid } = db.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
-          .run('S04 - Tài khoản kiểm thử', email, password);
-        account = { id: lastInsertRowid, email, password };
-        return account;
+      }
+      return db;
+    };
+    try {
+      await use({
+        async createDemoAccount() {
+          if (account) throw new Error('Mỗi ca FR-03 chỉ tạo một tài khoản demo.');
+          const database = await getDatabase();
+          const id = randomUUID();
+          const email = `s04-${id}@example.test`;
+          const { lastInsertRowid } = database.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
+            .run('S04 - Tài khoản kiểm thử', email, `S04!${id}`);
+          account = { id: lastInsertRowid, email };
+          return account;
+        },
+        async verifyUnknownEmail(email) {
+          const database = await getDatabase();
+          expect(database.prepare('SELECT id FROM users WHERE email = ?').get(email),
+            'Điều kiện đầu chưa đạt: email thử đã có tài khoản').toBeUndefined();
+        },
       });
     } finally {
       if (db) {
@@ -40,11 +52,13 @@ export const test = base.extend({
 
 export const requestOtpUrl = `${api}/forgot-password`;
 export const resetPasswordUrl = `${api}/reset-password`;
+export const emailLabel = /^\*?\s*Nhập Email của bạn\s*\*?$/;
+export const requestButtonName = 'Lấy mã OTP';
 
 export async function openRequestForm(page) {
   await page.goto('/login');
   await page.getByRole('link', { name: 'Quên mật khẩu?', exact: true }).click();
-  const form = page.locator('form').filter({ has: page.getByRole('button', { name: 'Lấy mã OTP', exact: true }) });
+  const form = page.locator('form').filter({ has: page.getByRole('button', { name: requestButtonName, exact: true }) });
   await expect(form, 'Điều kiện đầu chưa đạt: form yêu cầu OTP chưa hiện').toBeVisible();
   return form;
 }
@@ -71,21 +85,28 @@ export function reachTarget(testInfo, description) {
   testInfo.annotations.push({ type: 'fr03-target', description });
 }
 
-export async function observeSubmission(page, form, field, value, endpoint, button) {
+export async function observeSubmission(page, field, value, endpoint, button) {
   await field.fill(value);
-  await form.evaluate((element) => {
-    window.hw04ObservedSubmit = false;
-    element.addEventListener('submit', () => { window.hw04ObservedSubmit = true; }, { once: true });
+  const invalidCompanions = await field.evaluate((element) => {
+    const form = element.form;
+    if (!form) throw new Error('Không tìm thấy form của trường đang kiểm.');
+    const observation = { submitted: false, targetInvalid: false };
+    window.hw04ObservedSubmit = observation;
+    form.addEventListener('submit', () => { observation.submitted = true; }, { once: true });
+    element.addEventListener('invalid', () => { observation.targetInvalid = true; }, { once: true });
+    return [...form.elements].filter((control) => control !== element && control.willValidate && !control.validity.valid).length;
   });
-  const requests = [];
+  expect(invalidCompanions, 'Điều kiện đầu chưa đạt: trường khác đang không hợp lệ').toBe(0);
+  let requestSent = false;
   const observe = (request) => {
-    if (request.url() === endpoint && request.method() === 'POST') requests.push(request.url());
+    if (request.url() === endpoint && request.method() === 'POST') requestSent = true;
   };
   page.on('request', observe);
   try {
     await button.click();
-    const submitted = await page.evaluate(() => window.hw04ObservedSubmit === true);
-    return { submitted, requestSent: requests.length > 0 };
+    const events = await page.evaluate(() => window.hw04ObservedSubmit);
+    expect(events, 'Cần quan sát sự kiện form sau khi bấm nút').toBeDefined();
+    return { ...events, requestSent };
   } finally {
     page.off('request', observe);
   }
