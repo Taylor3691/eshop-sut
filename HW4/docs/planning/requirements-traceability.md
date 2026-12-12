@@ -9,10 +9,10 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 | Yêu cầu | Đã xác minh | Phần còn mở |
 | --- | --- | --- |
 | R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
-| R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright trong workspace môn học. | Chờ xác nhận sinh viên đã đọc bài giảng automation có liên quan của môn theo §6. Spec, JSON và kiểm thử ở các bước sau. |
+| R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright. Sinh viên xác nhận môn không có bài giảng automation để đối chiếu theo §6. | Spec, JSON và kiểm thử ở các bước sau. |
 | R10 | Kiểm được mốc prompt, xác nhận sinh viên và hai bản sao đính kèm trong nhật ký AI cục bộ. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
 | R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Tiến độ hiện tại là 0/8. |
-| R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận ngày nộp 14/12, lớp và MSSV, đồng thời sẽ tự nộp. | Mới xác nhận ngày qua sinh viên. Giờ/múi giờ cần đối chiếu trên Moodle. Bằng chứng nộp phát sinh ở S12. |
+| R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và sẽ tự nộp. | Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
 ## Truy vết năm dòng chấm điểm

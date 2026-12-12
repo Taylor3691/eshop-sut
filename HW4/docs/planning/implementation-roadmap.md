@@ -4,8 +4,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 | Bước | Phụ thuộc | Phút dự kiến | Kết quả chính |
 | --- | --- | ---: | --- |
-| S01 | Kế hoạch | 20 | Đã xác nhận phạm vi và baseline, giờ hạn và học liệu chính thức còn mở |
-| S02 | Baseline và thông tin chạy ở S01, xác nhận đã đọc bài giảng liên quan theo §6 | 50 | Môi trường local, fixture và thử reporter |
+| S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
+| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Môi trường local, fixture và thử reporter |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Thiết kế ca, oracle, truy vết và audit |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
@@ -21,7 +21,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S01 – Chốt phạm vi và nguồn chấm
 
-**Rà soát ngày 12/12/2026: S01 đạt phần phạm vi và baseline, còn mục chờ xác nhận.** [Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi bằng chứng theo từng tiêu chí. Sinh viên xác nhận phạm vi không trùng, ngày hạn 14/12, lớp, MSSV và quyền đưa nhánh lên repo và đăng Issue. FR-14 theo README, gồm Thêm/Xem/Xóa. Giờ và múi giờ Moodle, mã môn cho Appendix A và việc đọc bài giảng automation có liên quan của môn vẫn còn mở. Sinh viên sẽ tự nộp Moodle. Dừng tại S01.
+**S01 đã chốt ngày 12/12/2026.** [Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi bằng chứng theo từng tiêu chí. Sinh viên xác nhận hạn nộp **12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00)**, sẽ tự nộp Moodle và xác nhận môn không có bài giảng automation. Mã môn cho Appendix A sẽ đối chiếu khi hoàn thiện phụ lục. S02 chưa bắt đầu.
 
 - **Mục tiêu và liên hệ.** Xác nhận lựa chọn, nguồn oracle và điều kiện nộp. R01, R12, R14, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** Bộ PDF, quyền đọc ref HW02 và bản SUT hiện có.

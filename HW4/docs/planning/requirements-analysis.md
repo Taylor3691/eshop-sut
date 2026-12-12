@@ -69,7 +69,7 @@ Slide GitHub khuyến nghị template, labels, Projects, milestone, PR, quy trì
 
 | Mã | Rủi ro hoặc câu hỏi | Cách xử lý và thời điểm |
 | --- | --- | --- |
-| Q01 | Sinh viên đã xác nhận ngày nộp 14/12, lớp, MSSV và ba FR không trùng trong nhóm. Mốc giờ/múi giờ và hướng dẫn bổ sung Moodle chưa được xác minh. N2 in mã môn khác nhau ở phần giới thiệu và khối chữ ký. | Sinh viên tự nộp, đối chiếu mốc giờ Moodle và mã môn chính thức cho Appendix A. Dùng MSSV đã xác nhận cho metadata ở bước chạy. Xem [hồ sơ S01](s01-scope-baseline.md). |
+| Q01 | Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00), lớp, MSSV và ba FR không trùng trong nhóm. N2 in mã môn khác nhau ở phần giới thiệu và khối chữ ký. | Sinh viên tự nộp Moodle. Đối chiếu mã môn chính thức khi hoàn thiện Appendix A. Dùng MSSV đã xác nhận cho metadata ở bước chạy. Xem [hồ sơ S01](s01-scope-baseline.md). |
 | Q02 | N1 gọi FR-14 là CRUD. N5 README và Web Admin ở baseline thể hiện Thêm/Xem/Xóa. API spec có cập nhật. Tên trùng, tên toàn khoảng trắng, độ dài tối đa và xóa danh mục có sản phẩm chưa có oracle rõ. | Sinh viên đã chốt phạm vi web theo README, gồm Thêm/Xem/Xóa và tên bắt buộc. Ghi quyết định và giới hạn trong báo cáo chính. Chỉ bổ sung các ca có oracle được xác nhận. |
 | Q03 | Seed sản phẩm mặc định đều đắt hơn ngưỡng coupon. Cần dựng giỏ đúng ngưỡng, mã inactive và lịch sử lượt dùng độc lập. Quy ước múi giờ chính xác tại mốc hết hạn và làm tròn tiền chưa rõ. | S02–S03 chứng minh được fixture từ giá sản phẩm và tạo giỏ qua UI, chọn ngày xa mốc và tổng giảm nguyên VND cho ca công thức. Nếu fixture cho một nhánh chưa đạt, đổi sang ca có oracle rõ và ghi nhánh thiếu. |
 | Q04 | Đọc mã nguồn baseline cho thấy nhãn độ dài OTP khác đặc tả và form bước 2 thiếu trường xác nhận. Một lỗi ở bước trước có thể chặn nhiều ca. | S02–S04 đi thử các nhánh trên SUT local, ghi cả ca đến được mục tiêu và ca bị chặn. Nếu sau khi dùng dự phòng vẫn dưới 12 ca có thể chạy đến mục tiêu, trao đổi với TA về baseline hoặc cách chấm giới hạn UI và giữ nguyên kết quả thực. |
@@ -95,6 +95,6 @@ Các chỉnh sửa dưới đây hoàn tất ở mức tài liệu. Cột cuối
 
 ## Mức sẵn sàng
 
-[Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi phần đã xác minh và các mục còn mở. Phạm vi ba FR khớp HW02, sinh viên xác nhận nhóm và chốt FR-14 theo README. Ngày nộp 14/12 do sinh viên cung cấp. Giờ/múi giờ cần đối chiếu trên Moodle, mã môn cần đối chiếu cho Appendix A. Xác nhận đã đọc bài giảng automation liên quan của môn trước khi triển khai automation theo §6. Smoke ba browser và kiểm khả năng tạo fixture/UI thuộc S02–S03.
+[Bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghiệm-thu-s01) ghi phạm vi đã chốt, hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và xác nhận của sinh viên rằng môn không có bài giảng automation. Mã môn cần đối chiếu khi hoàn thiện Appendix A. Smoke ba browser và kiểm khả năng tạo fixture/UI thuộc S02–S03. S02 chưa bắt đầu.
 
 [Chiến lược kỹ thuật](technical-strategy.md) · [Lộ trình](implementation-roadmap.md) · [Ma trận truy vết](requirements-traceability.md) · [Checklist nộp bài](final-submission-checklist.md)
