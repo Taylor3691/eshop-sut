@@ -1,5 +1,10 @@
 {
   "feature": "FR-14",
+  "categoryFixture": [
+    { "id": 101, "name": "Danh mục thử Alpha" },
+    { "id": 102, "name": "Danh mục thử Beta" },
+    { "id": 103, "name": "Danh mục thử Gamma" }
+  ],
   "fixtureProfiles": {
     "seededList": "Đăng nhập Admin demo. Chụp tập ID/tên fixture theo dữ liệu đầu; mở Danh mục và chờ tải hoàn tất.",
     "addCategory": "Đăng nhập Admin demo. Dựng danh sách tương ứng beforeCount, xác nhận tên ca chưa có. Tên dài 1/2 ký tự giữ nguyên, cô lập bằng reseed hoặc thay danh sách fixture.",
