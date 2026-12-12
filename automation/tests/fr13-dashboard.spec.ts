@@ -1,6 +1,7 @@
-import { test, expect, Page, APIRequestContext } from '@playwright/test';
+import { test, expect, APIRequestContext } from '@playwright/test';
 import { CONFIG } from '../utils/config';
 import { loadJsonData } from '../utils/dataLoader';
+import { AdminDashboardPage } from '../pages/AdminDashboardPage';
 
 interface DashboardTestCase {
   id: string;
@@ -22,18 +23,11 @@ interface OrderRecord {
 
 const testCases = loadJsonData<DashboardTestCase[]>('fr13-dashboard.json');
 
-async function loginAdminUI(page: Page) {
-  await page.goto(CONFIG.adminUrl);
-  await page.getByPlaceholder('Email').fill(CONFIG.seedAccounts.admin.email);
-  await page.getByPlaceholder('Password').fill(CONFIG.seedAccounts.admin.password);
-  await page.getByRole('button', { name: 'Login' }).click();
-  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-}
-
 async function getAdminToken(request: APIRequestContext): Promise<string> {
   const res = await request.post(`${CONFIG.apiUrl}/login`, {
     data: CONFIG.seedAccounts.admin,
   });
+  expect(res.status()).toBe(200);
   const body = await res.json();
   return body.token;
 }
@@ -42,37 +36,32 @@ async function getCustomerToken(request: APIRequestContext): Promise<string> {
   const res = await request.post(`${CONFIG.apiUrl}/login`, {
     data: CONFIG.seedAccounts.customer,
   });
+  expect(res.status()).toBe(200);
   const body = await res.json();
   return body.token;
-}
-
-function parseCurrencyNumber(text: string): number {
-  const digits = text.replace(/[^\d]/g, '');
-  return Number(digits || '0');
 }
 
 test.describe('FR-13: Admin Dashboard', () => {
   for (const tc of testCases) {
     test(`${tc.id} [${tc.type}] - ${tc.title}`, async ({ page, request }) => {
+      const adminPage = new AdminDashboardPage(page);
+
       switch (tc.scenario) {
         case 'admin_login_dashboard': {
-          await page.goto(CONFIG.adminUrl);
-          await page.getByPlaceholder('Email').fill(tc.email!);
-          await page.getByPlaceholder('Password').fill(tc.password!);
-          await page.getByRole('button', { name: 'Login' }).click();
+          await adminPage.loginAsAdmin(tc.email!, tc.password!);
 
-          await expect(page.getByRole('heading', { name: 'EShop Admin' })).toBeVisible();
-          await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+          await expect(adminPage.sidebarHeading).toBeVisible();
+          await expect(adminPage.dashboardHeading).toBeVisible();
           const token = await page.evaluate(() => localStorage.getItem('adminToken'));
           expect(token).toBeTruthy();
           break;
         }
 
         case 'dashboard_cards_visible': {
-          await loginAdminUI(page);
-          await expect(page.getByRole('heading', { name: 'Tổng doanh thu (Delivered)' })).toBeVisible();
-          await expect(page.getByRole('heading', { name: 'Tổng số đơn hàng' })).toBeVisible();
-          await expect(page.locator('.text-green-600')).toContainText('₫');
+          await adminPage.loginAsAdmin();
+          await expect(adminPage.revenueCardHeading).toBeVisible();
+          await expect(adminPage.totalOrdersCardHeading).toBeVisible();
+          await expect(adminPage.deliveredRevenueValue).toContainText('₫');
           break;
         }
 
@@ -81,11 +70,11 @@ test.describe('FR-13: Admin Dashboard', () => {
           const ordersRes = await request.get(`${CONFIG.apiUrl}/admin/orders`, {
             headers: { Authorization: `Bearer ${adminToken}` },
           });
+          expect(ordersRes.status()).toBe(200);
           const orders: OrderRecord[] = await ordersRes.json();
 
-          await loginAdminUI(page);
-          const totalOrdersCard = page.locator('div.bg-white', { hasText: 'Tổng số đơn hàng' }).locator('p');
-          await expect(totalOrdersCard).toHaveText(String(orders.length));
+          await adminPage.loginAsAdmin();
+          await expect(adminPage.totalOrdersValue).toHaveText(String(orders.length));
           break;
         }
 
@@ -94,17 +83,14 @@ test.describe('FR-13: Admin Dashboard', () => {
           const ordersRes = await request.get(`${CONFIG.apiUrl}/admin/orders`, {
             headers: { Authorization: `Bearer ${adminToken}` },
           });
+          expect(ordersRes.status()).toBe(200);
           const orders: OrderRecord[] = await ordersRes.json();
           const expectedRevenue = orders
             .filter((o) => o.status === 'delivered')
             .reduce((sum, o) => sum + Number(o.total_amount), 0);
 
-          await loginAdminUI(page);
-          const revenueText = await page
-            .locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' })
-            .locator('p')
-            .innerText();
-          const displayedRevenue = parseCurrencyNumber(revenueText);
+          await adminPage.loginAsAdmin();
+          const displayedRevenue = await adminPage.getDeliveredRevenue();
 
           // Per FR-13: revenue must be 1x sum of delivered orders
           expect(displayedRevenue).toBe(expectedRevenue);
@@ -112,68 +98,52 @@ test.describe('FR-13: Admin Dashboard', () => {
         }
 
         case 'non_admin_blocked': {
-          await page.goto(CONFIG.adminUrl);
-          let alertMsg = '';
-          page.once('dialog', async (dialog) => {
-            alertMsg = dialog.message();
-            await dialog.accept();
-          });
+          await adminPage.goto();
+          const alertMsg = await adminPage.submitLoginAndCaptureAlert(
+            tc.email!,
+            tc.password!
+          );
 
-          await page.getByPlaceholder('Email').fill(tc.email!);
-          await page.getByPlaceholder('Password').fill(tc.password!);
-          await page.getByRole('button', { name: 'Login' }).click();
-
-          await page.waitForTimeout(500);
           expect(alertMsg).toContain(tc.expectedAlert!);
-          await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
-          await expect(page.getByRole('heading', { name: 'Dashboard' })).not.toBeVisible();
+          await expect(adminPage.loginHeading).toBeVisible();
+          await expect(adminPage.dashboardHeading).not.toBeVisible();
           break;
         }
 
         case 'invalid_admin_credentials': {
-          await page.goto(CONFIG.adminUrl);
-          let alertMsg = '';
-          page.once('dialog', async (dialog) => {
-            alertMsg = dialog.message();
-            await dialog.accept();
-          });
+          await adminPage.goto();
+          const alertMsg = await adminPage.submitLoginAndCaptureAlert(
+            tc.email!,
+            tc.password!
+          );
 
-          await page.getByPlaceholder('Email').fill(tc.email!);
-          await page.getByPlaceholder('Password').fill(tc.password!);
-          await page.getByRole('button', { name: 'Login' }).click();
-
-          await page.waitForTimeout(500);
           expect(alertMsg).toContain(tc.expectedAlert!);
-          await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
+          await expect(adminPage.loginHeading).toBeVisible();
           break;
         }
 
         case 'unauthenticated_login_screen': {
-          await page.goto(CONFIG.adminUrl);
-          await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
-          await expect(page.getByRole('heading', { name: 'Tổng doanh thu (Delivered)' })).not.toBeVisible();
+          await adminPage.goto();
+          await expect(adminPage.loginHeading).toBeVisible();
+          await expect(adminPage.revenueCardHeading).not.toBeVisible();
           break;
         }
 
         case 'invalid_stored_token': {
-          await page.goto(CONFIG.adminUrl);
+          await adminPage.goto();
           await page.evaluate((t) => localStorage.setItem('adminToken', t), tc.fakeToken!);
           await page.reload();
 
-          await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
+          await expect(adminPage.loginHeading).toBeVisible();
           const storedToken = await page.evaluate(() => localStorage.getItem('adminToken'));
           expect(storedToken).toBeNull();
           break;
         }
 
         case 'pending_order_metrics': {
-          await loginAdminUI(page);
-          const beforeOrders = Number(
-            await page.locator('div.bg-white', { hasText: 'Tổng số đơn hàng' }).locator('p').innerText()
-          );
-          const beforeRevenue = parseCurrencyNumber(
-            await page.locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' }).locator('p').innerText()
-          );
+          await adminPage.loginAsAdmin();
+          const beforeOrders = await adminPage.getTotalOrdersCount();
+          const beforeRevenue = await adminPage.getDeliveredRevenue();
 
           const customerToken = await getCustomerToken(request);
           const createRes = await request.post(`${CONFIG.apiUrl}/checkout`, {
@@ -183,16 +153,12 @@ test.describe('FR-13: Admin Dashboard', () => {
               total_amount: tc.orderAmount!,
             },
           });
-          expect(createRes.status()).toBe(201);
+          // EShop backend returns HTTP 200 on POST /api/checkout (accept 200/201 for setup)
+          expect([200, 201]).toContain(createRes.status());
 
-          await page.reload();
-          await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-          const afterOrders = Number(
-            await page.locator('div.bg-white', { hasText: 'Tổng số đơn hàng' }).locator('p').innerText()
-          );
-          const afterRevenue = parseCurrencyNumber(
-            await page.locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' }).locator('p').innerText()
-          );
+          await adminPage.reloadAndWaitForOrders();
+          const afterOrders = await adminPage.getTotalOrdersCount();
+          const afterRevenue = await adminPage.getDeliveredRevenue();
 
           expect(afterOrders).toBe(beforeOrders + 1);
           expect(afterRevenue).toBe(beforeRevenue);
@@ -200,10 +166,8 @@ test.describe('FR-13: Admin Dashboard', () => {
         }
 
         case 'canceled_order_excluded': {
-          await loginAdminUI(page);
-          const beforeRevenue = parseCurrencyNumber(
-            await page.locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' }).locator('p').innerText()
-          );
+          await adminPage.loginAsAdmin();
+          const beforeRevenue = await adminPage.getDeliveredRevenue();
 
           const customerToken = await getCustomerToken(request);
           const adminToken = await getAdminToken(request);
@@ -214,27 +178,24 @@ test.describe('FR-13: Admin Dashboard', () => {
               total_amount: tc.orderAmount!,
             },
           });
+          expect([200, 201]).toContain(createRes.status());
           const { orderId } = await createRes.json();
 
-          await request.put(`${CONFIG.apiUrl}/admin/orders/${orderId}/status`, {
+          const cancelRes = await request.put(`${CONFIG.apiUrl}/admin/orders/${orderId}/status`, {
             headers: { Authorization: `Bearer ${adminToken}` },
             data: { status: 'canceled' },
           });
+          expect(cancelRes.status()).toBe(200);
 
-          await page.reload();
-          await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-          const afterRevenue = parseCurrencyNumber(
-            await page.locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' }).locator('p').innerText()
-          );
+          await adminPage.reloadAndWaitForOrders();
+          const afterRevenue = await adminPage.getDeliveredRevenue();
           expect(afterRevenue).toBe(beforeRevenue);
           break;
         }
 
         case 'delivered_order_revenue_delta': {
-          await loginAdminUI(page);
-          const beforeRevenue = parseCurrencyNumber(
-            await page.locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' }).locator('p').innerText()
-          );
+          await adminPage.loginAsAdmin();
+          const beforeRevenue = await adminPage.getDeliveredRevenue();
 
           const customerToken = await getCustomerToken(request);
           const adminToken = await getAdminToken(request);
@@ -245,21 +206,20 @@ test.describe('FR-13: Admin Dashboard', () => {
               total_amount: tc.orderAmount!,
             },
           });
+          expect([200, 201]).toContain(createRes.status());
           const { orderId } = await createRes.json();
 
           // Transition pending -> confirmed -> shipping -> delivered
           for (const nextStatus of ['confirmed', 'shipping', 'delivered']) {
-            await request.put(`${CONFIG.apiUrl}/admin/orders/${orderId}/status`, {
+            const statusRes = await request.put(`${CONFIG.apiUrl}/admin/orders/${orderId}/status`, {
               headers: { Authorization: `Bearer ${adminToken}` },
               data: { status: nextStatus },
             });
+            expect(statusRes.status()).toBe(200);
           }
 
-          await page.reload();
-          await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-          const afterRevenue = parseCurrencyNumber(
-            await page.locator('div.bg-white', { hasText: 'Tổng doanh thu (Delivered)' }).locator('p').innerText()
-          );
+          await adminPage.reloadAndWaitForOrders();
+          const afterRevenue = await adminPage.getDeliveredRevenue();
 
           // Per FR-13: delivered revenue must increase by exactly 1x orderAmount
           expect(afterRevenue - beforeRevenue).toBe(tc.orderAmount!);
@@ -267,9 +227,9 @@ test.describe('FR-13: Admin Dashboard', () => {
         }
 
         case 'admin_logout': {
-          await loginAdminUI(page);
-          await page.getByText('Đăng xuất').click();
-          await expect(page.getByRole('heading', { name: 'Admin Login' })).toBeVisible();
+          await adminPage.loginAsAdmin();
+          await adminPage.logoutItem.click();
+          await expect(adminPage.loginHeading).toBeVisible();
           const token = await page.evaluate(() => localStorage.getItem('adminToken'));
           expect(token).toBeNull();
           break;
