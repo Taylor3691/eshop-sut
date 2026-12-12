@@ -68,13 +68,13 @@ Xem [biên bản và bảng quyết định FR-09](s05-fr-09.md) và [kết qu�
 
 | Yêu cầu | Đã xác minh trong S06 | Phần còn mở |
 | --- | --- | --- |
-| R01, R02, F14-1–F14-2 | 12 ID thực thi tới hành vi đích trên Chromium. Q02 áp dụng Thêm/Xem/Xóa, tên bắt buộc theo README. Bảng 0/1/3, tên hợp lệ và xóa theo ID có bằng chứng UI. C-FR14-08 Fail do lưu tên rỗng sau reload trong hai lượt. | Khoảng trắng, tên trùng và xóa khi có sản phẩm liên kết vẫn cần oracle. |
-| R03 | Hai spec sinh ca từ JSON. Ba pattern gồm trạng thái/hành vi, giá trị ID/tên/số dòng và hậu điều kiện sau tải lại. So sánh Git xác nhận 14 định nghĩa ca giữ nguyên. | 13/14 là ca dự phòng. |
-| R04, R05 | Mở và xác minh HTML Chromium có MSSV, timestamp ISO, 12 annotation `fr14-target` và kết quả 11 Pass, 1 Fail. `--list` tìm 12 ID ở mỗi project. | Chín lượt trên ba engine ở S07. |
-| R06, R10, R16 | Có diff C07–C09, log, HTML, nhật ký Codex và phân loại sơ bộ giữa locator của script với sai lệch tên rỗng ở SUT. | Triage/Issue ở S08. Appendix A, disclosure và phần review cá nhân theo đề còn mở. |
-| R12 | C07 `1926776a`, C08 `9d96fe1f`, C09 `b97c7c09` đều sửa spec. Cộng dồn có 11 commit spec nghiệp vụ và 2 ứng viên S02 ở local. | Ref theo dõi `origin/hw4/phuc` còn thiếu cả 13 SHA. Kiểm lại ngưỡng tám SHA ở nhánh nộp công khai. |
+| R01, R02, F14-1–F14-2 | Cùng 12 ID thực thi tới hành vi đích trong hai lượt rà soát Chromium. Q02 áp dụng Thêm/Xem/Xóa, tên bắt buộc theo README. Bảng 0/1/3, tên hợp lệ và xóa theo ID có bằng chứng UI. C-FR14-08 Fail với dòng tên rỗng trước và sau reload. | Khoảng trắng, tên trùng và xóa khi có sản phẩm liên kết vẫn cần oracle. |
+| R03 | Hai spec sinh ca từ JSON. Ba pattern gồm trạng thái/hành vi, giá trị ID/tên/số dòng và hậu điều kiện. Lần rà soát kiểm riêng bảng và phản hồi sau reload, giữ nguyên JSON. | 13/14 là ca dự phòng. |
+| R04, R05 | Đã mở hai HTML Chromium có MSSV và timestamp ISO. Mỗi HTML có 12 annotation `fr14-target`, 11 Pass, 1 Fail. `--list` tìm 12 ID ở mỗi project. | Chín lượt trên ba engine ở S07. |
+| R06, R10, R16 | Có diff C07–C09 và lần rà soát, log, HTML, nhật ký Codex và bằng chứng phân biệt lỗi script với sai lệch SUT. | Triage/Issue ở S08. Appendix A, disclosure và phần review cá nhân theo đề còn mở. |
+| R12 | Ba mốc S06 và lần rà soát `2af7c1f3` đều sửa spec. Cộng dồn có 12 commit spec nghiệp vụ và 2 ứng viên S02 ở local. | Ref theo dõi `origin/hw4/phuc` còn thiếu cả 14 SHA. Kiểm lại ngưỡng tám SHA ở nhánh nộp công khai. |
 
-Xem [biên bản FR-14](s06-fr-14.md) và [chỉ mục lượt chạy](../../reports/local/s06/run-index.json).
+Xem [biên bản rà soát FR-14](s06-fr-14.md#rà-soát-s06) và [chỉ mục lượt chạy rà soát](../../reports/local/s06-review/run-index.json).
 
 ## Truy vết năm dòng chấm điểm
 
