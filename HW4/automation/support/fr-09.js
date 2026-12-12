@@ -117,6 +117,11 @@ export function formatMoney(page, amount) {
 export async function openCart(page, fixture, subtotal) {
   if (fixture.account) await signIn(page, fixture.account);
   await page.goto('/');
+  if (fixture.account) {
+    // Sau điều hướng, ứng dụng cần tải lại người dùng trước khi cho phép thanh toán.
+    await expect(page.getByRole('button', { name: 'Thoát', exact: true }), 'Điều kiện đầu: phiên đã được khôi phục trên trang chủ')
+      .toBeVisible();
+  }
   const card = page.getByRole('heading', { name: fixture.product.name, exact: true }).locator('..');
   await card.getByRole('button', { name: 'Thêm vào giỏ', exact: true }).click();
   await page.getByRole('link', { name: 'Giỏ hàng', exact: true }).click();
