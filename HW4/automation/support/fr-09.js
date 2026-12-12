@@ -106,6 +106,7 @@ async function signIn(page, account) {
   await page.getByText('Username', { exact: true }).locator('..').getByRole('textbox').fill(account.email);
   await page.getByText('Mật khẩu', { exact: true }).locator('..').getByRole('textbox').fill(account.password);
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+  await expect(page, 'Điều kiện đầu: đăng nhập chuyển về trang chủ').toHaveURL('/');
   await expect(page.getByRole('button', { name: 'Thoát', exact: true }), 'Điều kiện đầu: đã đăng nhập tài khoản fixture')
     .toBeVisible();
 }
@@ -115,12 +116,11 @@ export function formatMoney(page, amount) {
 }
 
 export async function openCart(page, fixture, subtotal) {
-  if (fixture.account) await signIn(page, fixture.account);
-  await page.goto('/');
+  // Dùng trang chủ do form đăng nhập mở để giữ phiên hiện tại.
   if (fixture.account) {
-    // Sau điều hướng, ứng dụng cần tải lại người dùng trước khi cho phép thanh toán.
-    await expect(page.getByRole('button', { name: 'Thoát', exact: true }), 'Điều kiện đầu: phiên đã được khôi phục trên trang chủ')
-      .toBeVisible();
+    await signIn(page, fixture.account);
+  } else {
+    await page.goto('/');
   }
   const card = page.getByRole('heading', { name: fixture.product.name, exact: true }).locator('..');
   await card.getByRole('button', { name: 'Thêm vào giỏ', exact: true }).click();
