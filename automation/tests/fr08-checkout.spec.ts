@@ -16,6 +16,8 @@ interface CheckoutTestCase {
   tamperedTotal?: number;
   expectedStatuses?: number[];
   invalidToken?: string;
+  couponCode?: string;
+  expectedError?: string;
 }
 
 const testCases = loadJsonData<CheckoutTestCase[]>('fr08-checkout.json');
@@ -180,6 +182,68 @@ test.describe('FR-08: Checkout', () => {
           await checkoutPage.gotoCheckoutDirectly();
           await expect(checkoutPage.orderItems).toHaveCount(0);
           await expect(checkoutPage.totalAmountInput).toHaveValue('0');
+          break;
+        }
+
+        case 'invalid_coupon_error': {
+          await loginCustomer(page);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
+
+          const originalTotal = await checkoutPage.totalAmountInput.inputValue();
+          await checkoutPage.couponInput.fill(tc.couponCode!);
+          await Promise.all([
+            page.waitForResponse(
+              (res) => res.url().includes('/api/apply-coupon') && res.request().method() === 'POST'
+            ),
+            checkoutPage.applyCouponButton.click(),
+          ]);
+
+          await expect(page.getByText(tc.expectedError!)).toBeVisible();
+          await expect(checkoutPage.totalAmountInput).toHaveValue(originalTotal);
+          break;
+        }
+
+        case 'api_negative_total_rejected': {
+          const loginRes = await request.post(`${CONFIG.apiUrl}/login`, {
+            data: CONFIG.seedAccounts.customer,
+          });
+          expect(loginRes.status()).toBe(200);
+          const { token } = await loginRes.json();
+
+          const res = await request.post(`${CONFIG.apiUrl}/checkout`, {
+            headers: { Authorization: `Bearer ${token}` },
+            data: {
+              items: [{ id: 1, name: 'Negative Total Test', price: 100000, quantity: 1 }],
+              total_amount: tc.tamperedTotal!,
+            },
+          });
+          expect(tc.expectedStatuses!).toContain(res.status());
+          break;
+        }
+
+        case 'checkout_persists_order_record': {
+          await loginCustomer(page);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
+
+          const [checkoutResp] = await Promise.all([
+            page.waitForResponse(
+              (res) => res.url().includes('/api/checkout') && res.request().method() === 'POST'
+            ),
+            checkoutPage.confirmCheckoutButton.click(),
+          ]);
+          expect([200, 201]).toContain(checkoutResp.status());
+          const { orderId } = await checkoutResp.json();
+          await expect(checkoutPage.successHeading).toBeVisible();
+
+          const token = await page.evaluate(() => localStorage.getItem('token'));
+          const myOrdersRes = await request.get(`${CONFIG.apiUrl}/orders/my-orders`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          expect(myOrdersRes.status()).toBe(200);
+          const myOrders: Array<{ id: number; status: string }> = await myOrdersRes.json();
+          const created = myOrders.find((o) => o.id === orderId);
+          expect(created).toBeDefined();
+          expect(created?.status).toBe('pending');
           break;
         }
       }

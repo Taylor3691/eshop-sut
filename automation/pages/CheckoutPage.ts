@@ -14,6 +14,8 @@ export class CheckoutPage {
   readonly thankYouText: Locator;
   readonly backToHomeButton: Locator;
   readonly emptyCartText: Locator;
+  readonly couponInput: Locator;
+  readonly applyCouponButton: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -30,6 +32,8 @@ export class CheckoutPage {
     this.thankYouText = page.getByText('Cảm ơn bạn đã mua sắm tại EShop.');
     this.backToHomeButton = page.getByRole('button', { name: 'Quay lại trang chủ' });
     this.emptyCartText = page.getByText('Giỏ hàng của bạn đang trống');
+    this.couponInput = page.getByPlaceholder('Nhập mã giảm giá...');
+    this.applyCouponButton = page.getByRole('button', { name: 'Áp dụng' });
   }
 
   async gotoHome(): Promise<void> {

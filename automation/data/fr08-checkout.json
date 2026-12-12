@@ -86,5 +86,29 @@
     "title": "Direct visit to /checkout with empty cart displays 0 items and 0 total",
     "type": "edge",
     "scenario": "empty_cart_checkout_view"
+  },
+  {
+    "id": "TC-FR08-13",
+    "title": "Applying non-existent coupon code on Checkout shows error and keeps original total",
+    "type": "negative",
+    "scenario": "invalid_coupon_error",
+    "productIndices": [0],
+    "couponCode": "INVALIDCODE999",
+    "expectedError": "Mã giảm giá không tồn tại"
+  },
+  {
+    "id": "TC-FR08-14",
+    "title": "FR-08 oracle: API checkout with negative total_amount must be rejected with 400",
+    "type": "edge",
+    "scenario": "api_negative_total_rejected",
+    "tamperedTotal": -50000,
+    "expectedStatuses": [400, 422]
+  },
+  {
+    "id": "TC-FR08-15",
+    "title": "Completed checkout persists a new pending order visible in /api/orders/my-orders",
+    "type": "positive",
+    "scenario": "checkout_persists_order_record",
+    "productIndices": [0]
   }
 ]
