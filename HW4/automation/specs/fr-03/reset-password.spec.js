@@ -23,8 +23,8 @@ async function openResetForm(page, email) {
 async function checkPasswordInput({ form, testInfo, input, expected }) {
   const field = formInput(form, fieldLabels[input.field]);
   reachTarget(testInfo, 'Form bước 2 đã tải để kiểm ô mật khẩu được chỉ định.');
-  await expect(field).toBeVisible({ visible: expected.visible });
-  await expect(field).toHaveAttribute('type', expected.type);
+  await expect.poll(() => field.isVisible(), { message: 'Ô mật khẩu được chỉ định phải hiển thị' }).toBe(expected.visible);
+  await expect.poll(() => field.getAttribute('type'), { message: 'Kiểu ô mật khẩu được chỉ định' }).toBe(expected.type);
 }
 
 async function fillCompanionFields(page, form, input) {
@@ -75,7 +75,8 @@ async function checkPasswordErrorPlacement({ page, form, testInfo, input, expect
 
   await expect.poll(async () => dialogs.some((message) => passwordError.test(message)) || await inlineError.isVisible(),
     { message: 'Form cần phản hồi về mật khẩu không đạt yêu cầu' }).toBe(true);
-  await expect(inlineError, 'Lỗi mật khẩu phải hiện trên form').toBeVisible({ visible: expected.passwordErrorInForm });
+  await expect.poll(() => inlineError.isVisible(), { message: 'Lỗi mật khẩu phải hiện trên form' })
+    .toBe(expected.passwordErrorInForm);
 
   const [errorBox, submitBox] = await Promise.all([inlineError.boundingBox(), submit.boundingBox()]);
   const isAbove = Boolean(errorBox && submitBox && errorBox.y + errorBox.height <= submitBox.y);

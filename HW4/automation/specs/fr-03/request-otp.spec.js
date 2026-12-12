@@ -87,7 +87,7 @@ const requestChecks = {
     await submitRegisteredEmail(form, email);
     await expect(page.getByRole('button', { name: resetName, exact: true })).toBeVisible();
     reachTarget(testInfo, 'Đã quan sát được hai trạng thái để kiểm chỉ báo của từng bước.');
-    await expect.soft(indicator(second), 'Chỉ báo ở bước 2').toBeVisible();
+    await expect.poll(() => indicator(second).isVisible(), { message: 'Chỉ báo ở bước 2' }).toBe(true);
   },
 
   A18: checkEmailValidation,

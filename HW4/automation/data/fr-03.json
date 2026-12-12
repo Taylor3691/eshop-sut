@@ -621,7 +621,7 @@
       "id": "A23",
       "title": "Ô mật khẩu mới dùng kiểu password",
       "rules": [
-        "F03-2"
+        "F03-4"
       ],
       "technique": "Kiểm tra trạng thái UI",
       "sourceIds": [],

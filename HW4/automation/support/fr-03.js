@@ -10,6 +10,21 @@ export const cases = design.cases.filter(({ selection, readiness }) =>
 );
 
 export const test = base.extend({
+  page: async ({ page }, use) => {
+    await use(page);
+    if (page.isClosed() || new URL(page.url()).pathname !== '/forgot-password') return;
+
+    // Che thông tin sau assertion, trước khi Playwright chụp trạng thái trang lúc kết thúc.
+    await otpNotice(page).evaluateAll((notices) => {
+      for (const notice of notices) notice.textContent = 'Mã OTP của bạn là: [đã che]';
+    });
+    const resetFields = formInput(page.locator('form'), /^(?:Mã OTP|(?:Xác nhận )?Mật khẩu mới)/i);
+    await resetFields.evaluateAll((fields) => {
+      for (const field of fields) {
+        if (field.value) field.value = '[đã che]';
+      }
+    });
+  },
   accountFixture: async ({ request }, use) => {
     let account;
     let db;
