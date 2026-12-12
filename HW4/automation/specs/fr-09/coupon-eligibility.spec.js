@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import {
-  applyCoupon, attachObservation, cases, checkCoupon, formatMoney, openCart, openCheckout, withCheckoutFixture,
+  applyCoupon, attachObservation, checkCoupon, eligibilityCases, formatMoney, openCart, openCheckout, withCheckoutFixture,
 } from '../../support/fr-09.js';
 
 async function checkGuestGate(page, fixture, input, expected, testInfo) {
@@ -15,7 +15,7 @@ async function checkGuestGate(page, fixture, input, expected, testInfo) {
   testInfo.annotations.push({ type: 'fr09-target', description: 'Khách đã bấm tiếp tục từ giỏ có hàng và đúng tổng.' });
   const login = page.getByRole('button', { name: 'Sign In', exact: true });
   const checkout = page.getByRole('heading', { name: 'Xác Nhận Đơn Hàng', exact: true });
-  await expect(login.or(checkout)).toBeVisible();
+  await expect(login.or(checkout).filter({ visible: true }).first()).toBeVisible();
   const observed = {
     referenceCode: input.referenceCode,
     subtotal: input.subtotal,
@@ -27,6 +27,7 @@ async function checkGuestGate(page, fixture, input, expected, testInfo) {
   };
   await attachObservation(testInfo, 'cua-vao-checkout', observed);
   expect(observed).toMatchObject(expected);
+  await expect(page).toHaveURL((url) => url.pathname === '/login');
 }
 
 async function prepareOrders(browser, baseURL, fixture, input, testInfo) {
@@ -45,17 +46,16 @@ async function prepareOrders(browser, baseURL, fixture, input, testInfo) {
         .toHaveText(`Tổng thanh toán: ${await formatMoney(orderPage, input.priorOrderTotal)}`);
       await orderPage.getByRole('button', { name: 'Xác Nhận Thanh Toán', exact: true }).click();
       await expect(orderPage.getByRole('heading', { name: 'Thanh toán thành công!', exact: true })).toBeVisible();
+      await expect.poll(fixture.usageCount, { message: 'Điều kiện đầu: đơn thành công đã ghi lượt' }).toBe(order);
       histories.push(fixture.usageCount());
-      expect(histories.at(-1), 'Điều kiện đầu: đơn thành công đã ghi lượt').toBe(order);
-      expect(fixture.orders()).toHaveLength(order);
-      expect(fixture.orders().at(-1).total).toBe(input.priorOrderTotal);
+      await expect.poll(() => fixture.orders().map(({ total }) => total), { message: 'Điều kiện đầu: tổng các đơn đã lưu' })
+        .toEqual(Array(order).fill(input.priorOrderTotal));
     } finally { await orderPage.close(); }
   }
   await attachObservation(testInfo, 'lich-su-qua-checkout', { source: 'checkout UI', usage: histories, orders: fixture.orders() });
 }
 
-const eligibilityIds = ['B12', 'B13', 'B14', 'B15'];
-for (const scenario of cases.filter(({ id }) => eligibilityIds.includes(id))) {
+for (const scenario of eligibilityCases) {
   const { id, title, input, expected, fixture: profile } = scenario;
   test(`${id} — ${title}`, async ({ page, request, browser, baseURL }, testInfo) => {
     await withCheckoutFixture(request, scenario, async (fixture) => {
@@ -66,15 +66,16 @@ for (const scenario of cases.filter(({ id }) => eligibilityIds.includes(id))) {
 
       if (profile === 'priorOrders') await prepareOrders(browser, baseURL, fixture, input, testInfo);
       const before = fixture.usageCount();
+      const ordersBefore = fixture.orders().length;
       expect(before, 'Điều kiện đầu: lịch sử dùng mã đã sẵn sàng').toBe(input.usageBefore);
       await openCheckout(page, fixture, input.subtotal);
       const result = await applyCoupon(page, input, fixture, testInfo);
       await checkCoupon(page, result, expected, testInfo);
       const after = fixture.usageCount();
       const orders = fixture.orders().length;
-      await attachObservation(testInfo, 'hau-dieu-kien-luot-dung', { before, after, orders, source: profile });
+      await attachObservation(testInfo, 'hau-dieu-kien-luot-dung', { before, after, ordersBefore, orders, source: profile });
       expect(after, 'Áp mã ở giỏ chưa thanh toán không làm tăng lượt').toBe(expected.usageAfter ?? before);
-      if (profile === 'priorOrders') expect(orders).toBe(input.usageBefore);
+      expect(orders, 'Thao tác áp mã không tạo đơn hàng').toBe(ordersBefore);
     });
   });
 }

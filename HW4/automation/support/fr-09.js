@@ -4,7 +4,10 @@ import design from '../data/fr-09.json' with { type: 'json' };
 import { insertFixtureProduct, openFixtureDatabase, verifyFixtureBackend } from '../smoke/fixture-database.js';
 
 const api = 'http://localhost:3000/api';
-export const cases = design.cases.filter(({ selection }) => selection === 'primary');
+const primaryCases = design.cases.filter(({ selection }) => selection === 'primary');
+const eligibilityProfiles = new Set(['guestCart', 'priorUsage', 'priorOrders']);
+export const checkoutCases = primaryCases.filter(({ fixture }) => !eligibilityProfiles.has(fixture));
+export const eligibilityCases = primaryCases.filter(({ fixture }) => eligibilityProfiles.has(fixture));
 
 export async function withCheckoutFixture(request, { input, fixture: profile }, run) {
   const db = openFixtureDatabase();
@@ -74,21 +77,27 @@ export async function withCheckoutFixture(request, { input, fixture: profile }, 
     await run({ product, account, coupon, usageCount, orders });
   } finally {
     try {
-      db.exec('BEGIN IMMEDIATE');
-      try {
-        if (account) {
-          db.prepare('DELETE FROM coupon_usage WHERE user_id = ?').run(account.id);
-          db.prepare('DELETE FROM orders WHERE user_id = ?').run(account.id);
-          db.prepare('DELETE FROM users WHERE id = ? AND email = ?').run(account.id, account.email);
-        }
-        if (product) db.prepare('DELETE FROM products WHERE id = ? AND name = ?').run(product.id, product.name);
-        if (insertedCoupon) db.prepare('DELETE FROM coupons WHERE id = ? AND code = ?').run(insertedCoupon.id, insertedCoupon.code);
-        db.exec('COMMIT');
-      } catch (error) {
-        db.exec('ROLLBACK');
-        throw error;
-      }
+      if (account || product || insertedCoupon) removeFixture(db, { account, product, insertedCoupon });
     } finally { db.close(); }
+  }
+}
+
+function removeFixture(db, { account, product, insertedCoupon }) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const stillOwnsAccount = account && db.prepare('SELECT id FROM users WHERE id = ? AND email = ?')
+      .get(account.id, account.email);
+    if (stillOwnsAccount) {
+      db.prepare('DELETE FROM coupon_usage WHERE user_id = ?').run(account.id);
+      db.prepare('DELETE FROM orders WHERE user_id = ?').run(account.id);
+      db.prepare('DELETE FROM users WHERE id = ? AND email = ?').run(account.id, account.email);
+    }
+    if (product) db.prepare('DELETE FROM products WHERE id = ? AND name = ?').run(product.id, product.name);
+    if (insertedCoupon) db.prepare('DELETE FROM coupons WHERE id = ? AND code = ?').run(insertedCoupon.id, insertedCoupon.code);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
   }
 }
 
@@ -132,30 +141,37 @@ export async function attachObservation(testInfo, name, observation) {
 
 export async function applyCoupon(page, { code, subtotal }, fixture, testInfo, preparation = null) {
   const usageBefore = fixture.usageCount();
-  await page.getByPlaceholder('Nhập mã giảm giá...').fill(code);
+  const field = page.getByPlaceholder('Nhập mã giảm giá...');
+  await field.fill(code);
+  await expect(field, 'Điều kiện đầu: ô mã giữ đúng dữ liệu thử').toHaveValue(code);
   const submit = page.getByRole('button', { name: 'Áp dụng', exact: true });
   const [response] = await Promise.all([
     page.waitForResponse((received) => received.url() === `${api}/apply-coupon` && received.request().method() === 'POST'),
     submit.click(),
   ]);
-  const submitted = response.request().postDataJSON();
-  expect(submitted.code, 'Điều kiện đầu: UI gửi đúng mã thử').toBe(code);
-  expect(Number(submitted.total_amount), 'Điều kiện đầu: UI gửi đúng tổng từ giỏ').toBe(subtotal);
-  expect(submitted.user_id, 'Điều kiện đầu: UI gửi đúng tài khoản fixture').toBe(fixture.account.id);
   if (!preparation) {
-    testInfo.annotations.push({ type: 'fr09-target', description: 'Checkout đã gửi đúng mã, tổng giỏ và người dùng fixture.' });
+    testInfo.annotations.push({ type: 'fr09-target', description: 'Checkout đã phát yêu cầu sau khi bấm áp dụng mã.' });
   }
 
-  const body = await response.json();
+  const payload = response.request().postDataJSON();
+  const submitted = {
+    code: payload?.code ?? null,
+    subtotal: payload?.total_amount === undefined ? null : Number(payload.total_amount),
+    accountMatches: payload?.user_id === fixture.account.id,
+  };
+  const body = await response.json().catch(() => null);
+  const validBody = body !== null && typeof body === 'object' && !Array.isArray(body);
   await attachObservation(testInfo, preparation ?? 'phan-hoi-coupon', {
-    code, subtotal, usageBefore, status: response.status(),
+    code, subtotal, usageBefore, status: response.status(), submitted, validBody,
     exists: Boolean(fixture.coupon), active: fixture.coupon?.is_active ?? null,
     expiry: fixture.coupon?.expired_at ?? null, threshold: fixture.coupon?.min_order_amount ?? null,
     maxUses: fixture.coupon?.max_uses_per_user ?? null,
-    discount: body.discount_amount ?? null, finalTotal: body.final_amount ?? null, error: body.error ?? null,
+    discount: body?.discount_amount ?? null, finalTotal: body?.final_amount ?? null, error: body?.error ?? null,
   });
+  expect(submitted, 'Dữ liệu checkout gửi phải khớp mã, tổng giỏ và tài khoản').toEqual({ code, subtotal, accountMatches: true });
+  expect(validBody, 'Phản hồi áp mã cần có object JSON').toBe(true);
   await expect(submit).toBeEnabled();
-  return { accepted: response.ok(), body };
+  return { accepted: response.ok(), status: response.status(), body, couponId: fixture.coupon?.id };
 }
 
 export async function checkCoupon(page, result, expected, testInfo) {
@@ -163,6 +179,8 @@ export async function checkCoupon(page, result, expected, testInfo) {
   const discount = page.getByText('Tiết kiệm:', { exact: false }).locator('strong');
   const payable = page.getByText(/^Tổng thanh toán:/);
   if (!expected.accepted) {
+    expect(result.status, 'Từ chối nghiệp vụ phải có phản hồi 4xx').toBeGreaterThanOrEqual(400);
+    expect(result.status, 'Từ chối nghiệp vụ phải có phản hồi 4xx').toBeLessThan(500);
     expect(result.body.error, 'Phản hồi phải đúng nhóm lý do từ chối').toMatch(new RegExp(design.rejectionMessages[expected.reason], 'i'));
     await expect(page.getByText(result.body.error, { exact: true })).toBeVisible();
     await expect(discount).toHaveCount(0);
@@ -171,15 +189,19 @@ export async function checkCoupon(page, result, expected, testInfo) {
   }
 
   expect(result.body.success, 'Phản hồi áp mã thành công').toBe(true);
+  expect(result.body.coupon_id, 'Phản hồi phải nhận đúng mã fixture').toBe(result.couponId);
+  const amounts = { discount: result.body.discount_amount, finalTotal: result.body.final_amount };
+  expect(Number.isFinite(amounts.discount) && Number.isFinite(amounts.finalTotal), 'Phản hồi phải có hai số tiền hữu hạn').toBe(true);
   const finalAmount = page.getByText('Thành tiền:', { exact: false }).locator('strong');
   await expect(discount).toBeVisible();
   await expect(finalAmount).toBeVisible();
-  if (expected.discount !== undefined) {
-    const displayed = { discount: await discount.innerText(), finalTotal: await finalAmount.innerText(), payable: await payable.innerText() };
-    await attachObservation(testInfo, 'tien-hien-thi', displayed);
-    expect.soft(displayed.discount, 'Tiền giảm hiển thị').toBe(await formatMoney(page, expected.discount));
-    const total = await formatMoney(page, expected.total);
-    expect.soft(displayed.finalTotal, 'Thành tiền hiển thị').toBe(total);
-    expect.soft(displayed.payable, 'Tổng xác nhận thanh toán').toBe(`Tổng thanh toán: ${total}`);
-  }
+  const displayed = { discount: await discount.innerText(), finalTotal: await finalAmount.innerText(), payable: await payable.innerText() };
+  await attachObservation(testInfo, 'tien-hien-thi', displayed);
+  // Ca chỉ đo chấp nhận mã đối chiếu tính nhất quán khi hiển thị. Ca công thức dùng oracle độc lập trong JSON.
+  const discountValue = expected.discount ?? amounts.discount;
+  const totalValue = expected.total ?? amounts.finalTotal;
+  const total = await formatMoney(page, totalValue);
+  expect.soft(displayed.discount, 'Tiền giảm hiển thị').toBe(await formatMoney(page, discountValue));
+  expect.soft(displayed.finalTotal, 'Thành tiền hiển thị').toBe(total);
+  expect.soft(displayed.payable, 'Tổng xác nhận thanh toán').toBe(`Tổng thanh toán: ${total}`);
 }
