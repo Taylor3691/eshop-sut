@@ -5,7 +5,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | Bước | Phụ thuộc | Phút dự kiến | Kết quả chính |
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
-| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Môi trường local, fixture và thử reporter |
+| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Môi trường, fixture và report đã kiểm tự động, chờ sinh viên xác nhận |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Thiết kế ca, oracle, truy vết và audit |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
@@ -32,6 +32,8 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 - **Git.** Commit kế hoạch riêng. Lưu SHA baseline để audit commit HW04.
 
 ## S02 – Chuẩn bị SUT, Playwright và report mẫu
+
+**Trạng thái ngày 12/12/2026:** [Biên bản S02](s02-environment.md) ghi smoke Pass trên Chromium, Firefox và WebKit, xác minh report mẫu sau sao chép, cùng hai lượt dựng lại fixture cho ba FR. Hai ca coupon đúng ngưỡng trả HTTP 400 và được giữ ở trạng thái Fail. Sinh viên còn cần tự chạy smoke và mở report. S03 chưa bắt đầu.
 
 - **Mục tiêu và liên hệ.** Xác lập môi trường lặp lại được trước khi mở rộng suite. R03–R05, R12, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** S01 và Node tương thích lockfile.

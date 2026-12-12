@@ -1,0 +1,23 @@
+{
+  "coupons": [
+    {
+      "code": "SAVE10",
+      "product": "S02 - Sản phẩm 300 nghìn",
+      "subtotal": 300000,
+      "threshold": 300000
+    },
+    {
+      "code": "BIGBUY",
+      "product": "S02 - Sản phẩm 500 nghìn",
+      "subtotal": 500000,
+      "threshold": 500000
+    },
+    {
+      "code": "BIGBUY",
+      "product": "S02 - Sản phẩm 600 nghìn",
+      "subtotal": 600000,
+      "threshold": 500000
+    }
+  ],
+  "categoryCounts": [0, 1, 3]
+}

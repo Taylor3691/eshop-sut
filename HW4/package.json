@@ -1,0 +1,16 @@
+{
+  "name": "eshop-hw04-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0"
+  },
+  "scripts": {
+    "test:smoke": "playwright test automation/smoke/environment.spec.js",
+    "test:s02:preconditions": "playwright test automation/smoke/preconditions.spec.js --project=chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

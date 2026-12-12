@@ -15,6 +15,18 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 | R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và sẽ tự nộp. | Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
+## Trạng thái thực hiện S02
+
+Kết quả cụ thể và đường dẫn bằng chứng nằm trong [biên bản S02](s02-environment.md).
+
+| Yêu cầu | Đã xác minh trong S02 | Phần còn mở |
+| --- | --- | --- |
+| R03 | Điều kiện đầu S02 dùng bảng giá và số danh mục từ JSON riêng. | Kiểm dữ liệu và assertion pattern của suite ba FR ở các bước sau. |
+| R04 | Smoke Pass trên Chromium và WebKit ở Windows, Firefox ở Ubuntu WSL. | Cần đủ chín lượt chính thức theo cặp FR × browser ở S07. |
+| R05 | Ba HTML report mẫu có MSSV và timestamp ISO nhìn thấy được. Báo cáo sao chép mở được và hiển thị attachment. | Sinh viên tự chạy smoke để xác nhận và tự thực thi các lượt chính thức. |
+| R10, R16 | Có nhật ký prompt S02, khóa phiên bản Playwright và kết quả kiểm thực. | Sinh viên ghi verdict, sửa đổi và hoàn thiện Appendix A. |
+| R12 | S02 bổ sung smoke và kiểm tra fixture vào repo. | Tám mốc commit spec nghiệp vụ vẫn ở S04–S08. |
+
 ## Truy vết năm dòng chấm điểm
 
 | Criteria theo §15 | Điểm | Bước | Điều kiện kiểm chứng và bằng chứng |
