@@ -56,13 +56,13 @@ Xem [biên bản thực hiện và rà soát S04](s04-fr-03.md#rà-soát-s04).
 
 | Yêu cầu | Đã xác minh trong S05 | Phần còn mở |
 | --- | --- | --- |
-| R02, F09-1–F09-2 | 15 ID FR-09 đến mục tiêu Chromium. B01 tái hiện sai lệch công thức phần trăm, B04/B07 tái hiện lỗi đúng ngưỡng. B12 kiểm cửa đăng nhập qua giỏ, B15 xác minh hai đơn UI và lượt 0→1→2. | B16 dự phòng. Quy tắc làm tròn và sát mốc hết hạn vẫn mở. |
-| R03 | Hai spec đọc JSON. Bảng quyết định ghi C1–C5, tổng và công thức. Assertion đối chiếu trạng thái, tiền và thông báo trên UI, cùng hậu điều kiện lượt dùng. | Các FR khác tiếp tục theo kế hoạch. |
+| R02, F09-1–F09-2 | Hai lượt Chromium cùng có 15 ID tới đích. B01 tái hiện sai lệch công thức phần trăm, B04/B07 tái hiện lỗi đúng ngưỡng. B12 xác minh cửa đăng nhập qua giỏ, B15 xác minh hai đơn UI và lượt 0→1→2. | B16 dự phòng. Quy tắc làm tròn và sát mốc hết hạn vẫn mở. |
+| R03 | Hai spec lấy ID, fixture, đầu vào và oracle từ JSON. Bảng quyết định ghi C1–C5, tổng và công thức. Sau rà soát có thêm đối chiếu tiền giữa phản hồi và UI cho ca chấp nhận, cùng hậu điều kiện số đơn/lượt dùng. | Các FR khác tiếp tục theo kế hoạch. |
 | R04, R05 | Đã mở HTML kỹ thuật Chromium, xác minh MSSV và ISO. `--list` có 15 ID trên mỗi engine. | Chín lượt chính thức ở S07. |
-| R06, R10, R16 | Ba vòng C04–C06 có diff, HTML, kết quả và nhật ký Codex. | Review cá nhân, Student Fix, Appendix A và triage chính thức theo hồ sơ nộp. |
-| R12 | Có thêm `c269903e`, `fa6c0c44`, `bf31310c`. Tổng 9 ứng viên cục bộ, gồm 7 commit spec nghiệp vụ và 2 ứng viên smoke/probe S02. | Ref theo dõi `origin/hw4/phuc` chưa có các SHA này tại S05. Kiểm lại ngưỡng trên nhánh công khai khi chốt bài. |
+| R06, R10, R16 | Ba vòng C04–C06 và lần rà soát có diff, HTML, kết quả và nhật ký Codex. | Review cá nhân, Student Fix, Appendix A và triage chính thức theo hồ sơ nộp. |
+| R12 | FR-09 có thêm `c269903e`, `fa6c0c44`, `bf31310c`, `5d6e82b2`. Tổng 10 ứng viên cục bộ, gồm 8 commit spec nghiệp vụ và 2 ứng viên smoke/probe S02. | Ref theo dõi `origin/hw4/phuc` chưa có các SHA này tại lần rà soát S05. Kiểm lại ngưỡng trên nhánh công khai khi chốt bài. |
 
-Xem [biên bản và bảng quyết định FR-09](s05-fr-09.md).
+Xem [biên bản và bảng quyết định FR-09](s05-fr-09.md) và [kết quả rà soát](s05-fr-09.md#rà-soát-s05).
 
 ## Truy vết năm dòng chấm điểm
 

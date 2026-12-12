@@ -8,7 +8,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đã nghiệm thu phần kỹ thuật và checkpoint sinh viên tự chạy, mở HTML và xác nhận demo |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Cả ba FR có 12 ca chính dự kiến khả thi. S04 đã kiểm 12 ca FR-03, A15–A17 vẫn Blocked |
 | S04 | S03 | 60 | FR-03 đạt phần kỹ thuật sau rà soát Chromium với 12 ca tới đích, 5 Pass, 7 Fail |
-| S05 | S03 | 65 | FR-09 đạt phần kỹ thuật Chromium với 15 ca tới đích, 12 Pass, 3 Fail. Có C04–C06 |
+| S05 | S03 | 65 | FR-09 đạt phần kỹ thuật sau rà soát Chromium với 15 ca tới đích, 12 Pass, 3 Fail mỗi lần |
 | S06 | S03 | 55 | Suite FR-14 và C07–C09 |
 | S07 | S04–S06 | 65 | Chín lượt thật và HTML reports |
 | S08 | Có fail để triage, chốt sau S07 | 30 | Triage, bug Markdown và Issues nếu có |
@@ -69,7 +69,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S05 – Tạo và review suite FR-09
 
-**Đạt phần kỹ thuật ngày 12/12/2026.** Codex hoàn thành C04–C06, chạy 15 ca Chromium tới mục tiêu với 12 Pass, 3 Fail. B01 ghi sai lệch công thức phần trăm, B04/B07 ghi HTTP 400 đúng ngưỡng. B15 xác minh hai đơn UI ghi lượt 0→1→2 và lần áp kế tiếp bị từ chối. Có JSON, bảng quyết định, HTML, bằng chứng dọn fixture và nhật ký. Lượt chính thức và review cá nhân còn theo hồ sơ nộp. S06 chưa bắt đầu. [Biên bản S05](s05-fr-09.md)
+**Đạt phần kỹ thuật sau rà soát ngày 12/12/2026.** Hai vòng Chromium cùng có 15 ca tới mục tiêu, 12 Pass và 3 Fail. Các sửa đổi làm rõ dữ liệu request/UI và hậu điều kiện đơn/lượt dùng. B01 ghi sai lệch công thức phần trăm, B04/B07 ghi HTTP 400 đúng ngưỡng. B15 ghi lượt 0→1→2 từ hai đơn UI. Có HTML, dữ liệu, bảng quyết định và nhật ký. Lượt chính thức và review cá nhân còn theo hồ sơ nộp. S06 chưa bắt đầu. [Biên bản rà soát S05](s05-fr-09.md#rà-soát-s05)
 
 - **Mục tiêu và liên hệ.** Đủ ca qua UI cho C1–C5, biên tổng đơn, công thức và lượt dùng. F09-1–F09-2, R02–R06, R10, R12, R16. Task 1 - Feature B.
 - **Tiền điều kiện.** S03, fixture sản phẩm/mã và người dùng độc lập.
