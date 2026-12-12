@@ -121,7 +121,7 @@
         "TC-UI-IND-001",
         "TC-BVA-TRANS-001"
       ],
-      "adaptation": "Gộp oracle chỉ báo trong cùng luồng; ví dụ nhãn trong README không phải chuỗi bắt buộc.",
+      "adaptation": "Gộp oracle chỉ báo trong cùng luồng. Kiểm ngữ nghĩa của chỉ báo theo ví dụ trong README.",
       "selection": "primary",
       "readiness": "projected",
       "fixture": "registeredEmail",
@@ -136,7 +136,7 @@
         ],
         "totalSteps": 2
       },
-      "reach": "Quan sát được hai trạng thái form. Kiểm chỉ báo tương ứng từng trạng thái, kể cả khi chỉ báo vắng mặt."
+      "reach": "Ghi chỉ báo ở bước 1. Tiếp tục lấy OTP nếu form cho phép, đợi bước 2 và ghi chỉ báo riêng trước khi tổng hợp kết quả."
     },
     {
       "id": "A06",
@@ -619,8 +619,8 @@
       ],
       "technique": "Kiểm tra trạng thái UI",
       "sourceIds": [],
-      "adaptation": "Ca dự phòng từ FR-22 cho ô mật khẩu mới, khác ô xác nhận tại A19.",
-      "selection": "reserve",
+      "adaptation": "Chọn ca dự phòng từ FR-22 vào nhóm chính để kiểm che giá trị ở ô mật khẩu mới. A19 đo sự hiện diện của ô xác nhận.",
+      "selection": "primary",
       "readiness": "projected",
       "fixture": "stepTwo",
       "input": {
@@ -631,6 +631,54 @@
         "type": "password"
       },
       "reach": "Form bước 2 tải, kiểm đúng ô mật khẩu mới theo nhãn."
+    },
+    {
+      "id": "A24",
+      "title": "Nhãn email ở bước 1 có dấu bắt buộc",
+      "rules": [
+        "F03-4"
+      ],
+      "technique": "Kiểm tra chỉ dẫn trên form",
+      "sourceIds": [],
+      "adaptation": "Bổ sung oracle FR-22 cho form Quên mật khẩu. A18 đo hành vi chặn submit, A24 đo chỉ dẫn hiển thị trước khi nhập.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepOne",
+      "input": {
+        "field": "email"
+      },
+      "expected": {
+        "visibleRequiredMarker": "*",
+        "markerAdjacentToEmailLabel": true
+      },
+      "reach": "Bước 1 đã tải và nhãn email hiện. Đối chiếu dấu * hiển thị bên cạnh đúng nhãn."
+    },
+    {
+      "id": "A25",
+      "title": "Lỗi mật khẩu ở bước 2 hiện phía trên nút đặt lại",
+      "rules": [
+        "F03-4"
+      ],
+      "technique": "Kiểm tra vị trí phản hồi trên form",
+      "sourceIds": [
+        "TC-FORGOT-007"
+      ],
+      "adaptation": "Dùng đầu vào yếu từ HW02 để kích hoạt thông báo. Mục tiêu là vị trí lỗi theo FR-22, khác mục tiêu quy kết biên độ dài của A08.",
+      "selection": "primary",
+      "readiness": "projected",
+      "fixture": "stepTwo",
+      "input": {
+        "otpRef": "issued",
+        "newPassword": "Abc12@!",
+        "confirmationRef": "sameValueIfPresent",
+        "passwordLength": 7
+      },
+      "expected": {
+        "passwordErrorInForm": true,
+        "passwordErrorAboveSubmit": true
+      },
+      "reach": "Form bước 2 đã gửi thao tác submit và phát phản hồi kiểm tra mật khẩu. Nếu hiện dialog thay cho lỗi trên form thì đã quan sát được sai lệch tại chính mục tiêu.",
+      "limitation": "Dùng S02 và đối chiếu tĩnh để dự kiến đường đi. Lượt A15–A17 cho thấy form có phản hồi mật khẩu; A25 chưa có lượt chạy riêng."
     }
   ]
 }

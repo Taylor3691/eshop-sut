@@ -6,7 +6,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
 | S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đã nghiệm thu phần kỹ thuật và checkpoint sinh viên tự chạy, mở HTML và xác nhận demo |
-| S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Sinh viên đã duyệt thiết kế và xác minh A15–A17 là Blocked. FR-03 chưa đủ 12 ca dự kiến khả thi |
+| S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Cả ba FR có 12 ca chính dự kiến khả thi. A15–A17 vẫn Blocked, chờ sinh viên duyệt bản sửa S03 |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
 | S06 | S03 | 55 | Suite FR-14 và C07–C09 |
@@ -45,7 +45,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S03 – Thiết kế ca, oracle và AI Audit
 
-**Trạng thái ngày 12/12/2026.** Đã có 39 ca chính, 5 dự phòng và 9 hoãn, kèm JSON truy vết HW02, oracle, dấu hiệu tới đích và nhật ký AI cục bộ. FR-09 và FR-14 có ít nhất 12 ca chính dự kiến khả thi. Sinh viên đã xác minh A15–A17 của FR-03 là Blocked tại kiểm tra mật khẩu mới. FR-03 hiện có 9 ca chính dự kiến khả thi và 1 dự phòng dự kiến khả thi. Cần thêm ca phân biệt hoặc chốt cách xử lý giới hạn baseline với TA. S04–S06 chưa bắt đầu. [Thiết kế và kết quả S03](s03-case-design.md)
+**Rà soát ngày 12/12/2026.** Có 42 ca chính, 4 dự phòng và 9 hoãn, kèm JSON truy vết HW02, oracle, dấu hiệu tới đích và nhật ký AI cục bộ. Mỗi FR có 12 ca chính dự kiến khả thi. A15–A17 giữ trạng thái Blocked tại kiểm tra mật khẩu mới. A23–A25 bù ba mục tiêu UI theo FR-22 ở mức thiết kế và chờ sinh viên duyệt bản sửa. Phạm vi reset/OTP bị chặn vẫn theo dõi ở Q04. S04–S06 chưa bắt đầu. [Thiết kế và kết quả S03](s03-case-design.md)
 
 - **Mục tiêu và liên hệ.** Chốt tối thiểu 12 ca web phân biệt cho từng FR, có oracle và nền dữ liệu khả thi. R01–R03, R06, R10, R16, F03-1–F14-2. Task 1 (A, B, C).
 - **Tiền điều kiện.** S01–S02, ca nguồn HW02, hướng dẫn môn học và các câu hỏi về oracle.
@@ -57,7 +57,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S04 – Tạo và review suite FR-03
 
-- **Mục tiêu và liên hệ.** Đủ ca qua UI cho hai bước, OTP và xác thực mật khẩu mới. F03-1–F03-3, R02–R06, R10, R12, R16. Task 1 - Feature A.
+- **Mục tiêu và liên hệ.** Đủ ca qua UI cho hai bước, OTP và xác thực mật khẩu mới. F03-1–F03-4, R02–R06, R10, R12, R16. Task 1 - Feature A.
 - **Tiền điều kiện.** S03, tài khoản và OTP demo hoạt động đủ để chuẩn bị ca.
 - **Hoạt động.** Làm ba vòng AI-first theo C01–C03. Tách bước 1, đổi mật khẩu hợp lệ và validation âm/biên. Điền JSON và bổ sung assertion cho hậu điều kiện. Dùng tài khoản tách biệt để chạy lại từng ca trước khi chạy batch Chromium.
 - **Bàn giao.** Spec FR-03, `fr-03.json`, diff review và phần audit cho FR-03.
@@ -151,14 +151,14 @@ Tên dưới đây là đề xuất. C01–C09 là chín cơ hội độc lập 
 
 | Commit | Bước | Thay đổi test-script phải thấy trong diff | Conventional Commit |
 | --- | --- | --- | --- |
-| C01 | S04 | `fr-03/request-otp.spec.js` bao phủ email, bước và điều hướng (A01–A05) | `test(fr-03): cover password reset entry and navigation` |
-| C02 | S04 | `fr-03/reset-password.spec.js` thêm luồng reset hợp lệ và hậu điều kiện đăng nhập (A06–A07) | `test(fr-03): verify successful reset and sign-in` |
-| C03 | S04 | `fr-03/reset-password.spec.js` thêm các nhánh OTP, độ mạnh và xác nhận mật khẩu (A08–A17 hoặc A19–A21) | `test(fr-03): cover invalid OTP and password boundaries` |
+| C01 | S04 | `fr-03/request-otp.spec.js` bao phủ email, bước, điều hướng và dấu bắt buộc (A01–A05, A18, A24) | `test(fr-03): cover password reset entry and navigation` |
+| C02 | S04 | `fr-03/reset-password.spec.js` kiểm cấu trúc form bước 2 qua A19/A23. Nếu A06–A07 đủ điều kiện thì kiểm luồng reset hợp lệ và đăng nhập sau đổi mật khẩu. | `test(fr-03): verify password reset form and sign-in flow` |
+| C03 | S04 | `fr-03/reset-password.spec.js` kiểm ràng buộc và phản hồi khi submit qua A20/A21/A25. A08–A17 chỉ triển khai theo mức khả thi đã xác minh. | `test(fr-03): verify reset form validation and feedback` |
 | C04 | S05 | `fr-09/coupon-checkout.spec.js` kiểm tiền phần trăm/cố định và thành tiền (B01–B02) | `test(fr-09): verify percentage and fixed discounts` |
 | C05 | S05 | `fr-09/coupon-checkout.spec.js` kiểm ngưỡng và trạng thái mã (B03–B11) | `test(fr-09): cover order thresholds and coupon availability` |
 | C06 | S05 | `fr-09/coupon-eligibility.spec.js` kiểm điều kiện đăng nhập qua UI và giới hạn lượt (B12–B15) | `test(fr-09): cover sign-in and coupon usage limits` |
-| C07 | S06 | `fr-14/category-create-list.spec.js` kiểm danh sách 0/1/n và tạo với tên thông thường/Unicode (C-FR14-01 đến 05) | `test(fr-14): cover listing and category creation` |
-| C08 | S06 | `fr-14/category-delete.spec.js` kiểm xóa đúng dòng, hậu điều kiện và trạng thái rỗng (C-FR14-09 đến 12) | `test(fr-14): verify category deletion and persistence` |
+| C07 | S06 | `fr-14/category-create-list.spec.js` kiểm danh sách 0/1/n và tạo từ trạng thái có dữ liệu hoặc rỗng (C-FR14-01 đến 05, C-FR14-12) | `test(fr-14): cover listing and category creation` |
+| C08 | S06 | `fr-14/category-delete.spec.js` kiểm xóa đúng dòng, hậu điều kiện và trạng thái rỗng (C-FR14-09 đến 11) | `test(fr-14): verify category deletion and persistence` |
 | C09 | S06 | `fr-14/category-create-list.spec.js` kiểm tên theo biên 0/1/2 ký tự và không thêm bản ghi khi tên rỗng (C-FR14-06 đến 08) | `test(fr-14): cover required name and length boundaries` |
 | C10 | S07–S08, dự phòng | Khắc phục false pass hoặc lỗi test được chứng minh khi chạy bằng cách sửa assertion, precondition hoặc hậu điều kiện trực tiếp trong spec. Lưu diff và kết quả kiểm tra lại. | `test(hw4): correct an assertion found during triage` |
 

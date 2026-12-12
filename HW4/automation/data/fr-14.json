@@ -3,7 +3,7 @@
   "fixtureProfiles": {
     "seededList": "Đăng nhập Admin demo. Chụp tập ID/tên fixture theo dữ liệu đầu; mở Danh mục và chờ tải hoàn tất.",
     "addCategory": "Đăng nhập Admin demo. Dựng danh sách tương ứng beforeCount, xác nhận tên ca chưa có. Tên dài 1/2 ký tự giữ nguyên, cô lập bằng reseed hoặc thay danh sách fixture.",
-    "deleteCategory": "Đăng nhập Admin demo. Dựng danh sách beforeCount chứa đúng targetName, xác nhận ID và 0 sản phẩm liên kết. Ghi ID của các dòng đối chứng trước khi xóa."
+    "deleteCategory": "Đăng nhập Admin demo. Dựng danh sách beforeCount chứa đúng targetName, xác nhận ID và 0 sản phẩm liên kết. Nếu có targetRowPosition, xác minh vị trí khi bảng tải xong. Ghi ID và tên của các dòng đối chứng trước khi xóa."
   },
   "cases": [
     {
@@ -253,6 +253,7 @@
       "input": {
         "beforeCount": 3,
         "targetName": "Đồng hồ thông minh",
+        "targetRowPosition": 2,
         "linkedProducts": 0
       },
       "expected": {
@@ -261,7 +262,7 @@
         "absentAfterReload": true,
         "otherRowsPreserved": true
       },
-      "reach": "Đã bấm Xóa trong dòng đúng ID. Chờ bảng cập nhật, tải lại và kiểm đích cùng các dòng đối chứng."
+      "reach": "Chờ bảng có ba dòng và xác minh ID đích ở dòng giữa. Chọn nút Xóa theo ID trong dòng, đợi bảng cập nhật, tải lại và đối chiếu ID/tên ở cả hai dòng đối chứng."
     },
     {
       "id": "C-FR14-11",

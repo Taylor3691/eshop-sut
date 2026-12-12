@@ -4,8 +4,8 @@
     "freshCheckout": "Tài khoản demo riêng có lượt dùng 0. Chuẩn bị sản phẩm fixture theo subtotal, thêm qua UI, kiểm tổng giỏ và điều kiện mã trước khi bấm Áp dụng.",
     "inactiveCoupon": "Dùng freshCheckout và dựng mã INACTIVE50 giá trị cố định 50.000 ₫, ngưỡng 500.000 ₫, còn hạn và không hoạt động. Xác minh trạng thái mã trong worktree riêng.",
     "guestCart": "Context khách mới, không có phiên đăng nhập. Thêm sản phẩm fixture và xác nhận giỏ đúng tổng, có nút Tiến hành thanh toán.",
-    "priorUsage": "Tài khoản riêng. Dựng số lượt dùng của chính mã theo usageBefore, đối chiếu trạng thái và giới hạn, rồi tạo giỏ qua UI. Ghi phương thức dựng trong log.",
-    "priorOrders": "Tài khoản riêng, dựng 2 đơn trước bằng checkout trên UI, kiểm thành công và xác nhận từng lượt đã ghi. Dựng giỏ mới qua UI cho lần áp dụng đang kiểm."
+    "priorUsage": "Tài khoản riêng. Sau reseed, dựng usageBefore theo đúng cặp người dùng và mã trong worktree cô lập. Xác minh mã đang hoạt động, còn hạn, ngưỡng và maxUses, rồi tạo giỏ qua UI. Ghi phương thức dựng và số lượt đầu trong log.",
+    "priorOrders": "Tài khoản riêng và mã có lượt dùng ban đầu bằng 0. Tạo hai đơn qua checkout UI. Sau mỗi đơn đợi xác nhận thanh toán và đối chiếu số lượt đã ghi cho đúng cặp người dùng và mã trước khi làm đơn tiếp theo. Dựng giỏ mới qua UI cho lần áp dụng đang kiểm."
   },
   "cases": [
     {
@@ -248,7 +248,7 @@
         "reason": "unknownCode",
         "total": 500000
       },
-      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm."
+      "reach": "Xác minh mã không có trong fixture. Áp dụng đúng mã và tổng qua UI. Thông báo từ chối thuộc nhóm mã không hợp lệ và tổng chưa giảm. Phân biệt B10 bằng trạng thái đầu của mã."
     },
     {
       "id": "B10",
@@ -277,7 +277,7 @@
         "reason": "inactiveCode",
         "total": 600000
       },
-      "reach": "Xác nhận đã thao tác Áp dụng với đúng mã và tổng, quan sát phản hồi xác định điều kiện bị từ chối và tổng chưa giảm.",
+      "reach": "Xác minh mã tồn tại nhưng inactive trong fixture. Áp dụng đúng mã và tổng qua UI, đợi phản hồi từ chối và kiểm tổng chưa giảm. Thông báo có thể giống B09; trạng thái đầu xác định nhánh đang kiểm.",
       "limitation": "S02 chưa thử fixture inactive. Không dùng mã không tồn tại làm đại diện cho mã inactive."
     },
     {
@@ -324,7 +324,7 @@
       "readiness": "projected",
       "fixture": "guestCart",
       "input": {
-        "code": "BIGBUY",
+        "referenceCode": "BIGBUY",
         "subtotal": 600000,
         "action": "continueCheckout"
       },
@@ -333,7 +333,7 @@
         "checkoutAvailable": false,
         "couponApplied": false
       },
-      "reach": "Nút từ giỏ đã được bấm. Quan sát điểm yêu cầu đăng nhập, sự vắng mặt của trạng thái giảm giá và chưa vào checkout.",
+      "reach": "Nút từ giỏ đã được bấm. Quan sát điều hướng yêu cầu đăng nhập và xác nhận chưa vào checkout. referenceCode chỉ mô tả mã tham chiếu đủ ngưỡng, chưa được nhập trong ca này.",
       "limitation": "Đối chiếu tĩnh thấy Cart điều hướng tới đăng nhập. Ca đo cửa vào trên UI, không xác minh xác thực của API."
     },
     {

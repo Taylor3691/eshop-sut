@@ -10,7 +10,7 @@ S01 đã chốt ba FR. [Kết quả nghiệm thu S02](s02-environment.md#rà-so�
 
 | FR | Ca chính | Khả thi dự kiến trong nhóm chính | Ca dự phòng hoặc hoãn | Bằng chứng dùng để đánh giá |
 | --- | ---: | ---: | --- | --- |
-| FR-03 | 12 | 9 `projected`, 3 `blocked` | 2 dự phòng, 9 hoãn | S02 đã tới điểm vào và form bước 2. Sinh viên xác nhận A15–A17 dừng ở kiểm tra mật khẩu mới trước khi OTP được xét. [JSON FR-03](../../automation/data/fr-03.json) |
+| FR-03 | 15 | 12 `projected`, 3 `blocked` | 1 dự phòng, 9 hoãn | S02 đã tới điểm vào và form bước 2. Sinh viên xác nhận A15–A17 dừng ở kiểm tra mật khẩu mới. A23–A25 có mục tiêu UI riêng và chờ sinh viên duyệt sau rà soát. [JSON FR-03](../../automation/data/fr-03.json) |
 | FR-09 | 15 | 12 `projected`, 3 `conditional` | 1 dự phòng | S02 đã gửi đúng mã và tổng ở hai biên, ghi lượt dùng 0→1 tại 600.000 ₫. Fixture mã inactive, VIP100 có lịch sử và chuỗi đơn của B15 cần thử riêng. [JSON FR-09](../../automation/data/fr-09.json) |
 | FR-14 | 12 | 12 `projected` | 2 dự phòng | S02 đã tải bảng 0/1/3. Khả thi của các ca Thêm/Xóa dựa trên control của Web Admin ở baseline và hồ sơ HW02. Chưa chạy hai nhóm thao tác trong S03. [JSON FR-14](../../automation/data/fr-14.json) |
 
@@ -36,7 +36,7 @@ Các liên kết `sourceIds` trong JSON trỏ đến ca gốc dưới `tests/tes
 
 | Nhóm nguồn | Quyết định |
 | --- | --- |
-| FR-03 chuyển bước, điều hướng, BVA mật khẩu và OTP | Gộp `TC-BVA-TRANS-003` vào A04, `TC-BVA-TRANS-001` vào A05, gộp BVA tương ứng vào A06–A12 và A15–A16. A19 tách khả năng quan sát ô xác nhận khỏi A13 so khớp. A20–A21 bổ sung hai validation rỗng phân biệt theo từng trường. A23 dự phòng kiểm kiểu ô mật khẩu mới theo FR-22. |
+| FR-03 chuyển bước, điều hướng, BVA mật khẩu và OTP | Gộp `TC-BVA-TRANS-003` vào A04, `TC-BVA-TRANS-001` vào A05, gộp BVA tương ứng vào A06–A12 và A15–A16. A19 quan sát ô xác nhận, A20–A21 kiểm validation rỗng theo từng trường. Chọn A23 kiểm che mật khẩu. A24 bổ sung chỉ dẫn bắt buộc, A25 dùng dữ liệu yếu từ `TC-FORGOT-007` để kiểm vị trí thông báo theo FR-22. |
 | FR-03 xác nhận, mã hợp lệ và quy tắc liên kết | A06, A07 và A13 giữ oracle nhưng bị chặn ở điều kiện đầu theo source UI hiện tại. `TC-BVA-OTP-002`, `TC-BVA-MATCH-001` và các biến thể thành phần hợp lệ gắn vào nhóm reset hợp lệ, tránh đếm thêm cùng luồng khi chưa đến được hành vi. `TC-FORGOT-018`, `TC-BVA-ASSOC-001/002` để ngoài tập chính, chưa đủ bằng chứng thực thi cô lập theo UI và oracle bước 2. Ca mobile nằm ngoài phạm vi đề. |
 | FR-09 chuyển API sang checkout UI và gộp trùng | B01/B02 gộp nhóm công thức từ `TC-COUPON-014/015`. B03–B08 giữ sáu giá trị ngưỡng khác nhau. B10 gộp trạng thái inactive, B11 gộp kỹ thuật thời hạn xa mốc. B13–B15 tách ba trạng thái lượt dùng, B15 gộp chu kỳ VIP100 và ghi lượt sau thanh toán. B16 chỉ giữ giá trị rỗng theo nguồn, làm ca dự phòng. |
 | FR-09 chưa dùng | `TC-COUPON-012` chờ oracle chuẩn hóa. `TC-COUPON-016`, `TC-BVA-COUPON-015/016` cần xác nhận phạm vi tổng sát 0 ₫ và fixture riêng. `TC-COUPON-018` chờ oracle khi giỏ thay đổi, `TC-COUPON-019` trùng mục tiêu các nhánh đơn nếu chỉ kiểm từ chối. `TC-COUPON-020` kiểm API Checkout trực tiếp, để ngoài tập web. Các trạng thái số lượt lớn hơn giới hạn của `TC-BVA-COUPON-009/012` là dữ liệu bất thường chưa cần dùng. |
@@ -52,9 +52,23 @@ Kết quả **Blocked** áp dụng cho mục tiêu kiểm định dạng OTP c�
 ## Nghiệm thu và việc còn mở
 
 - Đã kiểm JSON, ID duy nhất, đối chiếu đường dẫn/ID HW02, tham chiếu rule, fixture và số lượng bằng kiểm tra tĩnh. Các phép tính tiền, hai biên coupon và độ dài mẫu mật khẩu được đối chiếu độc lập. Các lỗi coupon ở ngưỡng trong S02 được dẫn từ bằng chứng gốc. [Kết quả kiểm tra tĩnh ban đầu](../../reports/local/s03/design-verification.json)
-- FR-09 và FR-14 đủ 12 mục tiêu chính dự kiến khả thi ở mức thiết kế. Sau khi ghi A15–A17 là Blocked, FR-03 còn 9 ca chính dự kiến khả thi, hoặc 10 nếu chọn A23 dự phòng. A22 còn điều kiện để quy kết đúng lỗi. Cần bổ sung ít nhất hai mục tiêu web phân biệt có oracle rõ nếu dùng A23, hoặc xin TA hướng dẫn cách xử lý giới hạn baseline. Giữ Q04 và tiêu chí FR-03 ở trạng thái mở.
+- Sau rà soát, mỗi FR có 12 ca chính dự kiến khả thi. FR-03 dùng thêm A23–A25 để bù số mục tiêu UI có thể kiểm. Q04 còn mở cho OTP và reset bị chặn. Khi đã có suite, nếu số ca thực sự tới đích dưới ngưỡng, sinh viên xin TA hướng dẫn cách xử lý giới hạn baseline.
 - Lúc 15:42 ngày 12/12/2026 (UTC+07:00), sinh viên phản hồi về kết quả S03 “tôi xác nhận mọi thứ đều đã ổn”. Đã ghi nhận xác nhận chung về thiết kế. Checkpoint tự chạy S02 đã đạt qua lượt Chromium lúc 15:48. [Bản ghi xác nhận](../../reports/local/ai-audit/transcript-s03-confirmation.json) · [Bằng chứng S02](s02-environment.md#rà-soát-nghiệm-thu-s02)
 - Q02 đã chốt phạm vi FR-14, các oracle chưa rõ về khoảng trắng, trùng tên và phụ thuộc vẫn để riêng. Q03 còn fixture lịch sử VIP100, inactive, mốc hết hạn và làm tròn. Phần lập suite thuộc S04–S06.
+
+## Rà soát nghiệm thu S03
+
+Đối chiếu đề HW04 §§5–6, 8–9, 11–12, mẫu AI-02, README tại baseline `aff1bb8f`, tệp ca HW02 tại `235938f9`, report S02 và biên bản sinh viên tự chạy A15–A17. Review dùng trực tiếp JSON và source UI để kiểm khả năng tới mục tiêu. [Kết quả kiểm tra bản sửa](../../reports/local/s03/design-review-verification.json)
+
+| Hạng mục | Kết quả rà soát |
+| --- | --- |
+| Phạm vi và ngưỡng thiết kế | Giữ ba FR đã xác nhận. Đã đối chiếu 55 ID và 42 ca chính, trong đó mỗi FR có 12 ca chính `projected`. A23 đo che giá trị ở ô mật khẩu mới. A24 đo dấu `*` cạnh nhãn email, riêng với hành vi chặn submit của A18. A25 đo vị trí lỗi trên form, riêng với biên độ dài của A08. Ngưỡng 12 ca **đã thực thi** mỗi FR vẫn phải được đối chiếu sau khi có suite. |
+| Oracle và quy kết | A15–A17 giữ Blocked do lỗi xuất hiện trước khi OTP được xét. A25 có thể đo vị trí khi form đã phát phản hồi kiểm tra mật khẩu. Nếu lỗi chỉ hiện dưới dạng dialog, đó là sai lệch tại mục tiêu A25. Chỉ báo A05 nên ghi bằng chứng từng bước trước khi tổng hợp kết quả, để lỗi ở chỉ báo bước 1 vẫn cho phép kiểm chỉ báo bước 2 khi form chuyển được. |
+| Dữ liệu và assertion | Ba JSON giữ cùng cấu trúc truy vết, điều kiện đầu, input, expected và tín hiệu tới đích. B09/B10 dùng trạng thái mã đầu để phân biệt hai nhánh, vì SUT có thể dùng chung một thông báo. B12 đo cửa vào checkout qua UI, `referenceCode` ghi mã tham chiếu cho giỏ. C-FR14-10 xác minh đích ở dòng giữa và chọn nút theo ID. |
+| Khả năng lặp lại | FR-09 ghi rõ cặp người dùng/mã và xác nhận số lượt xong trước đơn kế tiếp. B10/B14/B15 vẫn cần thử fixture. FR-14 chờ tải và cập nhật bảng trước khi đo, so ID/tên sau tải lại. Dữ liệu `expected` của các ca cũ được giữ nguyên. |
+| Bằng chứng và review con người | Report S02 và biên bản A15–A17 là bằng chứng cũ được đối chiếu lại. Vòng này kiểm tĩnh, chưa phát sinh Pass/Fail của A23–A25 hoặc report nghiệp vụ mới. Sinh viên cần duyệt cụ thể bản sửa, ghi Verdict, Reasoning và Student Fix theo mẫu AI-02. |
+
+C01–C03 đã cập nhật phạm vi để các nhóm điểm vào, cấu trúc form và phản hồi khi submit có thay đổi script độc lập khi triển khai. Các ca mới thuộc thiết kế. S04 chưa bắt đầu và số commit test-script chưa tăng. [Bản ghi AI rà soát](../../reports/local/ai-audit/transcript-s03-review.json)
 
 ## AI Audit đang thu thập
 
