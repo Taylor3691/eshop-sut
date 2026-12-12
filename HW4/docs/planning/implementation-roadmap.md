@@ -5,7 +5,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | Bước | Phụ thuộc | Phút dự kiến | Kết quả chính |
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
-| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đạt phần kỹ thuật sau rà soát, chờ sinh viên tự chạy và xác nhận demo |
+| S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đã nghiệm thu phần kỹ thuật và checkpoint sinh viên tự chạy, mở HTML và xác nhận demo |
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Sinh viên xác nhận chung về thiết kế. FR-03 còn thiếu bằng chứng khả thi |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
@@ -33,7 +33,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S02 – Chuẩn bị SUT, Playwright và report mẫu
 
-**Rà soát ngày 12/12/2026.** Đạt phần kỹ thuật. Chromium, Firefox WSL và WebKit mỗi engine có một smoke Pass. Bản sao HTML mở được, hai lượt dựng fixture sau reseed đều có 3 Pass và 2 Fail. Hai ca coupon đúng ngưỡng vẫn giữ oracle HTTP 200, kết quả thực tế HTTP 400. Còn checkpoint sinh viên tự chạy, mở HTML và xác nhận môi trường cùng dữ liệu demo. [Bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02)
+**Đã nghiệm thu ngày 12/12/2026.** Chromium, Firefox WSL và WebKit mỗi engine có một smoke Pass ở lượt kỹ thuật. Bản sao HTML mở được, hai lượt dựng fixture sau reseed đều có 3 Pass và 2 Fail. Hai ca coupon đúng ngưỡng vẫn giữ oracle HTTP 200, kết quả thực tế HTTP 400. Sinh viên đã tự chạy Chromium lúc 15:48 (UTC+07:00), mở HTML và gửi bằng chứng 1 Pass cùng attachment có 5 sản phẩm. [Bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02)
 
 - **Mục tiêu và liên hệ.** Xác lập môi trường lặp lại được trước khi mở rộng suite. R03–R05, R12, R16. Task 1 (A, B, C).
 - **Tiền điều kiện.** S01 và Node tương thích lockfile.

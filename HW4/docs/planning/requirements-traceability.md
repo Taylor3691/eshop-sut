@@ -17,13 +17,13 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 
 ## Trạng thái thực hiện S02
 
-Kết quả đối chiếu sau khi sửa nằm trong [bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02). Phần kỹ thuật đạt, checkpoint của sinh viên còn mở.
+Kết quả đối chiếu kỹ thuật và lượt sinh viên tự chạy đều đã được xác minh trong [bảng nghiệm thu S02](s02-environment.md#rà-soát-nghiệm-thu-s02).
 
 | Yêu cầu | Đã xác minh trong S02 | Phần còn mở |
 | --- | --- | --- |
 | R03 | JSON riêng cung cấp số sản phẩm seed, ngưỡng và tổng giỏ, số danh mục. Probe dùng assertion trạng thái UI, cấu trúc danh sách, giá trị request/HTTP và hậu điều kiện lượt dùng. | Kiểm JSON, ≥12 ca và ≥3 pattern assertion trên suite của từng FR ở các bước sau. |
 | R04 | Smoke Pass trên Chromium và WebKit ở Windows, Firefox ở Ubuntu WSL. | Cần đủ chín lượt chính thức theo cặp FR × browser ở S07. |
-| R05 | Đã mở năm HTML report của đợt rà soát, gồm bản sao Chromium. Tất cả có dòng MSSV, ISO và attachment tương ứng. Chỉ mục ghi Codex là người chạy kỹ thuật. | Sinh viên tự chạy smoke, mở HTML, xác nhận demo và tự thực thi các lượt chính thức. |
+| R05 | Đợt rà soát kỹ thuật kiểm năm HTML report, gồm bản sao Chromium. Sinh viên đã tự chạy và mở một report Chromium riêng. File gốc khớp ảnh đã gửi về MSSV, timestamp ISO, 1 Pass và attachment 5 sản phẩm demo. | Sinh viên tự thực thi các lượt chính thức ở S07. |
 | F03-1, F09-1–F09-2, F14-1 | Đã thử được form bước 2, giỏ đúng ngưỡng và lượt dùng, danh sách 0/1/3. Hai lượt probe tái lập có 3 Pass và 2 Fail. Fail tại ngưỡng FR-09 có bằng chứng request, phản hồi và đối chiếu oracle. | Các probe mới xác minh điều kiện đầu. Các ca nghiệp vụ và triage chính thức theo lộ trình. |
 | R10, R16 | Có nhật ký prompt S02 và rà soát, khóa phiên bản Playwright và bằng chứng thực thi cục bộ. | Sinh viên ghi verdict, sửa đổi và hoàn thiện Appendix A. |
 | R12 | Hai commit ứng viên tại local `8e2f5ef5`, `8fa9254d` có diff thực trong `.spec.js`. Commit lưu trữ `44adb556` không có diff spec. | `origin/hw4/phuc` hiện có 0/8 ứng viên. C01–C09 là các cơ hội cho suite nghiệp vụ. Kiểm lại đếm SHA trên nhánh công khai, báo cáo HTML và Git log khi nộp. |
@@ -35,7 +35,7 @@ Kết quả đối chiếu sau khi sửa nằm trong [bảng nghiệm thu S02](s
 | R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` trong JSON. 39 ca chính, 5 dự phòng, 9 hoãn. Sinh viên xác nhận chung về thiết kế. | FR-03 cần thêm bằng chứng để chốt ≥12 ca khả thi tới hành vi đích. |
 | R03, F03-1–F14-2 | Ba tệp JSON hợp lệ, mỗi FR có ba nhóm assertion dự kiến, điều kiện đầu và tín hiệu tới đích. BVA và phép tính tiền đã đối chiếu theo README. | Đăng ký ca vào spec ở S04–S06, kiểm chất lượng assertion và ghi kết quả thực thi. |
 | R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu quan sát S02. | Cần ghi căn cứ và sửa đổi thực tế theo từng artifact. |
-| R10, R16 | Có nhật ký S03 và bảng theo artifact của mẫu AI-02. | Sinh viên điền Verdict, Reasoning, Student Fix, xác nhận checkpoint S02 và hoàn thiện Appendix A. |
+| R10, R16 | Có nhật ký S03 và bảng theo artifact của mẫu AI-02. | Sinh viên điền Verdict, Reasoning, Student Fix và hoàn thiện Appendix A. |
 | R12 | S03 thêm dữ liệu và tài liệu thiết kế. Hai commit ứng viên spec trước đó vẫn được ghi ở S02. | Số commit test-script chưa tăng. Các mốc C01–C09 vẫn ở S04–S06. |
 
 Xem [biên bản thiết kế S03](s03-case-design.md) để kiểm nguồn, oracle và giới hạn của từng FR.

@@ -1,6 +1,6 @@
 # S02 - Môi trường, smoke và điều kiện đầu
 
-Kiểm tra và rà soát ngày 12/12/2026 trên baseline SUT `aff1bb8f7638e7925c808c69affa2fbef0ecd0e3`. S01 đã chốt phạm vi, baseline và metadata. **Phần kỹ thuật của S02 đạt. S02 chờ sinh viên tự chạy smoke, mở HTML và xác nhận môi trường cùng dữ liệu demo.**
+Kiểm tra và rà soát ngày 12/12/2026 trên baseline SUT `aff1bb8f7638e7925c808c69affa2fbef0ecd0e3`. S01 đã chốt phạm vi, baseline và metadata. **S02 đã đạt tiêu chí kỹ thuật và checkpoint sinh viên tự chạy smoke, mở HTML và đối chiếu dữ liệu demo.**
 
 ## Thiết lập và kết quả smoke
 
@@ -41,7 +41,7 @@ Hai kết quả FR-09 tại biên thuộc cùng nhóm quan sát về điều ki�
 | SUT độc lập, package, lockfile, runner và [hướng dẫn chạy](../../README.md) | Đã có và đã kiểm tra tự động. |
 | Smoke trên ba engine, report có metadata và mở được bản sao | Đã xác minh bằng lượt chạy kỹ thuật do Codex khởi chạy. MSSV đối chiếu từ bản ghi cục bộ của sinh viên. |
 | Bảng điều kiện đầu và hai lượt dựng lại fixture | Đã xác minh qua các lượt thực thi nêu trên. Hai ca Fail ở sát ngưỡng giữ nguyên để xử lý theo lộ trình. |
-| Sinh viên tự chạy smoke, mở report và xác nhận dữ liệu demo | Chờ sinh viên làm và ghi nhận. |
+| Sinh viên tự chạy smoke, mở report và xác nhận dữ liệu demo | Đạt. Sinh viên gửi đường dẫn và ảnh report của lượt Chromium lúc 15:48 ngày 12/12/2026 (UTC+07:00). |
 | R03–R05 và R12 ở cấp bài nộp | Có runner, JSON fixture mẫu và reporter đã kiểm. Chín lượt chính thức, suite FR và các mốc C01–C09 vẫn ở các bước sau. Commit S02 có spec smoke và probe điều kiện đầu, còn các mốc commit nghiệp vụ đang ở 0/8. |
 
 Prompt S02 lúc `2026-12-12T03:50:42.991Z` và các phản hồi hiển thị tới thời điểm chụp được lưu trong [nhật ký AI](../../reports/local/ai-audit/transcript-s02.json). Các bằng chứng có MSSV nằm trong `reports/local/` và được Git bỏ qua. Rà soát của sinh viên và bug report chính thức cần được ghi riêng khi phát sinh.
@@ -57,7 +57,7 @@ Prompt S02 lúc `2026-12-12T03:50:42.991Z` và các phản hồi hiển thị t�
 | HTML có MSSV, timestamp ISO và mở được sau sao chép | Đạt kỹ thuật. Đã mở bản sao thư mục Chromium cùng bốn report còn lại của đợt rà soát. Trình duyệt hiển thị tiêu đề có đúng MSSV, timestamp ISO và attachment trên cả năm report. [Bản sao Chromium](../../reports/local/s02/review-20261212T053341020Z/smoke-chromium-copy/index.html) · [Kết quả kiểm HTML](../../reports/local/s02/review-20261212T053341020Z/report-render-verification.json) |
 | Điều kiện đầu FR-03, FR-09, FR-14 và tái lập | Đạt. Hai lượt sau hai lần reseed có cùng kết quả **3 Pass, 2 Fail**, mã thoát `1` mỗi lượt và cùng nội dung attachment. FR-03 vào bước 2 và thao tác được với hai ô nhập đang có. FR-09 dựng giỏ 300.000 ₫, 500.000 ₫ và 600.000 ₫, ca trên ngưỡng ghi nhận lượt dùng từ 0 lên 1. FR-14 API và UI khớp danh sách 0, 1 và 3 danh mục. [Lượt 1](../../reports/local/s02/review-20261212T053341020Z/fixture-1/index.html) · [Lượt 2](../../reports/local/s02/review-20261212T053341020Z/fixture-2/index.html) |
 | Cô lập dữ liệu | Đạt trong cấu hình chạy tuần tự. Probe kiểm thêm dấu tạm trong database qua API trước khi thao tác. Kiểm riêng với phản hồi mô phỏng từ backend khác cho thấy hàm từ chối và dọn dấu tạm. [Kết quả kiểm guard](../../reports/local/s02/review-20261212T053341020Z/fixture-guard.json) |
-| Sinh viên tự chạy, mở HTML và xác nhận demo | Chờ sinh viên. Tất cả lượt được liệt kê ở đợt rà soát do Codex chạy. Việc cung cấp MSSV và yêu cầu Codex chạy hộ chưa xác nhận đã thực hiện checkpoint cá nhân. |
+| Sinh viên tự chạy, mở HTML và xác nhận demo | Đạt. Sinh viên gửi ảnh HTML của lượt mình chạy. Codex đã đối chiếu ảnh với file HTML gốc trong repo. Chromium `160.0.8195.19`, Node `22.20.0`, 1 Pass, 0 Fail, đúng MSSV, timestamp `2026-12-12T08:48:04.530Z`, attachment `moi-truong-smoke` ghi 5 sản phẩm. [HTML gốc](../../reports/local/s02/student-20261212T084803535Z-chromium/index.html) · [Kết quả đối chiếu](../../reports/local/s02/student-20261212T084803535Z-chromium-verification.json) |
 
 ### Phát hiện và xử lý
 
@@ -66,4 +66,4 @@ Prompt S02 lúc `2026-12-12T03:50:42.991Z` và các phản hồi hiển thị t�
 - **Data-driven và độ tin cậy.** Số sản phẩm, dữ liệu coupon và cấu hình số lượng danh mục ở JSON riêng. Các probe dùng assertion trạng thái UI, cấu trúc hoặc số lượng danh sách, giá trị request/HTTP và hậu điều kiện lượt dùng. Hai lượt cho kết quả nhất quán với một worker, không retry. Locator đi qua phần tử cha hoặc cột bảng vẫn phụ thuộc cấu trúc DOM baseline. Backend cần reseed giữa các lượt do OTP, đơn hàng và lượt dùng phát sinh trong database demo. Firefox Windows vẫn có lỗi môi trường đã ghi nhận, nên phần xác minh Firefox dùng WSL.
 - **Phạm vi chấm điểm.** Các probe chứng minh khả năng dựng điều kiện đầu. FR-03 còn oracle OTP và reset, FR-09 còn các điều kiện và công thức, FR-14 còn thao tác Thêm/Xóa và validation. Chưa có 12 ca mỗi FR, chín lượt nộp chính thức hay human review của sinh viên cho kết quả này. Git cục bộ có hai commit ứng viên thay đổi `.spec.js`, `8e2f5ef5` và `8fa9254d`. Ref `origin/hw4/phuc` hiện có 0 commit trong hai ứng viên. Các mốc C01–C09 tiếp tục áp dụng khi phát triển suite.
 
-Prompt rà soát lúc `2026-12-12T05:30:23.307Z` và các cập nhật Codex hiển thị tới thời điểm chụp nằm trong [nhật ký AI rà soát](../../reports/local/ai-audit/transcript-s02-review.json). Sinh viên còn cần ghi nhận lần tự chạy và điền các mục Verdict, Reasoning, Student Fix theo kết quả rà soát thực tế. Phần thiết kế dùng kết quả kỹ thuật này được ghi tại [S03](s03-case-design.md).
+Lượt sinh viên tự chạy thuộc checkpoint S02. Chín lượt chính thức dành cho suite nghiệp vụ ở S07. Prompt rà soát lúc `2026-12-12T05:30:23.307Z` và các cập nhật Codex hiển thị tới thời điểm chụp nằm trong [nhật ký AI rà soát](../../reports/local/ai-audit/transcript-s02-review.json). Sinh viên còn cần điền Verdict, Reasoning và Student Fix theo kết quả rà soát thực tế. Phần thiết kế dùng kết quả kỹ thuật này được ghi tại [S03](s03-case-design.md).
