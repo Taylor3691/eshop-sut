@@ -32,9 +32,9 @@ Kết quả đối chiếu kỹ thuật và lượt sinh viên tự chạy đề
 
 | Yêu cầu | Đã có ở bước thiết kế | Phần còn mở |
 | --- | --- | --- |
-| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` trong JSON. 39 ca chính, 5 dự phòng, 9 hoãn. Sinh viên xác nhận chung về thiết kế. | FR-03 cần thêm bằng chứng để chốt ≥12 ca khả thi tới hành vi đích. |
+| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` trong JSON. 39 ca chính, 5 dự phòng, 9 hoãn. Sinh viên xác nhận chung về thiết kế. | A15–A17 Blocked. FR-03 có tối đa 10 ca dự kiến khả thi trong nhóm chính và dự phòng hiện tại. Cần thêm ca phù hợp hoặc hướng dẫn của TA về giới hạn baseline. |
 | R03, F03-1–F14-2 | Ba tệp JSON hợp lệ, mỗi FR có ba nhóm assertion dự kiến, điều kiện đầu và tín hiệu tới đích. BVA và phép tính tiền đã đối chiếu theo README. | Đăng ký ca vào spec ở S04–S06, kiểm chất lượng assertion và ghi kết quả thực thi. |
-| R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu quan sát S02. | Cần ghi căn cứ và sửa đổi thực tế theo từng artifact. |
+| R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu S02 và quan sát thủ công A15–A17. | Cần ghi căn cứ và sửa đổi thực tế theo từng artifact. |
 | R10, R16 | Có nhật ký S03 và bảng theo artifact của mẫu AI-02. | Sinh viên điền Verdict, Reasoning, Student Fix và hoàn thiện Appendix A. |
 | R12 | S03 thêm dữ liệu và tài liệu thiết kế. Hai commit ứng viên spec trước đó vẫn được ghi ở S02. | Số commit test-script chưa tăng. Các mốc C01–C09 vẫn ở S04–S06. |
 
@@ -79,7 +79,7 @@ Bản ghi JSON là nguồn thống nhất cho các ID. Mỗi ca ghi rule, ca HW0
 
 | FR | Nhóm ca chính | Dự phòng và giới hạn | Dữ liệu và bước triển khai |
 | --- | --- | --- | --- |
-| FR-03 / A | A01–A05 kiểm điểm vào, email, điều hướng và chỉ báo. A15–A17 kiểm đầu vào OTP. A18–A21 kiểm bắt buộc hoặc sự hiện diện của đúng trường. | 9 ca chính dự kiến khả thi, 3 ca OTP cần chứng minh đi tới hành vi và quy kết được kết quả. A22–A23 dự phòng. A06–A14 hoãn tới khi điều kiện đầu hoặc tín hiệu lỗi đủ rõ. | [fr-03.json](../../automation/data/fr-03.json), S04 / C01–C03 |
+| FR-03 / A | A01–A05 kiểm điểm vào, email, điều hướng và chỉ báo. A15–A17 kiểm đầu vào OTP. A18–A21 kiểm bắt buộc hoặc sự hiện diện của đúng trường. | 9 ca chính dự kiến khả thi. A15–A17 Blocked do form dừng trước khi xét OTP. A22 còn điều kiện, A23 dự phòng dự kiến khả thi. A06–A14 hoãn tới khi điều kiện đầu hoặc tín hiệu lỗi đủ rõ. | [fr-03.json](../../automation/data/fr-03.json), S04 / C01–C03 |
 | FR-09 / B | B01–B02 kiểm tiền giảm và thành tiền. B03–B08 là sáu giá trị biên. B09–B12 kiểm các điều kiện mã/khách. B13–B15 kiểm lượt dùng. | 12 ca chính dự kiến khả thi, B10/B14/B15 cần dựng fixture hoặc chuỗi trạng thái. B16 dự phòng. B04/B07 giữ oracle chấp nhận ở đúng ngưỡng. | [fr-09.json](../../automation/data/fr-09.json), S05 / C04–C06 |
 | FR-14 / C | C-FR14-01 đến 03 kiểm danh sách 3/0/1. C-FR14-04 đến 08 và 12 kiểm Thêm, dữ liệu tên và chiều 0→1. C-FR14-09 đến 11 kiểm Xóa và hậu điều kiện. | 12 ca chính dự kiến khả thi. C-FR14-13/14 dự phòng. Oracle khoảng trắng, tên trùng và xóa danh mục có liên kết vẫn cần xác nhận. | [fr-14.json](../../automation/data/fr-14.json), S06 / C07–C09 |
 

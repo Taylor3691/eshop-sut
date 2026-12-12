@@ -416,7 +416,7 @@
       ],
       "adaptation": "Giữ dữ liệu nguồn. Phân biệt giới hạn nhập và lỗi ở bước xử lý.",
       "selection": "primary",
-      "readiness": "conditional",
+      "readiness": "blocked",
       "fixture": "resetValidation",
       "input": {
         "otpSample": "12345",
@@ -430,7 +430,7 @@
         "step": 2
       },
       "reach": "Ô đã nhận giá trị thử hoặc UI trực tiếp ngăn giá trị. Nếu gửi được, cần chứng minh lỗi đến từ đầu vào OTP.",
-      "limitation": "Thông báo chung hoặc lỗi mật khẩu trước khi xét OTP chưa chứng minh được hành vi đích."
+      "limitation": "Lượt thủ công ngày 12/12/2026 dừng ở kiểm tra mật khẩu mới. Ô OTP nhận đúng dữ liệu thử, nhưng trình duyệt chưa gửi request đặt lại."
     },
     {
       "id": "A16",
@@ -445,7 +445,7 @@
       ],
       "adaptation": "Giữ dữ liệu nguồn. Phân biệt giới hạn nhập và lỗi ở bước xử lý.",
       "selection": "primary",
-      "readiness": "conditional",
+      "readiness": "blocked",
       "fixture": "resetValidation",
       "input": {
         "otpSample": "1234567",
@@ -459,7 +459,7 @@
         "step": 2
       },
       "reach": "Ô đã nhận giá trị thử hoặc UI trực tiếp ngăn giá trị. Nếu gửi được, cần chứng minh lỗi đến từ đầu vào OTP.",
-      "limitation": "Thông báo chung hoặc lỗi mật khẩu trước khi xét OTP chưa chứng minh được hành vi đích."
+      "limitation": "Lượt thủ công ngày 12/12/2026 dừng ở kiểm tra mật khẩu mới. Ô OTP nhận đúng dữ liệu thử, nhưng trình duyệt chưa gửi request đặt lại."
     },
     {
       "id": "A17",
@@ -473,7 +473,7 @@
       ],
       "adaptation": "Giữ dữ liệu nguồn. Phân biệt giới hạn nhập và lỗi ở bước xử lý.",
       "selection": "primary",
-      "readiness": "conditional",
+      "readiness": "blocked",
       "fixture": "resetValidation",
       "input": {
         "otpSample": "12A45!",
@@ -487,7 +487,7 @@
         "step": 2
       },
       "reach": "Ô đã nhận giá trị thử hoặc UI trực tiếp ngăn giá trị. Nếu gửi được, cần chứng minh lỗi đến từ đầu vào OTP.",
-      "limitation": "Thông báo chung hoặc lỗi mật khẩu trước khi xét OTP chưa chứng minh được hành vi đích."
+      "limitation": "Lượt thủ công ngày 12/12/2026 dừng ở kiểm tra mật khẩu mới. Ô OTP nhận đúng dữ liệu thử, nhưng trình duyệt chưa gửi request đặt lại."
     },
     {
       "id": "A18",

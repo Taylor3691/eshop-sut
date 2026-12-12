@@ -10,12 +10,12 @@ S01 đã chốt ba FR. [Kết quả nghiệm thu S02](s02-environment.md#rà-so�
 
 | FR | Ca chính | Khả thi dự kiến trong nhóm chính | Ca dự phòng hoặc hoãn | Bằng chứng dùng để đánh giá |
 | --- | ---: | ---: | --- | --- |
-| FR-03 | 12 | 9 `projected`, 3 `conditional` | 2 dự phòng, 9 hoãn | S02 đã tới điểm vào và form bước 2. Các ca A15–A17 cần tách nguyên nhân định dạng OTP khỏi lỗi bước trước hoặc thông báo chung. [JSON FR-03](../../automation/data/fr-03.json) |
+| FR-03 | 12 | 9 `projected`, 3 `blocked` | 2 dự phòng, 9 hoãn | S02 đã tới điểm vào và form bước 2. Sinh viên xác nhận A15–A17 dừng ở kiểm tra mật khẩu mới trước khi OTP được xét. [JSON FR-03](../../automation/data/fr-03.json) |
 | FR-09 | 15 | 12 `projected`, 3 `conditional` | 1 dự phòng | S02 đã gửi đúng mã và tổng ở hai biên, ghi lượt dùng 0→1 tại 600.000 ₫. Fixture mã inactive, VIP100 có lịch sử và chuỗi đơn của B15 cần thử riêng. [JSON FR-09](../../automation/data/fr-09.json) |
 | FR-14 | 12 | 12 `projected` | 2 dự phòng | S02 đã tải bảng 0/1/3. Khả thi của các ca Thêm/Xóa dựa trên control của Web Admin ở baseline và hồ sơ HW02. Chưa chạy hai nhóm thao tác trong S03. [JSON FR-14](../../automation/data/fr-14.json) |
 
 - `primary` là ca được chọn để chuẩn bị triển khai. `reserve` là ca dự phòng có mục tiêu riêng, dùng sau khi rà trùng. `deferred` là ca giữ oracle và truy vết nhưng chờ điều kiện trước khi đưa vào tập chính.
-- `projected` là có đường đi dự kiến tới điểm kiểm từ bằng chứng kỹ thuật hoặc đọc source UI. `conditional` cần thêm fixture hay tín hiệu quy kết. `blocked` có trở ngại cụ thể đã nhận diện. Các nhãn mô tả thiết kế, chưa có kết quả thực thi ca HW04 trong bước này.
+- `projected` là có đường đi dự kiến tới điểm kiểm từ bằng chứng kỹ thuật hoặc đọc source UI. `conditional` cần thêm fixture hay tín hiệu quy kết. `blocked` có trở ngại cụ thể đã nhận diện. Các nhãn mô tả mức khả thi trong thiết kế. Kết quả kiểm thủ công A15–A17 được ghi bên dưới, chưa có lượt chạy suite nghiệp vụ.
 - Một công thức, điều kiện hoặc biên được đối chiếu với giá trị thực từ UI. Khi SUT sai ở chính mục tiêu, giữ oracle và ghi Fail sau khi chạy. Khi lỗi xảy ra trước mục tiêu, liên kết nguyên nhân và ghi Blocked, đồng thời giữ kết quả thô trong reporter. Cùng một ca trên ba browser vẫn dùng một ID.
 
 ## Oracle, fixture và assertion
@@ -43,11 +43,17 @@ Các liên kết `sourceIds` trong JSON trỏ đến ca gốc dưới `tests/tes
 | FR-14 chuyển API sang Web Admin và biến thể mới | C-FR14-01 đến 07 chuyển kết quả API thành dòng bảng và thao tác thật. C-FR14-08 gộp biên tên rỗng giữa Domain/BVA. C-FR14-09 chuyển xóa không có sản phẩm sang UI. C-FR14-10, 11, 12 bổ sung các bất biến khác nhau: giữ dòng đối chứng, chuyển 1→0 và chuyển 0→1. C-FR14-13/14 là ca dự phòng. |
 | FR-14 chưa dùng | `TC-CAT-006/009/020`, `TC-BVA-CAT-004/005/016` đang chờ oracle về khoảng trắng, trùng tên hoặc phụ thuộc sản phẩm. `TC-CAT-007/008/010/011/012/015–018/021–023` và các biến thể BVA của Sửa hoặc ID truyền thẳng không chuyển thành hành vi UI được chọn. Scope đã xác nhận gồm Thêm/Xem/Xóa và tên bắt buộc. |
 
+## Xác minh thủ công FR-03
+
+Ngày 12/12/2026, sinh viên chạy A15–A17 trên Chrome `158.0.8127.108`. Cả ba ca vào bước 2 và ô OTP giữ nguyên các giá trị mẫu đã nhập. Khi submit, form báo **“Mật khẩu quá yếu!”** và trình duyệt chưa gửi request đặt lại. Code baseline có kiểm tra mật khẩu trước thao tác gửi request, phù hợp với quan sát. Sinh viên ghi nhận mật khẩu ban đầu vẫn đăng nhập được trong phiên ẩn danh mới ở cả ba ca. [Biên bản của sinh viên](../../reports/local/s03/fr-03-a15-a17-20261212.md)
+
+Kết quả **Blocked** áp dụng cho mục tiêu kiểm định dạng OTP của từng ca vì chưa tới xử lý OTP. Cùng lượt kiểm, sinh viên thấy ô mang nhãn **Mã OTP (4 số)** và form thiếu ô **Xác nhận mật khẩu mới**. Đây là quan sát riêng về form, còn oracle OTP sáu chữ số và xác nhận mật khẩu giữ theo README. Sinh viên dùng chung một tài khoản demo và đăng nhập rồi đăng xuất trước mỗi ca. Biên bản công việc chỉ liên kết bản đã lược bỏ mật khẩu và OTP hệ thống.
+
 ## Nghiệm thu và việc còn mở
 
-- Đã kiểm JSON, ID duy nhất, đối chiếu đường dẫn/ID HW02, tham chiếu rule, fixture và số lượng bằng kiểm tra tĩnh. Các phép tính tiền, hai biên coupon và độ dài mẫu mật khẩu được đối chiếu độc lập. Các lỗi coupon ở ngưỡng trong S02 được dẫn từ bằng chứng gốc, chưa có lượt triển khai FR mới. [Kết quả kiểm tra tĩnh](../../reports/local/s03/design-verification.json)
-- FR-09 và FR-14 đủ 12 mục tiêu chính dự kiến khả thi ở mức thiết kế. FR-03 có 9 ca chính dự kiến, thêm A23 dự phòng thì có 10. Cần xác minh độc lập điều kiện từ chối ở A15–A17 hoặc bổ sung mục tiêu web phân biệt có oracle rõ trước khi chốt ≥12. A22 cũng còn điều kiện để quy kết đúng lỗi. Nếu vẫn dưới ngưỡng, sinh viên hỏi TA cách xử lý giới hạn baseline và cách ghi ca Blocked. Giữ Q04 mở.
-- Lúc 15:42 ngày 12/12/2026 (UTC+07:00), sinh viên phản hồi về kết quả S03: “tôi xác nhận mọi thứ đều đã ổn”. Đã ghi nhận xác nhận chung về thiết kế. Checkpoint tự chạy S02 đã đạt qua lượt Chromium lúc 15:48. A15–A17 vẫn cần bằng chứng kỹ thuật. [Bản ghi xác nhận](../../reports/local/ai-audit/transcript-s03-confirmation.json) · [Bằng chứng S02](s02-environment.md#rà-soát-nghiệm-thu-s02)
+- Đã kiểm JSON, ID duy nhất, đối chiếu đường dẫn/ID HW02, tham chiếu rule, fixture và số lượng bằng kiểm tra tĩnh. Các phép tính tiền, hai biên coupon và độ dài mẫu mật khẩu được đối chiếu độc lập. Các lỗi coupon ở ngưỡng trong S02 được dẫn từ bằng chứng gốc. [Kết quả kiểm tra tĩnh ban đầu](../../reports/local/s03/design-verification.json)
+- FR-09 và FR-14 đủ 12 mục tiêu chính dự kiến khả thi ở mức thiết kế. Sau khi ghi A15–A17 là Blocked, FR-03 còn 9 ca chính dự kiến khả thi, hoặc 10 nếu chọn A23 dự phòng. A22 còn điều kiện để quy kết đúng lỗi. Cần bổ sung ít nhất hai mục tiêu web phân biệt có oracle rõ nếu dùng A23, hoặc xin TA hướng dẫn cách xử lý giới hạn baseline. Giữ Q04 và tiêu chí FR-03 ở trạng thái mở.
+- Lúc 15:42 ngày 12/12/2026 (UTC+07:00), sinh viên phản hồi về kết quả S03 “tôi xác nhận mọi thứ đều đã ổn”. Đã ghi nhận xác nhận chung về thiết kế. Checkpoint tự chạy S02 đã đạt qua lượt Chromium lúc 15:48. [Bản ghi xác nhận](../../reports/local/ai-audit/transcript-s03-confirmation.json) · [Bằng chứng S02](s02-environment.md#rà-soát-nghiệm-thu-s02)
 - Q02 đã chốt phạm vi FR-14, các oracle chưa rõ về khoảng trắng, trùng tên và phụ thuộc vẫn để riêng. Q03 còn fixture lịch sử VIP100, inactive, mốc hết hạn và làm tròn. Phần lập suite thuộc S04–S06.
 
 ## AI Audit đang thu thập
