@@ -1,0 +1,90 @@
+[
+  {
+    "id": "TC-FR08-01",
+    "title": "Logged-in user with 1 item in cart sees item listed on Checkout page",
+    "type": "positive",
+    "scenario": "display_single_item",
+    "productIndices": [0]
+  },
+  {
+    "id": "TC-FR08-02",
+    "title": "Logged-in user with 2 different items sees all items and sum total on Checkout page",
+    "type": "positive",
+    "scenario": "display_multiple_items",
+    "productIndices": [0, 1]
+  },
+  {
+    "id": "TC-FR08-03",
+    "title": "Logged-in user completes checkout and sees success confirmation",
+    "type": "positive",
+    "scenario": "checkout_success",
+    "productIndices": [0],
+    "expectedSuccessHeading": "Thanh toán thành công!"
+  },
+  {
+    "id": "TC-FR08-04",
+    "title": "Unauthenticated user clicking checkout from Cart is alerted and redirected to Login",
+    "type": "negative",
+    "scenario": "guest_cart_checkout_redirect",
+    "productIndices": [0],
+    "expectedAlert": "Bạn cần đăng nhập để thanh toán!",
+    "expectedUrl": "/login"
+  },
+  {
+    "id": "TC-FR08-05",
+    "title": "Unauthenticated user visiting /checkout directly cannot place an order",
+    "type": "negative",
+    "scenario": "guest_direct_checkout_blocked"
+  },
+  {
+    "id": "TC-FR08-06",
+    "title": "FR-08 oracle: Total amount field on Checkout must not be directly editable",
+    "type": "edge",
+    "scenario": "total_not_editable",
+    "productIndices": [0]
+  },
+  {
+    "id": "TC-FR08-07",
+    "title": "FR-08 oracle: Cart must be cleared after successful checkout",
+    "type": "edge",
+    "scenario": "cart_cleared_after_checkout",
+    "productIndices": [0]
+  },
+  {
+    "id": "TC-FR08-08",
+    "title": "FR-08 oracle: Backend must ignore client-tampered total_amount and calculate from cart",
+    "type": "edge",
+    "scenario": "tampered_total_rejected",
+    "productIndices": [0],
+    "tamperedTotal": 1
+  },
+  {
+    "id": "TC-FR08-09",
+    "title": "API checkout without Authorization token must return 401 or 403",
+    "type": "negative",
+    "scenario": "api_no_token",
+    "expectedStatuses": [401, 403]
+  },
+  {
+    "id": "TC-FR08-10",
+    "title": "API checkout with invalid JWT token must return 401 or 403",
+    "type": "negative",
+    "scenario": "api_invalid_token",
+    "invalidToken": "Bearer invalid.jwt.token",
+    "expectedStatuses": [401, 403]
+  },
+  {
+    "id": "TC-FR08-11",
+    "title": "After checkout success, clicking Back to Home navigates to storefront root",
+    "type": "positive",
+    "scenario": "success_back_to_home",
+    "productIndices": [0],
+    "expectedUrl": "/"
+  },
+  {
+    "id": "TC-FR08-12",
+    "title": "Direct visit to /checkout with empty cart displays 0 items and 0 total",
+    "type": "edge",
+    "scenario": "empty_cart_checkout_view"
+  }
+]
