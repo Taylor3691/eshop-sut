@@ -6,13 +6,15 @@ const api = 'http://localhost:3000/api';
 const admin = 'http://localhost:5174/';
 export const categoriesUrl = `${api}/categories`;
 export const cases = design.cases.filter(({ selection }) => selection === 'primary');
+const responseTimeout = 10_000;
 
-const byId = (rows) => [...rows].sort((a, b) => a.id - b.id);
+export const rowsById = (rows) => [...rows].sort((a, b) => a.id - b.id);
 
 export async function withCategoryFixture(request, input, run) {
   const db = openFixtureDatabase();
   let snapshot;
   let sequence;
+  let fixtureApplied = false;
   try {
     await verifyFixtureBackend(db, request, api);
     snapshot = db.prepare('SELECT id, name FROM categories ORDER BY id').all();
@@ -28,11 +30,15 @@ export async function withCategoryFixture(request, input, run) {
       const { count: linkedProducts } = db.prepare('SELECT COUNT(*) AS count FROM products WHERE category_id = ?').get(target.id);
       expect(linkedProducts, 'Điều kiện đầu: đúng số sản phẩm liên kết').toBe(input.linkedProducts);
     }
+    if (Object.hasOwn(input, 'name')) {
+      expect(before.some(({ name }) => name === input.name), 'Điều kiện đầu: chưa có tên đang kiểm').toBe(false);
+    }
     replaceFixtureCategories(db, before);
+    fixtureApplied = true;
     await run({ before, target });
   } finally {
     try {
-      if (snapshot) {
+      if (fixtureApplied) {
         replaceFixtureCategories(db, snapshot);
         if (sequence) db.prepare('UPDATE sqlite_sequence SET seq = ? WHERE name = ?').run(sequence.seq, 'categories');
         else db.prepare('DELETE FROM sqlite_sequence WHERE name = ?').run('categories');
@@ -41,8 +47,18 @@ export async function withCategoryFixture(request, input, run) {
   }
 }
 
-export function waitForCategories(page) {
-  return page.waitForResponse((response) => response.url() === categoriesUrl && response.request().method() === 'GET');
+export function waitForCategories(page, timeout = responseTimeout) {
+  return page.waitForResponse(
+    (response) => response.url() === categoriesUrl && response.request().method() === 'GET',
+    { timeout },
+  );
+}
+
+export function waitForCategoryWrite(page, method) {
+  return page.waitForResponse((response) => {
+    if (response.request().method() !== method) return false;
+    return method === 'POST' ? response.url() === categoriesUrl : response.url().startsWith(`${categoriesUrl}/`);
+  }, { timeout: responseTimeout });
 }
 
 async function showCategoryTable(page) {
@@ -76,7 +92,9 @@ export async function reloadCategoryTable(page) {
 export async function categoryResponseRows(response) {
   expect(response.status(), 'Tải danh mục phải trả HTTP 200').toBe(200);
   expect(await response.finished(), 'Phải tải xong nội dung danh mục').toBe(null);
-  return response.json();
+  const rows = await response.json();
+  expect(Array.isArray(rows), 'Phản hồi danh sách phải là mảng').toBe(true);
+  return rows;
 }
 
 export function readRows(table) {
@@ -88,8 +106,8 @@ export function readRows(table) {
 
 export async function expectRows(table, expected) {
   await expect(table.locator('tbody tr')).toHaveCount(expected.length);
-  await expect.poll(async () => byId(await readRows(table)), { message: 'Bảng phải khớp tập ID và tên danh mục' })
-    .toEqual(byId(expected));
+  await expect.poll(async () => rowsById(await readRows(table)), { message: 'Bảng phải khớp tập ID và tên danh mục' })
+    .toEqual(rowsById(expected));
 }
 
 export function reachTarget(testInfo, description) {

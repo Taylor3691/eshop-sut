@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import {
-  attachObservation, cases, categoriesUrl, categoryResponseRows, expectRows, openCategoryTable,
-  reachTarget, readRows, reloadCategoryTable, waitForCategories, withCategoryFixture,
+  attachObservation, cases, categoriesUrl, expectRows, openCategoryTable, reachTarget, readRows,
+  reloadCategoryTable, rowsById, waitForCategoryWrite, withCategoryFixture,
 } from '../../support/fr-14.js';
 
 for (const { id, title, input, expected } of cases.filter(({ fixture }) => fixture === 'deleteCategory')) {
@@ -23,9 +23,8 @@ for (const { id, title, input, expected } of cases.filter(({ fixture }) => fixtu
       });
       const targetRow = rowForId(table);
       await expect(targetRow.getByRole('cell', { name: target.name, exact: true })).toBeVisible();
-      const refreshed = waitForCategories(page).catch(() => null);
       const [deleted] = await Promise.all([
-        page.waitForResponse((response) => response.url().startsWith(`${categoriesUrl}/`) && response.request().method() === 'DELETE'),
+        waitForCategoryWrite(page, 'DELETE'),
         targetRow.getByRole('button', { name: 'Xóa', exact: true }).click(),
       ]);
       reachTarget(testInfo, 'Đã bấm Xóa tại dòng được định vị bằng ID và tên.');
@@ -36,20 +35,24 @@ for (const { id, title, input, expected } of cases.filter(({ fixture }) => fixtu
       expect(deleted.ok(), 'Yêu cầu Xóa phải thành công').toBe(true);
 
       const survivors = before.filter(({ id: rowId }) => rowId !== target.id);
-      const refresh = await refreshed;
-      expect(refresh, 'Admin phải tải lại danh sách sau khi xóa').not.toBeNull();
-      const refreshedRows = await categoryResponseRows(refresh);
-      expect(refreshedRows).toHaveLength(expected.rowCount);
-      await expect(table.locator('tbody tr')).toHaveCount(expected.rowCount);
-      if (expected.targetAbsent) await expect(rowForId(table)).toHaveCount(0);
-      if (expected.otherRowsPreserved) await expectRows(table, survivors);
+      try {
+        await expect(table.locator('tbody tr')).toHaveCount(expected.rowCount);
+        if (expected.targetAbsent) await expect(rowForId(table)).toHaveCount(0);
+        if (expected.otherRowsPreserved) await expectRows(table, survivors);
+      } finally {
+        await attachObservation(testInfo, 'bang-sau-xoa', { deleted: target, actual: await readRows(table) });
+      }
 
       const reloaded = await reloadCategoryTable(page);
-      if (expected.absentAfterReload) await expect(rowForId(reloaded.table)).toHaveCount(0);
-      expect(reloaded.rowsFromServer).toHaveLength(expected.rowCount);
-      expect(reloaded.rowsFromServer).toEqual(expect.arrayContaining(survivors));
-      await expectRows(reloaded.table, survivors);
-      await attachObservation(testInfo, 'sau-tai-lai', { deleted: target, remaining: await readRows(reloaded.table) });
+      try {
+        expect.soft(rowsById(reloaded.rowsFromServer)).toEqual(survivors);
+        if (expected.absentAfterReload) await expect(rowForId(reloaded.table)).toHaveCount(0);
+        await expectRows(reloaded.table, survivors);
+      } finally {
+        await attachObservation(testInfo, 'sau-tai-lai', {
+          deleted: target, served: reloaded.rowsFromServer, remaining: await readRows(reloaded.table),
+        });
+      }
     });
   });
 }

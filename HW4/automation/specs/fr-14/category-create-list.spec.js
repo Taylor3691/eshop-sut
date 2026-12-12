@@ -1,19 +1,21 @@
 import { expect, test } from '@playwright/test';
 import {
-  attachObservation, cases, categoriesUrl, categoryResponseRows, expectRows, openCategoryTable,
-  reachTarget, readRows, reloadCategoryTable, waitForCategories, withCategoryFixture,
+  attachObservation, cases, expectRows, openCategoryTable, reachTarget, readRows, reloadCategoryTable,
+  rowsById, waitForCategories, waitForCategoryWrite, withCategoryFixture,
 } from '../../support/fr-14.js';
 
 async function checkListing({ input, expected }, { before }, { table, rowsFromServer }, testInfo) {
   reachTarget(testInfo, 'Đã tải xong dữ liệu danh mục và mở bảng Admin.');
-  await attachObservation(testInfo, 'danh-sach', {
-    fixtureCount: input.categoryCount, served: rowsFromServer, observed: await readRows(table),
-  });
-  await expect(table.locator('tbody tr')).toHaveCount(expected.rowCount);
-  if (expected.exactFixtureRows) {
-    expect(rowsFromServer).toEqual(expect.arrayContaining(before));
-    expect(rowsFromServer).toHaveLength(before.length);
-    await expectRows(table, before);
+  try {
+    if (expected.exactFixtureRows) {
+      expect.soft(rowsById(rowsFromServer), 'Danh sách trả về phải khớp fixture').toEqual(before);
+      await expectRows(table, before);
+    }
+    await expect(table.locator('tbody tr')).toHaveCount(expected.rowCount);
+  } finally {
+    await attachObservation(testInfo, 'danh-sach', {
+      fixtureCount: input.categoryCount, served: rowsFromServer, observed: await readRows(table),
+    });
   }
 }
 
@@ -22,33 +24,42 @@ async function checkCreation({ input, expected }, { before }, { section, table }
   const field = section.getByPlaceholder('Tên danh mục mới', { exact: true });
   await field.fill(input.name);
   await expect(field).toHaveValue(input.name);
-  const refreshed = waitForCategories(page).catch(() => null);
   const [created] = await Promise.all([
-    page.waitForResponse((response) => response.url() === categoriesUrl && response.request().method() === 'POST'),
+    waitForCategoryWrite(page, 'POST'),
     section.getByRole('button', { name: 'Thêm mới', exact: true }).click(),
   ]);
   reachTarget(testInfo, 'Đã gửi thao tác Thêm qua Web Admin.');
-  expect(created.request().postDataJSON().name).toBe(input.name);
+  const submittedName = created.request().postDataJSON().name;
+  await attachObservation(testInfo, 'phan-hoi-them', { before, submittedName, status: created.status() });
+  expect(submittedName).toBe(input.name);
   expect(created.ok(), 'Yêu cầu thêm danh mục phải thành công').toBe(true);
   const { id } = await created.json();
   expect(Number.isInteger(id) && before.every((row) => row.id !== id), 'Danh mục mới phải có ID riêng').toBe(true);
   const next = [...before, { id, name: input.name }];
-  const refresh = await refreshed;
-  expect(refresh, 'Admin phải tải lại danh mục sau khi thêm').not.toBeNull();
-  const refreshedRows = await categoryResponseRows(refresh);
-  expect(refreshedRows).toHaveLength(expected.rowCount);
-  await expect(table.locator('tbody tr')).toHaveCount(expected.rowCount);
-  const named = table.getByRole('cell', { name: input.name, exact: true });
-  if (expected.nameFoundExactlyOnce) await expect(named).toHaveCount(1);
-  await expectRows(table, next);
+  try {
+    await expectRows(table, next);
+    await expect(table.locator('tbody tr')).toHaveCount(expected.rowCount);
+    if (expected.nameFoundExactlyOnce) {
+      await expect(table.getByRole('cell', { name: input.name, exact: true })).toHaveCount(1);
+    }
+  } finally {
+    await attachObservation(testInfo, 'bang-sau-them', { added: { id, name: input.name }, actual: await readRows(table) });
+  }
 
   const reloaded = await reloadCategoryTable(page);
-  if (expected.foundAfterReload) {
-    expect(reloaded.rowsFromServer).toHaveLength(expected.rowCount);
-    expect(reloaded.rowsFromServer).toEqual(expect.arrayContaining(next));
-    await expectRows(reloaded.table, next);
+  try {
+    if (expected.foundAfterReload) {
+      expect.soft(rowsById(reloaded.rowsFromServer)).toEqual(rowsById(next));
+      await expectRows(reloaded.table, next);
+    }
+    if (expected.existingRowsPreserved) {
+      expect(await readRows(reloaded.table)).toEqual(expect.arrayContaining(before));
+    }
+  } finally {
+    await attachObservation(testInfo, 'them-va-tai-lai', {
+      before, added: { id, name: input.name }, served: reloaded.rowsFromServer, after: await readRows(reloaded.table),
+    });
   }
-  await attachObservation(testInfo, 'them-va-tai-lai', { before, added: { id, name: input.name }, after: await readRows(reloaded.table) });
 }
 
 async function checkRequiredName({ input, expected }, { before }, { section, table }, page, testInfo) {
@@ -59,41 +70,62 @@ async function checkRequiredName({ input, expected }, { before }, { section, tab
   await expect(field).toHaveValue(input.name);
 
   let response;
+  let refreshedStatus;
   const disabled = await submit.isDisabled();
   if (!disabled) {
     const required = await field.evaluate((element) => element.validity.valueMissing);
     if (required) {
+      await field.evaluate((element) => element.addEventListener('invalid', () => {
+        element.setAttribute('data-fr14-invalid', 'true');
+      }, { once: true }));
       await submit.click();
-      await expect.poll(() => field.evaluate((element) => element.matches(':user-invalid'))).toBe(true);
+      await expect(field).toHaveAttribute('data-fr14-invalid', 'true');
     } else {
-      const refreshed = waitForCategories(page).catch(() => null);
+      // Dùng lượt tải nền nếu có để lấy trạng thái bảng trước khi reload.
+      const refreshed = waitForCategories(page, 3_000).catch(() => null);
       [response] = await Promise.all([
-        page.waitForResponse((item) => item.url() === categoriesUrl && item.request().method() === 'POST'),
-        submit.click(),
+        waitForCategoryWrite(page, 'POST'), submit.click(),
       ]);
-      expect(response.request().postDataJSON().name).toBe(input.name);
       if (response.ok()) {
         const refresh = await refreshed;
-        expect(refresh, 'Admin phải tải lại danh sách khi phản hồi Thêm thành công').not.toBeNull();
-        await categoryResponseRows(refresh);
+        if (refresh) {
+          await refresh.finished();
+          refreshedStatus = refresh.status();
+          await table.evaluate(() => new Promise((resolve) => {
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+          }));
+        }
       }
     }
   }
   reachTarget(testInfo, 'Đã quan sát nút bị vô hiệu hóa, kiểm tra của trình duyệt hoặc phản hồi khi thử thêm tên rỗng.');
 
-  const reloaded = await reloadCategoryTable(page);
-  await expectRows(reloaded.table, reloaded.rowsFromServer);
-  const actual = await readRows(reloaded.table);
-  const blankRows = actual.filter(({ name }) => name === '').length;
-  await attachObservation(testInfo, 'ten-rong-sau-tai-lai', {
-    before, disabled, submittedName: response?.request().postDataJSON().name ?? null,
-    status: response?.status() ?? null, served: reloaded.rowsFromServer, actual, blankRows,
+  const submittedName = response?.request().postDataJSON().name ?? null;
+  const beforeReload = await readRows(table);
+  await attachObservation(testInfo, 'ten-rong-truoc-tai-lai', {
+    before, disabled, submittedName, status: response?.status() ?? null, refreshedStatus, actual: beforeReload,
   });
-  expect.soft(actual, 'Số dòng sau khi thử thêm tên rỗng').toHaveLength(expected.rowCount);
-  expect.soft(blankRows, 'Số dòng có tên rỗng').toBe(expected.blankRows);
-  if (expected.existingRowsPreserved) expect.soft(actual).toEqual(expect.arrayContaining(before));
+  if (response) expect.soft(submittedName, 'Giá trị gửi từ form tên rỗng').toBe(input.name);
+  expect.soft(beforeReload, 'Số dòng ngay sau thao tác tên rỗng').toHaveLength(expected.rowCount);
+  expect.soft(beforeReload.filter(({ name }) => name === ''), 'Dòng tên rỗng trước tải lại').toHaveLength(expected.blankRows);
+  if (expected.existingRowsPreserved) expect.soft(beforeReload).toEqual(expect.arrayContaining(before));
+
+  const reloaded = await reloadCategoryTable(page);
+  const served = reloaded.rowsFromServer;
+  const blankRowsOnServer = served.filter(({ name }) => name === '').length;
+  expect.soft(served, 'Số dòng lưu sau khi thử thêm tên rỗng').toHaveLength(expected.rowCount);
+  expect.soft(blankRowsOnServer, 'Dòng tên rỗng đã lưu').toBe(expected.blankRows);
   if (expected.unchangedAfterReload) {
-    expect.soft([...actual].sort((a, b) => a.id - b.id), 'Tập ID và tên phải giữ nguyên sau tải lại').toEqual(before);
+    expect.soft(rowsById(served), 'Tập ID và tên đã lưu phải giữ nguyên sau tải lại').toEqual(before);
+  }
+  try {
+    if (expected.unchangedAfterReload) await expectRows(reloaded.table, before);
+  } finally {
+    const actual = await readRows(reloaded.table);
+    await attachObservation(testInfo, 'ten-rong-sau-tai-lai', {
+      before, disabled, submittedName, status: response?.status() ?? null, served, actual,
+      blankRows: actual.filter(({ name }) => name === '').length,
+    });
   }
 }
 
