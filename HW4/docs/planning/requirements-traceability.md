@@ -32,9 +32,9 @@ Kết quả đối chiếu sau khi sửa nằm trong [bảng nghiệm thu S02](s
 
 | Yêu cầu | Đã có ở bước thiết kế | Phần còn mở |
 | --- | --- | --- |
-| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` trong JSON. 39 ca chính, 5 dự phòng, 9 hoãn. | Sinh viên duyệt và chốt các ca có thể đến hành vi đích. FR-03 cần thêm bằng chứng để đạt ≥12 ca khả thi. |
+| R01, R02 | Đã truy vết từng ID và ca nguồn tại `235938f9` trong JSON. 39 ca chính, 5 dự phòng, 9 hoãn. Sinh viên xác nhận chung về thiết kế. | FR-03 cần thêm bằng chứng để chốt ≥12 ca khả thi tới hành vi đích. |
 | R03, F03-1–F14-2 | Ba tệp JSON hợp lệ, mỗi FR có ba nhóm assertion dự kiến, điều kiện đầu và tín hiệu tới đích. BVA và phép tính tiền đã đối chiếu theo README. | Đăng ký ca vào spec ở S04–S06, kiểm chất lượng assertion và ghi kết quả thực thi. |
-| R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu quan sát S02. | Sinh viên rà soát, ghi quyết định và sửa đổi thật. |
+| R06 | Có map API → UI, biên, ca trùng, ca loại hoặc chờ và nguyên nhân đã quan sát. Oracle tách khỏi dữ liệu quan sát S02. | Cần ghi căn cứ và sửa đổi thực tế theo từng artifact. |
 | R10, R16 | Có nhật ký S03 và bảng theo artifact của mẫu AI-02. | Sinh viên điền Verdict, Reasoning, Student Fix, xác nhận checkpoint S02 và hoàn thiện Appendix A. |
 | R12 | S03 thêm dữ liệu và tài liệu thiết kế. Hai commit ứng viên spec trước đó vẫn được ghi ở S02. | Số commit test-script chưa tăng. Các mốc C01–C09 vẫn ở S04–S06. |
 

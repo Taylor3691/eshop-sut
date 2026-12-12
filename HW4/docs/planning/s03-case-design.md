@@ -47,7 +47,8 @@ Các liên kết `sourceIds` trong JSON trỏ đến ca gốc dưới `tests/tes
 
 - Đã kiểm JSON, ID duy nhất, đối chiếu đường dẫn/ID HW02, tham chiếu rule, fixture và số lượng bằng kiểm tra tĩnh. Các phép tính tiền, hai biên coupon và độ dài mẫu mật khẩu được đối chiếu độc lập. Các lỗi coupon ở ngưỡng trong S02 được dẫn từ bằng chứng gốc, chưa có lượt triển khai FR mới. [Kết quả kiểm tra tĩnh](../../reports/local/s03/design-verification.json)
 - FR-09 và FR-14 đủ 12 mục tiêu chính dự kiến khả thi ở mức thiết kế. FR-03 có 9 ca chính dự kiến, thêm A23 dự phòng thì có 10. Cần xác minh độc lập điều kiện từ chối ở A15–A17 hoặc bổ sung mục tiêu web phân biệt có oracle rõ trước khi chốt ≥12. A22 cũng còn điều kiện để quy kết đúng lỗi. Nếu vẫn dưới ngưỡng, sinh viên hỏi TA cách xử lý giới hạn baseline và cách ghi ca Blocked. Giữ Q04 mở.
-- Sinh viên duyệt oracle và điều kiện đầu từng nhóm, đối chiếu map HW02, quyết định tập dùng chính thức và hoàn tất checkpoint S02. Q02 đã chốt phạm vi FR-14, các oracle chưa rõ về khoảng trắng, trùng tên và phụ thuộc vẫn để riêng. Q03 còn fixture lịch sử VIP100, inactive, mốc hết hạn và làm tròn. Phần lập suite thuộc S04–S06.
+- Lúc 15:42 ngày 12/12/2026 (UTC+07:00), sinh viên phản hồi về kết quả S03: “tôi xác nhận mọi thứ đều đã ổn”. Đã ghi nhận xác nhận chung về thiết kế. Checkpoint tự chạy S02 còn chờ đường dẫn report hoặc thông tin về lượt sinh viên đã chạy. A15–A17 vẫn cần bằng chứng kỹ thuật. [Bản ghi xác nhận](../../reports/local/ai-audit/transcript-s03-confirmation.json)
+- Q02 đã chốt phạm vi FR-14, các oracle chưa rõ về khoảng trắng, trùng tên và phụ thuộc vẫn để riêng. Q03 còn fixture lịch sử VIP100, inactive, mốc hết hạn và làm tròn. Phần lập suite thuộc S04–S06.
 
 ## AI Audit đang thu thập
 

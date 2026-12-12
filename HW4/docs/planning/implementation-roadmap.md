@@ -6,7 +6,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | --- | --- | ---: | --- |
 | S01 | Kế hoạch | 20 | Đã chốt phạm vi, baseline, hạn nộp và tình trạng học liệu |
 | S02 | Baseline, thông tin chạy và kết quả đối chiếu học liệu từ S01 | 50 | Đạt phần kỹ thuật sau rà soát, chờ sinh viên tự chạy và xác nhận demo |
-| S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Có thiết kế, JSON và audit gốc. FR-03 còn thiếu bằng chứng khả thi, chờ sinh viên duyệt |
+| S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Sinh viên xác nhận chung về thiết kế. FR-03 còn thiếu bằng chứng khả thi |
 | S04 | S03 | 60 | Suite FR-03 và C01–C03 |
 | S05 | S03 | 65 | Suite FR-09 và C04–C06 |
 | S06 | S03 | 55 | Suite FR-14 và C07–C09 |
@@ -45,7 +45,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S03 – Thiết kế ca, oracle và AI Audit
 
-**Trạng thái ngày 12/12/2026.** Đã có 39 ca chính, 5 dự phòng và 9 hoãn, kèm JSON truy vết HW02, oracle, dấu hiệu tới đích và nhật ký AI cục bộ. Kiểm tĩnh đạt. FR-09 và FR-14 có ít nhất 12 ca chính dự kiến khả thi. FR-03 có 9 ca chính dự kiến khả thi và 3 ca chính cần chứng minh có thể quy kết, cùng 1 dự phòng dự kiến khả thi. Chờ sinh viên duyệt thiết kế và chốt giới hạn với TA nếu vẫn dưới ngưỡng. S04–S06 chưa bắt đầu. [Thiết kế S03](s03-case-design.md)
+**Trạng thái ngày 12/12/2026.** Đã có 39 ca chính, 5 dự phòng và 9 hoãn, kèm JSON truy vết HW02, oracle, dấu hiệu tới đích và nhật ký AI cục bộ. Kiểm tĩnh đạt và sinh viên đã xác nhận chung về thiết kế. FR-09 và FR-14 có ít nhất 12 ca chính dự kiến khả thi. FR-03 có 9 ca chính dự kiến khả thi và 3 ca chính cần bằng chứng để quy kết kết quả, cùng 1 dự phòng dự kiến khả thi. Cần chốt giới hạn với TA nếu vẫn dưới ngưỡng. S04–S06 chưa bắt đầu. [Thiết kế S03](s03-case-design.md)
 
 - **Mục tiêu và liên hệ.** Chốt tối thiểu 12 ca web phân biệt cho từng FR, có oracle và nền dữ liệu khả thi. R01–R03, R06, R10, R16, F03-1–F14-2. Task 1 (A, B, C).
 - **Tiền điều kiện.** S01–S02, ca nguồn HW02, hướng dẫn môn học và các câu hỏi về oracle.
