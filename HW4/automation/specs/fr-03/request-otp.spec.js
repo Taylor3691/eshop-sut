@@ -91,8 +91,9 @@ const requestChecks = {
     const label = form.locator('label').filter({ hasText: emailLabel });
     await expect(label, 'Điều kiện đầu chưa đạt: không tìm thấy nhãn email').toBeVisible();
     reachTarget(testInfo, 'Đã tới nhãn email để kiểm dấu bắt buộc.');
-    const marked = label.filter({ hasText: expected.visibleRequiredMarker });
-    await expect(marked).toBeVisible({ visible: expected.markerAdjacentToEmailLabel });
+    const renderedMarker = async () => (await label.innerText()).includes(expected.visibleRequiredMarker);
+    await expect.poll(renderedMarker, { message: 'Dấu bắt buộc phải hiển thị cạnh nhãn email' })
+      .toBe(expected.markerAdjacentToEmailLabel);
   },
 };
 

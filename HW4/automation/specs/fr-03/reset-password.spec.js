@@ -1,9 +1,12 @@
 import { expect } from '@playwright/test';
-import { cases, formInput, openRequestForm, reachTarget, test } from '../../support/fr-03.js';
+import {
+  cases, formInput, observeDialogs, observeSubmission, openRequestForm, otpNotice, reachTarget, resetPasswordUrl, test,
+} from '../../support/fr-03.js';
 
 const emailLabel = /^Nhập Email của bạn\s*\*?$/;
 const resetName = 'Đặt lại mật khẩu';
 const fieldLabels = {
+  otp: /^Mã OTP(?:\s*\([^)]*\))?\s*\*?$/i,
   passwordConfirmation: /^Xác nhận mật khẩu mới\s*\*?$/i,
   newPassword: /^Mật khẩu mới\s*\*?$/i,
 };
@@ -24,15 +27,69 @@ async function checkPasswordInput({ form, testInfo, input, expected }) {
   await expect(field).toHaveAttribute('type', expected.type);
 }
 
+async function fillCompanionFields(page, form, input) {
+  if (input.otpRef === 'issued') {
+    const notice = otpNotice(page);
+    await expect(notice, 'Điều kiện đầu chưa đạt: chưa thấy mã demo của tài khoản thử').toBeVisible();
+    const code = (await notice.textContent()).split(':').at(-1).trim();
+    if (!code) throw new Error('Điều kiện đầu chưa đạt: thông báo không chứa mã demo.');
+    await formInput(form, fieldLabels.otp).fill(code);
+  }
+  const confirmation = formInput(form, fieldLabels.passwordConfirmation);
+  if (input.confirmationRef === 'sameValueIfPresent' && await confirmation.isVisible()) {
+    await confirmation.fill(input.newPassword);
+  }
+}
+
+async function checkRequiredField({ page, form, testInfo, input, expected }) {
+  observeDialogs(page);
+  await fillCompanionFields(page, form, input);
+  if (input.newPassword) await formInput(form, fieldLabels.newPassword).fill(input.newPassword);
+
+  const field = formInput(form, fieldLabels[input.blankField]);
+  const submit = form.getByRole('button', { name: resetName, exact: true });
+  const observation = await observeSubmission(page, form, field, input.blankValue, resetPasswordUrl, submit);
+  const valueMissing = await field.evaluate((element) => element.validity.valueMissing);
+  reachTarget(testInfo, 'Đã thử gửi form và đọc validity của trường để trống.');
+  expect.soft(valueMissing).toBe(expected.valueMissing);
+  expect.soft(observation.submitted, 'Trường bắt buộc để trống phải chặn submit').toBe(false);
+  expect.soft(observation.requestSent).toBe(expected.requestSent);
+  await expect(submit).toBeVisible();
+}
+
+async function checkPasswordErrorPlacement({ page, form, testInfo, input, expected }) {
+  const dialogs = observeDialogs(page);
+  await fillCompanionFields(page, form, input);
+
+  const field = formInput(form, fieldLabels.newPassword);
+  const submit = form.getByRole('button', { name: resetName, exact: true });
+  const observed = await observeSubmission(page, form, field, input.newPassword, resetPasswordUrl, submit);
+  expect(observed.submitted, 'Điều kiện đầu chưa đạt: form chưa tới phần xử lý submit').toBe(true);
+  reachTarget(testInfo, 'Đã gửi giá trị mật khẩu thử để kiểm vị trí thông báo.');
+
+  const passwordError = /mật khẩu.*(?:yếu|ký tự|tối thiểu)/i;
+  const inlineError = form.getByText(passwordError);
+  await expect.poll(async () => dialogs.some((message) => passwordError.test(message)) || await inlineError.isVisible(),
+    { message: 'Form cần phản hồi về mật khẩu không đạt yêu cầu' }).toBe(true);
+  expect(await inlineError.isVisible(), 'Lỗi mật khẩu phải hiện trên form; dialog không đáp ứng vị trí này.').toBe(expected.passwordErrorInForm);
+
+  const [errorBox, submitBox] = await Promise.all([inlineError.boundingBox(), submit.boundingBox()]);
+  const isAbove = Boolean(errorBox && submitBox && errorBox.y + errorBox.height <= submitBox.y);
+  expect(isAbove, 'Thông báo lỗi phải nằm phía trên nút đặt lại').toBe(expected.passwordErrorAboveSubmit);
+}
+
 const resetChecks = {
   A19: checkPasswordInput,
+  A20: checkRequiredField,
+  A21: checkRequiredField,
   A23: checkPasswordInput,
+  A25: checkPasswordErrorPlacement,
 };
 
 for (const { id, title, input, expected } of cases.filter(({ id }) => Object.hasOwn(resetChecks, id))) {
   test(`${id} — ${title}`, async ({ page, createDemoAccount }, testInfo) => {
     const account = await createDemoAccount();
     const form = await openResetForm(page, account.email);
-    await resetChecks[id]({ page, form, account, testInfo, input, expected });
+    await resetChecks[id]({ page, form, testInfo, input, expected });
   });
 }

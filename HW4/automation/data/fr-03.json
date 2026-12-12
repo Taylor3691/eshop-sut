@@ -551,7 +551,10 @@
       "readiness": "projected",
       "fixture": "stepTwo",
       "input": {
-        "blankField": "otp"
+        "blankField": "otp",
+        "blankValue": "",
+        "newPassword": "ValidPass1!",
+        "confirmationRef": "sameValueIfPresent"
       },
       "expected": {
         "valueMissing": true,
@@ -573,7 +576,9 @@
       "readiness": "projected",
       "fixture": "stepTwo",
       "input": {
-        "blankField": "newPassword"
+        "blankField": "newPassword",
+        "blankValue": "",
+        "otpRef": "issued"
       },
       "expected": {
         "valueMissing": true,

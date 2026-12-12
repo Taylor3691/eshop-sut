@@ -39,6 +39,7 @@ export const test = base.extend({
 });
 
 export const requestOtpUrl = `${api}/forgot-password`;
+export const resetPasswordUrl = `${api}/reset-password`;
 
 export async function openRequestForm(page) {
   await page.goto('/login');
