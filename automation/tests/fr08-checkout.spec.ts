@@ -1,6 +1,8 @@
 import { test, expect, Page } from '@playwright/test';
 import { CONFIG } from '../utils/config';
 import { loadJsonData } from '../utils/dataLoader';
+import { LoginPage } from '../pages/LoginPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 
 interface CheckoutTestCase {
   id: string;
@@ -18,92 +20,76 @@ interface CheckoutTestCase {
 
 const testCases = loadJsonData<CheckoutTestCase[]>('fr08-checkout.json');
 
-async function loginCustomer(page: Page) {
-  await page.goto(`${CONFIG.storefrontUrl}/login`);
-  await page.locator('form input').nth(0).fill(CONFIG.seedAccounts.customer.email);
-  await page.locator('form input').nth(1).fill(CONFIG.seedAccounts.customer.password);
-  await page.getByRole('button', { name: 'Sign In' }).click();
+async function loginCustomer(page: Page): Promise<void> {
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login(
+    CONFIG.seedAccounts.customer.email,
+    CONFIG.seedAccounts.customer.password
+  );
   await expect(page).toHaveURL(`${CONFIG.storefrontUrl}/`);
-}
-
-async function addProductsAndGoToCheckout(page: Page, indices: number[]) {
-  await page.waitForSelector('button:has-text("Thêm vào giỏ")');
-  const addButtons = page.getByRole('button', { name: 'Thêm vào giỏ' });
-  for (const idx of indices) {
-    await addButtons.nth(idx).click();
-  }
-  await page.getByRole('link', { name: 'Giỏ hàng' }).click();
-  await expect(page).toHaveURL(`${CONFIG.storefrontUrl}/cart`);
-  await page.getByRole('button', { name: 'Tiến hành thanh toán' }).click();
-  await expect(page).toHaveURL(`${CONFIG.storefrontUrl}/checkout`);
 }
 
 test.describe('FR-08: Checkout', () => {
   for (const tc of testCases) {
     test(`${tc.id} [${tc.type}] - ${tc.title}`, async ({ page, request }) => {
+      const checkoutPage = new CheckoutPage(page);
+
       switch (tc.scenario) {
         case 'display_single_item':
         case 'display_multiple_items': {
           await loginCustomer(page);
-          await addProductsAndGoToCheckout(page, tc.productIndices!);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
 
-          await expect(page.getByRole('heading', { name: 'Xác Nhận Đơn Hàng' })).toBeVisible();
-          await expect(page.locator('ul.list-disc li')).toHaveCount(tc.productIndices!.length);
-          const totalInput = page.locator('input[type="number"]');
-          const displayedTotal = Number(await totalInput.inputValue());
+          await expect(checkoutPage.confirmOrderHeading).toBeVisible();
+          await expect(checkoutPage.orderItems).toHaveCount(tc.productIndices!.length);
+          const displayedTotal = Number(await checkoutPage.totalAmountInput.inputValue());
           expect(displayedTotal).toBeGreaterThan(0);
           break;
         }
 
         case 'checkout_success': {
           await loginCustomer(page);
-          await addProductsAndGoToCheckout(page, tc.productIndices!);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
 
-          await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
-          await expect(page.getByRole('heading', { name: tc.expectedSuccessHeading! })).toBeVisible();
-          await expect(page.getByText('Cảm ơn bạn đã mua sắm tại EShop.')).toBeVisible();
+          await checkoutPage.confirmCheckoutButton.click();
+          await expect(
+            page.getByRole('heading', { name: tc.expectedSuccessHeading! })
+          ).toBeVisible();
+          await expect(checkoutPage.thankYouText).toBeVisible();
           break;
         }
 
         case 'guest_cart_checkout_redirect': {
-          await page.goto(`${CONFIG.storefrontUrl}/`);
-          await page.waitForSelector('button:has-text("Thêm vào giỏ")');
-          await page.getByRole('button', { name: 'Thêm vào giỏ' }).nth(tc.productIndices![0]).click();
-          await page.getByRole('link', { name: 'Giỏ hàng' }).click();
+          await checkoutPage.gotoHome();
+          await checkoutPage.addProductsToCart([tc.productIndices![0]]);
+          await checkoutPage.openCart();
 
-          let dialogMessage = '';
-          page.once('dialog', async (dialog) => {
-            dialogMessage = dialog.message();
-            await dialog.accept();
-          });
-
-          await page.getByRole('button', { name: 'Tiến hành thanh toán' }).click();
+          const dialogMessage = await checkoutPage.clickAndCaptureDialog(
+            checkoutPage.proceedToCheckoutButton
+          );
           expect(dialogMessage).toContain(tc.expectedAlert!);
           await expect(page).toHaveURL(`${CONFIG.storefrontUrl}${tc.expectedUrl}`);
           break;
         }
 
         case 'guest_direct_checkout_blocked': {
-          await page.goto(`${CONFIG.storefrontUrl}/checkout`);
-          let dialogMessage = '';
-          page.once('dialog', async (dialog) => {
-            dialogMessage = dialog.message();
-            await dialog.accept();
-          });
+          await checkoutPage.gotoCheckoutDirectly();
 
-          await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
-          await expect(page.getByRole('heading', { name: 'Thanh toán thành công!' })).not.toBeVisible();
+          const dialogMessage = await checkoutPage.clickAndCaptureDialog(
+            checkoutPage.confirmCheckoutButton
+          );
+          await expect(checkoutPage.successHeading).not.toBeVisible();
           expect(dialogMessage).toContain('Lỗi khi thanh toán');
           break;
         }
 
         case 'total_not_editable': {
           await loginCustomer(page);
-          await addProductsAndGoToCheckout(page, tc.productIndices!);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
 
           // Per FR-08: total amount must not be directly editable by user
-          const totalInput = page.locator('input[type="number"]');
-          const isReadOnlyOrDisabled = await totalInput.evaluate(
+          const isReadOnlyOrDisabled = await checkoutPage.totalAmountInput.evaluate(
             (el: HTMLInputElement) => el.readOnly || el.disabled
           );
           expect(isReadOnlyOrDisabled).toBe(true);
@@ -112,31 +98,31 @@ test.describe('FR-08: Checkout', () => {
 
         case 'cart_cleared_after_checkout': {
           await loginCustomer(page);
-          await addProductsAndGoToCheckout(page, tc.productIndices!);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
 
-          await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
-          await expect(page.getByRole('heading', { name: 'Thanh toán thành công!' })).toBeVisible();
+          await checkoutPage.confirmCheckoutButton.click();
+          await expect(checkoutPage.successHeading).toBeVisible();
 
           // Navigate back to Cart via SPA header link; cart should be empty per FR-08
-          await page.getByRole('link', { name: 'Giỏ hàng' }).click();
-          await expect(page.getByText('Giỏ hàng của bạn đang trống')).toBeVisible();
+          await checkoutPage.openCart();
+          await expect(checkoutPage.emptyCartText).toBeVisible();
           break;
         }
 
         case 'tampered_total_rejected': {
           await loginCustomer(page);
-          await addProductsAndGoToCheckout(page, tc.productIndices!);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
 
-          const totalInput = page.locator('input[type="number"]');
-          const originalTotal = Number(await totalInput.inputValue());
+          const originalTotal = Number(await checkoutPage.totalAmountInput.inputValue());
           expect(originalTotal).toBeGreaterThan(tc.tamperedTotal!);
 
-          await totalInput.fill(String(tc.tamperedTotal!));
-          const checkoutRespPromise = page.waitForResponse(
-            (res) => res.url().includes('/api/checkout') && res.request().method() === 'POST'
-          );
-          await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
-          const checkoutResp = await checkoutRespPromise;
+          await checkoutPage.totalAmountInput.fill(String(tc.tamperedTotal!));
+          const [checkoutResp] = await Promise.all([
+            page.waitForResponse(
+              (res) => res.url().includes('/api/checkout') && res.request().method() === 'POST'
+            ),
+            checkoutPage.confirmCheckoutButton.click(),
+          ]);
           const body = await checkoutResp.json();
 
           // Fetch created order via admin API to verify persisted total_amount
@@ -157,7 +143,10 @@ test.describe('FR-08: Checkout', () => {
 
         case 'api_no_token': {
           const res = await request.post(`${CONFIG.apiUrl}/checkout`, {
-            data: { items: [{ id: 1, name: 'Test', price: 100000, quantity: 1 }], total_amount: 100000 },
+            data: {
+              items: [{ id: 1, name: 'Test', price: 100000, quantity: 1 }],
+              total_amount: 100000,
+            },
           });
           expect(tc.expectedStatuses!).toContain(res.status());
           break;
@@ -166,7 +155,10 @@ test.describe('FR-08: Checkout', () => {
         case 'api_invalid_token': {
           const res = await request.post(`${CONFIG.apiUrl}/checkout`, {
             headers: { Authorization: tc.invalidToken! },
-            data: { items: [{ id: 1, name: 'Test', price: 100000, quantity: 1 }], total_amount: 100000 },
+            data: {
+              items: [{ id: 1, name: 'Test', price: 100000, quantity: 1 }],
+              total_amount: 100000,
+            },
           });
           expect(tc.expectedStatuses!).toContain(res.status());
           break;
@@ -174,20 +166,20 @@ test.describe('FR-08: Checkout', () => {
 
         case 'success_back_to_home': {
           await loginCustomer(page);
-          await addProductsAndGoToCheckout(page, tc.productIndices!);
+          await checkoutPage.addProductsAndGoToCheckout(tc.productIndices!);
 
-          await page.getByRole('button', { name: 'Xác Nhận Thanh Toán' }).click();
-          await expect(page.getByRole('heading', { name: 'Thanh toán thành công!' })).toBeVisible();
-          await page.getByRole('button', { name: 'Quay lại trang chủ' }).click();
+          await checkoutPage.confirmCheckoutButton.click();
+          await expect(checkoutPage.successHeading).toBeVisible();
+          await checkoutPage.backToHomeButton.click();
           await expect(page).toHaveURL(`${CONFIG.storefrontUrl}${tc.expectedUrl}`);
           break;
         }
 
         case 'empty_cart_checkout_view': {
           await loginCustomer(page);
-          await page.goto(`${CONFIG.storefrontUrl}/checkout`);
-          await expect(page.locator('ul.list-disc li')).toHaveCount(0);
-          await expect(page.locator('input[type="number"]')).toHaveValue('0');
+          await checkoutPage.gotoCheckoutDirectly();
+          await expect(checkoutPage.orderItems).toHaveCount(0);
+          await expect(checkoutPage.totalAmountInput).toHaveValue('0');
           break;
         }
       }
