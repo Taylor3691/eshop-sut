@@ -88,3 +88,16 @@ npx.cmd playwright show-report $env:PLAYWRIGHT_HTML_OUTPUT_DIR
 ```
 
 Fixture ghi dữ liệu vào SQLite của đúng worktree đã xác minh. Chạy mỗi lượt một lần trên worktree riêng, không dùng song song với suite khác đang thay dữ liệu. Các ca chỉ dùng checkout UI và dọn tài khoản, sản phẩm, mã riêng cùng đơn/lượt dùng do fixture tạo. Kiểm `fr09-target`, attachment về tiền và lịch sử lượt dùng trong HTML để quy kết kết quả. [Biên bản S05](docs/planning/s05-fr-09.md)
+
+## Chạy suite FR-14 trên Chromium ở S06
+
+Khởi động backend và Web Admin từ detached worktree. Từ `HW4/`, đặt `SUT_DIR`, `PLAYWRIGHT_BROWSERS_PATH`, `STUDENT_ID` như phần S04 và đặt `S02_DEMO_ADMIN_EMAIL`, `S02_DEMO_ADMIN_PASSWORD` như phần S02. Chạy tuần tự vì các ca thay thế rồi khôi phục bảng danh mục của worktree kiểm thử.
+
+```powershell
+$runId = [DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
+$env:PLAYWRIGHT_HTML_OUTPUT_DIR = Join-Path (Get-Location).Path "reports/local/s06/$runId/html"
+npx.cmd playwright test automation/specs/fr-14 --project=chromium
+npx.cmd playwright show-report $env:PLAYWRIGHT_HTML_OUTPUT_DIR
+```
+
+Xem annotation `fr14-target` và attachment ID/tên trước và sau thao tác. Trên baseline của S06, C-FR14-08 Fail vì Web Admin lưu tên rỗng sau tải lại. Giữ nguyên oracle và đối chiếu attachment nếu kết quả khác. [Biên bản S06](docs/planning/s06-fr-14.md)

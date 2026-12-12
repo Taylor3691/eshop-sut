@@ -9,7 +9,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 | S03 | S01, kết quả thử các nhánh ở S02 để chốt | 55 | Cả ba FR có 12 ca chính dự kiến khả thi. S04 đã kiểm 12 ca FR-03, A15–A17 vẫn Blocked |
 | S04 | S03 | 60 | FR-03 đạt phần kỹ thuật sau rà soát Chromium với 12 ca tới đích, 5 Pass, 7 Fail |
 | S05 | S03 | 65 | FR-09 đạt phần kỹ thuật sau rà soát Chromium với 15 ca tới đích, 12 Pass, 3 Fail mỗi lần |
-| S06 | S03 | 55 | Suite FR-14 và C07–C09 |
+| S06 | S03 | 55 | FR-14 đạt phần kỹ thuật trên Chromium với 12 ca tới đích, 11 Pass, 1 Fail |
 | S07 | S04–S06 | 65 | Chín lượt thật và HTML reports |
 | S08 | Có fail để triage, chốt sau S07 | 30 | Triage, bug Markdown và Issues nếu có |
 | S09 | S03 và một FR đã qua S04, S05 hoặc S06 | 30 | Agent Skill và lần dùng thử trên toàn bộ một FR |
@@ -69,7 +69,7 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S05 – Tạo và review suite FR-09
 
-**Đạt phần kỹ thuật sau rà soát ngày 12/12/2026.** Hai vòng Chromium cùng có 15 ca tới mục tiêu, 12 Pass và 3 Fail. Các sửa đổi làm rõ dữ liệu request/UI và hậu điều kiện đơn/lượt dùng. B01 ghi sai lệch công thức phần trăm, B04/B07 ghi HTTP 400 đúng ngưỡng. B15 ghi lượt 0→1→2 từ hai đơn UI. Có HTML, dữ liệu, bảng quyết định và nhật ký. Lượt chính thức và review cá nhân còn theo hồ sơ nộp. S06 chưa bắt đầu. [Biên bản rà soát S05](s05-fr-09.md#rà-soát-s05)
+**Đạt phần kỹ thuật sau rà soát ngày 12/12/2026.** Hai vòng Chromium cùng có 15 ca tới mục tiêu, 12 Pass và 3 Fail. Các sửa đổi làm rõ dữ liệu request/UI và hậu điều kiện đơn/lượt dùng. B01 ghi sai lệch công thức phần trăm, B04/B07 ghi HTTP 400 đúng ngưỡng. B15 ghi lượt 0→1→2 từ hai đơn UI. Có HTML, dữ liệu, bảng quyết định và nhật ký. Lượt chính thức và review cá nhân còn theo hồ sơ nộp. [Biên bản rà soát S05](s05-fr-09.md#rà-soát-s05)
 
 - **Mục tiêu và liên hệ.** Đủ ca qua UI cho C1–C5, biên tổng đơn, công thức và lượt dùng. F09-1–F09-2, R02–R06, R10, R12, R16. Task 1 - Feature B.
 - **Tiền điều kiện.** S03, fixture sản phẩm/mã và người dùng độc lập.
@@ -81,13 +81,15 @@ Ngân sách dự kiến 10 giờ theo đề. Các bước có thể giao nhau kh
 
 ## S06 – Tạo và review suite FR-14
 
+**Đạt phần kỹ thuật ngày 12/12/2026.** Batch Chromium có 12 ca tới mục tiêu, 11 Pass và 1 Fail. C-FR14-08 gửi tên rỗng qua Admin, nhận HTTP 200 và xuất hiện dòng rỗng sau tải lại. Hai lượt cùng tái hiện với oracle giữ nguyên. Fixture được khôi phục. Q02 và ba mốc spec đã có bằng chứng. Codex đã kiểm diff và thực thi. Hồ sơ cá nhân và chín lượt chính thức còn mở. S07 chưa bắt đầu. [Biên bản S06](s06-fr-14.md)
+
 - **Mục tiêu và liên hệ.** Đủ ca qua giao diện Admin cho Thêm/Xem/Xóa và tên bắt buộc. F14-1–F14-2, R02–R06, R10, R12, R16. Task 1 - Feature C.
 - **Tiền điều kiện.** S03, tài khoản Admin demo và phạm vi Thêm/Xem/Xóa đã chốt ở Q02.
 - **Hoạt động.** Làm theo ba nhóm C07–C09. Dùng danh mục fixture cho danh sách 0/1/n, tạo với tên thường/Unicode/biên 1–2 ký tự, từ chối tên rỗng, xóa đúng dòng và kiểm tra sau tải lại. Kiểm tra ca dự phòng nếu chuẩn bị trạng thái danh sách rỗng gặp vấn đề.
 - **Bàn giao.** Spec FR-14, `fr-14.json`, quyết định phạm vi Sửa, diff review và audit.
 - **Chấp nhận và kiểm chứng.** Chromium có ≥12 ID mục tiêu với hành vi UI phân biệt. Run thử chứng minh khả năng tái tạo trạng thái 0/1/n và xác minh đúng danh mục bị tác động, có ba assertion pattern theo ID. Ghi quyết định Q02 hoặc điểm còn thiếu bằng chứng.
 - **Sinh viên.** Duyệt output AI, mapping HW02, oracle tên rỗng và phạm vi Sửa. Kiểm diff, chạy ca đại diện và ghi verdict trước commit.
-- **Git.** C07, C08, C09.
+- **Git.** C07 `1926776a`, C08 `9d96fe1f`, C09 `b97c7c09`. Mỗi SHA thay đổi spec FR-14.
 
 ## S07 – Chạy chính thức trên ba browser
 

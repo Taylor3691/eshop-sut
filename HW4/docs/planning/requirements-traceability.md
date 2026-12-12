@@ -11,7 +11,7 @@ Ngày 12/12/2026, [bảng nghiệm thu S01](s01-scope-baseline.md#rà-soát-nghi
 | R01 | FR-03/A, FR-09/B, FR-14/C khớp báo cáo HW02 tại `235938f9` và Pool A–C của đề. Sinh viên xác nhận không trùng trong nhóm. FR-14 dùng Thêm/Xem/Xóa theo README và xác nhận của sinh viên. | Đưa bảng phạm vi và nguồn HW02 vào báo cáo chính. |
 | R02 | Đối chiếu yêu cầu AI-first và tài liệu tham khảo Playwright. Sinh viên xác nhận môn không có bài giảng automation để đối chiếu theo §6. | Spec, JSON và kiểm thử ở các bước sau. |
 | R10 | Kiểm được mốc prompt, xác nhận sinh viên và hai bản sao đính kèm trong nhật ký AI cục bộ. | Sinh viên rà soát artifact, điền verdict/fix và hoàn thiện Appendix A. |
-| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S05. |
+| R12 | Xác minh baseline, nhánh remote, repo công khai và Issues đang bật. Sinh viên xác nhận quyền đưa nhánh lên repo và đăng Issue. | Link tới bản nộp và 8 commit thay đổi test-script cần được kiểm ở các bước thực hiện. Xem tiến độ mới nhất ở bảng S06. |
 | R14 | Đối chiếu quy cách ZIP và Moodle theo đề. Sinh viên xác nhận hạn nộp 12:00 trưa ngày 14/12/2026 theo giờ Việt Nam (UTC+07:00) và sẽ tự nộp. | Bằng chứng nộp phát sinh ở S12. |
 | R16 | Đối chiếu Playwright và HTML reporter trong chiến lược với công cụ đề cho phép. Ghi Codex đã hỗ trợ S01. | Minh chứng năng lực Bloom-AI và khai báo đầy đủ công cụ theo thực tế ở các bước sau. |
 
@@ -64,6 +64,18 @@ Xem [biên bản thực hiện và rà soát S04](s04-fr-03.md#rà-soát-s04).
 
 Xem [biên bản và bảng quyết định FR-09](s05-fr-09.md) và [kết quả rà soát](s05-fr-09.md#rà-soát-s05).
 
+## Trạng thái thực hiện S06
+
+| Yêu cầu | Đã xác minh trong S06 | Phần còn mở |
+| --- | --- | --- |
+| R01, R02, F14-1–F14-2 | 12 ID thực thi tới hành vi đích trên Chromium. Q02 áp dụng Thêm/Xem/Xóa, tên bắt buộc theo README. Bảng 0/1/3, tên hợp lệ và xóa theo ID có bằng chứng UI. C-FR14-08 Fail do lưu tên rỗng sau reload trong hai lượt. | Khoảng trắng, tên trùng và xóa khi có sản phẩm liên kết vẫn cần oracle. |
+| R03 | Hai spec sinh ca từ JSON. Ba pattern gồm trạng thái/hành vi, giá trị ID/tên/số dòng và hậu điều kiện sau tải lại. So sánh Git xác nhận 14 định nghĩa ca giữ nguyên. | 13/14 là ca dự phòng. |
+| R04, R05 | Mở và xác minh HTML Chromium có MSSV, timestamp ISO, 12 annotation `fr14-target` và kết quả 11 Pass, 1 Fail. `--list` tìm 12 ID ở mỗi project. | Chín lượt trên ba engine ở S07. |
+| R06, R10, R16 | Có diff C07–C09, log, HTML, nhật ký Codex và phân loại sơ bộ giữa locator của script với sai lệch tên rỗng ở SUT. | Triage/Issue ở S08. Appendix A, disclosure và phần review cá nhân theo đề còn mở. |
+| R12 | C07 `1926776a`, C08 `9d96fe1f`, C09 `b97c7c09` đều sửa spec. Cộng dồn có 11 commit spec nghiệp vụ và 2 ứng viên S02 ở local. | Ref theo dõi `origin/hw4/phuc` còn thiếu cả 13 SHA. Kiểm lại ngưỡng tám SHA ở nhánh nộp công khai. |
+
+Xem [biên bản FR-14](s06-fr-14.md) và [chỉ mục lượt chạy](../../reports/local/s06/run-index.json).
+
 ## Truy vết năm dòng chấm điểm
 
 | Criteria theo §15 | Điểm | Bước | Điều kiện kiểm chứng và bằng chứng |
@@ -105,7 +117,7 @@ Bản ghi JSON là nguồn thống nhất cho các ID. Mỗi ca ghi rule, ca HW0
 | --- | --- | --- | --- |
 | FR-03 / A | A01–A05 kiểm điểm vào, email, điều hướng và chỉ báo. A18–A21 kiểm bắt buộc hoặc sự hiện diện của trường. A23 kiểm che mật khẩu. A24–A25 kiểm chỉ dẫn và vị trí phản hồi trên form theo F03-4. | 12 ca chính dự kiến khả thi sau rà soát. A15–A17 Blocked do form dừng trước khi xét OTP. A22 dự phòng còn điều kiện. A06–A14 hoãn tới khi điều kiện đầu hoặc tín hiệu lỗi đủ rõ. | [fr-03.json](../../automation/data/fr-03.json), S04 / C01–C03 |
 | FR-09 / B | B01–B02 kiểm tiền giảm và thành tiền. B03–B08 là sáu giá trị biên. B09–B12 kiểm các điều kiện mã/khách. B13–B15 kiểm lượt dùng. | 15 ca chính đã tới mục tiêu ở S05, gồm B10/B14/B15. B16 dự phòng. B04/B07 giữ oracle chấp nhận ở đúng ngưỡng. | [fr-09.json](../../automation/data/fr-09.json), S05 / C04–C06 |
-| FR-14 / C | C-FR14-01 đến 03 kiểm danh sách 3/0/1. C-FR14-04 đến 08 và 12 kiểm Thêm, dữ liệu tên và chiều 0→1. C-FR14-09 đến 11 kiểm Xóa và hậu điều kiện. | 12 ca chính dự kiến khả thi. C-FR14-13/14 dự phòng. Oracle khoảng trắng, tên trùng và xóa danh mục có liên kết vẫn cần xác nhận. | [fr-14.json](../../automation/data/fr-14.json), S06 / C07–C09 |
+| FR-14 / C | C-FR14-01 đến 03 kiểm danh sách 3/0/1. C-FR14-04 đến 08 và 12 kiểm Thêm, dữ liệu tên và chiều 0→1. C-FR14-09 đến 11 kiểm Xóa và hậu điều kiện. | 12 ca chính tới đích trên Chromium, 11 Pass và 1 Fail. C-FR14-13/14 dự phòng. Oracle khoảng trắng, tên trùng và xóa danh mục có liên kết vẫn cần xác nhận. | [fr-14.json](../../automation/data/fr-14.json) · [S06 / C07–C09](s06-fr-14.md) |
 
 ## Ma trận evidence thực thi
 
