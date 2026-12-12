@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { CONFIG } from '../utils/config';
 import { loadJsonData } from '../utils/dataLoader';
+import { LoginPage } from '../pages/LoginPage';
 
 interface LoginTestCase {
   id: string;
@@ -22,65 +23,66 @@ const testCases = loadJsonData<LoginTestCase[]>('fr02-login.json');
 test.describe('FR-02: Login and Account Lockout', () => {
   for (const tc of testCases) {
     test(`${tc.id} [${tc.type}] - ${tc.title}`, async ({ page, request }) => {
-      await page.goto(`${CONFIG.storefrontUrl}/login`);
-
-      const emailInput = page.locator('form input').nth(0);
-      const passwordInput = page.locator('form input').nth(1);
-      const submitBtn = page.getByRole('button', { name: 'Sign In' });
+      const loginPage = new LoginPage(page);
+      await loginPage.goto();
 
       switch (tc.scenario) {
         case 'valid_login': {
-          await emailInput.fill(tc.email!);
-          await passwordInput.fill(tc.password!);
-          await submitBtn.click();
+          await loginPage.login(tc.email!, tc.password!);
 
           await expect(page).toHaveURL(`${CONFIG.storefrontUrl}${tc.expectedUrl}`);
-          await expect(page.getByRole('button', { name: 'Thoát' })).toBeVisible();
+          await expect(loginPage.logoutButton).toBeVisible();
           const token = await page.evaluate(() => localStorage.getItem('token'));
           expect(token).toBeTruthy();
           break;
         }
 
         case 'invalid_login': {
-          await emailInput.fill(tc.email!);
-          await passwordInput.fill(tc.password!);
-          await submitBtn.click();
+          await loginPage.fillCredentials(tc.email!, tc.password!);
+          const loginRes = await loginPage.submitAndWaitForLoginResponse();
+          expect(loginRes.status()).toBe(401);
 
           await expect(page).toHaveURL(`${CONFIG.storefrontUrl}/login`);
-          await expect(page.locator('.bg-red-100')).toContainText(tc.expectedError!);
+          await expect(loginPage.errorAlert).toBeVisible();
+          await expect(loginPage.errorAlert).toContainText(tc.expectedError!);
           const token = await page.evaluate(() => localStorage.getItem('token'));
           expect(token).toBeNull();
           break;
         }
 
         case 'empty_fields': {
-          await submitBtn.click();
+          await loginPage.submit();
           await expect(page).toHaveURL(`${CONFIG.storefrontUrl}${tc.expectedUrl}`);
-          const isValid = await emailInput.evaluate((el: HTMLInputElement) => el.checkValidity());
+          const isValid = await loginPage.emailInput.evaluate((el: HTMLInputElement) =>
+            el.checkValidity()
+          );
           expect(isValid).toBe(false);
           break;
         }
 
         case 'email_input_type': {
-          await expect(emailInput).toHaveAttribute('type', tc.expectedType!);
+          await expect(loginPage.emailInput).toHaveAttribute('type', tc.expectedType!);
           break;
         }
 
         case 'malformed_email_html5': {
-          await emailInput.fill(tc.email!);
-          await passwordInput.fill(tc.password!);
-          const isEmailValid = await emailInput.evaluate((el: HTMLInputElement) => el.checkValidity());
+          await loginPage.fillCredentials(tc.email!, tc.password!);
+          const isEmailValid = await loginPage.emailInput.evaluate((el: HTMLInputElement) =>
+            el.checkValidity()
+          );
           expect(isEmailValid).toBe(false);
           break;
         }
 
         case 'password_input_type': {
-          await expect(passwordInput).toHaveAttribute('type', tc.expectedType!);
+          await expect(loginPage.passwordInput).toHaveAttribute('type', tc.expectedType!);
           break;
         }
 
         case 'heading_text': {
-          await expect(page.locator('h2')).toContainText(tc.expectedHeading!, { ignoreCase: true });
+          await expect(loginPage.heading).toContainText(tc.expectedHeading!, {
+            ignoreCase: true,
+          });
           break;
         }
 
@@ -101,19 +103,20 @@ test.describe('FR-02: Login and Account Lockout', () => {
           const regRes = await request.post(`${CONFIG.apiUrl}/register`, {
             data: { name: 'Lockout Test', email: uniqueEmail, password: validPassword },
           });
-          expect(regRes.status()).toBe(201);
+          // EShop backend returns HTTP 200 on POST /api/register (accept 200/201 for setup)
+          expect([200, 201]).toContain(regRes.status());
 
           for (let i = 0; i < (tc.failedAttempts ?? 2); i++) {
-            await emailInput.fill(uniqueEmail);
-            await passwordInput.fill('WrongPass1!');
-            await submitBtn.click();
-            await expect(page.locator('.bg-red-100')).toBeVisible();
+            await loginPage.fillCredentials(uniqueEmail, 'WrongPass1!');
+            const failRes = await loginPage.submitAndWaitForLoginResponse();
+            expect(failRes.status()).toBe(401);
+            await expect(loginPage.errorAlert).toBeVisible();
           }
 
-          // After 2 failed attempts, valid password should still succeed per FR-02 (lockout starts at 3)
-          await emailInput.fill(uniqueEmail);
-          await passwordInput.fill(validPassword);
-          await submitBtn.click();
+          // After 2 failed attempts, valid password must still succeed per FR-02 (lockout starts at 3)
+          await loginPage.fillCredentials(uniqueEmail, validPassword);
+          const finalRes = await loginPage.submitAndWaitForLoginResponse();
+          expect(finalRes.status()).toBe(200);
           await expect(page).toHaveURL(`${CONFIG.storefrontUrl}/`);
           break;
         }
@@ -124,13 +127,13 @@ test.describe('FR-02: Login and Account Lockout', () => {
           const regRes = await request.post(`${CONFIG.apiUrl}/register`, {
             data: { name: 'Lockout Test', email: uniqueEmail, password: validPassword },
           });
-          expect(regRes.status()).toBe(201);
+          // EShop backend returns HTTP 200 on POST /api/register (accept 200/201 for setup)
+          expect([200, 201]).toContain(regRes.status());
 
           for (let i = 0; i < (tc.failedAttempts ?? 3); i++) {
-            await emailInput.fill(uniqueEmail);
-            await passwordInput.fill('WrongPass1!');
-            await submitBtn.click();
-            await expect(page.locator('.bg-red-100')).toBeVisible();
+            await loginPage.fillCredentials(uniqueEmail, 'WrongPass1!');
+            await loginPage.submitAndWaitForLoginResponse();
+            await expect(loginPage.errorAlert).toBeVisible();
           }
 
           // 4th attempt with valid password must be blocked due to 30s lockout
