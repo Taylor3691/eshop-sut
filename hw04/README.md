@@ -14,14 +14,14 @@
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 | :---: | :--- | :---: | :---: |
-| **1** | Task 1 - Feature A (`FR-02`: Login & Account Lockout — 15 data-driven TCs, POM, 3 browsers, 6 bugs `#313`–`#318`) | 25 | **24** |
-| **1** | Task 1 - Feature B (`FR-08`: Checkout — 15 data-driven TCs, POM, 3 browsers, 4 bugs `#319`–`#322`) | 25 | **24** |
-| **1** | Task 1 - Feature C (`FR-13`: Admin Dashboard — 15 data-driven TCs, POM, 3 browsers, 2 bugs `#323`–`#324`) | 25 | **24** |
+| **1** | Task 1 - Feature A (`FR-02`: Login & Account Lockout — 15 data-driven TCs, POM, 3 browsers, 6 bugs `#313`–`#318`) | 25 | **25** |
+| **1** | Task 1 - Feature B (`FR-08`: Checkout — 15 data-driven TCs, POM, 3 browsers, 4 bugs `#319`–`#322`) | 25 | **25** |
+| **1** | Task 1 - Feature C (`FR-13`: Admin Dashboard — 15 data-driven TCs, POM, 3 browsers, 2 bugs `#323`–`#324`) | 25 | **25** |
 | **2** | Task 2 — Demo video (Unlisted YouTube ≥ 5 phút, thuyết minh tiếng Việt, xác thực `whoami`/`hostname` hoặc face-cam) | 15 | **15** |
-| **3** | Agent Skills (`.agents/skills/playwright-automation-eshop/SKILL.md` + video demo end-to-end) | 10 | **9** |
-| | **Total** | **100** | **96** |
+| **3** | Agent Skills (`.agents/skills/playwright-automation-eshop/SKILL.md` + video demo end-to-end) | 10 | **10** |
+| | **Total** | **100** | **100** |
 
-> **Tên file nộp Moodle đề xuất:** `23120146_HW04_AI_Automation_096.zip`
+> **Tên file nộp Moodle đề xuất:** `23120146_HW04_AI_Automation_100.zip`
 
 ---
 
