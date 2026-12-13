@@ -1,0 +1,9 @@
+# AI Critique — HW04 Automation Testing (Mandatory, 200–300 Words)
+
+- **Sinh viên thực hiện:** Hoàng Ngọc (`23120146`)
+
+---
+
+During HW04, AI significantly accelerated scaffolding Playwright's multi-browser framework and generating initial data-driven suites for `FR-02`, `FR-08`, and `FR-13`, yet structured human review exposed four concrete weaknesses in the raw AI scripts. First, AI made unverified REST assumptions: it asserted HTTP `201` for `POST /api/register` and `POST /api/checkout` preconditions even though EShop returns `200`, causing `TC-FR02-11`, `TC-FR02-12`, and `TC-FR13-09` to fail before testing actual business logic. Second, AI introduced cross-browser timing defects, including an unawaited `page.once('dialog')` race condition in `TC-FR08-05` that failed on Chromium, synchronous `alert()` deadlocks during refactoring, and hardcoded `waitForTimeout(500)` calls in `FR-13`. Third, AI defaulted to brittle positional CSS locators (`form input >> nth(0)`, `.bg-red-100`) instead of maintainable Page Objects. Fourth, AI stopped at surface-level scenarios and missed high-impact edge and security cases, which human extension later uncovered—including missing UI lockout feedback (`TC-FR02-15`), negative checkout totals accepted by the API (`TC-FR08-14`), and broken RBAC allowing customers to read `/api/admin/orders` (`TC-FR13-14`).
+
+AI missed these issues because language models predict statistically typical code from static files without executing tests against real browser event loops, backend status quirks, or persistent SQLite state across runs. The core collaboration principle I learned is **verify-before-trust**: drive AI incrementally, commit raw drafts before refactoring, isolate flaky browser and database state manually, and always judge every pass or fail against the specification oracle and live execution evidence.
