@@ -10,6 +10,28 @@ be79cd9 test(fr02): add edge assertions for empty password, JWT persistence and 
 26e71ce test(fr02): add initial AI-generated data-driven login automation script
 
 === FULL HW04 GIT COMMIT LOG ===
+commit 500440bcf3eaff746af127ea19380f4c7007a51b
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Mon Dec 14 02:53:49 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Mon Dec 14 02:53:49 2026 +0700
+
+    docs(hw04): update self-assessed grade to 100/100
+
+ hw04/README.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+commit 8e493090c9b4e2b69ff74f1a99fefecf18fe1b60
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Mon Dec 14 02:50:34 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Mon Dec 14 02:50:34 2026 +0700
+
+    docs(hw04): refresh final git-commit-log.txt
+
+ hw04/git-commit-log.txt | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
 commit 1048a26913fbee5b4125184993ffe56e5b2fc411
 Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
 AuthorDate: Mon Dec 14 02:49:57 2026 +0700
