@@ -84,5 +84,5 @@ Chạy toàn bộ bộ test trên DB sạch (`node server.js`) qua 3 trình duy�
 
 - **Bug Report chi tiết (12 Bugs thật — `#313` → `#324`):** Xem [hw04/bug-report.md](bug-report.md) (kèm đủ ảnh chụp từ trang GitHub Issues trong `hw04/screenshots/github-issues/` và Playwright failure screenshots trong `hw04/screenshots/bugs/`).
 - **Agent Skill tái sử dụng (`playwright-automation-eshop`):** Lưu tại `.agents/skills/playwright-automation-eshop/SKILL.md`, đóng gói toàn bộ quy trình 5 bước (Data-driven → Initial Script → Multi-browser Run → 6-Point Human Review Checklist → Edge-Case Extension & Bug Triage).
-- **Video Demo Task 2 (Unlisted YouTube, ≥ 5 phút, tiếng Việt):** *(Cập nhật link trong `hw04/README.md` sau khi quay)*
-- **Video Demo Agent Skill (YouTube):** *(Cập nhật link trong `hw04/README.md` sau khi quay)*
+- **Video Demo Task 2 (Unlisted YouTube, ≥ 5 phút, tiếng Việt):** https://youtu.be/uChgWPU3klY?si=e-re_1Ae57rdAQGX
+- **Video Demo Agent Skill (YouTube):** https://youtu.be/2kVPR_QRJBs

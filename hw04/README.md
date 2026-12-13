@@ -5,8 +5,8 @@
 - **Bài tập:** `HW04-AI` — Automation Testing (Playwright Multi-browser & Data-driven)
 - **Kho lưu trữ GitHub Public:** https://github.com/Taylor3691/eshop-sut/tree/feat/hw04
 - **Trang GitHub Issues (12 Bugs `#313`–`#324`):** https://github.com/Taylor3691/eshop-sut/issues?q=is%3Aissue+is%3Aopen+%5BHW04%5D
-- **Video Demo Task 2 (Unlisted YouTube, ≥ 5 phút, tiếng Việt):** `[CHÈN_LINK_YOUTUBE_DEMO_TASK2_TẠI_ĐÂY]`
-- **Video Demo Agent Skill (YouTube):** `[CHÈN_LINK_YOUTUBE_DEMO_SKILL_TẠI_ĐÂY]`
+- **Video Demo Task 2 (Unlisted YouTube, ≥ 5 phút, tiếng Việt):** https://youtu.be/uChgWPU3klY?si=e-re_1Ae57rdAQGX
+- **Video Demo Agent Skill (YouTube):** https://youtu.be/2kVPR_QRJBs
 
 ---
 
