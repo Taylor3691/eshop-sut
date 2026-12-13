@@ -1,0 +1,345 @@
+﻿=== HW04 COMMITS TOUCHING TEST SCRIPTS (.spec.ts) ===
+56320fc test(fr13): add access control and in-progress order metric test cases
+e9886c3 test(fr08): extend checkout edge cases for coupon error, negative total and order history
+be79cd9 test(fr02): add edge assertions for empty password, JWT persistence and lockout UI
+5619c71 fix(fr13): fix checkout status check, replace waitForTimeout and extract AdminDashboardPage
+7a0b94a fix(fr08): fix dialog race condition, extract CheckoutPage and stabilize selectors
+1a582d2 fix(fr02): fix register status check, extract LoginPage and stabilize waits
+5cc8056 test(fr13): add initial AI-generated admin dashboard automation script
+5dbe149 test(fr08): add initial AI-generated data-driven checkout automation script
+26e71ce test(fr02): add initial AI-generated data-driven login automation script
+
+=== FULL HW04 GIT COMMIT LOG ===
+commit cefb7d959f90a0a7804d8edac0beab45498c60a1
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 16:27:49 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 16:27:49 2026 +0700
+
+    docs(hw04): add main report, AI audit, AI critique (222 words), README and PDF exports
+
+ hw04/AI-audit-report.md  |  77 +++++++++++++++++++++++++++++++++++++++++
+ hw04/AI-audit-report.pdf | Bin 0 -> 115148 bytes
+ hw04/AI-critique.md      |   9 +++++
+ hw04/AI-critique.pdf     | Bin 0 -> 55381 bytes
+ hw04/README.md           |  57 ++++++++++++++++++++++++++++++
+ hw04/bug-report.pdf      | Bin 0 -> 2055444 bytes
+ hw04/main-report.md      |  88 +++++++++++++++++++++++++++++++++++++++++++++++
+ hw04/main-report.pdf     | Bin 0 -> 195083 bytes
+ 8 files changed, 231 insertions(+)
+
+commit c2e54992b7238829125143130f432df20afd83af
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 16:20:52 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 16:20:52 2026 +0700
+
+    docs(hw04): add bug report and screenshots for GitHub Issues #313-#324
+
+ hw04/bug-report.md                                 | 126 +++++++++++++++++++++
+ .../github-issues/00-github-issues-overview.png    | Bin 0 -> 396077 bytes
+ .../github-issues/issue-313-BUG-HW04-FR02-01.png   | Bin 0 -> 173635 bytes
+ .../github-issues/issue-314-BUG-HW04-FR02-02.png   | Bin 0 -> 164779 bytes
+ .../github-issues/issue-315-BUG-HW04-FR02-03.png   | Bin 0 -> 160116 bytes
+ .../github-issues/issue-316-BUG-HW04-FR02-04.png   | Bin 0 -> 167755 bytes
+ .../github-issues/issue-317-BUG-HW04-FR02-05.png   | Bin 0 -> 177362 bytes
+ .../github-issues/issue-318-BUG-HW04-FR02-06.png   | Bin 0 -> 174229 bytes
+ .../github-issues/issue-319-BUG-HW04-FR08-01.png   | Bin 0 -> 183844 bytes
+ .../github-issues/issue-320-BUG-HW04-FR08-02.png   | Bin 0 -> 175161 bytes
+ .../github-issues/issue-321-BUG-HW04-FR08-03.png   | Bin 0 -> 170300 bytes
+ .../github-issues/issue-322-BUG-HW04-FR08-04.png   | Bin 0 -> 153594 bytes
+ .../github-issues/issue-323-BUG-HW04-FR13-01.png   | Bin 0 -> 174165 bytes
+ .../github-issues/issue-324-BUG-HW04-FR13-02.png   | Bin 0 -> 155502 bytes
+ 14 files changed, 126 insertions(+)
+
+commit 6c98af1f35b7a10a26702aeaac0e075e274ccd5b
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 16:17:38 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 16:17:38 2026 +0700
+
+    feat(hw04): add playwright-automation-eshop Agent Skill and bug evidence screenshots
+
+ .../skills/playwright-automation-eshop/SKILL.md    | 117 +++++++++++++++++++++
+ hw04/screenshots/bugs/BUG-HW04-FR02-01.png         | Bin 0 -> 20322 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR02-02.png         | Bin 0 -> 18011 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR02-03.png         | Bin 0 -> 18011 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR02-04.png         | Bin 0 -> 18011 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR02-05.png         | Bin 0 -> 23132 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR02-06.png         | Bin 0 -> 23025 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR08-01.png         | Bin 0 -> 28912 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR08-02.png         | Bin 0 -> 22399 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR08-03.png         | Bin 0 -> 18540 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR08-04.png         | Bin 0 -> 4254 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR13-01.png         | Bin 0 -> 20658 bytes
+ hw04/screenshots/bugs/BUG-HW04-FR13-02.png         | Bin 0 -> 4254 bytes
+ 13 files changed, 117 insertions(+)
+
+commit f56cc36f2b27b84f96bd6419a559cfc85913b012
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 16:05:55 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 16:05:55 2026 +0700
+
+    docs(hw04): include pages in tsconfig and add multi-browser Playwright HTML report
+
+ .../009271867388126a8624957ec41709b5d071a240.md    | 238 ++++++++++++++++++
+ .../02b0aa93e4946365f6ecad5dac042430cc65c873.zip   | Bin 0 -> 93608 bytes
+ .../071fa06d301db6d099431fc42d942450ea9ea4a8.zip   | Bin 0 -> 1309065 bytes
+ .../08cbfa00e376193512528fb253fc1ae33cb3bb47.zip   | Bin 0 -> 73792 bytes
+ .../0b32b03cc79e557a0eed2bc6cbb8ab27d66928e8.md    | 256 ++++++++++++++++++++
+ .../0ca32da04cfce6cfebe4b5618b8a08ae268e524e.md    | 202 ++++++++++++++++
+ .../0e831f1225bfbc170dd0b7dc3e1235b714cdd79c.png   | Bin 0 -> 68042 bytes
+ .../10a669413052799d45e0f0300f2002be4ccccfb8.md    | 238 ++++++++++++++++++
+ .../11adcac32654e5d482632ac4cd816790bf014bd1.png   | Bin 0 -> 24685 bytes
+ .../11b14b32f9e46195e651effaac1297e4f6e46cb9.md    | 247 +++++++++++++++++++
+ .../1fcc782a7def524aaa34a64726c55919d3ba7a16.png   | Bin 0 -> 50105 bytes
+ .../256f5349690d1163634061e3ad7a1a5b0d930d73.zip   | Bin 0 -> 310829 bytes
+ .../2963726d44b4b9a02537b2e4704e4386aa498f68.png   | Bin 0 -> 17880 bytes
+ .../2bed69c5dbf9237220d996d58a606165e47bc935.zip   | Bin 0 -> 72555 bytes
+ .../30a15f8e1336c193536f1c1bf90e5398f8f6db54.md    | 254 +++++++++++++++++++
+ .../32a67e60d9cefab91ca9b3e7b9921eb86693938a.zip   | Bin 0 -> 143082 bytes
+ .../3340d5eab8626508ccdf5c208aee38681e3306dc.zip   | Bin 0 -> 72319 bytes
+ .../35650b422ffa545c4e99d7df9cda1fd2bfbf8260.zip   | Bin 0 -> 72121 bytes
+ .../3772dfca1afa86ff0b01c77cd26764735022c6fd.zip   | Bin 0 -> 205846 bytes
+ .../395c3b2c845cd50a0d331f4c74d261995894bc35.png   | Bin 0 -> 61492 bytes
+ .../3c0e594a5ff2bbfa7bb8017429a9fbb758081bf2.md    | 256 ++++++++++++++++++++
+ .../43bd2283f90c4d98bf3bf789dfbce8868803e688.zip   | Bin 0 -> 13955 bytes
+ .../46ed16d391ef7c37ee4d5328a27e79ca22f348fb.zip   | Bin 0 -> 60026 bytes
+ .../48b76c688d25f0a0763adc0bf2542262e09d5536.zip   | Bin 0 -> 863893 bytes
+ .../48bfa0e03150851946375c1ab9df280b6b8ac1c2.zip   | Bin 0 -> 364338 bytes
+ .../4e1c172e92b12771e386e876ddf644a6f1bfbdd0.png   | Bin 0 -> 53229 bytes
+ .../53df100499951616e91778fdfb4afba167b99d04.md    | 212 ++++++++++++++++
+ .../540d5e6d7f310bef8569c8f2cdef2c201e8b0893.png   | Bin 0 -> 57242 bytes
+ .../5467b5f624be95097793818ec0207d202e7d57c7.md    | 159 ++++++++++++
+ .../55d2f4dc85298992635da717fa6014ab1f54b431.png   | Bin 0 -> 68615 bytes
+ .../57fb7ae3e64b19ef9eb11d1ce4b3a9d648f3f737.md    | 248 +++++++++++++++++++
+ .../5f1db7cb9a45c2de3f7f30c889fa7f945e4cbe55.md    | 148 ++++++++++++
+ .../60fb4747cd860dc481a6a1beed5bea99f2ca8da1.zip   | Bin 0 -> 101721 bytes
+ .../6447284b34b016248e66e8ddd10cbb1351aa994a.md    | 248 +++++++++++++++++++
+ .../66170ad7f8a40433e141924cb13cba0d61fbeaad.zip   | Bin 0 -> 14155 bytes
+ .../6951f6f04f43e07c749a06c2bb51495e0aeb1a42.md    | 163 +++++++++++++
+ .../6f9ebce8d55690a6e1312798056f4279b49fbd7b.zip   | Bin 0 -> 94173 bytes
+ .../72a515108165fe78ed5e7cd7fe34a5d66ddb55a4.zip   | Bin 0 -> 13330 bytes
+ .../72f9b681d6dd98b26fb1647e97ce83f00d6f3b0c.png   | Bin 0 -> 57192 bytes
+ .../73ca8af1ddaf863aa6ef546eee39d393f96a5c08.zip   | Bin 0 -> 199995 bytes
+ .../73ec33aae5c05b966974ffad95c4916e9a8e3840.png   | Bin 0 -> 18540 bytes
+ .../78485ad26ab49de2007fe98b0854715a58aaf5b6.png   | Bin 0 -> 4254 bytes
+ .../7a1f35c2d3f2fa15969f7cc06c38f2c16e77d34c.zip   | Bin 0 -> 301954 bytes
+ .../7f7d08567dca7d411f7030f0ea0ea672defe55c5.zip   | Bin 0 -> 264122 bytes
+ .../8024683c568a28db56b02c89140b3eefc8d4494a.png   | Bin 0 -> 21403 bytes
+ .../84bc5fb2f521502b0fcef2b55a9fbb4e05acb38f.png   | Bin 0 -> 23025 bytes
+ .../8b438f3af9de6a516acf9ba1a350d27764cad7a6.png   | Bin 0 -> 21280 bytes
+ .../8bab260b96ade9e381a88c2749eb6a9b3bf9bc9e.zip   | Bin 0 -> 140843 bytes
+ .../8c25dff7f6ee9607e412adf97b41571503a1eeec.md    | 232 ++++++++++++++++++
+ .../8c78cce93d8b89e8305655f76ac25eacbb6524dc.zip   | Bin 0 -> 247241 bytes
+ .../8f5e2a3f89d56be0ab5d4e6149d6470335bfb6a1.zip   | Bin 0 -> 13626 bytes
+ .../92692c0c70d79672ef08584e255d3114d8c7604c.png   | Bin 0 -> 30540 bytes
+ .../970ab8b8c835c8525bd7ebf26b93c48127119541.zip   | Bin 0 -> 129618 bytes
+ .../9731f2416047acd03155521897e1e666dd56e498.zip   | Bin 0 -> 218307 bytes
+ .../99466027deb8e5c253da0dc1cecf42621dc1abb4.png   | Bin 0 -> 18011 bytes
+ .../9ce8115b0ca648ec70481d52579834b297c4a49d.zip   | Bin 0 -> 314473 bytes
+ .../9d7763f37477259c2731aa0a3906ab7d4067fd8b.png   | Bin 0 -> 28912 bytes
+ .../a05ef4bcb18f5338ca41d1512a3fd2425eda98d6.md    | 247 +++++++++++++++++++
+ .../a19cca927dc5a45a5fc37d51edd9096a815a9746.zip   | Bin 0 -> 184726 bytes
+ .../a2831942be3c8a34ba7183eaeebbe25020578ee9.png   | Bin 0 -> 23915 bytes
+ .../a3e3f22a7745b7bbbecd2b29bf9e7553c07c71b7.zip   | Bin 0 -> 50372 bytes
+ .../aa3ee7a28c87866c81e3235c0947ba2216d00fe3.png   | Bin 0 -> 20322 bytes
+ .../aafdf68315023091850745d8190ec516523f47b6.zip   | Bin 0 -> 260101 bytes
+ .../ab7c1d1dc3946c36f35eec237440df76eee67d73.md    | 232 ++++++++++++++++++
+ .../ac4fb874af02d2e2ce76f2cd752d674321faf4ad.zip   | Bin 0 -> 72513 bytes
+ .../aeaf21959e461fcd085680400c118e4961075543.md    | 212 ++++++++++++++++
+ .../b425d8d98bbf2e02d7fc8017a4444d495c100cbe.png   | Bin 0 -> 21257 bytes
+ .../b6ca3b94323f6d48ebf7c72412a4f1894ab68ca0.md    | 221 +++++++++++++++++
+ .../bd24b3808fe04c78c68a296761a7c925fd4c7b17.png   | Bin 0 -> 17201 bytes
+ .../c38c57b262417116f6598385fffc289f57940458.png   | Bin 0 -> 20658 bytes
+ .../c7148ebf1454d1d490ca7804c1676c196c0e15c2.zip   | Bin 0 -> 548988 bytes
+ .../c76ad899a98b10002d4b853657f76f5408848320.zip   | Bin 0 -> 52535 bytes
+ .../cd2063acaa4acb0a7e6089b90d0e6069e97ac7d6.md    | 268 +++++++++++++++++++++
+ .../cfca1cfd46c50ab3f5ba951f22d0934b49ffcad1.zip   | Bin 0 -> 396061 bytes
+ .../d4578683dbf673dbadc188aa7f887e88e81d8c3d.md    | 254 +++++++++++++++++++
+ .../d5f90b6c2b7aae5b578a5da24f71742242078d1e.png   | Bin 0 -> 58540 bytes
+ .../d751bb2f90730d5ca5e68027a5c5f827bae00a10.png   | Bin 0 -> 72753 bytes
+ .../d795bcff7689dce6227b8467b1b6a249e5a8e1b0.md    | 212 ++++++++++++++++
+ .../d7a5eed98f52b3a8ab83bfb6cda4263aac918b89.png   | Bin 0 -> 5212 bytes
+ .../d8eaa56bd8d608eb082be3f9a36e8e8e8c0d0e90.zip   | Bin 0 -> 115670 bytes
+ .../dabbe68817e5c6505c56ec8929f2620c14856697.png   | Bin 0 -> 22399 bytes
+ .../e00c6c6f294922574f18de65b681d644df71d0d3.png   | Bin 0 -> 19415 bytes
+ .../e0ceddfdb65820fdb90bfa44a207e4bc796e874f.zip   | Bin 0 -> 542536 bytes
+ .../e2d4265ae214c05d3c10b028e1d685ab809e4129.zip   | Bin 0 -> 312412 bytes
+ .../e4f31cfdd50024b9df914bfc0cac75f3bed32e46.md    | 238 ++++++++++++++++++
+ .../e79213c30fd5e69964ffb1f3ad192f59dec189bf.zip   | Bin 0 -> 14114 bytes
+ .../e7e0e15026b6b5e5299e684edff75f36541f1cff.zip   | Bin 0 -> 537338 bytes
+ .../ec1df81a8cacca2af8a545a60a7fde87fa0cf0fa.zip   | Bin 0 -> 59934 bytes
+ .../edf4d19f3755ab85e9431c9f249fe047154e9de1.zip   | Bin 0 -> 13705 bytes
+ .../f7a1f9ea67dec9025062699eca902fe1c0a0876e.zip   | Bin 0 -> 216054 bytes
+ .../f95de2dd0ae8fbeee122290e5356eb8664f2ca5e.png   | Bin 0 -> 23132 bytes
+ .../fb7c94e3535f6aa417b178148021279f6d857450.png   | Bin 0 -> 24931 bytes
+ .../fbb8c24eefeb52d252c4c753306b6486417f066b.md    | 216 +++++++++++++++++
+ automation/reports/html-report/index.html          |  49 ++++
+ .../trace/assets/codeMirrorModule-CSkp-Nts.js      |  32 +++
+ .../trace/assets/defaultSettingsView--egDycny.js   |   1 +
+ .../assets/modulepreload-polyfill-Dezn_h7o.js      |   1 +
+ .../trace/assets/settingsView-B25beNj5.js          |  14 ++
+ .../html-report/trace/assets/urlMatch-DpjG71V2.js  |   1 +
+ .../html-report/trace/assets/workbench-B9SN2Xrl.js | 171 +++++++++++++
+ .../trace/codeMirrorModule.-QdMvsKi.css            |   1 +
+ .../reports/html-report/trace/codicon.DCmgc-ay.ttf | Bin 0 -> 80340 bytes
+ .../reports/html-report/trace/index.B_TqY17P.css   |   1 +
+ .../reports/html-report/trace/index.e2SyvPxs.js    |   1 +
+ automation/reports/html-report/trace/index.html    |  48 ++++
+ .../reports/html-report/trace/manifest.webmanifest |  16 ++
+ .../reports/html-report/trace/playwright-logo.svg  |   9 +
+ .../html-report/trace/settingsView.-tCPC-qy.css    |   1 +
+ .../reports/html-report/trace/snapshot.B_TRmHQN.js |   1 +
+ automation/reports/html-report/trace/snapshot.html |  11 +
+ automation/reports/html-report/trace/sw.bundle.js  |   4 +
+ .../reports/html-report/trace/uiMode.CYhuZWit.css  |   1 +
+ .../reports/html-report/trace/uiMode.dvQd-psC.js   |   5 +
+ automation/reports/html-report/trace/uiMode.html   |  19 ++
+ .../html-report/trace/uiModeTrace.D_UqoIMH.js      |   1 +
+ .../reports/html-report/trace/uiModeTrace.html     |  20 ++
+ .../html-report/trace/workbench.qi5fVBrO.css       |   1 +
+ .../html-report/trace/xtermModule.kHJ-D0s7.css     |   1 +
+ automation/tsconfig.json                           |   1 +
+ 119 files changed, 5612 insertions(+)
+
+commit 56320fc29ddec85cb272f4c08c63702b8d96f1b0
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:47:06 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:47:06 2026 +0700
+
+    test(fr13): add access control and in-progress order metric test cases
+
+ automation/data/fr13-dashboard.json     | 21 +++++++++++++++
+ automation/tests/fr13-dashboard.spec.ts | 46 +++++++++++++++++++++++++++++++++
+ 2 files changed, 67 insertions(+)
+
+commit e9886c3db76ab1215768436160326ef6dd76c217
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:45:21 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:45:21 2026 +0700
+
+    test(fr08): extend checkout edge cases for coupon error, negative total and order history
+
+ automation/data/fr08-checkout.json     | 24 +++++++++++++
+ automation/pages/CheckoutPage.ts       |  4 +++
+ automation/tests/fr08-checkout.spec.ts | 64 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 92 insertions(+)
+
+commit be79cd920728459103aa367311871516a58890d2
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:44:45 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:44:45 2026 +0700
+
+    test(fr02): add edge assertions for empty password, JWT persistence and lockout UI
+
+ automation/data/fr02-login.json     | 26 +++++++++++++++++++++
+ automation/tests/fr02-login.spec.ts | 46 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 72 insertions(+)
+
+commit 87f5088fca00d2dd89293a16e1028564ee08c486
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:38:16 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:38:16 2026 +0700
+
+    fix(pages): prevent synchronous dialog deadlock in CheckoutPage and AdminDashboardPage
+
+ automation/pages/AdminDashboardPage.ts | 8 ++++----
+ automation/pages/CheckoutPage.ts       | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+commit 5619c7149549019f8c4a34a0e52463ef09c18193
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:25:19 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:26:21 2026 +0700
+
+    fix(fr13): fix checkout status check, replace waitForTimeout and extract AdminDashboardPage
+
+ automation/pages/AdminDashboardPage.ts  |  98 +++++++++++++++++++
+ automation/tests/fr13-dashboard.spec.ts | 164 ++++++++++++--------------------
+ 2 files changed, 160 insertions(+), 102 deletions(-)
+
+commit 7a0b94a0fe9cf4120eb8eb12729a64ac79cb6b08
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:24:34 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:24:34 2026 +0700
+
+    fix(fr08): fix dialog race condition, extract CheckoutPage and stabilize selectors
+
+ automation/pages/CheckoutPage.ts       |  72 ++++++++++++++++++
+ automation/tests/fr08-checkout.spec.ts | 134 ++++++++++++++++-----------------
+ 2 files changed, 135 insertions(+), 71 deletions(-)
+
+commit 1a582d27072b5ceed626b8f9e37280076a1db0b1
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:24:00 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:24:00 2026 +0700
+
+    fix(fr02): fix register status check, extract LoginPage and stabilize waits
+
+ automation/pages/LoginPage.ts       | 54 +++++++++++++++++++++++++++
+ automation/tests/fr02-login.spec.ts | 73 +++++++++++++++++++------------------
+ 2 files changed, 92 insertions(+), 35 deletions(-)
+
+commit 5cc8056049d3c8a087da6358f23cf5aff0ef5e24
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:07:50 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:07:50 2026 +0700
+
+    test(fr13): add initial AI-generated admin dashboard automation script
+
+ automation/data/fr13-dashboard.json     |  86 ++++++++++
+ automation/tests/fr13-dashboard.spec.ts | 280 ++++++++++++++++++++++++++++++++
+ 2 files changed, 366 insertions(+)
+
+commit 5dbe1494a0c75799488d4313b87feea53d35d286
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:07:36 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:07:36 2026 +0700
+
+    test(fr08): add initial AI-generated data-driven checkout automation script
+
+ automation/data/fr08-checkout.json     |  90 +++++++++++++++
+ automation/tests/fr08-checkout.spec.ts | 196 +++++++++++++++++++++++++++++++++
+ 2 files changed, 286 insertions(+)
+
+commit 26e71ce3be7387d94c1a77dcac7a0aeceb0aea26
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:07:19 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:07:19 2026 +0700
+
+    test(fr02): add initial AI-generated data-driven login automation script
+
+ automation/data/fr02-login.json     | 103 +++++++++++++++++++++++++
+ automation/tests/fr02-login.spec.ts | 146 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 249 insertions(+)
+
+commit e9e7bb6cacc1e790c4b3d5c77f4b3060a11979c9
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 02:07:02 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 02:07:02 2026 +0700
+
+    chore(hw04): setup Playwright multi-browser config and custom HTML report metadata
+
+ automation/.gitignore                       |   5 +
+ automation/package-lock.json                |  93 +++++++++++++
+ automation/package.json                     |  22 +++
+ automation/playwright.config.ts             |  68 ++++++++++
+ automation/reporters/stamp-html-reporter.ts |  64 +++++++++
+ automation/tsconfig.json                    |  19 +++
+ automation/utils/config.ts                  |  16 +++
+ automation/utils/dataLoader.ts              |  65 +++++++++
+ docs/HW04-ke-hoach-thuc-hien.md             | 201 ++++++++++++++++++++++++++++
+ 9 files changed, 553 insertions(+)
