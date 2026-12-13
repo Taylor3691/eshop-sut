@@ -10,6 +10,30 @@ be79cd9 test(fr02): add edge assertions for empty password, JWT persistence and 
 26e71ce test(fr02): add initial AI-generated data-driven login automation script
 
 === FULL HW04 GIT COMMIT LOG ===
+commit 1048a26913fbee5b4125184993ffe56e5b2fc411
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Mon Dec 14 02:49:57 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Mon Dec 14 02:49:57 2026 +0700
+
+    docs(hw04): add YouTube demo links (Task 2 & Agent Skill) and refresh main-report.pdf
+
+ hw04/README.md       |   4 ++--
+ hw04/main-report.md  |   4 ++--
+ hw04/main-report.pdf | Bin 195083 -> 183868 bytes
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+commit ad1c24f4afbdcda0254dc8f04b166a159307f57d
+Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
+AuthorDate: Sun Dec 13 16:28:26 2026 +0700
+Commit:     Ngoc Hoang <hoangngoc3691@gmail.com>
+CommitDate: Sun Dec 13 16:28:26 2026 +0700
+
+    docs(hw04): export git-commit-log.txt (9 spec.ts commits)
+
+ hw04/git-commit-log.txt | 345 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 345 insertions(+)
+
 commit cefb7d959f90a0a7804d8edac0beab45498c60a1
 Author:     Ngoc Hoang <hoangngoc3691@gmail.com>
 AuthorDate: Sun Dec 13 16:27:49 2026 +0700
