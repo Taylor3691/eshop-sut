@@ -19,15 +19,19 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
+      "runBy": "Run by: 23120117",
+      "runTimestamp": "2026-12-14T03:40:20.246Z",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/edge",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR01/edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:40:20.246Z",
           "actualWorkers": 1
         },
         "id": "chrome",
@@ -40,10 +44,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/edge",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR01/edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:40:20.246Z",
           "actualWorkers": 1
         },
         "id": "edge",
@@ -56,10 +62,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/edge",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR01/edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:40:20.246Z",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -76,10 +84,12 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge",
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:40:20.246Z",
           "actualWorkers": 1
         },
         "name": "edge",
@@ -90,7 +100,7 @@
         "timeout": 20000,
         "use": {
           "screenshot": "only-on-failure",
-          "trace": "retain-on-failure",
+          "trace": "off",
           "browserName": "chromium",
           "channel": "msedge"
         },
@@ -110,14 +120,14 @@
         "html",
         {
           "open": "never",
-          "outputFolder": "reports/FR01/edge",
-          "title": "Run by: 23120117 | FR01 | edge | 2026-12-11T10:55:40.466Z"
+          "outputFolder": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\reports\\FR01\\edge",
+          "title": "Run by: 23120117 | FR01 | edge | 2026-12-14T03:40:20.246Z"
         }
       ],
       [
         "json",
         {
-          "outputFile": "results/FR01/edge.json"
+          "outputFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\results\\FR01\\edge.json"
         }
       ]
     ],
@@ -168,12 +178,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 701,
+                      "duration": 584,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:41.692Z",
+                      "startTime": "2026-12-14T03:40:21.620Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -212,12 +222,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 627,
+                      "duration": 491,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:42.657Z",
+                      "startTime": "2026-12-14T03:40:22.485Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -256,7 +266,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 802,
+                      "duration": 472,
                       "error": {
                         "message": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:41:100",
@@ -280,7 +290,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:43.291Z",
+                      "startTime": "2026-12-14T03:40:22.985Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -291,17 +301,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -340,7 +345,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4702,
+                      "duration": 4498,
                       "error": {
                         "message": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
                         "stack": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:44:116",
@@ -372,7 +377,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:45.206Z",
+                      "startTime": "2026-12-14T03:40:24.404Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -383,17 +388,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -432,12 +432,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 724,
+                      "duration": 553,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:52.057Z",
+                      "startTime": "2026-12-14T03:40:30.172Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -476,12 +476,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 668,
+                      "duration": 467,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:53.038Z",
+                      "startTime": "2026-12-14T03:40:31.052Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -520,7 +520,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4741,
+                      "duration": 4460,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -552,7 +552,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:53.712Z",
+                      "startTime": "2026-12-14T03:40:31.525Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -563,17 +563,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -612,12 +607,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 622,
+                      "duration": 520,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:59.375Z",
+                      "startTime": "2026-12-14T03:40:36.840Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -656,7 +651,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4634,
+                      "duration": 4545,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -688,7 +683,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:00.275Z",
+                      "startTime": "2026-12-14T03:40:37.670Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -699,17 +694,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -748,12 +738,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 618,
+                      "duration": 560,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:06.110Z",
+                      "startTime": "2026-12-14T03:40:43.090Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -792,7 +782,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4621,
+                      "duration": 4460,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -824,7 +814,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:07.105Z",
+                      "startTime": "2026-12-14T03:40:43.959Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -835,17 +825,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -884,12 +869,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 683,
+                      "duration": 508,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:12.721Z",
+                      "startTime": "2026-12-14T03:40:49.308Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -928,7 +913,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4595,
+                      "duration": 4451,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -960,7 +945,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:13.669Z",
+                      "startTime": "2026-12-14T03:40:50.096Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -971,17 +956,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -1020,12 +1000,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 665,
+                      "duration": 479,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:19.260Z",
+                      "startTime": "2026-12-14T03:40:55.417Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -1064,7 +1044,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4631,
+                      "duration": 4428,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -1096,7 +1076,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:56:20.210Z",
+                      "startTime": "2026-12-14T03:40:56.188Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -1107,17 +1087,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\edge\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -1142,8 +1117,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T10:55:41.102Z",
-    "duration": 44022.484,
+    "startTime": "2026-12-14T03:40:21.031Z",
+    "duration": 39840.33500000001,
     "expected": 8,
     "skipped": 0,
     "unexpected": 7,

@@ -19,15 +19,19 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
+      "runBy": "Run by: 23120117",
+      "runTimestamp": "2026-12-14T03:44:08.128Z",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/edge",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR17/edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:44:08.128Z",
           "actualWorkers": 1
         },
         "id": "chrome",
@@ -40,10 +44,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/edge",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR17/edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:44:08.128Z",
           "actualWorkers": 1
         },
         "id": "edge",
@@ -56,10 +62,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/edge",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR17/edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:44:08.128Z",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -76,10 +84,12 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge",
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:44:08.128Z",
           "actualWorkers": 1
         },
         "name": "edge",
@@ -90,7 +100,7 @@
         "timeout": 20000,
         "use": {
           "screenshot": "only-on-failure",
-          "trace": "retain-on-failure",
+          "trace": "off",
           "browserName": "chromium",
           "channel": "msedge"
         },
@@ -110,14 +120,14 @@
         "html",
         {
           "open": "never",
-          "outputFolder": "reports/FR17/edge",
-          "title": "Run by: 23120117 | FR17 | edge | 2026-12-11T11:04:13.228Z"
+          "outputFolder": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\reports\\FR17\\edge",
+          "title": "Run by: 23120117 | FR17 | edge | 2026-12-14T03:44:08.128Z"
         }
       ],
       [
         "json",
         {
-          "outputFile": "results/FR17/edge.json"
+          "outputFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\results\\FR17\\edge.json"
         }
       ]
     ],
@@ -168,12 +178,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1188,
+                      "duration": 834,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:14.697Z",
+                      "startTime": "2026-12-14T03:44:09.450Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -212,12 +222,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1169,
+                      "duration": 792,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:16.210Z",
+                      "startTime": "2026-12-14T03:44:10.537Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -256,12 +266,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1905,
+                      "duration": 1610,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:17.385Z",
+                      "startTime": "2026-12-14T03:44:11.336Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -300,12 +310,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1253,
+                      "duration": 929,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:19.294Z",
+                      "startTime": "2026-12-14T03:44:12.951Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -344,12 +354,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1975,
+                      "duration": 1618,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:20.552Z",
+                      "startTime": "2026-12-14T03:44:13.885Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -388,12 +398,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1862,
+                      "duration": 1592,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:22.533Z",
+                      "startTime": "2026-12-14T03:44:15.509Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -432,7 +442,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1260,
+                      "duration": 958,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -456,7 +466,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:24.402Z",
+                      "startTime": "2026-12-14T03:44:17.108Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -467,22 +477,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\attachments\\accepted-invalid-coupon-0d2eea9010c7b73253bad444eb5b660e06e8c4f6.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\attachments\\accepted-invalid-coupon-34c4416619d8be4bed665984475f1a3a14ee4ee6.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -521,7 +526,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1525,
+                      "duration": 1011,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -545,7 +550,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:27.104Z",
+                      "startTime": "2026-12-14T03:44:18.948Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -556,22 +561,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\attachments\\accepted-invalid-coupon-54b1d98f8ac9c2f26f57f18587ce6ff887980cdd.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\attachments\\accepted-invalid-coupon-f3c493c65728f3f4fbcaa07e27010029c9476e40.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -610,7 +610,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1388,
+                      "duration": 956,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -634,7 +634,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:30.088Z",
+                      "startTime": "2026-12-14T03:44:21.199Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -645,22 +645,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\attachments\\accepted-invalid-coupon-9d9a171b9c42952d8f8e72c3f9c4b3707d0fa7e3.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\attachments\\accepted-invalid-coupon-a4e905e44f5b5a5a3514300d357b19977436a1d4.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -699,12 +694,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1391,
+                      "duration": 855,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:32.831Z",
+                      "startTime": "2026-12-14T03:44:23.221Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -743,12 +738,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1326,
+                      "duration": 994,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:34.593Z",
+                      "startTime": "2026-12-14T03:44:24.386Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -787,7 +782,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1314,
+                      "duration": 1083,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -811,7 +806,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:35.925Z",
+                      "startTime": "2026-12-14T03:44:25.385Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -822,22 +817,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\attachments\\accepted-invalid-coupon-e94ca61f0d98748b7532de5bdaf0931834fa065a.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\attachments\\accepted-invalid-coupon-dc4cb28f6d097c93ca864eae39f72955b59a238d.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\edge\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-edge\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -876,12 +866,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1431,
+                      "duration": 847,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:38.330Z",
+                      "startTime": "2026-12-14T03:44:27.481Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -920,12 +910,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2213,
+                      "duration": 1613,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:40.045Z",
+                      "startTime": "2026-12-14T03:44:28.601Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -964,12 +954,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1131,
+                      "duration": 789,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:42.262Z",
+                      "startTime": "2026-12-14T03:44:30.219Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -994,8 +984,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T11:04:13.976Z",
-    "duration": 29731.63,
+    "startTime": "2026-12-14T03:44:08.846Z",
+    "duration": 22424.914,
     "expected": 11,
     "skipped": 0,
     "unexpected": 4,

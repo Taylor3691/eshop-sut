@@ -19,15 +19,19 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
+      "runBy": "Run by: 23120117",
+      "runTimestamp": "2026-12-14T03:39:38.616Z",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR01/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:39:38.616Z",
           "actualWorkers": 1
         },
         "id": "chrome",
@@ -40,10 +44,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR01/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:39:38.616Z",
           "actualWorkers": 1
         },
         "id": "edge",
@@ -56,10 +62,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR01/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR01/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:39:38.616Z",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -76,10 +84,12 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome",
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:39:38.616Z",
           "actualWorkers": 1
         },
         "name": "chrome",
@@ -90,7 +100,7 @@
         "timeout": 20000,
         "use": {
           "screenshot": "only-on-failure",
-          "trace": "retain-on-failure",
+          "trace": "off",
           "browserName": "chromium",
           "channel": "chrome"
         },
@@ -110,14 +120,14 @@
         "html",
         {
           "open": "never",
-          "outputFolder": "reports/FR01/chrome",
-          "title": "Run by: 23120117 | FR01 | chrome | 2026-12-11T10:54:59.149Z"
+          "outputFolder": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\reports\\FR01\\chrome",
+          "title": "Run by: 23120117 | FR01 | chrome | 2026-12-14T03:39:38.616Z"
         }
       ],
       [
         "json",
         {
-          "outputFile": "results/FR01/chrome.json"
+          "outputFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\results\\FR01\\chrome.json"
         }
       ]
     ],
@@ -168,12 +178,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 676,
+                      "duration": 645,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:00.576Z",
+                      "startTime": "2026-12-14T03:39:42.242Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -212,12 +222,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 500,
+                      "duration": 612,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:01.487Z",
+                      "startTime": "2026-12-14T03:39:43.168Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -256,7 +266,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 588,
+                      "duration": 481,
                       "error": {
                         "message": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: Phải từ chối do email sai định dạng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:41:100",
@@ -280,7 +290,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:01.993Z",
+                      "startTime": "2026-12-14T03:39:43.788Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -291,17 +301,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-003-Email-sai-định-dạng-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -340,7 +345,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4633,
+                      "duration": 4534,
                       "error": {
                         "message": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
                         "stack": "Error: Phải thử đăng ký bằng email trùng trước khi đánh giá phản hồi\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:44:116",
@@ -372,7 +377,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:03.483Z",
+                      "startTime": "2026-12-14T03:39:45.217Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -383,17 +388,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-004-Email-đã-tồn-tại-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -432,12 +432,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 671,
+                      "duration": 547,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:09.320Z",
+                      "startTime": "2026-12-14T03:39:50.769Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -476,12 +476,12 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 534,
+                      "duration": 406,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:10.280Z",
+                      "startTime": "2026-12-14T03:39:51.584Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -520,7 +520,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4643,
+                      "duration": 4391,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -552,7 +552,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:10.824Z",
+                      "startTime": "2026-12-14T03:39:51.998Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -563,17 +563,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-kho-70b27-007-Mật-khẩu-8-ký-tự-hợp-lệ-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -612,12 +607,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 616,
+                      "duration": 483,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:16.309Z",
+                      "startTime": "2026-12-14T03:39:57.149Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -656,7 +651,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4521,
+                      "duration": 4413,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -688,7 +683,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:17.155Z",
+                      "startTime": "2026-12-14T03:39:57.833Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -699,17 +694,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-009-Một-chữ-hoa-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -748,12 +738,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 628,
+                      "duration": 493,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:22.522Z",
+                      "startTime": "2026-12-14T03:40:02.979Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -792,7 +782,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4497,
+                      "duration": 4419,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -824,7 +814,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:23.371Z",
+                      "startTime": "2026-12-14T03:40:03.726Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -835,17 +825,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-011-Một-chữ-thường-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -884,12 +869,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 561,
+                      "duration": 476,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:28.752Z",
+                      "startTime": "2026-12-14T03:40:09.022Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -928,7 +913,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4521,
+                      "duration": 4385,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -960,7 +945,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:29.551Z",
+                      "startTime": "2026-12-14T03:40:09.734Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -971,17 +956,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-013-Một-chữ-số-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -1020,12 +1000,12 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 554,
+                      "duration": 475,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:34.837Z",
+                      "startTime": "2026-12-14T03:40:14.869Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -1064,7 +1044,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4488,
+                      "duration": 4430,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: \u001b[32m/\\/login$/\u001b[39m\nReceived string:  \u001b[31m\"http://127.0.0.1:5173/register\"\u001b[39m\nTimeout: 4000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveURL\" with timeout 4000ms\u001b[22m\n\u001b[2m    12 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"http://127.0.0.1:5173/register\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr01.spec.js:52:33",
@@ -1096,7 +1076,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:55:35.652Z",
+                      "startTime": "2026-12-14T03:40:15.576Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -1107,17 +1087,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR01\\chrome\\fr01-FR-01-đăng-ký-tài-khoản-TC-FR01-015-Một-ký-tự-đặc-biệt-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -1142,8 +1117,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T10:54:59.870Z",
-    "duration": 40490.449,
+    "startTime": "2026-12-14T03:39:40.694Z",
+    "duration": 39476.65,
     "expected": 8,
     "skipped": 0,
     "unexpected": 7,

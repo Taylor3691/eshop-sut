@@ -596,3 +596,190 @@ Bản ghi phiên chat có thời gian thực tế đến từng giây cho cả p
 ~~~~~~text
 Tôi đã đối chiếu bản xuất với nhật ký chat: có 12 prompt và 48 phản hồi hiển thị, không thiếu nội dung nào tại thời điểm xuất. Tôi đang lưu phiên bản mới vào file và đồng bộ hai file liên quan lên nhánh HW4.
 ~~~~~~
+
+**Assistant message 4 — 2026-12-11 21:02:06 (UTC+07:00):**
+
+~~~~~~text
+Tôi đã viết lại [AI_Audit_Report.md](D:/HK7/Tester/eshop-sut/HW4/AI_Audit_Report.md) theo đúng bốn mục cho mỗi tương tác: tên công cụ, ngày giờ, prompt và đầu ra AI. File ghi **12 prompt và 49 phản hồi** có trong cuộc trò chuyện tại thời điểm xuất. Nhật ký phiên chat có thời gian thực tế đến từng giây, nên tôi dùng các mốc đó.
+
+Bản cập nhật đã được đẩy lên nhánh `DANH/HW4` trong commit `6f9f846d`.
+~~~~~~
+
+## Interaction 13
+
+**Name of the AI tool:** OpenAI Codex (GPT-6)
+
+**Date and time:** 2026-12-11 21:27:53 (UTC+07:00)
+
+**Your prompt:**
+
+~~~~~~text
+Hiện tại tôi có thể chạy Playwright lên để thực hiện test cho 126 lần thực thi đúng không 
+
+~~~~~~
+
+**The AI output:**
+
+**Assistant message 1 — 2026-12-11 21:28:03 (UTC+07:00):**
+
+~~~~~~text
+Đúng. Từ thư mục gốc của repo, bạn chạy:
+
+```powershell
+cd HW4
+npm run test:all
+```
+
+Lệnh này chạy **42 test case trên 3 trình duyệt** (Chrome, Edge, Firefox), tổng cộng **126 lần thực thi** và tạo 9 HTML report trong `HW4/reports`. Kết quả gần nhất là 60 pass, 66 fail; các test fail khiến lệnh trả về mã `1`, nhưng quá trình chạy vẫn hoàn tất. Chạy lại sẽ cập nhật các report và kết quả đã lưu.
+~~~~~~
+
+## Interaction 14
+
+**Name of the AI tool:** OpenAI Codex (GPT-6)
+
+**Date and time:** 2026-12-11 21:30:45 (UTC+07:00)
+
+**Your prompt:**
+
+~~~~~~text
+playwright có chạy giao diện được không á
+
+~~~~~~
+
+**The AI output:**
+
+**Assistant message 1 — 2026-12-11 21:30:57 (UTC+07:00):**
+
+~~~~~~text
+Có. Playwright có chế độ **hiện cửa sổ trình duyệt** để bạn xem các thao tác test.
+
+Hiện tại `npm run test:all` chạy **ẩn**. Runner của HW4 chưa nhận tùy chọn `--headed`, nên chưa thể dùng `npm run test:all -- --headed` để xem đủ 126 lượt. Nếu bạn muốn, tôi có thể bổ sung tùy chọn đó vào runner.
+~~~~~~
+
+## Interaction 15
+
+**Name of the AI tool:** OpenAI Codex (GPT-6)
+
+**Date and time:** 2026-12-11 21:51:04 (UTC+07:00)
+
+**Your prompt:**
+
+~~~~~~text
+Bạn hãy đọc mục yêu cầu số 7. Agent Skills. Bạn hiểu như nào về yêu cầu này, bạn dự kiến sẽ làm những gì để thực hiện nó 
+
+~~~~~~
+
+**The AI output:**
+
+**Assistant message 1 — 2026-12-11 21:51:16 (UTC+07:00):**
+
+~~~~~~text
+Tôi sẽ đọc lại mục 7 cùng các yêu cầu về video và sản phẩm nộp liên quan, rồi trình bày cách hiểu và kế hoạch thực hiện. Tôi chỉ phân tích, chưa sửa file. Tôi cũng sẽ dùng hướng dẫn `skill-creator` để đối chiếu cách đóng gói một Agent Skill có thể chạy lại.
+~~~~~~
+
+**Assistant message 2 — 2026-12-11 21:51:56 (UTC+07:00):**
+
+~~~~~~text
+Tôi hiểu mục 7 yêu cầu tạo một **Agent Skill có thể dùng lại**, tức bộ hướng dẫn để AI thực hiện quy trình kiểm thử tự động cho một tính năng mới. Skill cần bao quát ba việc được nêu rõ: **tách dữ liệu kiểm thử, tạo script chạy đa trình duyệt và bảo trì script**. Khi nộp, cần kèm một video YouTube cho thấy **thực sự dùng skill trên một tính năng hoàn chỉnh từ đầu đến cuối**. Mục này được mô tả là “khuyến khích”, nhưng có **10 điểm riêng** trong bảng đánh giá. ([Mục 7](D:/HK7/Tester/eshop-sut/HW4.md:102), [bảng điểm](D:/HK7/Tester/eshop-sut/HW4.md:200))
+
+Tôi dự kiến thực hiện như sau:
+
+1. Tạo một skill trong `HW4` với file `SKILL.md`, xác định đầu vào cần có (đặc tả, test case, môi trường chạy) và các bước AI phải làm: ánh xạ ca kiểm thử → dữ liệu JSON → Playwright script → assertion → chạy ba trình duyệt → đọc report → sửa lỗi script.
+2. Bổ sung hướng dẫn bảo trì: khi giao diện hoặc đặc tả đổi, đối chiếu lại selector, dữ liệu và kỳ vọng; chạy lại các ca liên quan trước khi cập nhật kết luận. Chỉ thêm script hỗ trợ nếu nó giúp kiểm tra tự động những việc lặp lại, như đối chiếu ID test case với script.
+3. Kiểm tra skill bằng cách **gọi skill thật trên một feature**, dự kiến FR-17, và giữ minh chứng từ lúc nhận test case đến lúc có script, kết quả chạy và HTML report. Đây phải là một lượt trình diễn thực tế, không chỉ đọc nội dung `SKILL.md`.
+4. Chuẩn bị kịch bản quay để bạn thực hiện video với **giọng thuyết minh thật bằng tiếng Việt** và bằng chứng tác giả. Có thể thiết kế video này đáp ứng đồng thời yêu cầu Task 2 nếu nó dài ít nhất 5 phút, cho thấy chạy đa trình duyệt, report và một lỗi script đã sửa. ([Task 2](D:/HK7/Tester/eshop-sut/HW4.md:96))
+
+Tôi **chưa thay đổi file nào** trong lượt này.
+~~~~~~
+
+## Interaction 16
+
+**Name of the AI tool:** OpenAI Codex (GPT-6)
+
+**Date and time:** 2026-12-11 22:01:42 (UTC+07:00)
+
+**Your prompt:**
+
+~~~~~~text
+Ở mục 4 chỉ cần chuẩn bị cho tôi một kịch bản script dạng file .md để tôi có thể thực hiện quay demo cho việc chạy skills thôi, Còn video ở task 2 là một video riêng khác tôi sẽ tự làm sau. Bạn hiểu như nào về yêu cầu này
+
+~~~~~~
+
+**The AI output:**
+
+**Assistant message 1 — 2026-12-11 22:01:51 (UTC+07:00):**
+
+~~~~~~text
+Tôi hiểu: với **mục 7 Agent Skill**, tôi sẽ tạo skill có thể dùng lại, chạy thử skill trên một feature, rồi viết **một file `.md` làm kịch bản để bạn tự quay video minh họa việc dùng skill**. Kịch bản sẽ ghi trình tự thao tác trên màn hình, lệnh cần chạy, kết quả cần cho thấy và lời thuyết minh gợi ý bằng tiếng Việt.
+
+**Video của Task 2 là video riêng**; bạn sẽ tự thực hiện sau. Tôi sẽ không gộp hai video hay chuẩn bị kịch bản Task 2 trong phần việc này. Hiện tôi chưa thay đổi file nào.
+~~~~~~
+
+## Interaction 17
+
+**Name of the AI tool:** OpenAI Codex (GPT-6)
+
+**Date and time:** 2026-12-11 22:03:40 (UTC+07:00)
+
+**Your prompt:**
+
+~~~~~~text
+Oke đúng rồi thực hiện nó đi nào 
+
+~~~~~~
+
+**The AI output:**
+
+**Assistant message 1 — 2026-12-11 22:04:13 (UTC+07:00):**
+
+~~~~~~text
+Tôi sẽ tạo Agent Skill trong `HW4`, kiểm tra nó trên FR-17 và viết kịch bản quay demo thành một file `.md` riêng. Video Task 2 vẫn là phần bạn tự thực hiện sau.
+~~~~~~
+
+**Assistant message 2 — 2026-12-11 22:04:58 (UTC+07:00):**
+
+~~~~~~text
+Tôi thấy các file report hiện đã thay đổi sau khi bạn chạy lại Playwright. Tôi sẽ giữ nguyên các kết quả đó và kiểm tra skill bằng cách đọc chúng; kịch bản quay sẽ hướng dẫn bạn tự chạy luồng demo khi ghi hình.
+~~~~~~
+
+**Assistant message 3 — 2026-12-11 22:07:18 (UTC+07:00):**
+
+~~~~~~text
+Skill đã qua kiểm tra cấu trúc. Trên kết quả FR-17 hiện có, công cụ kiểm chứng của skill đối chiếu đủ 15 test case với dữ liệu và báo cáo của cả ba trình duyệt; mỗi lượt ghi 11 pass, 4 fail. Tôi sẽ bổ sung chế độ hiện cửa sổ trình duyệt cho runner để kịch bản quay dùng được trực tiếp.
+~~~~~~
+
+**Assistant message 4 — 2026-12-11 22:09:53 (UTC+07:00):**
+
+~~~~~~text
+Kịch bản quay `.md` đã có lời thoại gợi ý, prompt gọi skill, lệnh chạy FR-17 với cửa sổ trình duyệt và bước xem report. Tôi đang kiểm tra lần cuối các đường dẫn và lệnh trong kịch bản, rồi sẽ chỉ commit những file mới liên quan đến skill; các report bạn vừa tạo sẽ được giữ nguyên.
+~~~~~~
+
+**Assistant message 5 — 2026-12-11 22:10:34 (UTC+07:00):**
+
+~~~~~~text
+Để buổi quay không ghi đè các report hiện có, tôi sẽ cho runner nhận một thư mục kết quả riêng cho demo. Sau đó tôi sẽ chạy thử FR-17 qua cả ba trình duyệt trong thư mục này và kiểm tra các report vừa tạo.
+~~~~~~
+
+**Assistant message 6 — 2026-12-11 22:11:36 (UTC+07:00):**
+
+~~~~~~text
+Thư mục kết quả riêng đã được cấu hình và các lệnh kiểm tra cú pháp đều đạt. Tôi sẽ chạy một lượt FR-17 thực tế trên Chrome, Edge và Firefox vào `.skill-demo-run` để xác nhận kịch bản có thể dùng được mà không thay đổi report Task 1 của bạn.
+~~~~~~
+
+**Assistant message 7 — 2026-12-11 22:13:01 (UTC+07:00):**
+
+~~~~~~text
+Lượt chạy demo đã hoàn tất Chrome và Edge; mỗi trình duyệt chạy đủ 15 ca, với 11 pass và 4 fail đúng các ràng buộc coupon đã ghi nhận. Firefox đang chạy. Toàn bộ đầu ra của lượt này nằm trong `.skill-demo-run`, tách khỏi report Task 1.
+~~~~~~
+
+**Assistant message 8 — 2026-12-11 22:13:51 (UTC+07:00):**
+
+~~~~~~text
+Lượt demo FR-17 đã chạy xong: 45 lần thực thi trên ba trình duyệt, mỗi trình duyệt 11 pass và 4 fail. Helper xác nhận đủ 15 ID và metadata của ba HTML report trong thư mục demo. Tôi sẽ kiểm tra thêm chế độ `--headed` bằng một ca riêng để chắc chắn lệnh trong kịch bản quay mở được trình duyệt.
+~~~~~~
+
+**Assistant message 9 — 2026-12-11 22:15:30 (UTC+07:00):**
+
+~~~~~~text
+Skill đã được kiểm chứng bằng lượt chạy riêng: ba report FR-17 đều có đủ 15 ca và đúng MSSV/thời gian; một ca Chrome chạy thành công với `--headed`. Tôi sẽ cập nhật AI Audit Report cho các lượt trao đổi mới, rồi commit đúng các file skill, kịch bản và cấu hình hỗ trợ.
+~~~~~~

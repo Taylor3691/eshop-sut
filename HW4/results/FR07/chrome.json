@@ -19,15 +19,19 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
+      "runBy": "Run by: 23120117",
+      "runTimestamp": "2026-12-14T03:41:53.448Z",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR07/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR07/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:41:53.448Z",
           "actualWorkers": 1
         },
         "id": "chrome",
@@ -40,10 +44,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR07/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR07/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:41:53.448Z",
           "actualWorkers": 1
         },
         "id": "edge",
@@ -56,10 +62,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR07/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR07/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:41:53.448Z",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -76,10 +84,12 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome",
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:41:53.448Z",
           "actualWorkers": 1
         },
         "name": "chrome",
@@ -90,7 +100,7 @@
         "timeout": 20000,
         "use": {
           "screenshot": "only-on-failure",
-          "trace": "retain-on-failure",
+          "trace": "off",
           "browserName": "chromium",
           "channel": "chrome"
         },
@@ -110,14 +120,14 @@
         "html",
         {
           "open": "never",
-          "outputFolder": "reports/FR07/chrome",
-          "title": "Run by: 23120117 | FR07 | chrome | 2026-12-11T10:57:27.042Z"
+          "outputFolder": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\reports\\FR07\\chrome",
+          "title": "Run by: 23120117 | FR07 | chrome | 2026-12-14T03:41:53.448Z"
         }
       ],
       [
         "json",
         {
-          "outputFile": "results/FR07/chrome.json"
+          "outputFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\results\\FR07\\chrome.json"
         }
       ]
     ],
@@ -168,7 +178,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 873,
+                      "duration": 651,
                       "error": {
                         "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
                         "stack": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:65:11",
@@ -216,7 +226,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:28.260Z",
+                      "startTime": "2026-12-14T03:41:54.930Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -227,17 +237,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-d0a55-ố-lượng-hai-và-đủ-thông-tin-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -276,7 +281,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 679,
+                      "duration": 535,
                       "error": {
                         "message": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:77:93",
@@ -300,7 +305,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:30.296Z",
+                      "startTime": "2026-12-14T03:41:56.722Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -311,17 +316,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-002-Trạng-thái-giỏ-trống-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -360,7 +360,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4907,
+                      "duration": 4538,
                       "error": {
                         "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  4000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('table tbody tr') with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr')\u001b[22m\n\u001b[2m    12 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n",
                         "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('table tbody tr')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  4000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" locator('table tbody tr') with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr')\u001b[22m\n\u001b[2m    12 × locator resolved to 2 elements\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:81:36",
@@ -384,7 +384,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:32.188Z",
+                      "startTime": "2026-12-14T03:41:58.404Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -395,17 +395,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-003-Thêm-lại-cùng-sản-phẩm-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -444,7 +439,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4694,
+                      "duration": 4547,
                       "error": {
                         "message": "Error: Nút + phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\u001b[22m\n",
                         "stack": "Error: Nút + phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút + phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '+', exact: true })\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:91:90",
@@ -468,7 +463,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:38.104Z",
+                      "startTime": "2026-12-14T03:42:03.869Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -479,17 +474,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-004-Nút-cộng-tăng-số-lượng-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -528,7 +518,7 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 4652,
+                      "duration": 4598,
                       "error": {
                         "message": "Error: Nút - phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\u001b[22m\n",
                         "stack": "Error: Nút - phải hiển thị trong cột Số lượng\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\nExpected: visible\nTimeout: 4000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Nút - phải hiển thị trong cột Số lượng locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true }) with timeout 4000ms\u001b[22m\n\u001b[2m  - waiting for locator('table tbody tr').first().locator('td').nth(2).getByRole('button', { name: '-', exact: true })\u001b[22m\n\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:91:90",
@@ -552,7 +542,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:43.906Z",
+                      "startTime": "2026-12-14T03:42:09.318Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -563,17 +553,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-005-Nút-trừ-giảm-số-lượng-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -612,7 +597,7 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 636,
+                      "duration": 614,
                       "error": {
                         "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65",
@@ -636,7 +621,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:49.623Z",
+                      "startTime": "2026-12-14T03:42:14.904Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -647,17 +632,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-006-Xác-nhận-trước-khi-xóa-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -696,7 +676,7 @@
                       "workerIndex": 6,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 653,
+                      "duration": 531,
                       "error": {
                         "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65",
@@ -720,7 +700,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:51.274Z",
+                      "startTime": "2026-12-14T03:42:16.443Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -731,17 +711,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-007-Xóa-sau-khi-xác-nhận-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -780,7 +755,7 @@
                       "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 765,
+                      "duration": 595,
                       "error": {
                         "message": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: Phải hiện xác nhận trước khi xóa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:108:65",
@@ -804,7 +779,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:53.004Z",
+                      "startTime": "2026-12-14T03:42:17.852Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -815,17 +790,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR0-9168e-y-xác-nhận-thì-giữ-sản-phẩm-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -864,12 +834,12 @@
                       "workerIndex": 8,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 862,
+                      "duration": 518,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:55.100Z",
+                      "startTime": "2026-12-14T03:42:19.365Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -908,7 +878,7 @@
                       "workerIndex": 8,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 664,
+                      "duration": 418,
                       "error": {
                         "message": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
                         "stack": "Error: Giỏ trống phải có hình minh họa\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:77:93",
@@ -932,7 +902,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:56.344Z",
+                      "startTime": "2026-12-14T03:42:20.096Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -943,17 +913,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-010-Biên-giỏ-0-dòng-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -992,7 +957,7 @@
                       "workerIndex": 9,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 952,
+                      "duration": 573,
                       "error": {
                         "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
                         "stack": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:121:11",
@@ -1016,7 +981,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:57:58.000Z",
+                      "startTime": "2026-12-14T03:42:21.247Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -1027,17 +992,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-011-Biên-giỏ-1-dòng-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -1076,7 +1036,7 @@
                       "workerIndex": 10,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 948,
+                      "duration": 599,
                       "error": {
                         "message": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
                         "stack": "Error: Cột Đơn giá phải hiển thị\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at checkCartColumns (D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:32:95)\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr07.spec.js:121:11",
@@ -1100,7 +1060,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:58:00.530Z",
+                      "startTime": "2026-12-14T03:42:22.715Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -1111,17 +1071,12 @@
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR07\\chrome\\fr07-FR-07-giỏ-hàng-TC-FR07-012-Biên-giỏ-2-dòng-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -1146,8 +1101,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T10:57:27.686Z",
-    "duration": 34493.95,
+    "startTime": "2026-12-14T03:41:54.264Z",
+    "duration": 29479.195,
     "expected": 1,
     "skipped": 0,
     "unexpected": 11,

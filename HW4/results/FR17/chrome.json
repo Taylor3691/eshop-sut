@@ -19,15 +19,19 @@
     "grepInvert": null,
     "maxFailures": 0,
     "metadata": {
+      "runBy": "Run by: 23120117",
+      "runTimestamp": "2026-12-14T03:43:46.293Z",
       "actualWorkers": 1
     },
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR17/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:43:46.293Z",
           "actualWorkers": 1
         },
         "id": "chrome",
@@ -40,10 +44,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR17/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:43:46.293Z",
           "actualWorkers": 1
         },
         "id": "edge",
@@ -56,10 +62,12 @@
         "timeout": 20000
       },
       {
-        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/test-results/FR17/chrome",
+        "outputDir": "D:/HK7/Tester/eshop-sut/HW4/.runtime/no-trace-full-1214/test-results/FR17/chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:43:46.293Z",
           "actualWorkers": 1
         },
         "id": "firefox",
@@ -76,10 +84,12 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome",
+        "outputDir": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
+          "runBy": "Run by: 23120117",
+          "runTimestamp": "2026-12-14T03:43:46.293Z",
           "actualWorkers": 1
         },
         "name": "chrome",
@@ -90,7 +100,7 @@
         "timeout": 20000,
         "use": {
           "screenshot": "only-on-failure",
-          "trace": "retain-on-failure",
+          "trace": "off",
           "browserName": "chromium",
           "channel": "chrome"
         },
@@ -110,14 +120,14 @@
         "html",
         {
           "open": "never",
-          "outputFolder": "reports/FR17/chrome",
-          "title": "Run by: 23120117 | FR17 | chrome | 2026-12-11T11:03:45.977Z"
+          "outputFolder": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\reports\\FR17\\chrome",
+          "title": "Run by: 23120117 | FR17 | chrome | 2026-12-14T03:43:46.293Z"
         }
       ],
       [
         "json",
         {
-          "outputFile": "results/FR17/chrome.json"
+          "outputFile": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\results\\FR17\\chrome.json"
         }
       ]
     ],
@@ -168,12 +178,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 995,
+                      "duration": 699,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:47.412Z",
+                      "startTime": "2026-12-14T03:43:47.940Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -212,12 +222,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 842,
+                      "duration": 899,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:48.665Z",
+                      "startTime": "2026-12-14T03:43:48.850Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -256,12 +266,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2070,
+                      "duration": 1551,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:49.512Z",
+                      "startTime": "2026-12-14T03:43:49.755Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -300,12 +310,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1035,
+                      "duration": 913,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:51.587Z",
+                      "startTime": "2026-12-14T03:43:51.313Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -344,12 +354,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1825,
+                      "duration": 1655,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:52.629Z",
+                      "startTime": "2026-12-14T03:43:52.232Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -388,12 +398,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1836,
+                      "duration": 1623,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:54.460Z",
+                      "startTime": "2026-12-14T03:43:53.894Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -432,7 +442,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1443,
+                      "duration": 811,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -456,7 +466,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:56.305Z",
+                      "startTime": "2026-12-14T03:43:55.523Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -467,22 +477,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\attachments\\accepted-invalid-coupon-818b2acc47589caa56fd553a5eb1dd59530a62ab.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\attachments\\accepted-invalid-coupon-203a187eb84ca490a146a97b3c947eda0f6a49ff.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-37292--007-Thiếu-min-order-amount-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -521,7 +526,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1317,
+                      "duration": 795,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -545,7 +550,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:03:58.688Z",
+                      "startTime": "2026-12-14T03:43:57.050Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -556,22 +561,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\attachments\\accepted-invalid-coupon-5ccb7b4c3bc5ce8e57e7de83d6f820b907859cf6.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\attachments\\accepted-invalid-coupon-c140956f6817bf603bf111c6b4856c89be16a58a.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-eba1f-R17-008-min-order-amount-âm-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -610,7 +610,7 @@
                       "workerIndex": 2,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1337,
+                      "duration": 874,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -634,7 +634,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:01.245Z",
+                      "startTime": "2026-12-14T03:43:58.775Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -645,22 +645,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\attachments\\accepted-invalid-coupon-b050106c4e0b02df6fc7f24cd13a5ffb749bc032.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\attachments\\accepted-invalid-coupon-93f60d194eafec9fa7c39c1d690c68be18a82df2.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-83ee5-009-Thiếu-max-uses-per-user-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -699,12 +694,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1007,
+                      "duration": 784,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:03.836Z",
+                      "startTime": "2026-12-14T03:44:00.667Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -743,12 +738,12 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1126,
+                      "duration": 906,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:05.113Z",
+                      "startTime": "2026-12-14T03:44:01.685Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -787,7 +782,7 @@
                       "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 1241,
+                      "duration": 947,
                       "error": {
                         "message": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m",
                         "stack": "Error: Backend phải từ chối input không hợp lệ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mfalse\u001b[39m\nReceived: \u001b[31mtrue\u001b[39m\n    at D:\\HK7\\Tester\\eshop-sut\\HW4\\tests\\fr17.spec.js:101:76",
@@ -811,7 +806,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:06.246Z",
+                      "startTime": "2026-12-14T03:44:02.597Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -822,22 +817,17 @@
                         {
                           "name": "accepted-invalid-coupon",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\attachments\\accepted-invalid-coupon-e71bcdc9751f3f48e4d2ebb4760ca808eeb83884.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\attachments\\accepted-invalid-coupon-92aee378cafcbe12f4599c5ce2347746094bbd47.png"
                         },
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\test-failed-1.png"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\test-failed-1.png"
                         },
                         {
                           "name": "error-context",
                           "contentType": "text/markdown",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\trace.zip"
+                          "path": "D:\\HK7\\Tester\\eshop-sut\\HW4\\.runtime\\no-trace-full-1214\\test-results\\FR17\\chrome\\fr17-FR-17-quản-lý-mã-giảm-17aa1-7-012-discount-value-bằng-0-chrome\\error-context.md"
                         }
                       ],
                       "errorLocation": {
@@ -876,12 +866,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1126,
+                      "duration": 841,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:08.653Z",
+                      "startTime": "2026-12-14T03:44:04.347Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -920,12 +910,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1889,
+                      "duration": 1713,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:10.023Z",
+                      "startTime": "2026-12-14T03:44:05.421Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -964,12 +954,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1011,
+                      "duration": 726,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T11:04:11.917Z",
+                      "startTime": "2026-12-14T03:44:07.141Z",
                       "annotations": [
                         {
                           "type": "test-case",
@@ -994,8 +984,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T11:03:46.746Z",
-    "duration": 26377.122,
+    "startTime": "2026-12-14T03:43:47.328Z",
+    "duration": 20716.403,
     "expected": 11,
     "skipped": 0,
     "unexpected": 4,

@@ -8,6 +8,12 @@ const repo = path.resolve(root, '..');
 const requestedFeature = process.argv.find(arg => arg.startsWith('--feature='))?.split('=')[1];
 const requestedBrowser = process.argv.find(arg => arg.startsWith('--browser='))?.split('=')[1];
 const requestedCase = process.argv.find(arg => arg.startsWith('--case='))?.split('=')[1];
+const headed = process.argv.includes('--headed');
+const requestedArtifactRoot = process.argv.find(arg => arg.startsWith('--artifact-root='))?.split('=')[1];
+const artifactRoot = requestedArtifactRoot ? path.resolve(root, requestedArtifactRoot) : root;
+if (requestedArtifactRoot && artifactRoot !== root && !artifactRoot.startsWith(`${root}${path.sep}`)) {
+  throw new Error('Artifact root must be inside HW4');
+}
 const features = requestedFeature ? [requestedFeature] : ['FR01', 'FR07', 'FR17'];
 const browsers = requestedBrowser ? [requestedBrowser] : ['chrome', 'edge', 'firefox'];
 const runs = [];
@@ -49,26 +55,23 @@ try {
       console.log(`\nRunning ${feature} on ${browser} at ${startedAt}`);
       const args = ['node_modules/@playwright/test/cli.js', 'test', `tests/${feature.toLowerCase()}.spec.js`, `--project=${browser}`];
       if (requestedCase) args.push('--grep', requestedCase);
+      if (headed) args.push('--headed');
       const run = spawnSync(process.execPath, args, {
         cwd: root,
-        env: { ...process.env, RUN_FEATURE: feature, RUN_BROWSER: browser, RUN_TIMESTAMP: startedAt },
+        env: { ...process.env, RUN_FEATURE: feature, RUN_BROWSER: browser, RUN_TIMESTAMP: startedAt, RUN_ARTIFACT_ROOT: artifactRoot },
         stdio: 'inherit',
       });
-      const reportPath = path.join(root, 'reports', feature, browser, 'index.html');
-      if (fs.existsSync(reportPath) && fs.statSync(reportPath).mtimeMs >= Date.parse(startedAt)) {
-        const html = fs.readFileSync(reportPath, 'utf8');
-        const marker = `Run by: 23120117 | ${feature} | ${browser} | ${startedAt}`;
-        const updated = html.replace(/<title>[^<]*<\/title>/i, `<title>${marker}</title>`);
-        if (updated === html) throw new Error(`Could not add run metadata to ${reportPath}`);
-        fs.writeFileSync(reportPath, updated);
+      const reportPath = path.join(artifactRoot, 'reports', feature, browser, 'index.html');
+      if (!fs.existsSync(reportPath) || fs.statSync(reportPath).mtimeMs < Date.parse(startedAt)) {
+        throw new Error(`Playwright did not create a fresh HTML report at ${reportPath}`);
       }
       runs.push({ feature, browser, startedAt, endedAt: new Date().toISOString(), exitCode: run.status ?? 1 });
     }
   }
 } finally {
   for (const child of services) child.kill();
-  fs.mkdirSync(path.join(root, 'results'), { recursive: true });
-  const manifestPath = path.join(root, 'results', requestedCase ? 'smoke-manifest.json' : 'run-manifest.json');
+  fs.mkdirSync(path.join(artifactRoot, 'results'), { recursive: true });
+  const manifestPath = path.join(artifactRoot, 'results', requestedCase ? 'smoke-manifest.json' : 'run-manifest.json');
   let previousRuns = [];
   if (!requestedCase && (requestedFeature || requestedBrowser) && fs.existsSync(manifestPath)) {
     previousRuns = JSON.parse(fs.readFileSync(manifestPath, 'utf8')).runs;
