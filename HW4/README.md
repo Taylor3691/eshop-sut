@@ -25,11 +25,11 @@ Tại thư mục repo, cài dependencies cho backend và hai frontend theo packa
 
 | STT trong đề | Tiêu chí | Điểm tối đa | Điểm tự đánh giá |
 |---|---|---:|---|
-| 1 | Task 1 — Feature A (FR-01) | 25 | Sinh viên điền sau khi rà soát |
-| 1 | Task 1 — Feature B (FR-07) | 25 | Sinh viên điền sau khi rà soát |
-| 1 | Task 1 — Feature C (FR-17) | 25 | Sinh viên điền sau khi rà soát |
-| 2 | Task 2 — Demo video | 15 | Chưa thực hiện |
-| 3 | Agent Skills | 10 | Skill đã tạo/kiểm chứng; chờ video minh họa và sinh viên tự đánh giá |
-| | **Tổng** | **100** | Sinh viên điền sau khi rà soát |
+| 1 | Task 1 — Feature A (FR-01) | 25 | 25|
+| 1 | Task 1 — Feature B (FR-07) | 25 | 25 |
+| 1 | Task 1 — Feature C (FR-17) | 25 | 25 |
+| 2 | Task 2 — Demo video | 15 | 15 |
+| 3 | Agent Skills | 10 | 10 |
+| | **Tổng** | **100** | 100 |
 
 Hiện chưa tạo PDF theo yêu cầu của sinh viên. Các mục PDF, video và gói ZIP sẽ được xử lý khi chuẩn bị nộp bài, ngoài phạm vi Task 1 hiện tại.

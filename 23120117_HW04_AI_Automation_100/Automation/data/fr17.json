@@ -1,0 +1,28 @@
+{
+  "admin": { "email": "admin@eshop.com", "password": "Admin123!" },
+  "base": {
+    "code": "HW4_BASE",
+    "type": "fixed",
+    "discount_value": "10",
+    "expired_at": "2099-12-31",
+    "min_order_amount": "100000",
+    "max_uses_per_user": "2"
+  },
+  "cases": [
+    { "id": "TC-FR17-001", "title": "Tạo mã percent", "scenario": "create_percent", "input": { "code": "EP_PERCENT_NEW", "type": "percent", "discount_value": "10", "expired_at": "2027-12-31" } },
+    { "id": "TC-FR17-002", "title": "Tạo mã fixed", "scenario": "create_fixed", "input": { "code": "EP_FIXED_NEW", "type": "fixed", "discount_value": "50000", "expired_at": "2027-12-31" } },
+    { "id": "TC-FR17-003", "title": "Thiếu code", "scenario": "required", "field": "code", "input": { "code": "" } },
+    { "id": "TC-FR17-004", "title": "Code đã tồn tại", "scenario": "duplicate_code", "input": { "code": "EP_COUPON_EXISTING" } },
+    { "id": "TC-FR17-005", "title": "Thiếu discount_value", "scenario": "required", "field": "discount_value", "input": { "code": "EP_DISCOUNT_EMPTY", "discount_value": "" } },
+    { "id": "TC-FR17-006", "title": "Thiếu expired_at", "scenario": "required", "field": "expired_at", "input": { "code": "EP_EXPIRED_EMPTY", "expired_at": "" } },
+    { "id": "TC-FR17-007", "title": "Thiếu min_order_amount", "scenario": "reject", "input": { "code": "EP_MIN_EMPTY", "min_order_amount": "" } },
+    { "id": "TC-FR17-008", "title": "min_order_amount âm", "scenario": "reject", "input": { "code": "EP_MIN_NEG", "min_order_amount": "-1000" } },
+    { "id": "TC-FR17-009", "title": "Thiếu max_uses_per_user", "scenario": "reject", "input": { "code": "EP_MAX_EMPTY", "max_uses_per_user": "" } },
+    { "id": "TC-FR17-010", "title": "Xem mã hiện có", "scenario": "view", "input": { "code": "EP_COUPON_VIEW" } },
+    { "id": "TC-FR17-011", "title": "Xóa mã hiện có", "scenario": "delete", "input": { "code": "EP_COUPON_DELETE" } },
+    { "id": "TC-FR17-012", "title": "discount_value bằng 0", "scenario": "reject", "input": { "code": "BVA17DV0", "discount_value": "0" } },
+    { "id": "TC-FR17-013", "title": "min_order_amount bằng 0", "scenario": "create_fixed", "input": { "code": "BVA17MIN0", "min_order_amount": "0" } },
+    { "id": "TC-FR17-014", "title": "max_uses_per_user bằng 0", "scenario": "reject", "input": { "code": "BVA17MAX0", "max_uses_per_user": "0" } },
+    { "id": "TC-FR17-015", "title": "max_uses_per_user bằng 1", "scenario": "create_fixed", "input": { "code": "BVA17MAX1", "max_uses_per_user": "1" } }
+  ]
+}
